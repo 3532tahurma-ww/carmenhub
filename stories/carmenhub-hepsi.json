@@ -1,4 +1,11 @@
 {
+  "categories": [
+    { "id": "deephug", "name": "DeepHugging", "icon": "🫂" },
+    { "id": "olay", "name": "Olaylar", "icon": "🎭" },
+    { "id": "sohbet", "name": "Sohbetler", "icon": "💬" },
+    { "id": "romantik", "name": "Romantik", "icon": "💜" },
+    { "id": "parti", "name": "Parti", "icon": "🎉" }
+  ],
   "stories": [
     {
       "id": "carmen-kapida-koala",

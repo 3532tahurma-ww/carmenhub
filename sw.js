@@ -4,9 +4,9 @@
  * stories.json önce ağdan gelir (yeni hikâyeler hemen görünsün), ağ yoksa önbellekten.
  * Yeni sürüm yayınlarken VERSION'ı artır, eski önbellek silinir.
  */
-const VERSION = 'carmenhub-v2';
+const VERSION = 'carmenhub-v3';
 const CORE = [
-  './', './index.html', './manifest.json', './css/style.css', './js/app.js', './stories.json',
+  './', './index.html', './manifest.json', './css/style.css', './js/app.js', './stories/carmenhub-hepsi.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
 ];
 const IMG_CACHE = 'carmenhub-img';
@@ -30,7 +30,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
 
-  if (url.pathname.endsWith('/stories.json')) {
+  if (url.pathname.endsWith('/stories/carmenhub-hepsi.json')) {
     e.respondWith(
       fetch(req)
         .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return res; })

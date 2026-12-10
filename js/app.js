@@ -199,7 +199,7 @@
   $('#search').oninput = () => { if (location.hash.length > 2) location.hash = '#/'; else home(); };
   addEventListener('hashchange', route);
 
-  fetch('stories.json')
+  fetch('stories/carmenhub-hepsi.json')
     .then(r => r.json())
     .then(d => { DB = { categories: d.categories || [], stories: d.stories || [] }; })
     .catch(() => {})
