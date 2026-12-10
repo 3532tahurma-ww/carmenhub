@@ -1,10 +1,10 @@
-﻿/*
- * CarmenHub - Service worker (çevrimdışı çalışma)
- * Uygulama dosyaları kurulumda önbelleğe alınır; önbellekten gelir, arka planda güncellenir.
- * stories.json önce ağdan gelir (yeni hikâyeler hemen görünsün), ağ yoksa önbellekten.
- * Yeni sürüm yayınlarken VERSION'ı artır, eski önbellek silinir.
+/*
+ * CarmenHub - Service worker (Ã§evrimdÄ±ÅŸÄ± Ã§alÄ±ÅŸma)
+ * Uygulama dosyalarÄ± kurulumda Ã¶nbelleÄŸe alÄ±nÄ±r; Ã¶nbellekten gelir, arka planda gÃ¼ncellenir.
+ * stories.json Ã¶nce aÄŸdan gelir (yeni hikÃ¢yeler hemen gÃ¶rÃ¼nsÃ¼n), aÄŸ yoksa Ã¶nbellekten.
+ * Yeni sÃ¼rÃ¼m yayÄ±nlarken VERSION'Ä± artÄ±r, eski Ã¶nbellek silinir.
  */
-const VERSION = 'carmenhub-v4';
+const VERSION = 'carmenhub-v10';
 const CORE = [
   './', './index.html', './manifest.json', './css/style.css', './js/app.js', './stories/carmenhub-hepsi.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
