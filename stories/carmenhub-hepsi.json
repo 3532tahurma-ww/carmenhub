@@ -5,12 +5,22 @@
     { "id": "sohbet", "name": "Sohbetler", "icon": "💬" },
     { "id": "romantik", "name": "Romantik", "icon": "💜" },
     { "id": "parti", "name": "Parti", "icon": "🎉" },
-    { "id": "surtme", "name": "Sürtme & Okşama", "icon": "🔥" }
+    { "id": "surtme", "name": "Sürtme & Okşama", "icon": "🔥" },
+    { "id": "korunma", "name": "Prezervatif", "icon": "🎾" },
+    { "id": "icerde", "name": "İçeride", "icon": "🫙" },
+    { "id": "onsevisme", "name": "Ön sevişme", "icon": "💋" },
+    { "id": "masaj", "name": "Masaj & Bakım", "icon": "💆" },
+    { "id": "yasak", "name": "Yasak ilişki", "icon": "🐍" },
+    { "id": "hamilelik", "name": "Hamilelik & Süt", "icon": "🤰" },
+    { "id": "hakimiyet", "name": "Hakimiyet", "icon": "👑" },
+    { "id": "fetis", "name": "Fetiş", "icon": "🖤" },
+    { "id": "riskli", "name": "Riskli mekan", "icon": "🛗" },
+    { "id": "gunluk", "name": "Gündelik", "icon": "☕" }
   ],
   "stories": [
     {
       "id": "carmen-kapida-koala",
-      "title": "🐨 Kapıda Koala",
+      "title": "🐨 Kapıda Koala · Selin, 27",
       "category": "deephug",
       "characters": [
         "Selin"
@@ -31,7 +41,7 @@
     },
     {
       "id": "carmen-ayni-ritim",
-      "title": "💓 Aynı Ritim",
+      "title": "💓 Aynı Ritim · Derya, 29",
       "category": "deephug",
       "characters": [
         "Derya"
@@ -52,7 +62,7 @@
     },
     {
       "id": "carmen-son-nakarat",
-      "title": "💃 Son Nakarat",
+      "title": "💃 Son Nakarat · Elif, 31",
       "category": "deephug",
       "characters": [
         "Elif"
@@ -72,7 +82,7 @@
     },
     {
       "id": "carmen-kilitli-kollar",
-      "title": "🔒 Kilitli Kollar",
+      "title": "🔒 Kilitli Kollar · Ece, 26",
       "category": "deephug",
       "characters": [
         "Ece"
@@ -94,7 +104,7 @@
     },
     {
       "id": "carmen-islak-sarilma",
-      "title": "🌊 Islak Sarılma",
+      "title": "🌊 Islak Sarılma · Melis, 25",
       "category": "deephug",
       "characters": [
         "Melis"
@@ -114,7 +124,7 @@
     },
     {
       "id": "carmen-battaniye",
-      "title": "🛌 Battaniyenin Altında",
+      "title": "🛌 Battaniyenin Altında · Zeynep, 28",
       "category": "deephug",
       "characters": [
         "Zeynep"
@@ -137,7 +147,7 @@
     },
     {
       "id": "carmen-sallanan-sandalye",
-      "title": "🪑 Sallanan Sandalye",
+      "title": "🪑 Sallanan Sandalye · Aslı, 30",
       "category": "deephug",
       "characters": [
         "Aslı"
@@ -156,7 +166,7 @@
     },
     {
       "id": "carmen-boynuna-sarili",
-      "title": "🍑 Boynuna Sarılı",
+      "title": "🍑 Boynuna Sarılı · İpek, 27",
       "category": "deephug",
       "characters": [
         "İpek"
@@ -175,7 +185,7 @@
     },
     {
       "id": "carmen-kulotun-ustunden",
-      "title": "🔥 Külotun Üstünden",
+      "title": "🔥 Külotun Üstünden · Nil, 24",
       "category": "deephug",
       "characters": [
         "Nil"
@@ -195,7 +205,7 @@
     },
     {
       "id": "carmen-iki-kollu",
-      "title": "👯 İki Kollu Sarılma",
+      "title": "👯 İki Kollu Sarılma · Defne, 26 ve Lara, 28",
       "category": "deephug",
       "characters": [
         "Defne",
@@ -217,7 +227,7 @@
     },
     {
       "id": "carmen-asansorde-mahsur",
-      "title": "🛗 Asansörde Mahsur",
+      "title": "🛗 Asansörde Mahsur · Gamze, 33",
       "category": "olay",
       "characters": [
         "Gamze"
@@ -237,7 +247,7 @@
     },
     {
       "id": "carmen-annemin-arkadasi",
-      "title": "☕ Annemin Arkadaşı",
+      "title": "☕ Annemin Arkadaşı · Nesrin, 46",
       "category": "olay",
       "characters": [
         "Nesrin"
@@ -257,7 +267,7 @@
     },
     {
       "id": "carmen-masaj-masasi",
-      "title": "💆 Masaj Masası",
+      "title": "💆 Masaj Masası · Ceren, 29",
       "category": "olay",
       "characters": [
         "Ceren"
@@ -276,7 +286,7 @@
     },
     {
       "id": "carmen-mezuniyet-gecesi",
-      "title": "🎓 Mezuniyet Gecesi",
+      "title": "🎓 Mezuniyet Gecesi · Buse, 23",
       "category": "parti",
       "characters": [
         "Buse"
@@ -295,7 +305,7 @@
     },
     {
       "id": "carmen-tek-yatak",
-      "title": "🏨 Tek Yatak",
+      "title": "🏨 Tek Yatak · Pınar, 35",
       "category": "romantik",
       "characters": [
         "Pınar"
@@ -315,7 +325,7 @@
     },
     {
       "id": "carmen-camasirhane",
-      "title": "🧺 Çamaşırhane",
+      "title": "🧺 Çamaşırhane · Damla, 27",
       "category": "olay",
       "characters": [
         "Damla"
@@ -334,7 +344,7 @@
     },
     {
       "id": "carmen-melissa-her-yanina",
-      "title": "🍯 Her Yanına",
+      "title": "🍯 Her Yanına · Melissa, 27",
       "category": "surtme",
       "characters": [
         "Melissa"
@@ -355,7 +365,7 @@
     },
     {
       "id": "carmen-katya-dolap",
-      "title": "🚪 Dolaptaki Katya",
+      "title": "🚪 Dolaptaki Katya · Katya, 25",
       "category": "olay",
       "characters": [
         "Katya"
@@ -377,7 +387,7 @@
     },
     {
       "id": "carmen-uyluk-arasi",
-      "title": "🧘 Uyluk Arası",
+      "title": "🧘 Uyluk Arası · Hande, 30",
       "category": "surtme",
       "characters": [
         "Hande"
@@ -397,7 +407,7 @@
     },
     {
       "id": "carmen-memelerin-arasinda",
-      "title": "💋 Memelerin Arasında",
+      "title": "💋 Memelerin Arasında · Seda, 32",
       "category": "surtme",
       "characters": [
         "Seda"
@@ -417,7 +427,7 @@
     },
     {
       "id": "carmen-arkadan-simsiki",
-      "title": "☕ Arkadan, Sımsıkı",
+      "title": "☕ Arkadan, Sımsıkı · Gizem, 26",
       "category": "deephug",
       "characters": [
         "Gizem"
@@ -437,7 +447,7 @@
     },
     {
       "id": "carmen-aramizda-ezilen",
-      "title": "🫶 Aramızda Ezilen",
+      "title": "🫶 Aramızda Ezilen · Burcu, 29",
       "category": "deephug",
       "characters": [
         "Burcu"
@@ -457,7 +467,7 @@
     },
     {
       "id": "carmen-dus-perdesi",
-      "title": "🚿 Duş Perdesi",
+      "title": "🚿 Duş Perdesi · Natasha, 27",
       "category": "olay",
       "characters": [
         "Natasha"
@@ -482,7 +492,7 @@
     },
     {
       "id": "carmen-arka-koltuk",
-      "title": "🚗 Arka Koltuk",
+      "title": "🚗 Arka Koltuk · Tuğba, 25",
       "category": "deephug",
       "characters": [
         "Tuğba"
@@ -504,7 +514,7 @@
     },
     {
       "id": "carmen-iki-komsu-bir-ayna",
-      "title": "👯 İki Komşu, Bir Ayna",
+      "title": "👯 İki Komşu, Bir Ayna · Katya, 25 ve Natasha, 27",
       "category": "surtme",
       "characters": [
         "Katya",
@@ -529,7 +539,7 @@
     },
     {
       "id": "carmen-gunes-kremi",
-      "title": "🧴 Güneş Kremi",
+      "title": "🧴 Güneş Kremi · Yasemin, 31",
       "category": "surtme",
       "characters": [
         "Yasemin"
@@ -551,7 +561,7 @@
     },
     {
       "id": "carmen-soyunma-kabini",
-      "title": "🏖️ Soyunma Kabini",
+      "title": "🏖️ Soyunma Kabini · Yaren, 24",
       "category": "surtme",
       "characters": [
         "Yaren"
@@ -575,7 +585,7 @@
     },
     {
       "id": "carmen-acil-durum-cekmecesi",
-      "title": "🗂️ Acil Durum Çekmecesi",
+      "title": "🗂️ Acil Durum Çekmecesi · Sinem, 31",
       "category": "olay",
       "characters": [
         "Sinem"
@@ -599,7 +609,7 @@
     },
     {
       "id": "carmen-kilitli-toplanti-odasi",
-      "title": "🔒 Kilitli Toplantı Odası",
+      "title": "🔒 Kilitli Toplantı Odası · Irmak, 28",
       "category": "deephug",
       "characters": [
         "Irmak"
@@ -624,7 +634,7 @@
     },
     {
       "id": "carmen-arsiv-odasi",
-      "title": "📁 Arşiv Odası",
+      "title": "📁 Arşiv Odası · Ebru, 34",
       "category": "surtme",
       "characters": [
         "Ebru"
@@ -648,7 +658,7 @@
     },
     {
       "id": "carmen-banyo-kuyrugu",
-      "title": "🎉 Banyo Kuyruğu",
+      "title": "🎉 Banyo Kuyruğu · Ceylan, 26",
       "category": "parti",
       "characters": [
         "Ceylan"
@@ -670,7 +680,7 @@
     },
     {
       "id": "carmen-geri-sayim",
-      "title": "🎆 Geri Sayım",
+      "title": "🎆 Geri Sayım · Nehir, 29",
       "category": "parti",
       "characters": [
         "Nehir"
@@ -693,7 +703,7 @@
     },
     {
       "id": "carmen-melissa-bu-sefer-kutuyla",
-      "title": "🌙 Bu Sefer Kutuyla",
+      "title": "🌙 Bu Sefer Kutuyla · Melissa, 27",
       "category": "romantik",
       "characters": [
         "Melissa"
@@ -718,7 +728,7 @@
     },
     {
       "id": "carmen-katya-yeni-kelime",
-      "title": "📖 Yeni Kelime",
+      "title": "📖 Yeni Kelime · Katya, 25",
       "category": "deephug",
       "characters": [
         "Katya"
@@ -746,7 +756,7 @@
     },
     {
       "id": "carmen-yagli-masaj",
-      "title": "🧴 Yağlı Masaj",
+      "title": "🧴 Yağlı Masaj · Leyla, 32",
       "category": "surtme",
       "characters": [
         "Leyla"
@@ -769,7 +779,7 @@
     },
     {
       "id": "carmen-yuzustu",
-      "title": "🛏️ Yüzüstü",
+      "title": "🛏️ Yüzüstü · Bade, 29",
       "category": "surtme",
       "characters": [
         "Bade"
@@ -793,7 +803,7 @@
     },
     {
       "id": "carmen-kumas-ustunden",
-      "title": "🩱 Kumaş Üstünden",
+      "title": "🩱 Kumaş Üstünden · Cansu, 26",
       "category": "surtme",
       "characters": [
         "Cansu"
@@ -815,7 +825,7 @@
     },
     {
       "id": "carmen-kalca-arasinda-uc-kez",
-      "title": "🍑 Kalça Arasında Üç Kez",
+      "title": "🍑 Kalça Arasında Üç Kez · Esra, 30",
       "category": "surtme",
       "characters": [
         "Esra"
@@ -837,7 +847,7 @@
     },
     {
       "id": "carmen-dolu-prezervatif-devam",
-      "title": "💦 Dolu Prezervatif, Devam",
+      "title": "💦 Dolu Prezervatif, Devam · Mine, 27",
       "category": "olay",
       "characters": [
         "Mine"
@@ -859,7 +869,7 @@
     },
     {
       "id": "carmen-islak-ardil",
-      "title": "🌊 Islak Ardıl",
+      "title": "🌊 Islak Ardıl · Feride, 33",
       "category": "deephug",
       "characters": [
         "Feride"
@@ -883,7 +893,7 @@
     },
     {
       "id": "carmen-tutma",
-      "title": "⏳ Tutma",
+      "title": "⏳ Tutma · Tülin, 35",
       "category": "deephug",
       "characters": [
         "Tülin"
@@ -908,7 +918,7 @@
     },
     {
       "id": "carmen-yan-oda",
-      "title": "🖊️ Yan Oda",
+      "title": "🖊️ Yan Oda · Gökçe, 32",
       "category": "surtme",
       "characters": [
         "Gökçe"
@@ -939,7 +949,7 @@
     },
     {
       "id": "carmen-telefon",
-      "title": "📞 Telefon",
+      "title": "📞 Telefon · Pelin, 36",
       "category": "olay",
       "characters": [
         "Pelin"
@@ -966,7 +976,7 @@
     },
     {
       "id": "carmen-ozel-ders",
-      "title": "📐 Özel Ders",
+      "title": "📐 Özel Ders · Ece, 28",
       "category": "olay",
       "characters": [
         "Ece"
@@ -993,6 +1003,372 @@
       "summary": "Yüksek lisans sınavına iki hafta var ve özel öğretmenim Ece'ye bakmaktan tek bir soruya odaklanamıyorum. Ece kalemi bırakıyor: 'Önce seni rahatlatalım.' Önce önünü, sonra kendi isteğiyle arkasını dolduruyorum.",
       "date": "2026-12-10",
       "text": "👩 Ece, 28 · Özel öğretmenim\nEce yirmi sekiz yaşında; yüksek lisans sınavına hazırlanmam için haftada üç akşam evime gelen matematik öğretmeni. Kumral saçlarını kalemle tutturduğu dağınık bir topuz yapıyor, anlatırken kalemi çekip saçlarını omuzlarına döküyor, sonra yine topluyor. Gözleri yeşil, dudakları dolgun, düşünürken alt dudağını ısırıyor. Hep aynı tarz: beyaz, ince bir gömlek, altında açık pembe dantelli bir sütyen; memeleri dolgun ve yuvarlak, masaya eğildiğinde gömleğin yakası açılıyor, aradaki derin çizgi görünüyor. Altında siyah, dar bir mini etek; oturduğunda uyluklarının yarısına kadar çekiliyor. Kalçası yuvarlak ve dolgun, sandalyede iki yana yayılıyor; uylukları pürüzsüz, birbirine bastırılmış. Tahtaya bir şey yazmak için kalktığında odada başka hiçbir şey kalmıyor.\n\n— — —\n\nSınava iki hafta var ve bu akşam integralleri çalışıyoruz. Ece yanımda oturuyor, defterime eğilmiş, kalemin ucuyla satırları gösteriyor. Her eğilişinde gömleğinin yakası açılıyor, pembe dantel beliriyor. Uyluğu uyluğuma değiyor. Ben soruyu okuyorum, sonra bir daha okuyorum, sonra üçüncü kez. Aletim pantolonumun içinde taş gibi; masanın altında saklamaya çalışıyorum. Ece kalemini bırakıp bana dönüyor. \"Üç kere aynı satırı okudun,\" diyor. Sonra gözleri aşağı iniyor, kucağıma. Uzun bir sessizlik. \"Ah,\" diyor, sadece. Yanakları pembeleşiyor ama gözlerini çekmiyor.\n\n\"Özür dilerim,\" diyorum, yüzüm yanarak. Ece başını sallıyor, gülümsüyor; utanmış değil, düşünceli. \"Haftalardır böyle, değil mi? Görüyorum. Her ders.\" Kalemi saçından çekiyor, saçları omuzlarına dökülüyor. \"Bu kafayla iki hafta sonra sınava giremezsin. Önce seni rahatlatalım. Sonra odaklanırsın.\" Elini uyluğuma koyup yavaşça yukarı kaydırıyor. \"Ben de haftalardır düşünüyordum,\" diye fısıldıyor. \"Sadece söyleyemiyordum.\"\n\nSandalyesinden kalkıp kucağıma oturuyor, yüzü bana dönük. Kollarını boynuma dolayıp beni öpüyor; yavaş, sabırlı, bir problemi adım adım çözer gibi. Gömleğinin düğmelerini açıyorum; pembe dantelin içindeki memeleri nefes aldıkça kabarıyor. Sütyeni aşağı itip avuçlarıma alıyorum. Ece kalçasını kucağımda oynatıyor, eteğinin altından aletime bastırıyor. \"Hadi,\" diyor, pantolonumu açarken, \"bu akşam ders benim, sen sadece rahatla.\"\n\nEteğini beline toplayıp külotunu kenara çekiyor, sonra duruyor. \"Hap kullanıyorum,\" diyor, gözlerimin içine bakarak. \"Testlerim de temiz. Sen?\" \"Temiz,\" diyorum, \"geçen ay yaptırdım.\" Başını sallayıp yavaşça üstüme iniyor; santim santim, gözlerini benden hiç ayırmadan. Tamamen oturduğunda ikimiz birden derin bir nefes veriyoruz. Ece kollarını boynuma kilitleyip kalçasını oynatmaya başlıyor; ağır, derin, dalga dalga. Memeleri yüzümün önünde sallanıyor; birini ağzıma alıyorum, Ece saçlarımdan tutup beni kendine bastırıyor.\n\nHaftalardır biriken her şey çok çabuk yükseliyor. Kendimi tutmaya çalıştığımı fark ediyor; alnını alnıma dayıyor, sesi yumuşak: \"Tutma. Bunun için buradayım. Rahatla canım, bırak, hepsini içime ver, çekinme.\" Kalçasını bir kez daha, daha derin bastırıyor. Boşalıyorum. İlk atım en derinine çarpıyor, kalçalarım sandalyeden kalkıyor; ikinci, üçüncü, dördüncü, her biri haftaların birikimiyle. Ece beni sımsıkı sarıyor, \"Evet, evet, hepsi,\" diye fısıldıyor, her atımda içinden sıkıp benden çekiyor. Dölüm içini dolduruyor, aramızdan taşıp uyluklarından süzülüyor.\n\nAma Ece kalkmıyor. Hâlâ içindeyim, ucum aşırı hassas, kalçasının en ufak kıpırdanışında bütün bedenim irkiliyor. \"Hassas, biliyorum,\" diyor, hiç kıpırdamadan sadece içinden çok yavaş sıkıp gevşeterek. \"Bekle. Nefes al.\" Bir dakika. İki. Keskinlik eriyip yerini derin bir sıcaklığa bırakıyor ve aletim onun içinde yumuşamak yerine yeniden kabarıyor. Ece bunu hissedip kaşlarını kaldırıyor, sonra kulağıma eğiliyor: \"Bir yerin daha boş kaldı. İstiyorum. Arkamı da doldur.\"\n\nKucağımdan kalkıp çantasından küçük bir şişe kayganlaştırıcı çıkarıyor; gülerek. \"Hazırlıksız gelmem.\" Masaya eğiliyor, kitapları kenara itiyor, dirseklerini defterimin iki yanına dayıyor. Eteği belinde, kalçası önümde; ilk boşalmam uyluklarının arasından süzülüyor. Kayganlaştırıcıyı bolca sürüyorum; önce parmaklarımla, yavaşça, sabırla, Ece \"Tamam, şimdi\" diyene kadar. Ucumu dayıyorum. Ece derin bir nefes alıp verirken kendini geriye itiyor. Santim santim. \"Dur… tamam… devam.\" İnanılmaz dar, inanılmaz sıcak. Ece bir elini geriye uzatıp kalçasını kendisi açıyor: \"Hepsini.\"\n\nYavaş başlıyoruz; uzun, ağır, sığ hareketler. Ece bir elini bacaklarının arasına indiriyor, kendine dokunuyor; nefesi hızlanıyor, \"daha derin\" diyor, sonra \"evet, böyle\". Masa her vuruşta hafifçe gıcırdıyor, kalem kutusu titriyor, integral sorularının üstüne ter damlıyor. Ece bir anda kasılıyor, kalçasını geriye bastırıp yüzünü kollarına gömerek geliyor; o sıkışma beni de götürüyor. Başını çevirip omzunun üstünden bakıyor: \"İçime, canım. Arkama da bırak. Rahatla, tamamen.\"\n\nOna kapanıp belinden sımsıkı sarılıyorum ve ikinci kez boşalıyorum. İlkinden çok daha derinden; her atım kökümden kopuyor, her birinde dizlerim titriyor, boğazımdan kopan ses uzun ve kırık. Ece her atımda \"Evet\" diyor. Çıktığımda dölüm iki deliğinden de ağır ağır süzülüyor, uyluklarının iç yüzünde birleşip dizlerine doğru iniyor.\n\nEce bir süre masaya eğilmiş, nefes nefese kalıyor. Sonra doğrulup eteğini indiriyor, gömleğini ilikliyor, saçlarını yine kalemle topuz yapıyor. Sandalyesine oturup defterimi önüme itiyor, kalemin ucuyla satırı gösteriyor. \"Şimdi,\" diyor, sesi yeniden öğretmen sesi, ama yanakları hâlâ kıpkırmızı. \"Aynı soru. Oku.\" Okuyorum. Bu sefer bir kerede anlıyorum. Ece gülümsüyor, uyluğunu bacağıma yaslıyor: \"Gördün mü? Sınava kadar her derste bu yöntem.\""
+    },
+    {
+      "id": "icerde-ilgin-01",
+      "title": "🫙 Hiç Çıkma · Ilgın, 32",
+      "category": "icerde",
+      "characters": [
+        "Ilgın"
+      ],
+      "tags": [
+        "Sevgilim",
+        "Güven konuşması",
+        "Misyoner",
+        "Üstte",
+        "Kaşık",
+        "İçeride",
+        "İçeride tekrar",
+        "Hassasiyet",
+        "Yumuşamadan devam",
+        "Taşma"
+      ],
+      "summary": "Test sonuçları temiz çıkınca nişanlım tek bir kural koyuyor: bu gece içinden hiç çıkmayacağım.",
+      "date": "2026-12-11",
+      "text": "👩 Ilgın, 32 · nişanlım\nIlgın otuz iki yaşında; bir yıl sonra evleneceğimiz kadın. Kumral, omuzlarına dökülen dalgalı saçları, bal rengi gözleri var; güldüğünde burnunu kırıştırıyor. Uzun boylu, ince belli; kalçası belinden birden genişliyor, yürürken iki yana yuvarlanıp her adımda hafifçe sekiyor, evde giydiği pamuklu şortun kenarı kalçasının altındaki kıvrıma takılıyor. Memeleri orta boy ama dolgun ve dik; sutyensiz gezdiğinde ince tişörtün altında her adımda hafifçe zıplıyor, uçları kumaşa iki küçük iz çiziyor. Karnı düz, göbeğinin altında küçük bir ben var. Koşudan gergin baldırları, uzun ve sıkı uylukları var; yürürken uylukları birbirine hafifçe sürtünüyor. Sevişirken gözlerini hiç kapatmıyor; bakışı insanı içinden çıkmaya bırakmıyor.\n\n— — —\n\nYemekten sonra Ilgın telefonu koltuğun koluna bırakıp ekranı bana çeviriyor. İki test sonucu, ikisi de temiz. \"Hap da iki yıldır düzenli,\" diyor, sesi sakin ama gözleri değil. \"Bir yıldır lastikle seviştik. Bu gece bir kural koyuyorum.\" Ayağa kalkıp tişörtünü başından çıkarıyor; memeleri serbest kalınca hafifçe sallanıp duruyor. Şortunu kalçasından sıyırıp ayağıyla kenara itiyor. \"İçime girdiğinde çıkmak yok. Ne boşaldıktan sonra, ne de yumuşarken. Ben söyleyene kadar içimde kalıyorsun.\"\n\nBana dokunmadan önce uzun süre karşımda duruyor, sadece bakıyor. Gömleğimin düğmelerini tek tek açıyor, her düğmede durup göğsüme bir öpücük bırakıyor. Kemerimi çözerken parmakları titremiyor; benimkiler titriyor. Yatağa geçtiğimizde sırtüstü uzanıp dizlerini kaldırıyor, ayaklarını yatağa basıp bacaklarını yavaşça açıyor. Islaklığı bal rengi lambanın altında parlıyor. \"Gel,\" diyor. \"Ve unutma.\"\n\nİlk kez aramızda hiçbir şey olmadan içine giriyorum. Fark o kadar büyük ki yarı yolda durup nefes almam gerekiyor; sıcaklığı, her kıvrımı, beni sarıp hafifçe emen o yumuşaklık. Ilgın gözlerimin içine bakıp gülümsüyor, ellerini kalçama koyup beni kalan yolda kendisi çekiyor, en dibine kadar. Misyonerde, dirseklerimin üstünde, yavaş başlıyoruz. Her uzun vuruşta memeleri göğsüme değip geri çekiliyor, her girişimde kalçası yatağa gömülüp geri kalkıyor. Bacaklarını belime doluyor, topuklarını kalçalarıma bastırıyor; vuruşlarım kısalıyor, derinleşiyor. Ilgın'ın nefesi kesik kesik çıkmaya başlıyor, sonra bir anda bütün vücudu gerilip içi dalga dalga kasılıyor; ilk gelişi sessiz, sadece gözleri açık, sadece tırnakları sırtımda.\n\nO kasılmalar beni de kenara itiyor. Ilgın bunu benden önce hissediyor; bileklerimin titremesinden, nefesimin takılmasından. Ellerini yüzüme koyuyor: \"Biliyorum. Bırak canım. Rahatla, içime. Hiç çekinme, bu gece bunun için.\" İlk atım daha sözü bitmeden geliyor. En derininde duruyorum, kıpırdamadan, ve içine atım atım boşalıyorum; her atımda Ilgın'ın içi beni bir kez daha sıkıyor, sanki her damlayı kendisi çekiyormuş gibi. Kulağıma \"evet, evet, hepsi\" diye fısıldıyor. Her atımla içinin dolduğunu hissediyorum: önce ucumda bir sıcaklık, sonra o sıcaklığın etrafıma yayılması, içinin her atımda biraz daha ıslanıp kayganlaşması. Ilgın da hissediyor; gözleri büyüyor, \"sıcak,\" diye fısıldıyor, \"içimde yayılıyor, doluyorum.\" Atımlar uzun sürüyor, sonra seyreliyor, sonra sadece zonklama kalıyor, sonra o da diniyor. Henüz bir damla bile dışarı kaçmıyor; Ilgın içini sıkıp hepsini tutuyor.\n\nRefleksle kalçamı geri çekecek oluyorum; Ilgın'ın bacakları anında kilitleniyor. \"Kural,\" diyor gülerek. Öyle kalıyoruz. Boşaldıktan sonraki o hassasiyet geliyor; her kıpırtısı ucumda iğne gibi, yarı acı yarı zevk. Ilgın bunu bilerek kalçasını milim milim oynatıyor, ben her seferinde irkiliyorum, o her seferinde kıkırdıyor. \"Dur, çok hassas,\" diyorum. \"Biliyorum,\" diyor, ve yine oynatıyor. İçinde yavaşça yumuşamaya başladığımı hissediyorum; Ilgın da hissediyor ve içini bilerek, ritimle sıkıyor, bırakıyor, sıkıyor. Düğünü konuşuyoruz, masa düzenini, kimin kimin yanına oturacağını; konuşurken içi beni hiç bırakmıyor ve yarı yolda bir yerde yumuşamanın durduğunu, sonra tersine döndüğünü fark ediyorum.\n\n\"Hah,\" diyor Ilgın, bakışları kurnaz. \"Geri geldin.\" Bacaklarıyla beni sıkıca tutup yavaşça yana yuvarlıyor; bir an çıkacak gibi oluyorum, ikimiz de nefesimizi tutuyoruz, ama çıkmıyorum. Şimdi o üstte. Dizlerini kalçalarımın iki yanına koyup doğruluyor; içimdeki ilk boşalmanın ıslaklığı aramızda, her kıpırtısında hafif bir şıpırtı. Kalçasını önce ileri geri sürterek oynatıyor, çıkmadan, sadece en dipte; sonra yavaşça yukarı kalkıp iniyor. İnişlerinde kalçası uyluklarıma çarpıp dalgalanıyor, memeleri her inişte aşağı düşüp kalkıyor. Ellerimi kalçasına koyduğumda parmaklarım o yumuşaklığa gömülüyor. Hızlanıyor, sonra yavaşlıyor, kenara getirip geri çekiyor; her yavaşlamada eğilip beni öpüyor.\n\nSonunda kaşık pozisyonuna geçiyoruz; yine çıkmadan, yine o milimetrik yuvarlanmayla. Ilgın yan yatıyor, sırtı göğsüme yapışık, üstteki bacağını geriye, bacağımın üstüne atıyor. Bu açıda her vuruş daha derine gidiyor. Bir kolumu altından geçirip memesini avuçluyorum, öteki elim karnında, onu kendime bastırıyorum. Kısa, derin, durmadan. Ilgın ikinci kez geliyor, bu sefer sessiz değil; yastığa gömdüğü inilti uzun ve kırık. \"Şimdi sen,\" diyor nefes nefese, \"hepsini ver, bekleme.\"\n\nİkinci boşalmam ilkinden daha derinden kopuyor. Kalçasını kendime çekip en dibinde duruyorum ve atımlar bu sefer daha ağır, daha kalın; her birinde bütün vücudum kasılıyor, her birinde Ilgın'ın içi bana cevap veriyor. Gözlerimin önü kararıyor. İlk boşalmanın üstüne ikincisi doluyor; içi o kadar dolu ki her yeni atımda sıcaklığın daha da derine itildiğini, sonra yer kalmayınca geri, bana doğru baskı yaptığını hissediyorum. Yer kalmıyor. Önce tek bir damla, aramızdan sızıp Ilgın'ın dudaklarının kenarında titriyor; sonra bir damla daha, sonra ince bir çizgi halinde uyluğunun iç yüzünden aşağı, çarşafa doğru damla damla süzülüyor. Ilgın elini aşağı indirip taşan yeri parmaklarıyla buluyor ve gülüyor: \"Taşıyorsun.\"\n\nUzun süre öyle yatıyoruz; içinde yumuşuyorum ama o beni bırakmıyor. Sonunda kendiliğimden kayıp çıktığımda ikimiz de \"ah\" diyoruz; ucum çıkar çıkmaz arkasından birden, sıcak ve kalın bir akış boşalıyor. İki boşalmanın hepsi bir anda içinden dışarı dökülüyor, uyluklarının arasından çarşafa yayılıp altında koca bir ıslaklık bırakıyor; Ilgın her damlayı hissedip titriyor. Ilgın arkasına dönüp bakmıyor bile. Göğsüme sokulup burnunu kırıştırıyor: \"Kural her gece geçerli. Düğüne kadar alışırsın.\""
+    },
+    {
+      "id": "yasak-simge-01",
+      "title": "🐍 Düğün Fotoğrafçısı · Simge, 33",
+      "category": "yasak",
+      "characters": [
+        "Simge"
+      ],
+      "tags": [
+        "Evli",
+        "Düğün misafiri",
+        "Gizli",
+        "Yakalanma riski",
+        "Ayakta",
+        "Arkadan",
+        "Ayna",
+        "Masa",
+        "İçeride rahatlama"
+      ],
+      "summary": "Fotoğrafını çektiğim düğünde evli bir misafir kocası pistteyken beni boş gelin odasına çekiyor.",
+      "date": "2026-12-11",
+      "text": "👩 Simge, 33 · evli, fotoğrafını çektiğim düğünün misafiri\nSimge otuz üç yaşında; koyu kızıl saçlarını tek omzundan aşağı dökmüş, yeşil gözlü, çilli omuzlu bir kadın. Üstünde zümrüt yeşili saten bir elbise var; sırtı beline kadar açık, kumaş tenine dökülüyor. Sutyen yok; büyük, ağır memeleri ince ipeğin altında her adımında yavaşça sallanıyor, dans ederken iki yana savrulup geri geliyor, uçları saten kumaşa iz yapıyor. Beli ince, kalçası ise geniş ve yuvarlak; saten kalçasının her kıvrımına yapışmış, yürürken iki yanağın sırayla kalkıp inişini olduğu gibi gösteriyor. Uylukları dolgun, elbisenin yırtmacından her adımda birinin beyazı görünüyor. Yüzük parmağındaki alyans ışığı her yakaladığında objektifime vuruyor.\n\n— — —\n\nGece boyunca objektifimin önüne Simge'den başkası girmiyor gibi. Pistte, masada, pastanın yanında; her çerçevede bir yerden bakıyor. Kocası Tolga damadın arkadaşlarıyla aynı halayı otuzuncu kez çekiyor, kravatı başında. Simge bir ara yanıma gelip ekranımdaki fotoğraflara bakıyor, omzu omzuma değiyor. \"Beni çok çekmişsin,\" diyor. \"Çerçeveye giriyorsun,\" diyorum. Elbisenin yırtmacından uyluğu dizime değiyor; çekmiyor. \"Gelin odası boş,\" diyor. \"Işığı güzelmiş. Bana orada gösterir misin?\"\n\nGelin odasında kapıyı arkamızdan kilitliyor. Davul sesi duvarların içinden geliyor. Bir süre bana dokunmadan, sırtını kapıya yaslayıp bakıyor. \"Bunu şunu bilerek yapıyorum,\" diyor. \"Evliyim. Tolga iyi bir adam. Ama bu gece kendim için bir şey istiyorum ve istediğim sensin. Sen istemezsen kapıyı açarım.\" Kapıyı açmasını istemiyorum. Kameramı makyaj masasına bırakıyorum.\n\nSimge saten askıları omuzlarından aşağı itiyor; elbise beline kadar kayıp orada takılı kalıyor. Memeleri ağırlıklarıyla bir kez aşağı düşüp sallanıyor, sonra duruyor; uçları açık kahve, geniş, odanın serinliğinde hemen sertleşiyor. Ellerimi aldığında avuçlarım taşıyor. Beni boynumdan çekip öpüyor, öpüşürken elleri pantolonumun önünde, fermuarımı açıp beni dışarı çıkarıyor ve avucunda tartıyor. \"Çok vaktimiz yok,\" diye fısıldıyor. \"Halay bitmeden.\"\n\nDuvardaki boy aynasının önüne geçip ellerini aynanın çerçevesine dayıyor, eteği beline topluyor. Altında ince, ten rengi bir külot var; kenara çekiyorum. Aynada yüzü görünüyor, kızarmış, dudakları aralık. Arkasından içine girdiğimde aynadaki gözleri kapanıyor ve bir an alyanslı eli aynanın üstünde kayıyor. Sonra gözlerini açıp aynadan bana bakıyor ve bilerek içini kasıyor; zaten dar olan içi beni bir yumruk gibi sıkıyor, ve o sıkışla birlikte karnımın altında boşalma isteği bir dalga gibi kabarıyor. \"Hissettin mi?\" diye fısıldıyor. \"Daha sıkarım.\" Ayakta, arkadan, ağır ağır başlıyorum; her vuruşta kalçası karnıma çarpıp dalgalanıyor, saten elbise beline toplanmış, memeleri aşağıda serbestçe sallanıyor, aynada her vuruşta öne savrulup geri geliyor. Ellerimi kalçasının iki yanına koyup onu kendime çekiyorum; topuklularının üstünde dengesini zor tutuyor, bir ayağını öne atıp kendini bana daha çok açıyor.\n\nKapı kolu bir kez aşağı iniyor. İkimiz de donuyoruz, ben içinde, en dibinde. Dışarıdan biri gelinin annesini arıyor, sonra adımlar uzaklaşıyor. Simge aynada bana bakıp gülüyor, nefes nefese: \"Durma.\" Onu makyaj masasına oturtuyorum; fırçalar, rujlar, kolonya şişeleri yere dökülüyor. Bacaklarını iki yana açıyor, topuklularını masanın kenarına basıyor. Önden yeniden giriyorum; bu açıda içi daha sıkı, her vuruşta masa duvara çarpıyor, Simge elini duvara dayayıp sesini kendi omzuna gömüyor. Memeleri her vuruşta zıplıyor; birini ağzıma alıyorum, o başımı göğsüne bastırıyor.\n\nSimge önce geliyor; bacaklarını belime kilitleyip beni içinde sabitliyor, bütün vücudu sarsılıyor, dişlerini omzuma geçiriyor. Bırakmıyor; o kasılmalar içinde beni sıkıp bırakırken benim de nefesim değişiyor. Bunu hemen fark ediyor; alnını alnıma dayıyor, yeşil gözleri tam önümde: \"Biliyorum. Hap kullanıyorum, çekinme. İçime boşal. Bu geceden bana kalacak tek şey bu olsun.\" Son vuruşları derin ve yavaş veriyorum, sonra en dibinde durup içine atım atım boşalıyorum; her atımda Simge'nin bacakları beni biraz daha sıkıyor, her atımda ağzından alçak bir \"evet\" kaçıyor. Dışarıda davul hızlanıyor, içeride ben uzun uzun boşalıyorum, dizlerimin bağı çözülene kadar. Her atımda içinin dolduğunu hissediyorum; sıcaklık en dibinden etrafıma yayılıyor, içi kayganlaşıyor, ve Simge her atımda içini yeniden kasıp sanki bir damlasını bile kaçırmak istemiyormuş gibi beni sağıyor. \"Doluyorum,\" diyor şaşkın bir sesle. \"Çok fazla.\"\n\nBir süre öyle kalıyoruz; alnı alnımda, ikimiz de terli. Sonra Simge beni nazikçe itiyor, masadan iniyor. Ayağa kalkar kalkmaz dölüm içinden damla damla süzülmeye başlıyor; önce bir damla dudaklarından ayrılıp uyluğunun iç yüzüne düşüyor, sonra ince, ağır bir çizgi dizine doğru iniyor. Simge bacaklarını birbirine bastırıp külotunu yerine çekiyor ve üstünü örtüyor, sanki bir sır saklar gibi; külotun ince kumaşı ortasından ıslanıp koyulaşıyor. Elbisenin askılarını omuzlarına geri alıyor, rujunu aynada tazeliyor, saçını tek omzuna atıyor. Yanakları hâlâ kıpkırmızı. \"Bir fotoğraf çek,\" diyor. \"Sadece yüzüm. Sadece sen sakla.\" Çekiyorum. Ekranda, yeşil gözleri, kızarmış yanakları ve aralık dudaklarıyla bütün gecenin en güzel karesi.\n\nPistte Tolga onu kollarına alıyor, ikisi ağır bir şarkıda dönüyorlar. Simge kocasının omzunun üstünden kameraya bakıyor ve gülümsüyor; deklanşöre basıyorum."
+    },
+    {
+      "id": "hamilelik-nilay-01",
+      "title": "🤰 Yedinci Ay · Nilay, 30",
+      "category": "hamilelik",
+      "characters": [
+        "Nilay"
+      ],
+      "tags": [
+        "Sevgilim",
+        "Hamile",
+        "Süt",
+        "Yağ",
+        "Kaşık",
+        "Üstte",
+        "Yavaş",
+        "Hassasiyet",
+        "İçeride rahatlama"
+      ],
+      "summary": "Yedi aylık hamile karım her şeyi iki kat hissediyor ve bu gece karnını yağlamamla başlıyor.",
+      "date": "2026-12-11",
+      "text": "👩 Nilay, 30 · karım\nNilay otuz yaşında; yedi aylık hamile karım. Siyah, düz saçlarını gevşek bir topuz yapmış, yüzü son aylarda dolmuş, yanakları hep pembe. Karnı yuvarlak ve gergin, teni parlıyor; göbek deliği dışa çıkmış, karnının ortasından aşağı ince, koyu bir çizgi iniyor. Memeleri hamilelikle iki beden büyümüş; ağır, dolgun, ince mavi damarları beyaz teninde belli oluyor, uçları koyulaşmış ve genişlemiş, son haftalarda ara sıra bir damla süt bırakıyor. Kalçası genişlemiş; yürürken iki yana salınıyor, bir elini beline koyarak yürüyor ve her adımda memeleri karnının üstünde ağır ağır sallanıyor. Uylukları dolgunlaşmış, yumuşamış. Her şeyi iki kat hissettiğini söylüyor; her dokunuşu, her kokuyu, her isteği.\n\n— — —\n\nAkşam Nilay koltukta yan yatmış, bacaklarından biri yastığın üstünde, elinde badem yağı şişesi. \"Karnım kaşınıyor,\" diyor. \"Bir de hormonlar beni deli ediyor. Bütün gün seni düşündüm.\" Doktor geçen hafta \"sakıncası yok, rahat olun\" demişti; Nilay o günden beri bu cümleyi her akşam tekrarlıyor. Şişeyi bana uzatıp geceliğini göğsünün altına kadar sıyırıyor.\n\nYağı avuçlarımda ısıtıp karnına sürüyorum; yavaş, geniş dairelerle. Teni avucumun altında gergin ve sıcak. Karnın tepesinden yanlara, oradan kalçasına iniyorum. Nilay gözlerini kapatıp mırıldanıyor. Bir süre sonra elimi tutup yukarı, memelerinin altına götürüyor. \"Burası da,\" diyor. Geceliği başından çıkarıyor. Ağır memelerini yağlı ellerimle kaldırıp avuçluyorum; parmaklarım taşan yumuşaklığa gömülüyor. Uçlarına dokunduğumda Nilay irkiliyor, \"çok hassas,\" diyor, ama elimi çekmeme izin vermiyor. Başparmağımı ucunda yavaşça gezdirince bir damla süt beliriyor, beyaz, ucunda titriyor. Nilay bana bakıyor, yanakları daha da kızarıyor: \"Tadına bak.\"\n\nDudaklarımı ucuna götürüp yavaşça emiyorum; sıcak, hafif tatlı. Nilay başımı memesine bastırıp derin bir nefes veriyor ve kalçası kendiliğinden kıpırdıyor. Elimi bacaklarının arasına indirdiğimde sırılsıklam. \"Hep böyleyim artık,\" diye fısıldıyor. \"Gel. Arkadan, yan yatarak; karnımı yastığa koyalım.\"\n\nYatakta yan yatıyor, karnının altına uzun yastığı yerleştiriyorum, üstteki dizini öne kıvırıyor. Arkasına uzanıp göğsümü sırtına yaslıyorum. İçine girdiğimde ikimiz de aynı anda nefesimizi bırakıyoruz; hamilelikle içi daha sıcak, daha dolgun, daha sıkı. Kaşıkta, çok yavaş başlıyorum; uzun, sığ, sonra biraz daha derin. Bir elim karnının üstünde, avucumun altında karnı her vuruşta hafifçe sallanıyor; öteki elim memesinde, avucum dolu, her vuruşta memesi elimde ağır ağır sekiyor. Kalçası kasıklarıma her değdiğinde yumuşak bir dalga yanlara yayılıyor. Nilay kalçasını bana doğru itiyor, daha fazlasını istiyor ama hızı ben belirliyorum; o da bunu seviyor.\n\nBir süre sonra \"üstüne çıkmak istiyorum,\" diyor. Sırtüstü uzanıyorum, Nilay yavaşça, bir elini göğsüme dayayarak üstüme diziliyor. Karnı aramızda yuvarlak ve parlak, memeleri karnının üstünde, yağdan ışıl ışıl. Kendini üstüme indirdiğinde gözlerini kapatıp uzun bir \"ah\" bırakıyor. Kalkıp inmiyor; sadece kalçasını ileri geri, ağır ağır sürtüyor, beni en dibinde tutarak. Her ileri hareketinde memeleri öne savrulup karnının üstüne düşüyor, her geri hareketinde kalçası uyluklarımın üstünde yayılıyor. Ellerimi kalçasına koyup ritmine yardım ediyorum. Ucundan yine bir damla süt süzülüp göğsüme damlıyor.\n\nNilay her şeyi iki kat hissettiğini söylemişti; gelişi de öyle. Önce titremeye başlıyor, sonra içi beni ritimle sıkmaya, sonra durup bütün ağırlığıyla üstüme çöküyor ve uzun, kesik kesik inliyor. Memelerinden ikisinden birden süt damlıyor, göğsüme, karnıma. Kasılmaları dinmeden gözlerini açıp bana bakıyor; dişlerimi sıktığımı görüyor. \"Tutma,\" diyor, sesi yumuşak ve kesin. \"Rahatla canım. İçime. Artık korkacak hiçbir şey yok.\" Gülüyor, ben de gülüyorum, ve o gülüşün ortasında ilk atım kopuyor.\n\nKalçasını iki elimle kavrayıp onu üstümde sabitliyorum ve içine atım atım boşalıyorum; her atımda kasıklarım yukarı kalkıyor, her atımda Nilay'ın içi bana yeniden kasılıyor, ikinci, küçük bir dalgaya. Hiç acele etmeden, her atımı sonuna kadar hissederek boşalıyorum; zaten sıcak olan içi her atımla daha da ısınıyor, doluyor, kayganlaşıyor. Nilay ağzını açıp \"içimde akıyor,\" diye fısıldıyor, \"sıcacık\"; Nilay ellerimi alıp karnının üstüne koyuyor ve tam o anda avucumun altında küçük, kesin bir tekme hissediyorum. İkimiz de donup kalıyoruz, sonra kahkahayı basıyoruz; gülerken içi beni bir kez daha sıkıyor ve son atımı da alıyor.\n\nYan yana uzanıyoruz; Nilay karnını yastığa, başını göğsüme koyuyor. Dölüm içinden damla damla süzülüyor; her nefesinde bir damla daha dudaklarından ayrılıp uyluğunun iç yüzünden yastığa iniyor, altında küçük, büyüyen bir ıslaklık. Silmiyor, umursamıyor. Göğsümdeki süt damlalarını parmağıyla yayıp gülüyor: \"Doktor rahat olun demişti.\" Elim karnında, küçük tekmeler yavaş yavaş seyreliyor. \"Sekizinci ayda da rahat olacağız,\" diyor Nilay, gözleri kapanırken."
+    },
+    {
+      "id": "hakimiyet-hulya-01",
+      "title": "👑 Yönetim Kurulu · Hülya, 45",
+      "category": "hakimiyet",
+      "characters": [
+        "Hülya"
+      ],
+      "tags": [
+        "Patronum",
+        "Olgun",
+        "Ofis",
+        "Ofis koltuğu",
+        "Kalem etek",
+        "Külotlu çorap",
+        "Kenarda tutma",
+        "Üstte",
+        "Yoğun döl"
+      ],
+      "summary": "Yönetim kurulundan sonra CEO beni odasına çağırıyor: onun izni olmadan boşalmak yasak.",
+      "date": "2026-12-11",
+      "text": "👩 Hülya, 45 · şirketin CEO'su, patronum\nHülya kırk beş yaşında; şirketin CEO'su. Kısa, platin saçları ensesinden kazınmış, keskin elmacık kemikleri ve her zaman koyu kırmızı bir rujla çizilmiş dolgun dudakları var. Uzun boylu, dik duruyor; lacivert takım ceketinin altındaki krem rengi ipek gömlek, büyük, olgun memelerinin üstünde gerilmiş, iki düğme arasında hafifçe aralanıyor. Beli ceketin içinde ince, kalçası ise geniş ve dolgun; dar kalem etek o kalçanın her kıvrımını sarıyor, yürürken topuklularının sesiyle birlikte kumaşın altında ağır ve ölçülü bir salınım yapıyor. Siyah, ince külotlu çorabın içinde uzun, dolgun bacakları var; oturup bacak bacak üstüne attığında çorabın hışırtısı odanın tek sesi oluyor. Konuştuğunda ses yükseltmiyor; gerek kalmıyor.\n\n— — —\n\nYönetim kurulu toplantısı dokuzda bitiyor. Sunumu ben yaptım; Hülya hiç soru sormadı, sadece baktı. Herkes çıkarken asistanı yanıma geliyor: \"Hülya Hanım sizi odasında bekliyor.\" Odası şirketin en üst katında, cam duvarın ardında bütün şehir. Hülya masasının arkasında değil, önünde duruyor; ceketini çıkarmış, sandalyenin arkasına asmış.\n\n\"Sunum iyiydi,\" diyor. \"Ama sen iyi olmanın ötesine geçmek istiyorsun. Bunu nereden biliyorum, söyleyeyim mi? Üç aydır her toplantıda bacaklarıma bakıyorsun.\" Yüzüm yanıyor. Hülya ofis koltuğunu, kendi koltuğunu, tekerleklerinden çekip odanın ortasına getiriyor. \"Otur.\" Oturuyorum. \"Şimdi kuralları dinle. Bu odada ben ne zaman dersem o zaman. Ben izin vermeden dokunmak yok, ben izin vermeden boşalmak yok. İstemediğin bir şey olursa 'bütçe' dersin ve her şey o an biter. Anlaşıldı mı?\" \"Anlaşıldı.\" \"Güzel.\"\n\nKravatımı boynumdan çözüp bileklerimi gevşekçe koltuğun kollarına bağlıyor; istesem çıkarabileceğim kadar gevşek. Sonra bir adım geri çekilip gömleğinin düğmelerini açıyor, acele etmeden. Siyah, saten bir sutyen; memeleri içinden taşıyor, her nefeste kabarıyor. Kalem eteğin fermuarını indirip kalçasından aşağı kaydırıyor; kumaş o geniş kalçadan zorla sıyrılıyor, sonra yere düşüyor. Külotlu çorabın altında hiçbir şey yok. Topuklularını çıkarmıyor.\n\nÖnümde dizlerinin üstüne çöküyor ama bu bir teslimiyet değil; pantolonumu açıp beni dışarı çıkarırken gözleri hep yüzümde, her tepkimi ölçüyor. Ağzına alıyor, yavaş, derin; kırmızı ruju üstümde iz bırakıyor. Nefesim hızlandığı anda duruyor. Bekliyor. Kenardan geri döndüğümü görünce yeniden başlıyor. \"Bir,\" diyor. İkinci kez kenara geldiğimde yine duruyor, eliyle beni sıkıca kavrayıp kıpırdamadan tutuyor, ben inliyorum. \"İki.\"\n\nSonra ayağa kalkıp külotlu çorabın ağını parmaklarıyla yırtıyor, kalçasından aşağı bir yarık açıyor. Koltuğa, kucağıma çıkıyor; dizlerini iki yanıma, kolçaklara dayıyor. Kendini üstüme ağır ağır indiriyor, gözleri gözlerimde, bütün ağırlığını en sonda bırakıyor. İçi sıcak ve sıkı, kasları güçlü; en dibe indiğinde gözlerimin içine bakarak bilerek kendini kasıyor ve beni bir mengene gibi sıkıyor. Nefesim kesiliyor; o sıkış karnımın altında boşalma isteğini bir anda kenara kadar getiriyor. Hülya bunu görüp sıkışı bir saniye daha tutuyor, sonra bırakıyor. \"Bunu ben yapıyorum,\" diyor. \"Ne zaman istersem.\" Bundan sonra beni istediği gibi sıkıp bırakıyor; her sıkışta istek biraz daha büyüyor. Önce sadece kalçasını öne arkaya sürtüyor; kalçası uyluklarımın üstünde yayılıp toplanıyor, memeleri sutyenin içinde her harekette ağır ağır kalkıp iniyor. Sonra kalkıp inmeye başlıyor; inişleri sert, kalkışları yavaş. Koltuk her inişinde tekerleklerinin üstünde geriye kayıyor; Hülya bir ayağını yere basıp onu da kontrol ediyor. Bileklerimi bağlı kravatın içinde sıkıyorum; dokunmak istiyorum, izin yok.\n\nÜçüncü kez kenara geldiğimde Hülya bunu benden önce biliyor. Tam en dipteyken duruyor, içini sıkıp beni orada kilitliyor ve kıpırdamıyor. Nefesim parçalanıyor. \"Üç,\" diye fısıldıyor kulağıma. \"Henüz değil.\" Saniyeler geçiyor; zonklamam yavaşça geri çekiliyor. Hülya sutyeninin kopçasını açıyor; memeleri serbest kalıp ağırlıklarıyla aşağı düşüyor, uçları koyu, geniş. Kravatın düğümünü çözüp ellerimi kendi memelerine koyuyor. \"Şimdi dokunabilirsin.\"\n\nBu sefer kendisi için hareket ediyor; hızlı, derin, başını geriye atmış. Memeleri ellerimde zıplıyor, kalçası her inişte kucağıma çarpıp dalgalanıyor. Kendi gelişini de kontrol ediyor; dişlerini sıkıp bir süre bekletiyor, sonra bırakıyor ve uzun, boğuk bir inleme ile üstümde sarsılıyor; içi beni dalga dalga sıkıyor. Kasılmaları dinmeden yüzümü iki elinin arasına alıyor. Sesi hâlâ toplantı odasındaki ses, ama ilk kez yumuşak: \"Spiralim var, merak etme. Şimdi. Ver hepsini, bana. İzin veriyorum.\"\n\nÜç kez geri çevrilmiş boşalma bir anda kopuyor. İlk atım o kadar güçlü ki kasıklarım koltuktan kalkıyor; Hülya beni en dibinde tutup bütün ağırlığıyla üstüme bastırıyor. Atımlar arka arkaya geliyor, kalın, ağır, bitmek bilmeyen; her birinde bütün vücudum kasılıyor, her birinde Hülya'nın içi bana cevap veriyor. Kendi sesimi tanımıyorum. Hülya dudaklarını kulağıma dayayıp her atımda \"evet\" diyor, sanki onları tek tek sayıyormuş gibi. Her atımda içinin dolduğunu hissediyorum; sıcaklık en dibinde toplanıyor, yayılıyor, ve Hülya her atımda içini yeniden kasıp beni sağıyor, her damlayı kendisi çekiyor. Üç kez geri tutulmuş boşalma o kadar bol ki içi kısa sürede doluyor; son atımlarda aramızdan taşıp yırtık çorabın kenarında birikiyor.\n\nHülya bir süre alnını alnıma dayayıp nefesini toparlıyor. Sonra kalkıyor ve ucum çıkar çıkmaz dölüm içinden birden, kalın bir akışla boşalıyor; yırtık çorabın arasından uyluğuna dökülüp siyah ipeğin üstünde beyaz, yapışkan bir iz çizerek dizine kadar iniyor. Hülya aşağı bakıp kaşını kaldırıyor: \"Üç kez beklemenin sonucu.\" Masasından bir mendil alıp siliyor, eteğini giyiyor, gömleğini ilikliyor, ceketini omuzlarına atıyor. Rujunu cam duvarın yansımasında tazeliyor. \"Yarın sabah sekizde bütçe toplantısı var,\" diyor. \"Gecikme.\" Kapıda durup dönüyor, dudaklarının köşesinde ilk kez bir gülümseme: \"Ve bütçe kelimesini kullanmadın. Not ettim.\""
+    },
+    {
+      "id": "fetis-esin-01",
+      "title": "🖤 Jartiyer Provası · Esin, 29",
+      "category": "fetis",
+      "characters": [
+        "Esin"
+      ],
+      "tags": [
+        "Jartiyerli çorap",
+        "Dantel sütyen",
+        "Soyunma kabini",
+        "Ayna",
+        "Arkadan",
+        "Prezervatif",
+        "Bacak arası",
+        "Gizli"
+      ],
+      "summary": "İç çamaşırı mağazasında kapanış saatinde satış danışmanı jartiyeri kabinde kendi üstünde deniyor.",
+      "date": "2026-12-11",
+      "text": "👩 Esin, 29 · iç çamaşırı mağazasında satış danışmanı\nEsin yirmi dokuz yaşında; siyah, çenesinde biten küt saçlı, koyu kahve gözlü, tırnakları kıpkırmızı ojeli bir kadın. İnce ve uzun; dar siyah elbisesinin içinde beli bir avuç kadar. Memeleri küçük ama dik ve yuvarlak; adım attıkça elbisenin içinde hafifçe titriyor, sutyeninin dantel kenarı yakadan görünüp kayboluyor. Kalçası küçük, sıkı ve yukarıda; yürürken iki yanağı sırayla kalkıyor, elbise arkada kalçasının altına doğru gerilip bırakıyor. Asıl dikkat çeken bacakları: upuzun, ince bilekli, dizlerinin üstüne kadar ince ve düz, uyluklarında ise yumuşak bir dolgunluk başlıyor. Siyah çoraplarının dikişi baldırının ortasından yukarı, eteğin altına kadar dümdüz çıkıyor.\n\n— — —\n\nMağaza kapanmak üzere. Bekarlığa veda partisi için arkadaşlar hediyeyi benim almamı istemiş; dantel bir takım, jartiyerli. Beden bilmiyorum, rafların arasında kaybolmuşum. Esin kapının tabelasını \"Kapalı\" tarafına çeviriyor ve yanıma geliyor. \"Gelinin bedeni benimkiyle aynı,\" diyor arkadaşların attığı fotoğrafa bakıp. \"En iyisi üstümde görmen. Kumaşın nasıl oturduğunu ancak öyle anlarsın.\" Siyah takımı askısından alıp kabine giriyor; perdeyi tam kapatmıyor.\n\n\"Gelebilirsin,\" diyor bir süre sonra. Kabinin üç duvarı ayna. Esin ortada duruyor ve üç yandan, üç kez görünüyor. Siyah dantel bir sutyen; küçük, dik memelerini yukarı kaldırmış, uçları dantelin desenleri arasından koyu ve sert. Bel incesinde dantel bir jartiyer kemeri, ondan inen dört ince askı, siyah ipek çoraplara takılmış; askılar her nefeste uyluklarının üstünde hafifçe geriliyor. Altında jartiyerin üstünden geçen, kalçasının yarısını açıkta bırakan dantel bir külot. Yavaşça kendi etrafında dönüyor; arkada askılar kalçasının altındaki kıvrımı çerçeveliyor, dönerken kalçası askıların arasında hafifçe sekiyor. \"Askılar önemli,\" diyor ciddi bir yüzle. \"Gergin olmalı ama çorabı yukarı çekmemeli. Dokun, bak.\"\n\nParmaklarımı askının üstünden uyluğuna, çorabın dantel kenarına indiriyorum; ipeğin bittiği, teninin başladığı yer sıcak. Esin aynadan gözlerime bakıyor, kıpırdamıyor. Elim çorabın üstünden dizine, oradan baldırına iniyor; ipek parmaklarımın altında hışırdıyor. \"Çoğu erkek çorabı çıkarmak ister,\" diyor. \"Ben çıkarılmasını sevmiyorum. Hepsi üstümde kalacak.\" Dönüp beni öpüyor, eli pantolonumun önünde. Kabinin köşesindeki tabureye uzanıp çantasından küçük bir paket çıkarıyor, dişiyle yırtıyor ve diz çöküp prezervatifi bana kendisi takıyor, kırmızı tırnakları uzun, dikkatli.\n\nAyağa kalkıp ellerini karşıdaki aynaya dayıyor, kalçasını geriye çıkarıyor. Külotu yana çekip arkasından içine girdiğimde üç aynada birden yüzünü görüyorum; ağzı açılıyor, gözleri kapanıyor. Ayakta, arkadan; bu açıda uzun bacakları bir yay gibi gergin, çoraplı baldırları her vuruşta titriyor. Ellerimi jartiyer kemerinin iki yanına geçirip onu kendime çekiyorum; askılar her vuruşta gerilip gevşiyor, uyluklarına küçük çizgiler çiziyor. Küçük kalçası karnıma çarptıkça sekiyor, dantel külot aramızda sürtünüyor. Aynada sutyenin içinde memelerinin her vuruşta hafifçe zıpladığını görüyorum. Esin bir eliyle askılardan birini çekip uyluğuna bırakıyor; ipekli bir şaklama.\n\nSonra beni tabureye oturtuyor ve kucağıma, yüzü bana dönük, çıkıyor. Uzun bacaklarını arkamdaki aynaya uzatıyor, çoraplı ayaklarını aynaya basıyor; her kalkışta topukları camda iz bırakıyor. Bu sefer hızı o veriyor; kalçasını yavaşça kaldırıp sertçe indiriyor ve her inişin dibinde içini kasıp beni bir an sıkıca tutuyor. O sıkışlar lastiğin içinden bile hissediliyor; her birinde boşalma isteği biraz daha yükseliyor ve Esin bunu yüzümden okuyup gülümsüyor. Ellerimi bacaklarında gezdiriyorum, ipeğin üstünden, dizlerinden uyluklarına, askılara, sonra tene. Esin geliyor; uzun bacakları aynaya dayalı titrerken bütün vücudu sırtüstü kıvrılıyor, kırmızı tırnakları omzuma geçiyor.\n\nKasılmaları dinince Esin yüzüme bakıyor; kenarda olduğumu nefesimden anlıyor. \"Bekle,\" diyor ve kucağımdan iniyor. Prezervatifi iki parmağıyla sıyırıp çıkarıyor. \"Lastiğe değil. Buraya.\" Önümde ayakta durup uyluklarını birbirine yaklaştırıyor; çorabın dantel kenarıyla teninin buluştuğu o daracık aralığa beni alıyor ve uyluklarını sıkıyor. İpek bir yanımda, sıcak ten öbür yanımda. \"Hadi,\" diyor, kalçasını ileri geri oynatarak. \"Rahatla. Çorabıma, dantelin üstüne. Hiç tutma.\"\n\nUyluklarının arasında birkaç vuruş daha atıyorum ve boşalma ağır ağır, derinden geliyor. İlk atım uyluklarının arasından fırlayıp çorabın siyah ipeğine çarpıyor; ikincisi danteli buluyor, üçüncüsü dördüncüsü uyluklarının iç yüzüne, askıların üstüne. Esin uyluklarını her atımda biraz daha sıkıyor; ben her sıkışta bir kez daha boşalıyorum. Döl ipeğe yapış yapış yapışıyor; kalın, beyaz, parlak birikintiler halinde bir an olduğu yerde duruyor, sonra ağırlığına yenilip yavaşça aşağı süzülmeye başlıyor. Siyah ipek ıslandığı yerlerde koyulaşıp tene yapışıyor; jartiyer askısının üstünde biriken bir damla askı boyunca kayıp çorabın dantel kenarına takılıyor, oradan baldırına doğru, dikişin üstünden, ağır ağır iniyor. Esin her damlanın yolunu ipeğin altında hissediyor; ürperip uyluklarını bir kez daha sıkıyor ve aradan son bir damla daha sızıyor. Aynada kendine bakıyor, üç kez, üç açıdan; ipeğin üstünde yavaşça aşağı inen beyaz çizgileri izleyip dudaklarının kenarında memnun bir gülümseme beliriyor.\n\nKabinden çıktığımda paketlenmiş takım tezgahta bekliyor; yeni, etiketli. Esin kendi üstündekini çıkarmamış; elbisesini üstüne geçirmiş, çoraplar hâlâ ıslak. Kasada kendi kartını uzatıyor. \"Bu takımı ben alıyorum,\" diyor. \"Personel indirimi.\" Tabelayı yeniden \"Açık\" tarafına çevirmeden önce kulağıma eğiliyor: \"Gelinin bir de korsesi lazım olabilir. Perşembe gel.\""
+    },
+    {
+      "id": "gunluk-tuba-01",
+      "title": "☕ Pazar Sabahı · Tuba, 31",
+      "category": "gunluk",
+      "characters": [
+        "Tuba"
+      ],
+      "tags": [
+        "Ev arkadaşı",
+        "Mutfak",
+        "Tezgâhta",
+        "Arkadan",
+        "Arkadan sarılma",
+        "Balık etli",
+        "İçeride rahatlama",
+        "Taşma"
+      ],
+      "summary": "Ev arkadaşım pazar sabahı menemen yaparken mutfakta dans ediyor ve tezgahta yarım kalıyor her şey.",
+      "date": "2026-12-11",
+      "text": "👩 Tuba, 31 · ev arkadaşım\nTuba otuz bir yaşında; kısa boylu, kıvırcık siyah saçlarını tepesinde dağınık bir topuz yapmış, kocaman siyah gözlü, hep gülen bir kadın. Balık etli; her yeri yumuşak, yuvarlak. Pazar sabahları üstünde bana ait bol, eski bir tişört oluyor, altında sadece pamuklu bir külot. Sutyensiz memeleri büyük ve ağır; tişörtün altında her adımda iki yana sallanıyor, uzanıp üst rafa bir şey alırken tişört yukarı kalkıyor ve memelerinin alt kıvrımı görünüyor. Kalçası geniş ve dolgun; külotun kenarı kalçasının yarısında kalmış, mutfakta dans ederken iki yanak sırayla titreyerek kalkıp iniyor. Uylukları kalın, birbirine sürtünüyor; karnı yumuşak, hafif yuvarlak. Kahve kokusu ve onun şampuanı; pazar sabahı benim için bu iki koku.\n\n— — —\n\nMutfakta radyo açık, Tuba ocağın başında domates doğruyor ve çalan eski şarkıya kalçasıyla eşlik ediyor. Kapıda durup izliyorum; her kalça hareketinde tişörtün eteği kalçasının üstünde sekiyor, memeleri tişörtün altında ritme uymayan kendi dansını yapıyor. \"Kahve hazır,\" diyor arkasını dönmeden. \"Bakmayı bırakıp bardakları getir.\" Getiriyorum. Ama tezgaha bırakıp arkasına geçiyorum ve kollarımı beline doluyorum.\n\nTuba gülüp kalçasını bana yaslıyor, şarkının ritmini kesmeden. Ellerim tişörtün altından karnına, oradan yukarı, memelerine çıkıyor; ağır, sıcak, avuçlarıma sığmıyor. Tuba bıçağı bırakıyor ama domatesleri bırakmıyor; \"menemen yanmasın,\" diyor, ve tavaya atıp ocağı kısıyor. Başını omzuma yaslayıp kalçasını yavaşça, şarkıyla birlikte göğsüme, kasıklarıma sürtüyor. Kalçasının yumuşaklığı şortumun içinde beni çoktan uyandırmış; Tuba bunu hissedip bilerek bir kez daha, daha yavaş sürtüyor. \"Günaydın,\" diyor, sesinde gülüş.\n\nTişörtü başından çıkarıyorum; Tuba kollarını kaldırınca memeleri yukarı kalkıp geri düşüyor. Onu çevirip tezgaha oturtuyorum; un kavanozu devriliyor, ikimiz de gülüyoruz. Tezgahın kenarında oturmuş, kalın uylukları iki yana açık, külotunu ayaklarından sıyırıyor. \"Spiralim var,\" diyor, sanki menemene ne kadar tuz koyacağını söyler gibi, \"kahve soğumadan.\" Kalçasını kenara kaydırıp beni kendine çekiyor.\n\nTezgahta, ayakta, önden giriyorum. Tuba'nın içi sıcak ve yumuşak, beni tamamen yutuyor. Tezgahın yüksekliği tam; ellerimi kalçasının altına geçirip onu kendime çekiyorum, her vuruşta yumuşak kalçası ellerimde yayılıyor. Memeleri her vuruşta ağır ağır zıplayıp göğsümü dövüyor; Tuba onları kollarıyla toplamaya çalışıyor, gülüyor, vazgeçiyor. Kalın bacaklarını belime doluyor, topuklarıyla beni daha derine itiyor. Arkasında kahve makinesi fokurduyor, tavada domatesler cızırdıyor. Radyoda şarkı değişiyor; Tuba nakarata eşlik etmeye çalışıyor, her vuruşta sesi kesiliyor.\n\nSonra tezgahtan kayıp iniyor, arkasını dönüp ellerini tezgaha dayıyor, kalçasını bana uzatıyor. \"Bir de böyle,\" diyor omzunun üstünden. Arkadan girdiğimde geniş kalçası karnıma yaslanıp iki yana yayılıyor; her vuruşta dalgalanıyor, sesli, ıslak bir şaklama mutfağı dolduruyor. Kalçasının iki yanağını avuçlarıma alıp aralıyorum; Tuba inliyor, tezgaha daha da eğiliyor, memeleri soğuk mermere değip ezilerek iki yana yayılıyor. Belini kavrayıp hızlanıyorum. Bir eli ocağa uzanıp altını kapatıyor, tam zamanında. Tuba geliyor, kahkaha ile inilti arası bir sesle; dizleri bükülüyor, kalçası kasıklarıma yapışıyor, içi beni ritimle sıkıyor.\n\nNefesimin değiştiğini duyuyor. Omzunun üstünden dönüp bakıyor, yanakları kıpkırmızı, kıvırcık saçları yüzüne düşmüş. \"Hadi,\" diyor, kalçasını bana doğru bastırarak. \"Rahatla. İçime. Pazar sabahı, acele yok, hepsini ver.\" Kalçasını iki elimle kendime kilitleyip en dibinde duruyorum ve atım atım içine boşalıyorum; her atımda kalçasını biraz daha sıkıca çekiyorum, her atımda Tuba bir \"mm\" bırakıyor. Uzun, ağır, kesik kesik atımlar; dizlerim titriyor, alnımı sırtına dayıyorum. Bitmiyor gibi; Tuba içini sıkıp her birini sonuna kadar çekiyor. Her atımda içinin dolduğunu hissediyorum; sıcaklık en dibinde toplanıp yayılıyor, içi gittikçe kayganlaşıyor. \"Doluyorum,\" diyor Tuba, sesi kahkaha ile inilti arasında. \"Sıcacık doluyorum.\"\n\nÇıktığımda dölüm hemen arkamdan birden, kalın bir akışla boşalıyor; içinden dökülüp kalın uyluklarının iç yüzünden dizlerine doğru akıyor, bir kısmı doğrudan aradan yere damlıyor. Tuba bakıp kıkırdıyor, tezgahtaki kağıt havluya uzanıyor ama o arada bir damla mutfak zeminine düşüyor. \"Paspas da senden,\" diyor. Tişörtümü yerden alıp yeniden giyiyor; uyluklarının arası hâlâ ıslak. Tavaya bakıyor: menemenin altı tutmuş, kenarları kararmış. İki kaşık alıp tavayı tezgahın üstüne, aramıza koyuyor. \"Yanık menemen,\" diyor, ağzı dolu, gülerek. \"Pazar sabahının en iyisi.\""
+    },
+    {
+      "id": "korunma-yildiz-01",
+      "title": "🎾 Ne Kadar İyi Tutuyorsun · Yıldız, 26",
+      "category": "korunma",
+      "characters": [
+        "Yıldız"
+      ],
+      "tags": [
+        "Prezervatif",
+        "Prezervatifte zorlanma",
+        "Arkadan",
+        "Tayt",
+        "Hassasiyet",
+        "Ertesi gün hapı"
+      ],
+      "summary": "Yıldız uzun sürmemi istiyor, ben övgüleri dinlerken lastiğe sessizce boşalıyorum; lastik yırtılmış.",
+      "date": "2026-12-11",
+      "text": "👩 Yıldız, 26 · spor salonundan arkadaşım\nYıldız yirmi altı yaşında; spor salonunda her sabah yan yana koşu bandında koştuğumuz kadın. Açık kahve uzun saçlarını yüksek bir at kuyruğu yapıyor, koşarken at kuyruğu bir sağa bir sola savruluyor. Sıkı, atletik bir vücudu var; karnında hafif çizgiler, omuzları yuvarlak. Asıl dikkat çeken kalçası: yıllardır çalıştığı squatlardan büyük, yuvarlak ve yukarıda; dar, gri taytının içinde her adımında iki yanak sırayla gerilip bırakıyor, merdiven çıkarken taytın kumaşı kalçasının ortasına doğru çekiliyor. Memeleri orta boy, spor sütyeninin içinde sıkıca toplanmış ama koşarken yine de hafifçe zıplıyor. Uylukları dolgun ve sert, bacaklarının arasında taytın ince dikişi. Konuşurken çok güler, sevişirken çok konuşur.\n\n— — —\n\nSalondan sonra Yıldız'ın evine geçiyoruz, ikimiz de terli. Daha kapıda taytını sıyırırken kuralını koyuyor: \"İçime boşalmak yok. Hap kullanmıyorum, lastikle bile riske girmem. Bir de,\" diyor gülerek, \"uzun sürsün. Çabuk bitirene ikinci şans yok.\" Komodinden bir prezervatif çıkarıp bana atıyor. Spor sütyenini başından çıkarınca memeleri serbest kalıp hafifçe sallanıyor; terden parlıyorlar.\n\nYatağın kenarına dizlerinin üstünde çıkıp kalçasını bana dönüyor. O yuvarlak, sıkı kalça önümde; ellerimi iki yanağına koyduğumda parmaklarım sertliğin üstündeki ince yumuşaklığa gömülüyor. Prezervatifi takıp arkasından içine giriyorum. Yıldız uzun bir \"ahh\" bırakıyor ve hemen konuşmaya başlıyor: \"Yavaş. Evet, öyle. Acele etme.\" Arkadan, yavaş vuruşlarla başlıyorum; her vuruşta kalçası karnıma çarpıp hafifçe titriyor, at kuyruğu sırtında sallanıyor. Belini kavrayıp kendime çekiyorum, Yıldız başını yatağa gömüp kalçasını daha da kaldırıyor.\n\nHızlandıkça Yıldız da hızlanıyor, sesi de. \"Çok iyisin. Çok güzel tutuyorsun.\" Kalçası her vuruşta daha yükseğe kalkıyor, içi beni sıkıyor. Ben ise çok uzakta değilim; o sıkıştırma, o görüntü, o sesler. Yavaşlıyorum, dişimi sıkıyorum. Yıldız hissediyor ama yanlış anlıyor: \"Bak, yavaşladın, kendini tutuyorsun. Ne kadar iyi tutuyorsun.\" Kalçasını bana bastırıp kendi ritmini veriyor. Ve o \"ne kadar iyi tutuyorsun\" cümlesinin ortasında tutamıyorum.\n\nHiçbir şey söylemiyorum. Ritmimi bozmamaya çalışıyorum; vuruşlarımı yavaş, uzun tutuyorum, nefesimi burnumdan veriyorum. İlk atım içinde, lastiğin ucunda kopuyor ve bütün omurgam yanıyor. İkincisi, üçüncüsü; her biri bir öncekinden ağır. Kalçasını iki elimle kavrayıp en dipte kalmamak için kendimi zorluyorum, yavaşça çekilip yavaşça giriyorum, her girişte bir atım daha. Yıldız tam o sırada beni övüyor: \"Evet, aynen böyle, ne kadar uzun dayanıyorsun, inanamıyorum.\" Yüzüm yanıyor; o konuştukça ben boşalıyorum, o övdükçe zevk daha derinden geliyor. Sessizce, uzun uzun, son atıma kadar.\n\nAtımlar bitince hareket etmeye devam ediyorum; Yıldız'a bir şey belli etmemek için. Ama boşaldıktan sonraki o hassasiyet her vuruşta bıçak gibi kesiyor ve içinde yavaş yavaş yumuşamaya başlıyorum. Yıldız birkaç vuruş daha atıyor, sonra duruyor. Omzunun üstünden dönüp bakıyor, gözleri kısılmış. \"Bir dakika,\" diyor. \"Sen... yumuşuyorsun.\" İçini bir kez sıkıyor, sanki test eder gibi. \"Ne zaman?\" Cevap vermiyorum; yüzüm cevabı veriyor. Yıldız kahkahayı basıyor, yüzünü yatağa gömüyor: \"Ben sana ne kadar iyi tutuyorsun diye övgü yağdırırken!\"\n\nYavaşça çıkıyorum. Prezervatif bende değil. İkimiz de aynı anda aşağı bakıyoruz: lastik ucundan yırtılmış, yarısı bende, yarısı onda. Bütün o atımlar lastiğe değil, içine gitmiş. Dölüm içinden damla damla süzülmeye başlıyor; önce dudaklarının kenarında tek bir beyaz damla, sonra bir damla daha, sonra uyluğunun iç yüzünden aşağı inen ince, ağır bir çizgi. Yıldız bir an kıpırdamadan duruyor ve sonra içinin dolu olduğunu fark ediyor: \"Sıcak,\" diyor alçak sesle. \"İçimde hâlâ sıcak.\" Yıldız'ın gülüşü bir an duruyor. Parmaklarıyla kontrol ediyor, sonra derin bir nefes alıyor. \"Tamam,\" diyor sakin. \"Tamam. Panik yok. Eczane.\"\n\nGece on bir buçukta nöbetçi eczanedeyiz. Yıldız tezgaha dirseğini dayayıp \"ertesi gün hapı,\" diyor eczacıya, hiç kızarmadan; ben arkasında yerin dibine giriyorum. Kasada parayı ben ödüyorum, o şişe suyu ben açıyorum. Hapı içtikten sonra arabada yüzüme bakıp yeniden gülmeye başlıyor. \"Ne kadar iyi tutuyorsun,\" diye taklit ediyor kendi sesini. \"Bir dahakine söyleyeceksin. Boşalırken. Yüksek sesle.\" Sonra elini dizime koyuyor: \"Ve bir dahakine iki kat lastik.\""
+    },
+    {
+      "id": "icerde-yildiz-01",
+      "title": "🎭 İstemiyormuş Gibi · Yıldız, 26",
+      "category": "icerde",
+      "characters": [
+        "Yıldız"
+      ],
+      "tags": [
+        "Güven konuşması",
+        "Arkadan",
+        "Tayt",
+        "Hassasiyet",
+        "Yumuşamadan devam",
+        "İçeride",
+        "Taşma",
+        "Ertesi gün hapı"
+      ],
+      "summary": "Yıldız içime boşalmamı istiyor ama oyunda istemiyormuş gibi yapacak; kurallar ve kırmızı kelime önceden belli.",
+      "date": "2026-12-11",
+      "text": "👩 Yıldız, 26 · spor salonundan arkadaşım\nYıldız yirmi altı yaşında; spor salonunda her sabah yan yana koşu bandında koştuğumuz kadın. Açık kahve uzun saçlarını yüksek bir at kuyruğu yapıyor, koşarken at kuyruğu bir sağa bir sola savruluyor. Sıkı, atletik bir vücudu var; karnında hafif çizgiler, omuzları yuvarlak. Asıl dikkat çeken kalçası: yıllardır çalıştığı squatlardan büyük, yuvarlak ve yukarıda; dar, siyah taytının içinde her adımında iki yanak sırayla gerilip bırakıyor, eğildiğinde taytın kumaşı kalçasının ortasına doğru çekiliyor. Memeleri orta boy, spor sütyeninin içinde sıkıca toplanmış ama koşarken yine de hafifçe zıplıyor. Uylukları dolgun ve sert. Konuşurken çok güler, sevişirken çok konuşur; bu gece ise bir rolü var.\n\n— — —\n\nYıldız bunu bir hafta önce, salonun kafesinde, smoothie'sini karıştırırken söyledi. \"Bir fantezim var. İçime boşalmanı istiyorum. Gerçekten istiyorum. Ama sevişirken istemiyormuş gibi yapacağım; 'içime boşalma', 'çek' diyeceğim. Sen yine de çaktırmadan içime boşalacaksın, ben de bir şey anlamamış gibi seni övmeye devam edeceğim. Sonra anlayıp kızmış gibi yapacağım.\" Pipetini ısırdı. \"Gerçekten durmanı istersem 'kırmızı' diyeceğim. Kırmızı dışındaki her şey oyun.\" Bir de şunu ekledi: \"Hap kullanmıyorum; sonra eczaneye gideriz. O da oyunun parçası.\"\n\nBu akşam onun evinde, salondan dönüşte. Yıldız kapıda taytını sıyırırken bana göz kırpıyor ve rolüne giriyor, sesi birden ciddi: \"Kurallar belli. İçime boşalmak yok. Bir de uzun sürsün; çabuk bitirene ikinci şans yok.\" Spor sütyenini başından çıkarıyor; memeleri serbest kalıp hafifçe sallanıyor, terden parlıyorlar. Yatağın kenarına dizlerinin üstünde çıkıp kalçasını bana dönüyor ve omzunun üstünden fısıldıyor, rolün dışından, bir saniyeliğine: \"Kırmızı. Unutma.\" Sonra yine rolde: \"Hadi. Yavaş.\"\n\nArkasından, çıplak içine giriyorum. Yıldız uzun bir \"ahh\" bırakıyor ve hemen konuşmaya başlıyor: \"Yavaş. Evet, öyle. Acele etme.\" O yuvarlak, sıkı kalça her vuruşta karnıma çarpıp titriyor; ellerimi iki yanağına koyduğumda parmaklarım sertliğin üstündeki ince yumuşaklığa gömülüyor. At kuyruğunu bileğime dolayıp başını hafifçe geriye çekiyorum; Yıldız inliyor, kalçasını daha da kaldırıyor. Arkadan, uzun vuruşlarla, sonra kısa ve derin. Belini tutup onu kendime çekiyorum; her vuruşta memeleri aşağıda sallanıyor, at kuyruğu sırtında savruluyor.\n\n\"Sakın içime boşalma,\" diyor nefes nefese, ama kalçası tam tersini söylüyor; her geri itişinde beni daha derine alıyor. \"Lastik yok, biliyorsun. Çekeceksin. Söz ver.\" \"Söz,\" diyorum. Yıldız kendi gelişine yaklaştıkça hızlanıyor; içi beni sıkıyor, uyluklarının iç yüzü titriyor. Sonra bütün vücudu gerilip sarsılıyor, yatağa gömdüğü yüzünden boğuk bir çığlık çıkıyor. Kasılmaları içimde dalga dalga; ben de kenardayım. Yavaşlıyorum, dişimi sıkıyorum. Yıldız rolünü bozmadan, nefes nefese: \"Bak, yavaşladın. Kendini tutuyorsun. Ne kadar iyi tutuyorsun.\"\n\nVe o cümlenin ortasında bırakıyorum. Hiçbir şey söylemeden. Ritmimi bozmuyorum; yavaş, uzun vuruşlar, nefesimi burnumdan veriyorum. İlk atım en derininde kopuyor ve bütün omurgam yanıyor. Çaktırmamak için hareket etmeye devam ediyorum; yavaşça çekilip yavaşça giriyorum ve her girişte en dibine bir atım daha bırakıyorum. Yıldız tam o sırada beni övüyor, kalçasını bana bastırarak: \"Evet, aynen böyle. Ne kadar uzun dayanıyorsun, inanamıyorum. Hiç durma.\" O övdükçe zevk daha derinden geliyor; o konuştukça ben içine boşalıyorum. İçinin dolduğunu, her vuruşta daha ıslak, daha kaygan olduğunu hissediyorum; her girişte biriken sıcaklığı daha derine itiyorum ve Yıldız her seferinde, rolünü bozmadan ama bilerek içini kasıp beni sıkıyor, her atımı sonuna kadar çekiyor. Sessizce, uzun uzun, son atıma kadar.\n\nAtımlar bitince de durmuyorum. Boşaldıktan sonraki hassasiyet her vuruşta bıçak gibi kesiyor; ucumda iğneler, karnımda kasılmalar. Yıldız bunu biliyor ve rolünü sonuna kadar oynuyor; içini bilerek sıkıyor, kalçasını yavaşça çeviriyor, \"daha,\" diyor, \"daha bitirmedik.\" Ama içinde yavaş yavaş yumuşamaya başlıyorum. Yıldız birkaç vuruş daha atıyor, sonra duruyor. Omzunun üstünden dönüp bakıyor, gözleri kısılmış. \"Bir dakika,\" diyor. \"Sen... yumuşuyorsun.\" İçini bir kez sıkıyor, sanki test eder gibi. Sonra rolünün en iyi kısmını oynuyor: gözlerini kocaman açıp ağzını kapatıyor. \"Sen içime mi boşaldın? Ben sana ne kadar iyi tutuyorsun diye övgü yağdırırken?\"\n\nYavaşça çıkıyorum. Bir an hiçbir şey olmuyor; Yıldız hâlâ içini sıkıyor. Sonra bırakıyor ve dölüm birden, kalın bir akışla içinden dökülüyor; uyluğunun iç yüzünden aşağı akıp dizinin altında yatak örtüsüne yayılıyor. Akış seyreliyor, damlalara dönüyor; bir damla daha, sonra bir çizgi. Yıldız parmaklarıyla dokunup bakıyor, sonra bana dönüp kaşlarını çatıyor: \"Söz vermiştin!\" Bir saniye öyle duruyor; sonra rol çözülüyor ve kahkahayı basıp yüzünü yastığa gömüyor. \"Tam istediğim gibi,\" diyor yastığın içinden. \"Tam tamına.\"\n\nGece on bir buçukta nöbetçi eczanedeyiz. Yıldız tezgaha dirseğini dayıyor ve yeniden rolünde, bana yan yan kızgın bakışlar atarak eczacıya \"ertesi gün hapı,\" diyor; ben arkasında yerin dibine giriyorum, rolden mi gerçekten mi bilmeden. Hapı içtikten sonra arabada elini dizime koyuyor, sesi rolün dışında, yumuşak: \"İyiydi. Bir dahaki sefere rolleri değişelim mi?\""
+    },
+    {
+      "id": "olay-camille-01",
+      "title": "🥐 Subjonctif · Camille, 28",
+      "category": "olay",
+      "characters": [
+        "Camille"
+      ],
+      "tags": [
+        "Fransız",
+        "Fransızca hocam",
+        "Evde ders",
+        "Kucakta",
+        "Masa",
+        "Arkadan",
+        "Kaşık",
+        "Misyoner",
+        "Kilitli kollar",
+        "İçeride",
+        "Taşma"
+      ],
+      "summary": "Lyonlu Fransızca hocamın bugünkü konusu subjonctif; her doğru cevapta bir parça kıyafet, sonunda bir emir.",
+      "date": "2026-12-11",
+      "text": "👩 Camille, 28 · Fransızca hocam\nCamille yirmi sekiz yaşında; Lyon'dan gelmiş, haftada iki akşam evime Fransızca dersine gelen kadın. Kumral saçları çenesinde biten, hep biraz dağınık bir küt kesim; burnu ve elmacık kemikleri çilli, koyu ela gözleri gülerken kısılıyor. Boyu benimkine yakın, boynu uzun ve ince; konuşurken boynunu hafifçe yana eğiyor. Memeleri orta boy, damla biçiminde ve dik; sutyen takmıyor, ince krem rengi triko kazağının altında uçlarının koyu pembe gölgesi belli oluyor ve yürürken memeleri kazağın içinde yumuşakça sallanıyor. Beli şaşırtıcı derecede ince; oradan aşağı kalçası birden genişliyor, armut gibi. Dizinin üstünde biten ekoseli yün eteğin içinde kalçası geniş ve ağır; yürürken etek kalçasının üstünde bir sağa bir sola ağır ağır salınıyor, oturduğunda kalçası sandalyenin iki yanından taşıyor. Kalçasının altındaki kıvrım derin; uylukları dolgun, yumuşak, yürürken birbirine sürtünüp hafifçe hışırdıyor. Dizlerine kadar çıkan siyah, kalın, dizüstü çoraplar giyiyor; çorabın bittiği yerde uyluklarının beyazı çorap kenarına hafifçe taşıyor. Aksanlı Türkçesiyle \"çok yavaş\" dediğinde \"çok yavaş\" bir emir gibi geliyor.\n\n— — —\n\nSalı. Camille kapıdan girer girmez ayakkabılarını çıkarıp çoraplarıyla parkede kayarak masaya geliyor, defterini açıyor. \"Bugün subjonctif,\" diyor. \"En zor kip. İstek, arzu, emir. 'Je veux que tu…' Ben istiyorum ki sen…\" Kalemini dudaklarına dayıyor. \"Yeni bir yöntem deneyeceğiz. Her doğru cevapta bir şey çıkarıyorum. Her yanlışta,\" ekliyor gülümseyerek, \"ısırıyorum.\"\n\nİlk soruyu doğru biliyorum; Camille dizüstü çoraplarından birini değil, saçındaki tokayı çıkarıyor. \"Hile,\" diyorum. \"Kural benim,\" diyor. İkinci soruyu da biliyorum: kazağı başından çıkarıyor. Damla biçimli memeleri serbest kalıp hafifçe sallanıyor, sonra duruyor; uçları koyu pembe, odanın serinliğinde sertleşmiş. Üçüncüyü yanlış yapıyorum, bilerek değil; Camille masanın üstünden eğilip omzumu ısırıyor, memeleri kolumu sıyırıyor. Dördüncüde etek. Fermuarı yanda; aşağı indirdiğinde etek o geniş kalçadan zorla sıyrılıp yere düşüyor. Altında sade, beyaz pamuklu bir külot; kalçasının yarısını bile örtmüyor. Dizüstü çoraplar kalıyor. \"Çoraplar sona kalır,\" diyor. \"Fransız usulü.\"\n\nSon soru: \"Je veux que tu…\" Cümleyi tamamlamamı istiyor. \"…viennes,\" diyorum. Gel. Camille gülüyor. \"Çok iyi öğrenci.\" Masanın etrafından dolaşıp kucağıma, sandalyede yüz yüze oturuyor; geniş kalçası uyluklarımın üstüne yayılıyor, o kadar ki iki yandan taşıyor. Külotunu kenara çekip pantolonumu açıyor, beni tutup kendini ağır ağır üstüme indiriyor. Her santimde bir Fransızca kelime fısıldıyor; anlamıyorum, anlamam da gerekmiyor. En dibe indiğinde alnını alnıma dayayıp kıpırdamadan bekliyor; sonra, hiç kıpırdamadan, içini yavaşça kasıyor. Bir dalga gibi; dibinden başlayıp ucuma kadar beni sıkıyor, bırakıyor, yeniden sıkıyor. Nefesim takılıyor; daha hiç hareket etmeden boşalma isteği karnımın altında kabarıyor. Camille bunu hissedip gülümsüyor: \"Fransız kasları,\" diyor. \"Lentement.\" Yavaş. Kalçasını önce sadece öne arkaya sürtüyor; her harekette kalçası kucağımda yayılıp toplanıyor, memeleri göğsümü sıyırıyor. Sonra kalkıp inmeye başlıyor; her inişinde o geniş kalça uyluklarıma çarpıp ağır ağır dalgalanıyor, memeleri yüzümün önünde aşağı yukarı zıplıyor. Birini ağzıma alıyorum; Camille başımı göğsüne bastırıp \"oui\" diyor.\n\nSonra kalkıp masaya eğiliyor, defterini ve kitaplarını bir kolunun hareketiyle yere süpürüyor. Göğsünü masanın tahtasına yapıştırıyor, kalçasını bana kaldırıyor; dizüstü çoraplarının içinde ayakları parmak uçlarında. Arkasından bakınca kalçası belinin iki katı genişliğinde, beyaz, çilsiz, armut gibi; ortasındaki çizgi derin. Külotu dizlerine kadar sıyırıyorum. Arkadan içine girdiğimde Camille'in elleri masanın kenarını kavrıyor. Bu açıda içi daha dar, her vuruşta kalçasının iki yanağı karnıma çarpıp yanlara yayılıyor ve geri toplanıyor, sesli, ıslak bir şaklama ile. Memeleri masanın tahtasına ezilmiş, her vuruşta tahtanın üstünde kayıyor. Ellerimi ince beline koyuyorum; parmaklarım neredeyse birleşiyor ve bu incelikten aşağı kalçasının birden genişleyişi ellerimin altında bir eğri gibi. \"Plus fort,\" diyor. Daha sert. Hızlanıyorum; masa her vuruşta duvara vuruyor. Camille ilk kez geliyor, sesi Fransızca ve kırık, kalçası titreyerek kasıklarıma yapışıyor.\n\nBeni elimden tutup koltuğa götürüyor. Kenara oturtmuyor; kendisi sırtüstü uzanıyor ve dizüstü çoraplı bacaklarını kaldırıp bileklerini omuzlarıma koyuyor. Bu pozisyonda uylukları göğsüme yaslanmış, kalçası koltuğun kenarından hafifçe havada; her girişim dibe kadar, öncekilerden daha derine gidiyor. Camille'in gözleri büyüyor. Çoraplı baldırlarını omuzlarımda tutup içine derin ve yavaş vuruşlar veriyorum; her vuruşta memeleri göğsünün üstünde ileri geri sallanıyor, karnı yumuşakça titriyor. Sonra bacaklarını omuzlarımdan indirip yan dönüyor ve beni arkasına çekiyor. Kaşıkta, sırtı göğsüme yapışık; üstteki bacağını geriye, kalçama atıyor. Bu sefer hiç acele yok; kısa, sığ, sonra derin. Bir kolum altından geçip memesini avuçluyor, öbür elim kalçasının kıvrımında; o yumuşaklık her vuruşta parmaklarımın arasından taşıyor. Camille ikinci kez geliyor, bu sefer sessizce, sadece içi beni uzun, ritmik dalgalarla sıkıyor.\n\nSon kez beni sırtüstü çeviriyor ve kendisi altıma geçiyor; misyoner, ama kontrol yine onda. Dizüstü çoraplı bacaklarını belime doluyor, kollarını boynuma. Göğüs göğüse; memeleri aramızda eziliyor, ince beli kollarımın arasında, geniş kalçası her vuruşta altımda yayılıyor. Nefesimin değiştiğini hemen duyuyor. Yüzümü iki elinin arasına alıp gözlerimin içine bakıyor; sesi ders verirken kullandığı ses, ama fısıltı: \"Écoute-moi. Hap içiyorum, kontrol ettim. Düşünme, tereddüt etme. Je veux que tu finisses en moi. İçime bitir. Şimdi, hepsini.\" Bacakları belime kilitleniyor; çekilmem mümkün değil, zaten istemiyorum.\n\nEn dibinde durup içine boşalıyorum. İlk atım o kadar derinden kopuyor ki ikimiz de aynı anda inliyoruz; Camille'in tırnakları sırtıma geçiyor. Sonra ikincisi, üçüncüsü; her atımda bacakları belimi biraz daha sıkıyor, her atımda içi bana kasılıp her damlayı çekiyor. \"Oui, oui, encore,\" diye fısıldıyor her birinde; daha, daha. Atımlar uzun sürüyor, ağır ve kalın; bütün vücudum kasılıyor, gözlerimin önü kararıyor. Her atımda içinin dolduğunu hissediyorum; sıcaklık en dibinde toplanıyor, yayılıyor, içi gittikçe ıslanıp kayganlaşıyor. Camille her atımda içini yeniden kasıp beni sağıyor; \"je sens,\" diye fısıldıyor, hissediyorum, \"c'est chaud.\" Son atımlarda yer kalmıyor; dölüm aramızdan damla damla taşıp geniş kalçasının altından koltuğun kumaşına süzülüyor. Camille gözlerini kapatıp gülümsüyor, bacaklarını belimden hâlâ çözmüyor: \"Parfait.\"\n\nBir süre öyle kalıyoruz; içinde yavaşça yumuşuyorum, o kıpırdamıyor. Sonunda bacaklarını çözüp beni bırakıyor; çıktığımda dölüm içinden birden, kalın ve sıcak bir akışla dökülüyor, uyluklarının arasından koltuğa yayılıp kumaşı koyulaştırıyor. Camille aşağı bakıp kaşlarını kaldırıyor: \"Beaucoup.\" Camille dizüstü çoraplarıyla parkede kayarak masaya gidiyor, yerdeki defterini alıp bir sayfaya bir şey yazıyor, sayfayı yırtıp göğsüme yapıştırıyor. Kağıtta bir fiil çekimi: \"jouir — je jouis, tu jouis, il jouit…\" Altında kırmızı kalemle bir not: \"Subjonctif: Je veux que tu jouisses en moi. Ödev: perşembeye kadar ezberle.\""
+    },
+    {
+      "id": "icerde-claire-01",
+      "title": "📝 Ofis Saati · Claire, 34",
+      "category": "icerde",
+      "characters": [
+        "Claire"
+      ],
+      "tags": [
+        "İngilizce hocam",
+        "Kalem etek",
+        "Kıyafetli sürtme",
+        "Kalçaya sürtme",
+        "Masa",
+        "Arkadan",
+        "İçeride",
+        "Anal",
+        "İki delik",
+        "Taşma",
+        "Hamilelik isteği"
+      ],
+      "summary": "Hazırlık okulunda İngilizce hocamın ofis saatinde sürtünmeyle başlıyor, iki deliği dolu ve hamilelik izniyle bitiyor.",
+      "date": "2026-12-11",
+      "text": "👩 Claire, 34 · üniversite hazırlık okulunda İngilizce okutmanım\nClaire otuz dört yaşında; Manchester'dan gelmiş, üniversitenin hazırlık okulunda bize İngilizce okutan kadın. Ben yirmi bir yaşındayım, onun sınıfındaki en arka sıradaki öğrenci. Bal sarısı saçlarını hep ensesinde sıkı bir topuz yapıyor, birkaç tel kulağının önüne düşüyor; ince altın çerçeveli gözlüklerinin ardında açık gri gözleri var. Uzun boylu, dik duruşlu; beyaz ipek gömleği dolgun, yuvarlak memelerinin üstünde gerilmiş, tahtaya yazarken kolunu kaldırdığında gömlek yukarı çekiliyor ve memeleri kumaşın içinde ağır ağır yükselip iniyor. Beli ince; gri, dizinin hemen altında biten kalem etek o belden aşağı geniş, yuvarlak bir kalçayı sarıyor, kumaş kalçasının her kıvrımına yapışmış. Sınıfın içinde sıraların arasında yürürken eteğin içinde kalçasının iki yanağı sırayla kalkıp iniyor, topuklularının her adımında hafifçe titriyor. Ten rengi ince çoraplar giyiyor; dolgun baldırları, eteğin yırtmacından görünen uyluğunun bir parçası. Konuşurken İngiliz aksanı keskin; kızdığında ise sesi alçalıyor ve bu daha korkutucu.\n\n— — —\n\nCuma, son ders bitti, koridorlar boşaldı. Claire'in ofis saati. Kapısını çalıyorum; \"Come in,\" diyor masasının arkasından başını kaldırmadan. Elimde kompozisyonum var; kırmızı kalemle neredeyse her satırı çizilmiş. \"Bu notla geçemezsin,\" diyor, kompozisyonu masaya bırakıp gözlüğünü çıkarırken. \"Ama derste bana bakmaya harcadığın enerjiyi buraya harcasan geçerdin.\" Yüzüm yanıyor. Claire kalkıp kapıya gidiyor, kilitliyor. \"Otur,\" demiyor. \"Gel buraya.\"\n\nArkasını dönüp masasına eğiliyor, sanki rafın en üstündeki kitaba uzanıyormuş gibi; kalem etek kalçasının üstünde gerilip her kıvrımı çiziyor. \"Derste her gün buraya bakıyorsun,\" diyor omzunun üstünden. \"Bugün bakmakla yetinme.\" Arkasına geçiyorum. Önce sadece kalçasına yaslanıyorum, pantolonumun içinde çoktan sertleşmiş olan aletim eteğin kumaşı üstünden o iki yanağın arasına yerleşiyor. Claire kalçasını geriye, bana doğru itiyor. Yavaşça sürtünmeye başlıyorum; yukarı, aşağı, eteğin pürüzsüz kumaşı üstünden kalçasının ortasındaki çizgi boyunca. Her sürtünmede kalçası iki yana yayılıp toplanıyor, kumaş hışırdıyor. Claire'in nefesi değişiyor; elleri masanın kenarını kavrıyor. Pantolonumu açıp kendimi dışarı çıkarıyorum ve bu sefer çıplak tenimi eteğin gri yününe bastırıp sürtüyorum; ucumdan sızan ilk damlalar kumaşın üstünde küçük, koyu lekeler bırakıyor. \"Kirletiyorsun,\" diyor Claire, ama kalçasını daha da kaldırıyor.\n\nEteği beline kadar topluyorum. Altında ten rengi külotlu çorap ve onun altında hiçbir şey yok. Claire çorabın ağını iki eliyle kavrayıp kendisi yırtıyor. Masaya iyice eğiliyor, gömleğinin altında memeleri masanın tahtasına ezilip yanlara yayılıyor, kalçasını bana sunuyor. Arkadan içine girdiğimde ikimiz de aynı anda inliyoruz. İçi sıcak, ıslak ve sıkı; en dibe girdiğimde Claire bilerek içini kasıyor, beni bir yumruk gibi sıkıyor ve o sıkış karnımın altında hemen boşalma isteğini kabartıyor. \"Is that too much for you?\" diye fısıldıyor alayla; bunu derste \"zor mu geldi\" diye sorduğu tonla soruyor. Ve yine sıkıyor.\n\nArkadan, masaya eğilmiş, vurmaya başlıyorum. Her vuruşta o geniş kalça karnıma çarpıp dalgalanıyor, gri eteğin toplandığı belinin üstünde gömleği kayıp sırtını açıyor. Topuzundan saç telleri düşüyor. Ellerimi kalçasının iki yanağına koyup aralıyorum; bu açıda her şey görünüyor, ıslak içine girip çıkışım, ve hemen üstünde küçük, sıkı, pembe arka deliği. Claire omzunun üstünden nereye baktığımı görüyor. \"Önce burası,\" diyor nefes nefese. \"Sonra orası. İkisini de istiyorum.\"\n\nSonra doğrulup bana dönüyor, masanın kenarına oturuyor ve bacaklarını açıyor; gözleri bir an çok ciddi. \"Dinle beni. Hap kullanmıyorum. Otuz dört yaşındayım ve bir bebek istiyorum; uzun zamandır düşünüyorum. Senden istiyorum. Hamile kalırsam kalırım, buna izin veriyorum. Sen de istiyor musun?\" Boğazım kuruyor. \"İstiyorum,\" diyorum. Claire beni bacaklarıyla kendine çekiyor. Önden içine giriyorum; masanın kenarında, bacakları belime dolanmış, kolları boynumda. Gömleğinin düğmelerini açıyorum; memeleri dökülüyor, her vuruşta aramızda yukarı aşağı zıplıyor. Claire içini her vuruşun dibinde yeniden kasıyor; artık her sıkışta kenara bir adım daha yaklaşıyorum. Kendisi önce geliyor, başını geriye atıp uzun, kırık bir inleme ile; içi dalga dalga beni sıkıyor. Kasılmaları dinmeden yüzümü avuçlarına alıyor: \"Now. Fill me. Give me a baby. Hepsini ver, hiç çekinme.\"\n\nEn dibinde durup içine boşalıyorum. İlk atım en derinine, rahim ağzına çarpıyor; Claire'in ağzı açılıyor. Her atımda içinin dolduğunu hissediyorum; sıcaklık en dibinde toplanıp etrafıma yayılıyor, içi her atımla daha ıslak, daha kaygan. Claire her atımda içini kasıp beni sağıyor, bacaklarıyla daha derine çekiyor. \"I can feel it,\" diye fısıldıyor, \"içimde sıcacık doluyor.\" Atımlar uzun sürüyor; ağır, kalın, bitmek bilmeyen. Dölüm onu doldurdukça aramızda bir dolgunluk oluşuyor ve son atımlarda kenarlardan ilk damlalar sızıp masanın tahtasına düşüyor.\n\nÇıkmıyorum; aletim hâlâ sert. Claire bunu hissedip gülümsüyor. Masanın çekmecesinden bir el kremi tüpü çıkarıyor, avucuna bolca sıkıyor. \"Şimdi öbürü,\" diyor ve yeniden arkasını dönüp masaya eğiliyor. Çıktığımda ön deliğinden dölüm damla damla sızıyor; yırtık çorabın arasından uyluğunun iç yüzüne ince bir çizgi iniyor. Claire kremi kendi arka deliğine, sonra bana sürüyor. Ucumu o küçük, sıkı halkaya dayıyorum; Claire derin bir nefes alıp bırakıyor ve ben yavaş yavaş, milim milim içine kayıyorum. Bu dar sıcaklık nefesimi kesiyor. En dibe girdiğimde Claire yine içini kasıyor ve bu sefer sıkış öyle güçlü ki bir an kıpırdayamıyorum. \"Slowly,\" diyor, sesi titrek. Yavaş, kısa vuruşlarla başlıyorum; kalçası her girişte karnıma yaslanıp yayılıyor. Claire bir elini bacaklarının arasına indirip kendine dokunuyor; parmakları kendi dolu ön deliğinden süzülen dölle ıslanıyor. Vuruşlarım uzuyor, derinleşiyor; masa her seferinde hafifçe kayıyor.\n\nİkinci boşalma ilkinden derinden geliyor. Claire bunu hissedip omzunun üstünden \"evet, buraya da, doldur\" diye fısıldıyor ve kendini yine sıkıyor. En dibinde durup boşalıyorum; her atım bağırsağının derinliklerine, dar sıcaklığın içine. Doluşunu hissediyorum; her atımda içerisi daha sıcak, daha kaygan, daha dolu, ve Claire her atımda \"ah\" diyor, \"derinde, çok derinde hissediyorum.\" Atımlar bitince yavaşça çıkıyorum. Bir an hiçbir şey olmuyor; sonra arka deliği gevşiyor ve dölüm birden, kalın bir akışla dışarı boşalıyor, kalçasının çizgisinden aşağı akıp ön deliğinden damla damla sızan dölle birleşiyor, ikisi birlikte uyluğunun iç yüzünden yırtık çorabın üstüne iniyor.\n\nClaire masaya uzanıyor, kalçasının altına kompozisyonumu koyuyor ve bacaklarını havaya kaldırıyor. \"Biyoloji dersi,\" diyor gözlüğünü yeniden takarken. İçinde, en derinde, binlerce küçük hücre rahim ağzının dar kapısından geçip sıcak karanlığa doluyor; yorulmadan, kör ve inatçı, ince bir kanaldan yukarı yüzüyorlar. Çoğu yolda kalıyor. Birkaçı en sona, bekleyen yumurtaya ulaşıyor; etrafını sarıyorlar, zarına çarpıyorlar, ve sonunda içlerinden biri, sadece bir tanesi, o zarı aşıp içeri giriyor. Kapı arkasından kapanıyor. Claire elini karnına koyup gözlerini kapatıyor, sanki bunu hissetmiş gibi.\n\nKalkıp eteğini indirdiğinde kompozisyonum ıslanmış, mürekkep yer yer dağılmış. Claire kırmızı kalemi alıp kağıdın tepesine bir not yazıyor ve bana uzatıyor: \"A+. Same time next Friday. And the Friday after that.\""
+    },
+    {
+      "id": "korunma-lara-01",
+      "title": "🛗 Asansörde Başladı · Lara, 24",
+      "category": "korunma",
+      "characters": [
+        "Lara"
+      ],
+      "tags": [
+        "Komşu",
+        "Sarışın",
+        "Asansör",
+        "Prezervatif",
+        "Prezervatifi doldurma",
+        "İkinci tur",
+        "Yumuşamadan devam",
+        "Duş",
+        "Pee"
+      ],
+      "summary": "Apartmanın asansöründe tanıştığım sarışın komşumla kondomla iki tur, sonra duşta onun fantezisi.",
+      "date": "2026-12-11",
+      "text": "👩 Lara, 24 · üst kata yeni taşınan komşum\nLara yirmi dört yaşında; apartmana iki hafta önce taşınan, sokakta yürürken insanların dönüp baktığı bir kadın. Beline kadar inen, ışıkta neredeyse beyaz parlayan sarı saçları, açık mavi gözleri ve dolgun, pembe dudakları var; yüzü o kadar güzel ki ilk bakışta insanın sesi çıkmıyor. İnce bir vücut, ama ince olduğu kadar kıvrımlı: memeleri dolgun, yuvarlak ve dik, ince askılı yazlık elbisesinin içinde sutyensiz, her adımda yumuşakça sallanıyor ve uçları kumaşın altından belli oluyor. Beli çok ince, kalçası ise yuvarlak ve kalkık; elbisenin eteği kalçasının üstünde her adımda bir sağa bir sola savruluyor, merdivende yukarı çıkarken eteğin altından kalçasının alt kıvrımı görünüyor. Bacakları uzun ve bronz, bileklerinde ince bir halhal. Gülümsediğinde iki yanağında gamze çıkıyor.\n\n— — —\n\nAkşam, alışveriş poşetleriyle asansöre biniyorum; kapılar kapanırken bir el araya giriyor. Lara. Spor çantası omzunda, terli, sarı saçlarını tepesinde topuz yapmış. \"Beşinci kat,\" diyor gülümseyerek; ben dördüncüdeyim. Kapılar kapanıyor ve asansör ağır ağır yukarı çıkarken ikimiz de aynalı duvarda birbirimize bakıyoruz. Asansör ikinci katla üçüncü kat arasında bir an sarsılıyor, Lara dengesini kaybedip bana tutunuyor; memeleri koluma yaslanıyor, bir an öyle kalıyoruz. Bırakmıyor. \"Pardon,\" diyor ama yüzündeki gülümseme hiç de özür dilemiyor. Dördüncü katta kapılar açılıyor. İnmiyorum. Lara düğmeye uzanıp kapıları kapatıyor. \"Bende soğuk şarap var,\" diyor. \"Ve yalnız içmekten sıkıldım.\"\n\nKapısını kapatır kapatmaz beni duvara yaslayıp öpüyor; dili ağzımda, elleri saçlarımda. Elbisesinin askılarını omuzlarından aşağı itiyorum ve elbise ince belinden aşağı kayıp yere düşüyor. Altında sadece beyaz, ince bir külot. Dolgun memeleri serbest kalıp hafifçe sallanıyor, uçları açık pembe, sertleşmiş. Ellerimi memelerine götürüyorum; avuçlarım doluyor, yumuşacık, sıcak. Lara komodinden bir prezervatif paketi alıp dişiyle yırtıyor, önüme çöküyor ve pantolonumu indirip lastiği ağzıyla, dudaklarıyla bana geçiriyor. Bakışları bir an bile gözlerimden ayrılmıyor.\n\nKanepeye uzanıp beni üstüne çekiyor. İçine girdiğimde gözleri kapanıyor ve uzun bir \"mmm\" bırakıyor. İçi sıkı, lastiğin içinden bile sıcak. Misyonerde, yavaş başlıyorum; her vuruşta memeleri göğsünün üstünde dalgalanıyor, sarı saçları kanepenin kenarından aşağı dökülüyor. Lara uzun bacaklarını belime dolayıp topuklarıyla beni kendine çekiyor, içini kasıp beni sıkıyor; her sıkışta boşalma isteği biraz daha yükseliyor. Sonra beni itip üstüme çıkıyor. Kalçasını kaldırıp indiriyor; her inişte yuvarlak kalçası uyluklarıma çarpıp sekiyor, memeleri yüzümün önünde zıplıyor. Lara geliyor, başını geriye atıp, saçları sırtında savrularak; içi beni dalga dalga sıkıyor. \"Şimdi sen,\" diyor nefes nefese. \"Lastiği doldur. Bırak, rahatla.\"\n\nKalçasını kavrayıp aşağıdan yukarı vuruyorum ve boşalıyorum. Atım atım; her birinde lastiğin ucunun ısındığını, ağırlaştığını, şiştiğini hissediyorum. Lara üstümde kıpırdamadan duruyor, içini her atımda sıkıp her birini sağıyor; \"hissediyorum,\" diyor, \"lastiğin içinde nasıl dolduğunu hissediyorum.\" Atımlar uzun sürüyor. Lara kalkıp aşağı bakıyor: prezervatifin ucu beyaz, ağır, şişkin bir kese gibi sallanıyor. Parmaklarıyla sıyırıp çıkarıyor, ucunu iki parmağının arasında kaldırıp ışığa tutuyor. \"Bu kadarı benim için mi?\" diye gülüyor. Düğümleyip sehpaya bırakıyor.\n\nAletim hiç inmiyor. Lara bunu görüp kaşını kaldırıyor, komodinden ikinci paketi alıyor. \"İkinci tur,\" diyor. Bu sefer kanepenin koluna eğiliyor, kalçasını bana uzatıyor. Lastiği takıp arkadan içine giriyorum. Bu açıda yuvarlak kalçası karnıma her çarpışında sekip titriyor; beline uzanan sarı saçlarını bileğime dolayıp başını hafifçe geriye çekiyorum. Lara inliyor, kalçasını daha da kaldırıyor, içini bilerek kasıp bırakıyor. İlk turdan sonra her şey daha hassas; her sıkış bir öncekinden daha keskin. Uzun, sert vuruşlar; kanepe duvara çarpıyor. Lara ikinci kez geliyor, bu sefer bağırarak; dizleri titriyor. Arkasından ben. İkinci boşalma ilkinden daha derinden, daha yoğun geliyor; dizlerim boşalıyor, alnımı sırtına dayıyorum. İkinci lastik de doluyor, ilki kadar ağır.\n\nSonra duş. Sıcak su ikimizin üstüne dökülüyor, Lara sırtını göğsüme yaslıyor. Islak sarı saçları sırtında koyulaşmış, ağırlaşmış; memelerinden su damlıyor. Bir süre sadece sarılıp duruyoruz. Sonra Lara bana dönüp yüzüme bakıyor, yanakları duşun sıcaklığından değil başka bir şeyden kızarmış. \"Bir fantezim var,\" diyor. \"Kimseye söylemedim. Bana işemeni istiyorum. Burada, suyun altında. Karnıma, memelerime.\" Duraksıyor. \"İstemezsen sorun değil.\" İstiyorum. Lara duşun altında dizlerinin üstüne değil, ayakta, sırtını fayansa yaslayıp duruyor ve gözlerini kapatıyor.\n\nÖnce gelmiyor, iki turdan sonra zorlanıyorum; Lara gülüp elini karnıma koyuyor, \"rahatla,\" diyor, \"acele yok.\" Sonra geliyor; sıcak, altın renkli bir akış önce karnına çarpıyor, göbeğinden aşağı akıyor, bacaklarının arasından süzülüyor. Lara derin bir nefes alıp titriyor. Akışı yukarı, memelerine kaldırıyorum; sıcaklık memelerinin üstüne yayılıp uçlarından damlıyor. Lara ellerini memelerinin altına koyup kendine bastırıyor, gözleri kapalı, dudakları aralık. \"Sıcak,\" diye fısıldıyor. \"Çok sıcak.\" Akış bitince bir süre öyle duruyor. Sonra gözlerini açıp gülümsüyor ve beni elimden çekip yerime geçiyor. \"Şimdi benim sıram.\"\n\nLara bacaklarını hafifçe aralayıp karşımda duruyor, iki parmağıyla kendini açıyor ve bir an bekliyor. Sonra kendi akışı geliyor, sıcak ve güçlü, uyluklarıma, sonra kasıklarıma, aletime çarpıyor. Lara bakışlarını hiç kaçırmadan izliyor, dudaklarında utangaç ve memnun bir gülümseme. Su ikimizi de yıkıyor. Akış bitince Lara bana sarılıyor, ıslak sarı saçları göğsüme yapışıyor. \"Asansörde tutunduğumda bunu düşünüyordum,\" diye itiraf ediyor. Duştan çıkarken sehpadaki iki düğümlü prezervatife bakıp gülüyor: \"Haftaya üç paket alırım.\""
+    },
+    {
+      "id": "fetis-hazal-01",
+      "title": "🧦 Külotlu Çorap · Hazal, 29",
+      "category": "fetis",
+      "characters": [
+        "Hazal"
+      ],
+      "tags": [
+        "Kuaför",
+        "Külotlu çorap",
+        "Kıyafetli sürtme",
+        "Tayt yırtma",
+        "Üstte",
+        "İçeride",
+        "Ertesi gün hapı"
+      ],
+      "summary": "Kapanış saatinde kuaförüm Hazal, külotlu çoraplı ayaklarıyla beni oyalıyor, sonra çorabı yırtıp üstüme çıkıyor.",
+      "date": "2026-12-11",
+      "text": "👩 Hazal, 29 · mahalledeki kuaförüm\nHazal yirmi dokuz yaşında; omuzlarına dökülen dalgalı, bakır kızılı saçları, kalın çekilmiş eyeliner'ı ve hep hafif alaycı bir gülümsemesi var. Uzun boylu, ince belli; ama kalçası geniş ve dolgun, dar siyah kalem eteğinin içinde her adımda bir gerilip bir gevşiyor. Müşterinin etrafında dönerken beyaz gömleğinin düğmeleri dolgun göğsünün üstünde zorlanıyor, eğildiğinde iki düğmenin arasından dantel sütyeninin kenarı görünüyor. Bacakları uzun ve hep siyah, ince, hafif parlak külotlu çorabın içinde; ayakları küçük, bilekleri ince, çorabın altından koyu bordo ojeli tırnakları seçiliyor. Gün boyu topuklu ayakkabıyla ayakta durduğu için akşamları ayakkabılarını çıkarıp çıplak çoraplı ayaklarıyla dükkânda dolaşıyor.\n\n— — —\n\nKapanışa yarım saat var ve son müşteri benim. Hazal saçımı yıkadıktan sonra beni koltuğa oturtuyor, makası alıyor, sonra bir an duraklayıp topuklularını ayağından fırlatıyor. \"Ayaklarım öldü,\" diye iç çekiyor. Aynada ayaklarına baktığımı görüyor. Bir şey demiyor; sadece saçımı keserken bir ayağını koltuğun ayak dayama demirine, tam baldırımın yanına koyuyor. Naylonun sıcaklığı pantolonumun içinden bile geçiyor. Ayağını yavaşça aşağı yukarı kaydırıyor. \"Bakıyorsun,\" diyor aynadaki bana. \"Her geldiğinde bakıyorsun.\" İnkâr etmiyorum. Makası bırakıyor, kapıya gidip kilitliyor, kepengi yarıya indiriyor.\n\nKarşımdaki tezgâha oturuyor, kalem eteğini dizlerinin üstüne kadar sıyırıyor ve bir ayağını kucağıma koyuyor. \"Ovala,\" diyor. Çoraplı ayağını avuçlarıma alıyorum; tabanı sıcak, hafif nemli, naylonun pürüzsüz kayganlığı parmaklarımın altında. Başparmağımla tabanını bastırınca gözlerini kapatıp inliyor. Diğer ayağını kasığıma koyuyor. Parmaklarıyla, ayak tabanının kavisiyle pantolonumun üstünden beni yokluyor, sertleştiğimi hissedince gülümsüyor. \"Aç,\" diyor. Fermuarımı açıyorum; çoraplı ayak parmaklarıyla aletimi dışarı çekiyor.\n\nİki tabanını birleştirip aletimi arasına alıyor. Naylonun dokusu ilk anda tuhaf, sonra dayanılmaz: hafif pürüzlü, sıcak, her kaydırışta tenimi tüm boyunca okşayan ince bir sürtünme. Ayaklarını yavaşça yukarı aşağı oynatıyor; tabanlarının kavisleri aletimi kucaklıyor, ayak parmakları ucuma geldiğinde kıvrılıp sıkıyor. Eteği daha da sıyrılmış, uyluklarının arasında çorabın koyulaştığı ağı görünüyor; altında külot yok. Yağ şişesini tezgâhtan alıp çorabın üstüne damlatıyor; naylon ıslanıp parlıyor ve kayma bir anda yumuşuyor, hızlanıyor. Kasıklarım kasılıyor. Hazal bunu hissediyor ve duruyor. \"Henüz değil,\" diyor. Bekliyor, ayak parmaklarıyla sadece ucumu okşuyor, sonra tekrar başlıyor. Üç kez kenara getirip üç kez durduruyor; üçüncüsünde ucumdan berrak damlalar naylonun üstüne süzülüyor.\n\n\"Tamam,\" diyor sonunda, sesi kısılmış. \"Çorabıma bırak. Hepsini. Rahatla canım.\" Tabanlarını sıkıca bastırıp hızlanıyor. Boşalma kasıklarımın derinliğinden kopup geliyor; ilk atım sertçe fırlıyor, ayak parmaklarının üstüne, koyu naylonun üstüne kalın, beyaz bir çizgi çekiyor. İkincisi bileğine kadar uzanıyor. Hazal ayaklarını durdurmuyor, her atımda biraz daha sıkıyor, sağıyor; döl tabanlarının arasında birikiyor, naylonun ağına yapışıyor, kalın beyaz izler bırakıyor. Atımlar uzun sürüyor, üç kez kenarda tutulmuş her şey birden boşalıyor. Sonra Hazal bir ayağını kaldırıp ışığa tutuyor: döl siyah çorabın üstünde ağır ağır aşağı süzülüyor, ayak parmaklarının arasından kumaşın içine işliyor, naylon ıslanıp koyulaşıyor. Diğer ayağıyla onu tabanına yayıyor. \"Sıcak,\" diyor. \"Çorabın içinden hissediyorum.\"\n\nAletim inmiyor; hassas, zonkluyor. Hazal tezgâhtan iniyor, kalem eteğini beline kadar sıyırıyor. Uyluklarının arasında, külotlu çorabın ağına iki eliyle tutunuyor ve tırnaklarını geçirip çekiyor; naylon cırt diye yırtılıyor, açılan delikten ıslak, kabarmış dudakları görünüyor. Koltuğun kolunu indirip beni geriye yatırıyor ve üstüme çıkıyor. İlk inişte yavaş; içi sıcak, sırılsıklam, beni santim santim yutuyor. Yırtık çorabın kenarları uyluklarıma sürtüyor, kalan naylon bacaklarını sımsıkı sarıyor.\n\nKoltuğun kollarını kavrayıp kalçasını kaldırıp indirmeye başlıyor. Geniş kalçası her inişte kucağıma çarpıp yayılıyor, koltuk her vuruşta gıcırdıyor. Gömleğinin düğmelerini açıyorum; dantel sütyeni aşağı indiriyorum ve dolgun memeleri dışarı fırlayıp her inişte ağır ağır sallanıyor. Sonra Hazal ritmini değiştiriyor: kalkmıyor, kalçasını öne arkaya kaydırıp beni içinde döndürüyor, aynı anda içini kasıyor. Her kasışta aletimi kökünden ucuna kadar sıkıyor, bırakıyor, yine sıkıyor. İlk boşalmadan sonra her şey o kadar hassas ki her sıkış belime kadar yayılıyor. Aynada kendimizi görüyorum: kızıl saçları sırtında savruluyor, yırtık siyah çoraplı bacakları koltuğun iki yanından sarkıyor, kalçası benim üstümde dönüyor.\n\nHazal geliyor; başını geriye atıp koltuğun kollarını sıkıyor, içi beni dalga dalga sağıyor. Kendine gelir gelmez bana eğiliyor; nefesim kesiliyor, kasıklarım taşa dönüyor, bunu hissediyor. \"İçime,\" diye fısıldıyor kulağıma. \"Bırak canım, çekinme. Doldur beni.\" Kalçasını sonuna kadar indirip içini kasıyor ve o sıkışın içinde boşalıyorum. Bu ikincisi daha derinden geliyor; her atımda içinin sıcakla dolduğunu, kayganlaşıp ıslandığını hissediyorum. Hazal her atımda biraz daha kasılıp beni bırakmıyor, \"hissediyorum,\" diyor, \"her birini hissediyorum, içim doluyor.\" Atımlar bitene kadar kıpırdamadan oturuyor, içimdeki son damlayı sağana kadar.\n\nSonra yavaşça kalkıyor. Ayakta durduğu anda döl yırtık çorabın deliğinden damla damla süzülmeye başlıyor; ince beyaz bir çizgi uyluğunun iç yüzünden aşağı inip naylonun içine işliyor, siyah kumaşı dizine kadar ıslatıyor. Hazal eğilip bakıyor ve gülüyor. \"Bu çorap gitti.\" Eteğini indiriyor. \"Yarın sabah açmadan eczaneye uğrarım, merak etme.\" Bana bir kartvizit uzatıyor, arkasına kalemle tarih yazılı. \"Bir sonraki randevun. İki hafta sonra, kapanışta. Ben yeni çorap alırım.\""
+    },
+    {
+      "id": "yasak-tuana-01",
+      "title": "🐍 Nedimenin Odası · Tuana, 27",
+      "category": "yasak",
+      "characters": [
+        "Tuana"
+      ],
+      "tags": [
+        "Nedime",
+        "Düğün misafiri",
+        "Gizli",
+        "Yakalanma riski",
+        "Arkadan",
+        "Ayna",
+        "Çekememe",
+        "Ertesi gün hapı"
+      ],
+      "summary": "En yakın arkadaşımın düğününde nişanlı nedime Tuana ile gelinin hazırlık odasında, kapının ardında misafirlerle.",
+      "date": "2026-12-11",
+      "text": "👩 Tuana, 27 · en yakın arkadaşımın düğünündeki nedime\nTuana yirmi yedi yaşında; kumral, omuzlarına inen dalgalı saçlarını düğün için topuz yapmış, birkaç tutam yüzünün iki yanına düşmüş. Kısa boylu ama son derece kıvrımlı: lila saten nedime elbisesi göğüslerine sıkıca oturmuş, derin dekoltede dolgun memeleri birbirine bastırılmış, dans ettikçe yumuşakça sallanıyor. Beli ince, kalçası saten kumaşın altında yuvarlak ve dolgun; yürürken elbisenin parlak kumaşı kalçasının üstünde bir sağa bir sola kayıyor ve ışığı yakalıyor. Sol elinde ince bir nişan yüzüğü; nişanlısı Almanya'da, düğüne gelemedi. Bütün gece bunu bana iki kez söyledi.\n\n— — —\n\nAkşamın ortasında, yavaş bir şarkıda Tuana beni piste çekiyor. Elimi beline koyuyorum; saten avucumun altında kayıyor. Göğsü göğsüme yaslanıyor, nefesi boynumda. \"Dördüncü kat, dört yüz on iki,\" diye fısıldıyor. \"Gelinin hazırlık odası. Anahtar bende. On dakika sonra.\" Şarkı bitiyor, gülümseyip masasına dönüyor. On dakika hayatımın en uzun on dakikası oluyor.\n\nKapıyı aralık bırakmış. İçeride her yer gelinin eşyaları: askıda yedek elbise, makyaj masasında fırçalar, saç spreyleri, aynanın kenarına sıkıştırılmış fotoğraflar. Tuana aynanın önünde, bana sırtını dönmüş. \"Fermuar,\" diyor. Fermuarı yavaşça indiriyorum; sırtı çıplak, sütyensiz. Elbise omuzlarından kayıp beline takılıyor. Aynada dolgun memelerini görüyorum, koyu pembe uçları sertleşmiş. Ellerimi önden memelerine götürüyorum, ağırlıklarını avuçlarımda tartıyorum. Tuana başını omzuma yaslıyor, yüzüğü parmağında parlıyor. \"Kimse bilmeyecek,\" diyor. \"Bu gece benim.\"\n\nMakyaj masasına eğiliyor, elbisenin eteğini beline kadar topluyor. Altında ten rengi, dantel bir külot; kenara çekiyorum, ıslaklığı parmaklarıma bulaşıyor. \"Dışarıda bitirirsin,\" diyor aynadaki bana. \"Tamam mı?\" Tamam diyorum. Arkadan içine giriyorum; dar, sıcak, sırılsıklam. İkimiz birden derin bir nefes alıyoruz. Aynada her şeyi görüyorum: yüzü kızarmış, dudakları aralık, memeleri masanın kenarının üstünde her vuruşta öne arkaya sallanıyor. Kalçasını iki elimle kavrıyorum; saten eteği belinde toplanmış, yuvarlak kalçası karnıma her çarpışta yayılıp titriyor. Makyaj masasındaki parfüm şişeleri birbirine çarpıp şıngırdıyor.\n\nKoridorda topuk sesleri. Kapının kolu oynuyor. \"Tuana? İçerde misin? Rujumu orada unuttum galiba!\" İkinci nedime. Donup kalıyorum, hâlâ Tuana'nın içindeyim. Tuana aynada gözlerimin içine bakıyor ve içini kasıyor, beni bilerek sımsıkı sıkıyor. Sesi bir an bile titremeden cevap veriyor: \"Gelinin elbisesini düzeltiyorum, beş dakika! Rujun çantamda, aşağıda.\" Topuk sesleri uzaklaşıyor. Tuana sıkışını bırakmıyor. \"Devam et,\" diye fısıldıyor. \"Hızlı.\"\n\nBu sefer hızlı ve sert. Tuana bir bacağını masanın kenarına kaldırıyor; açı değişince daha derine giriyorum ve o da bir inilti kaçırıp elini ağzına bastırıyor. Her vuruşta içini kasıp bırakıyor, yakalanma korkusunun adrenalini ikimizi de deliye çeviriyor. Topuzu çözülmüş, saçları sırtına dökülmüş. Aynada kendi yüzünü izliyor, sonra gözlerini kapatıp geliyor; kalçası titriyor, içi beni ritimli ritimli sağıyor, masanın kenarına tutunduğu parmakları bembeyaz.\n\nBenimki de geliyor; kasıklarım sertleşiyor, ritmim bozuluyor. \"Geliyorum,\" diyorum, çekmek için kalçasını iterken. Ama Tuana kalçasını geriye bastırıp beni içinde tutuyor, elini arkaya uzatıp kalçamı kendine çekiyor. \"Çekme,\" diyor nefes nefese, aynada gözlerime bakarak. \"Vazgeçtim. Bu gece bırak, içime. Rahatla canım, çekinme.\" İçini son kez sımsıkı kasıyor ve o sıkışın içinde boşalıyorum. Atım atım; her birinde derinlerinde sıcaklığın yayıldığını, içinin dolup kayganlaştığını hissediyorum. Tuana her atımda küçük, boğuk bir ses çıkarıyor, kalçasını bana bastırıp hiç kıpırdamıyor. \"Hissediyorum,\" diye fısıldıyor. \"Ne kadar sıcak. Doluyorum.\" Atımlar uzun sürüyor, dizlerim titriyor, alnımı çıplak sırtına dayıyorum.\n\nÇıktığımda bir an hiçbir şey olmuyor. Sonra Tuana doğruluyor ve döl damla damla süzülmeye başlıyor: dudaklarının arasından ince beyaz bir çizgi uyluğunun iç yüzünden dizine doğru iniyor. Tuana aynada bunu izliyor, dudağını ısırıyor. Bir mendille sadece uyluğunu siliyor, gerisini silmiyor; külotunu düzeltiyor. \"Dans ederken içimde olacak,\" diyor. Elbisesinin fermuarını çektiriyor, saçını tekrar topuz yapıyor, ruju tazeliyor. \"Sabah otelin karşısındaki eczaneye ben giderim.\" Kapıda dönüp yüzüğüne bakıyor, bir şey demiyor.\n\nAşağı ayrı ayrı iniyoruz. Gecenin son şarkısında Tuana gelinle birlikte dans ederken bana bakıp göz kırpıyor."
+    },
+    {
+      "id": "hamilelik-rana-01",
+      "title": "🤱 İlk Süt · Rana, 33",
+      "category": "hamilelik",
+      "characters": [
+        "Rana"
+      ],
+      "tags": [
+        "Sevgilim",
+        "Hamile",
+        "Süt",
+        "Meme emme",
+        "Kaşık",
+        "Yavaş",
+        "İçeride",
+        "Taşma"
+      ],
+      "summary": "Sekiz aylık hamile sevgilim Rana gece göğüslerindeki ilk sütle uyandırıyor; kaşık pozisyonunda yavaş, derin bir sevişme.",
+      "date": "2026-12-11",
+      "text": "👩 Rana, 33 · sevgilim, sekiz aylık hamile\nRana otuz üç yaşında; siyah, uzun, düz saçları yastığa yayılıyor, koyu kahve gözleri hamilelikle birlikte daha da parlamış gibi. Karnı sekizinci ayda yuvarlak, sıkı ve ağır; göbek deliği dışa çıkmış, karnının altında ince bir koyu çizgi iniyor. Memeleri iki beden büyümüş: ağır, dolgun, ten rengi gerilmiş, altında ince mavi damarlar seçiliyor; meme uçları ve halkaları koyulaşmış, genişlemiş. Kalçaları açılmış, uylukları dolgunlaşmış. Yürürken önce karnı geliyor; her adımda ağır memeleri gecelik altında yavaşça sallanıyor, kalçası iki yana salınıyor. Elleri hep karnının üstünde.\n\n— — —\n\nGece ikide Rana beni omzumdan dürterek uyandırıyor. Yatağın kenarında oturmuş, ince saten geceliğinin askılarını indirmiş. \"Göğüslerim ağrıyor,\" diyor. \"Taş gibi oldu. Bak.\" Gecelikte iki küçük ıslak leke. Meme uçlarında berrak, hafif sarımtırak damlalar birikmiş. \"İlk sütüm,\" diyor, sesi hem şaşkın hem heyecanlı. \"Doktor gelebilir demişti.\" Elimi memesine koyuyorum; ağır, sıcak, gergin. Hafifçe bastırınca ucundan bir damla daha süzülüp parmağıma akıyor.\n\n\"Rahatlat beni,\" diyor ve yanıma uzanıp başımı göğsüne çekiyor. Ucunu dudaklarımın arasına alıyorum. Önce hiçbir şey, sonra yavaş yavaş emince ağzıma ılık, ince, hafif tatlı bir süt doluyor. Rana derin bir nefes veriyor, parmakları saçlarımda. \"Oh,\" diyor, \"gevşiyor. Devam et.\" Bir memesinden diğerine geçiyorum; emdiğim her yudumda gerginliğinin çözüldüğünü hissediyorum. Sonra Rana'nın nefesi değişiyor. Uyluklarını birbirine sürtüyor. Elimi tutup karnının altından bacaklarının arasına götürüyor; ıslak, sıcak, kabarmış. \"Seni istiyorum,\" diyor. \"Şimdi. Doktor sorun yok dedi.\"\n\nYan dönüyor, sırtını bana veriyor; karnının altına bir yastık sıkıştırıyorum. Kaşık pozisyonunda arkasına sokuluyorum, göğsüm sırtına yapışıyor. Bir bacağını hafifçe kaldırıyor, elimle uyluğunu tutup yerleştiriyorum ve yavaşça içine giriyorum. İçi hamilelikle değişmiş: daha sıcak, daha dolgun, daha kaygan; beni yumuşak bir sıkılıkla sarıyor. İkimiz de bir süre kıpırdamadan öyle kalıyoruz.\n\nSonra çok yavaş başlıyorum. Uzun, derin, acelesiz vuruşlar; her birinde kalçası kasıklarıma yumuşakça yaslanıyor, dolgun uylukları titriyor. Bir elim karnının altında, o ağır, sıcak yuvarlaklığı taşıyor; diğer elim memesinde. Memesini her sıktığımda süt parmaklarımın arasından süzülüyor, avucum ıslanıyor, damlalar çarşafa iniyor. Rana elimin üstüne kendi elini koyup memesini daha sıkı sıktırıyor. \"Akıyor,\" diye fısıldıyor. \"Hissediyor musun?\" Boynunu öpüyorum, saçlarının kokusunu içime çekiyorum. Kalçasını bana doğru küçük küçük itiyor, ritmimize karışıyor. Her derin vuruşta içini kasıp bırakıyor; o kasış hamileliğin dolgunluğuyla birleşince beni öyle sarıyor ki her seferinde nefesim kesiliyor.\n\nRana önce geliyor, yavaş ve uzun; titreyerek, sessizce, elimi memesine bastırarak. Gelirken memesinden süt birden fışkırıyor, avucumu dolduruyor. İçi beni uzun, ağır kasılmalarla sağıyor. Sonra elini arkaya uzatıp kalçama koyuyor. \"Sen de,\" diyor. \"Biliyorum, geliyorsun. Bırak canım. İçime, rahatla. Çekinme hiç.\" Ritmimi bozmadan, aynı yavaşlıkla son birkaç derin vuruşu yapıyorum ve en derinde kalıyorum.\n\nBoşalma yavaş bir dalga gibi geliyor ama durmadan büyüyor. Her atımda içinin sıcakla dolduğunu, zaten kaygan olan her yerin daha da ıslanıp kayganlaştığını hissediyorum. Rana her atımda içini hafifçe kasıyor, sanki her birini teker teker kabul ediyor. \"Doluyor,\" diye fısıldıyor. \"Ne kadar sıcak.\" Atımlar uzun sürüyor; elim hâlâ memesinde, süt hâlâ parmaklarımdan akıyor, ikimizin vücudu tek bir sıcaklık. Son atım geldikten sonra bile içinde kalıyorum, yumuşayana kadar.\n\nÇıktığımda Rana bacağını indiriyor ve birden içinden sıcak bir akış geliyor: döl dudaklarının arasından bir anda boşalıp uyluğunun iç yüzünden aşağı, çarşafın üstüne dökülüyor. Rana gülüyor, utanmadan. \"Korunma derdimiz sekiz ay önce bitti,\" diyor karnını okşayarak. Çarşafta iki leke yan yana: biri süt, biri benim. Rana başını göğsüme koyuyor ve elimi karnının üstüne alıyor. İçeride bebek bir kez tekmeliyor. Rana gülümseyerek uykuya dalıyor; memesinden hâlâ ince bir damla süzülüyor."
+    },
+    {
+      "id": "masaj-dilara-01",
+      "title": "🧖 Buğulu Sauna · Dilara, 28",
+      "category": "masaj",
+      "characters": [
+        "Dilara"
+      ],
+      "tags": [
+        "Fizyoterapist",
+        "Masaj",
+        "Yağ",
+        "Islak",
+        "Buğulu camlar",
+        "Kucakta",
+        "Son anda çekme",
+        "Üstüne boşalma"
+      ],
+      "summary": "Spor salonunun fizyoterapisti Dilara kapanışta saunada sırtımı gevşetiyor, sonra kucağıma oturuyor.",
+      "date": "2026-12-11",
+      "text": "👩 Dilara, 28 · spor salonundaki fizyoterapist\nDilara yirmi sekiz yaşında; açık kumral saçlarını hep sıkı bir at kuyruğu yapıyor, yüzünde çil, gülünce burnu kırışıyor. Atletik ve sıkı bir vücudu var: omuzları hafif geniş, karnında ince kas çizgileri, kolları güçlü. Memeleri küçük, yuvarlak ve dik; spor sütyeninin içinde sımsıkı duruyor, koşu bandında hızlanınca bile neredeyse hiç kıpırdamıyor. Kalçası ise sıkı ve yuvarlak, gri taytın içinde her adımda kasılıp gevşiyor; merdivenden çıkarken kalçasının kasları taytın üstünden tek tek seçiliyor. Bacakları kaslı, baldırları belirgin. Elleri küçük ama parmakları çelik gibi; bir düğümü bulduğunda bırakmıyor.\n\n— — —\n\nBelim üç haftadır tutuluyor ve Dilara ile bu dördüncü seansımız. Kapanışa çeyrek var; salonda temizlikçiden başka kimse kalmadı. Seansın sonunda sırtımı son kez bastırıyor, sonra elini belimde biraz fazla bırakıyor. \"Kaslar hâlâ sert,\" diyor. \"Saunaya gir, on beş dakika. Ben de gireceğim, sana sıcakta bir şey göstereceğim.\" Saunada, cam kapının arkasında oturuyorum; cam buğulu, dışarısı bulanık bir koridor. Kapı açılıyor, Dilara içeri giriyor: vücuduna sıkıca sarılmış beyaz bir havlu, elinde küçük bir şişe yağ.\n\n\"Yüzüstü,\" diyor. Ahşap banka uzanıyorum. Yağı sırtıma döküyor; sıcakta yağ incelmiş, sırtımdan aşağı akıyor. Dilara yanıma, bankın kenarına diz çöküyor ve parmaklarını belime gömüyor. Başparmaklarıyla omurgamın iki yanından yukarı uzun, ağır çizgiler çekiyor; tam ağrıyan yeri buluyor, bastırıyor, bırakıyor. Ter ve yağ birbirine karışıyor, elleri tenimde kayıyor. Sonra eğiliyor; havlunun içinden göğüsleri sırtıma değiyor. Bir sonraki sürüşte havlu yok. Sıcak, kaygan, sıkı memeleri sırtımda aşağı yukarı kayıyor, uçları tenimi çiziyor. \"Bu,\" diyor kulağıma, \"programda yok.\"\n\nBeni sırtüstü çeviriyor. Çıplak, terden parlıyor; tenindeki yağ sauna ışığında altın gibi. Avucuna yağ döküp aletimi kavrıyor, birkaç uzun, ağır okşayış yapıyor; uzmanın elleri, nerede bastıracağını, nerede bırakacağını bilen eller. Sonra kalkıp beni oturtuyor ve kucağıma ata biner gibi çıkıyor. \"Prezervatif yok,\" diyor gözlerimin içine bakarak. \"Son anda çekersin. Ben anlarım, sana söylerim.\" Kendini aletimin üstüne indiriyor, yavaşça, gözlerini kapatarak.\n\nİçi sıcak ve inanılmaz sıkı; bütün o kaslar beni de sarıyor. Kollarını boynuma doluyor, kaslı bacaklarıyla bankın kenarına basıp kendini kaldırıyor, indiriyor. Kucakta, yüz yüze; terli alnı alnıma dayalı. Her inişte sıkı kalçası kucağıma çarpıyor, yağlı ve terli tenlerimiz birbirine yapışıp kayıyor, küçük memeleri göğsüme sürtüyor. Saunanın sıcağı nefesimizi ağırlaştırıyor; cam kapı tamamen buğulanmış, üstünden damlalar süzülüyor. Koridordan temizlikçinin arabasının tekerleklerinin sesi geçiyor; Dilara durmuyor, sadece yavaşlıyor, kalçasını kucağımda öne arkaya kaydırıyor. Ses uzaklaşınca tekrar hızlanıyor.\n\nDilara içini kasmayı biliyor; fizyoterapist olarak bütün o kasları tek tek tanıyor. İnişin en dibinde beni tabandan uca doğru dalga gibi sıkıyor, sonra kalkarken bırakıyor. Her sıkışta boşalma isteği kasıklarımda bir kademe daha yükseliyor. Dilara geliyor; at kuyruğu sırtında savruluyor, tırnakları omuzlarıma geçiyor, içi beni öyle hızlı ve sert sağıyor ki az kalsın ben de geliyorum. Sonra yüzümü iki elinin arasına alıyor. \"Geliyorsun,\" diyor. \"Biliyorum. Kasıkların sertleşti. Bırak kendini, rahatla canım. Ben tutuyorum.\"\n\nSon üç sert inişi yapıyor; dördüncüde, tam kasıklarımın koptuğu anda kalçasını kaldırıp kendini benden çekiyor ve aletimi yağlı avucunda yakalıyor. Elini bir kez, sıkıca indiriyor ve boşalıyorum. İlk atım sertçe fırlıyor, karnına, göbeğinin üstüne çarpıyor. İkincisi göğüslerinin arasına uzanıyor. Dilara elini durdurmuyor; her atımda kökten uca sıkıp sağıyor, \"hepsini, hepsini,\" diyor. Atımlar kalın ve uzun; içinde kalmanın eşiğinde tutulmuş her şey birden boşalıyor. Döl terli, yağlı karnının üstünde kalın beyaz çizgiler halinde duruyor, sonra sıcakta incelip ağır ağır aşağı süzülüyor; göbeğinden aşağı, kasıklarına, göğüslerinin arasından karnına inen damlalar terle birleşiyor.\n\nDilara bir süre nefes nefese bakıyor, sonra parmağıyla karnındaki dölü tenine yayıyor. \"Yağdan daha iyi,\" diye gülüyor. \"Yine de hap kullanıyorum, içim rahat; ama kuralımız kural.\" Duşa geçerken dönüyor: \"Belin nasıl?\" Ağrı gitmiş. \"Önümüzdeki hafta aynı saat. Seans uzun sürecek.\""
+    },
+    {
+      "id": "onsevisme-sule-01",
+      "title": "🍒 Meme Arası Pazarlık · Şule, 34",
+      "category": "onsevisme",
+      "characters": [
+        "Şule"
+      ],
+      "tags": [
+        "Komşu",
+        "Balık etli",
+        "Meme emme",
+        "Meme arası",
+        "Yağ",
+        "Oral",
+        "Yumuşamadan devam",
+        "İkinci tur"
+      ],
+      "summary": "Karşı komşum Şule'nin pazarlığı: bu akşam içine yok, sadece memelerinin arası ve ağzı.",
+      "date": "2026-12-11",
+      "text": "👩 Şule, 34 · karşı daire komşum\nŞule otuz dört yaşında, dolgun ve yumuşak bir kadın; balık etli, kıvrımlı, her yeri bol. Siyah, gür saçları omuzlarının altına kadar iniyor, dudaklarında hep koyu kırmızı ruj. Memeleri çok büyük, ağır ve yumuşak; bluzunun düğmeleri her an kopacakmış gibi gerili, merdivenden inerken memeleri her basamakta ağır ağır zıplıyor ve birbirine çarpıyor. Beli kalçalarına göre ince kalıyor ama karnı yumuşak, hafif yuvarlak. Kalçaları geniş, uylukları kalın ve birbirine sürtünüyor; yürürken kalçası iki yana ağır ağır salınıyor, eteği her adımda kalçasının üstünde geriliyor. Teni beyaz, pürüzsüz, sıcak.\n\n— — —\n\nŞule kapımı elinde bir tepsi börekle çalıyor. \"Çok yaptım,\" diyor ve içeri girip kanepeye oturuyor; böreği değil beni izliyor. İki haftadır merdivende karşılaşıp bakışıyoruz. Bir süre havadan sudan konuşuyoruz, sonra Şule bluzunun en üst düğmesini açıyor. \"Bir pazarlık yapalım,\" diyor. \"Bu akşam içime yok. Daha seni tanımıyorum.\" İkinci düğmeyi açıyor. \"Ama şuraya,\" parmağıyla memelerinin arasındaki derin yarığı gösteriyor, \"istediğin kadar.\"\n\nBluzunu çıkarmasına yardım ediyorum. Sütyeni siyah dantel, memeleri taşıyor. Arkadan kopçayı açınca memeleri serbest kalıp ağır ağır aşağı iniyor, yumuşacık sallanıyor. Uçları kahverengi, geniş halkalı. Yüzümü arasına gömüyorum; sıcak, yumuşak, parfüm ve ten kokuyor. Bir ucunu ağzıma alıp emiyorum; Şule saçlarımı tutup başımı göğsüne bastırıyor, inliyor. Diğer memesini avucuma alıyorum; avucum taşıyor, parmaklarımın arasından et fışkırıyor. Uzun uzun emiyorum, bir memeden diğerine geçiyorum, uçlarını dişlerimin arasında hafifçe sıkıştırıyorum. Şule'nin nefesi hızlanıyor, uyluklarını birbirine sürtüyor.\n\nSonra beni kanepeye itiyor, önüme diz çöküyor. Pantolonumu indiriyor; aletimi görünce dudaklarını yalıyor. Ağzına alıp birkaç kez derin derin emiyor, kırmızı rujunun izi aletimde halka halka kalıyor. Sonra çantasından küçük bir şişe yağ çıkarıyor. \"Hazırlıklı geldim,\" diyor gülerek. Yağı memelerinin arasına döküyor; yağ derin yarığından aşağı, karnına süzülüyor. Memelerini iki eliyle yanlardan kavrayıp aletimi aralarına alıyor ve bastırıyor.\n\nAletim memelerinin arasında tamamen kayboluyor; her yanım sıcak, yumuşak, yağlı etle sarılıyor. Şule yavaşça yukarı aşağı oynamaya başlıyor. Her inişte ucum memelerinin arasından çenesinin altında beliriyor ve Şule başını eğip dilinin ucuyla yalıyor, dudaklarıyla bir an emiyor, sonra tekrar memelerinin arasına bırakıyor. Memelerini sıkıştırıp gevşetiyor; sıkıştırdığında her yanımdan bir baskı, gevşettiğinde yağlı bir kayma. Ağır memeleri her inişte karnıma çarpıp şaplıyor. Hızlanıyor, sonra kasıklarımın kasıldığını hissedince yavaşlıyor, ucumu dudaklarının arasında tutup bekliyor. İki kez böyle kenarda tutuyor; ikincisinde ucumdan sızan berrak damlayı diliyle alıyor.\n\n\"Artık tutma,\" diyor, memelerini sonuna kadar sıkarak. \"Bırak canım, üstüme. Hepsini memelerime bırak. Rahatla.\" Hızlı, sıkı birkaç iniş yapıyor ve boşalıyorum. İlk atım memelerinin arasından fırlayıp boynuna, çenesine çarpıyor; Şule gözlerini kapatıp gülümsüyor. İkincisi kırmızı dudaklarının kenarına. Şule memelerini sıkmaya devam ediyor; sonraki atımlar memelerinin arasında birikiyor, sıcak, kalın, yapış yapış; o yumuşak etin içinde atımlarımın her birini hissediyorum. Bitince memelerini açıyor: döl derin yarığın içinde kalın beyaz bir göl gibi duruyor, sonra yavaşça memelerinin altına, karnına doğru süzülüyor, boynundaki çizgi göğsüne iniyor.\n\nAletim inmiyor; hassas, her dokunuşta irkiliyor. Şule bunu görüyor ve memelerini tekrar kapatıyor. Bu sefer döl kayganlık oluyor; yağ ve döl karışmış, her inişte memelerinin arasında ıslak, yapışkan bir ses. Hassasiyet ilk başta dayanılmaz, kalçamı geri çekmek istiyorum; Şule izin vermiyor, ağır ağır devam ediyor, \"geçecek,\" diyor, \"bekle.\" Geçiyor. Hassasiyetin yerini daha derin, daha keskin bir istek alıyor.\n\nSonra memelerini bırakıp aletimi bütünüyle ağzına alıyor. Yavaş, derin, ıslak; dudakları kökümü buluyor, dili alttan bastırıyor, yanakları içe çöküyor. Bir eliyle kalçamı tutup beni ağzına çekiyor. Kenara geldiğimde durmuyor, ama yavaşlıyor, ağzında tutup sadece diliyle oynuyor, sonra tekrar derine alıyor. Gözlerini bir an bile gözlerimden ayırmıyor. Ağzını bir an çekip \"ağzıma,\" diyor, \"bırak canım,\" ve tekrar alıyor.\n\nİkincisi ilkinden çok daha yoğun geliyor; kasıklarımdan değil sanki belimin en derininden kopuyor. Şule kökümü dudaklarıyla sımsıkı tutuyor ve her atımda yutuyor; boğazının her yutkunuşta kasıldığını ucumda hissediyorum. Atımlar kalın ve ağır, dizlerim boşalıyor, elim saçlarında. Şule son damlayı da dudaklarıyla sağıp ancak sonra bırakıyor, dudaklarını yalayarak doğruluyor. Memelerinin arasında hâlâ ilk turun izi parlıyor. Bluzunu sadece omzuna alıyor, kapıda dönüyor. \"Pazarlık haftaya değişebilir,\" diyor. \"Börek tepsisini getirmeyi unutma.\""
+    },
+    {
+      "id": "riskli-merve-01",
+      "title": "🚗 Otoparkın En Dibi · Merve, 33",
+      "category": "riskli",
+      "characters": [
+        "Merve"
+      ],
+      "tags": [
+        "Takım lideri",
+        "Araba",
+        "Buğulu camlar",
+        "Yakalanma riski",
+        "Üstte",
+        "Prezervatifte zorlanma",
+        "İçeride",
+        "Ertesi gün hapı"
+      ],
+      "summary": "Fazla mesainin sonunda takım liderim Merve beni otoparkın en alt katında arabasının arka koltuğuna çekiyor.",
+      "date": "2026-12-11",
+      "text": "👩 Merve, 33 · takım liderim\nMerve otuz üç yaşında; koyu kahve saçlarını ofiste hep sıkı bir topuz yapıyor, ince siyah çerçeveli gözlükleri var ve toplantıda konuşunca herkes susuyor. Uzun boylu, kıvrımlı: beyaz ipek gömleği dolgun göğüslerinin üstünde gerili, iki düğmenin arasında küçük bir boşluk açılıyor. Beli ince, kalçası geniş ve yuvarlak; dar gri kalem eteğinin içinde ofisin koridorunda yürürken kalçası her adımda bir yana savruluyor, topuklarının sesi koridorda yankılanıyor ve masalar arasından geçerken bütün başlar ona dönüyor. Ten rengi ince çorap, uzun bacaklar. Ruj koyu, mat.\n\n— — —\n\nSaat on bire geliyor, proje teslimi bitti, katta ikimizden başka kimse yok. Merve laptopunu kapatıyor. \"Seni bırakayım,\" diyor. Asansörle otoparkın en alt katına, eksi beşe iniyoruz; arabası duvarın dibinde, kameranın göremediği köşede. Motoru çalıştırmıyor. Gözlüğünü çıkarıp torpidoya koyuyor, topuzunu çözüyor, saçları omuzlarına dökülüyor. \"Bu çeyrekte performansın çok iyiydi,\" diyor. \"Bir konuda daha görmek istiyorum.\" Elini uyluğuma koyuyor.\n\nArka koltuğa geçiyoruz. Merve gömleğinin düğmelerini tek tek açarken öpüşüyoruz; beyaz dantel sütyeninin içinde memeleri dolgun, sıcak. Çantasından bir prezervatif çıkarıp bana uzatıyor. Takıyorum; dar geliyor, kökümde sıkıyor. Merve eteğini beline kadar sıyırıyor, külotlu çorabını ve külotunu birlikte dizlerine kadar indiriyor ve üstüme çıkıyor. Başı neredeyse tavana değiyor, eğilip alnını alnıma dayıyor ve kendini yavaşça indiriyor.\n\nÜstte, kucağımda; arka koltuk dar, dizleri iki yanımda koltuğa gömülü. Merve iki eliyle ön koltukların başlıklarına tutunup kalçasını kaldırıp indirmeye başlıyor. Geniş kalçası her inişte uyluklarıma çarpıyor, araba amortisörlerinin üstünde ritmimizle sallanıyor. Memelerini sütyenden çıkarıyorum, her inişte yüzümün önünde ağır ağır zıplıyor. Camlar hızla buğulanıyor; birkaç dakika içinde dışarısı tamamen kayboluyor, sadece otopark lambalarının bulanık turuncu lekeleri kalıyor.\n\nSonra bir ışık. Bir el feneri, uzaktan, sütunların arasında dolaşıyor. Güvenlik. Merve kalçasını sonuna kadar indirip donup kalıyor, ben tamamen içindeyim. Fener ışığı buğulu camın üstünden yavaşça geçiyor. Merve nefesini tutuyor ve içini kasıyor; beni sımsıkı, uzun uzun sıkıyor, gözlerimin içine bakarak, sanki bilerek. Adımlar yaklaşıyor, duraksıyor, sonra uzaklaşıyor. Asansörün kapısı kapanıyor. Merve nefesini bırakıp gülüyor ve tekrar hareket etmeye başlıyor, bu sefer daha sert.\n\nAma bir şey yolunda değil. Prezervatif fazla sıkı; her şey var, kenara geliyorum, ama gelemiyorum. Kasıklarım kasılıyor, bekliyor, sonra geri çekiliyor; lastik kökümü bir halka gibi sıkıp akışı tıkıyor sanki. Alnımda ter, nefesim kesik, dişlerimi sıkıyorum. Merve yavaşlıyor, yüzüme bakıyor ve anlıyor. \"Zorlanıyorsun,\" diyor. \"Lastik değil mi?\" Başımı sallıyorum. Hiç düşünmeden kalkıyor, eğilip prezervatifi parmaklarıyla sıyırıp çıkarıyor ve ön koltuğa fırlatıyor. \"Yarın sabah eczaneye uğrarım,\" diyor ve tekrar oturuyor, bu sefer çıplak.\n\nFark bir anda. İçi sıcak, ıslak, kaygan; lastiğin yok ettiği her şeyi şimdi tüm boyumca hissediyorum. Merve bunu yüzümden görüyor, dudağını ısırıyor. Kalçasını kaldırmıyor artık; kucağımda öne arkaya, dairesel, sürtünerek dönüyor, aletimi en derinde tutup içini ritimle kasıp bırakıyor. Her kasış kökümden ucuma kadar sıkıyor. Kenarda bekleyen her şey birikiyor, kasıklarım taşa dönüyor. Merve önce geliyor; başını geriye atıyor, saçları tavana sürtüyor, buğulu cama yaslanmış eli kayarak iz bırakıyor, içi beni dalga dalga sağıyor.\n\nKendine gelir gelmez yüzümü tutuyor. \"Şimdi sen,\" diyor. \"Bırak canım, çekinme. İçime. Biriktirdiğin her şeyi bırak, rahatla.\" İçini son kez, bütün gücüyle kasıyor ve boşalıyorum. Uzun süre tıkanmış olan şey bir anda kopuyor; ilk atım o kadar sert ki ikimiz de irkiliyoruz. Her atımda içinin dolduğunu, sıcaklığın derinlerine yayıldığını, her yerin daha da ıslanıp kayganlaştığını hissediyorum. Merve kıpırdamadan oturuyor, her atımda kısa, kesik bir \"hı\" çıkarıyor. \"Ne kadar çok,\" diye fısıldıyor. \"Doluyorum. Hissediyorum.\" Atımlar bitmek bilmiyor; zorlanmanın biriktirdiği her şey dalga dalga boşalıyor, dizlerim titriyor, ellerim kalçasında kenetli.\n\nBir süre öyle kalıyoruz, alın alına, nefes nefese. Sonra Merve kalkıyor ve kalkar kalkmaz içinden birden sıcak bir akış boşalıyor: döl uyluklarıma, koltuğun kumaşına dökülüyor, ikimizin arasında kalın, beyaz bir göl oluşuyor. Merve bakıp gülüyor, çantasından mendil paketini çıkarıyor. \"Koltuğu yıkatmam gerekecek,\" diyor. Külotlu çorabını yukarı çekiyor, eteğini indiriyor, saçlarını topuz yapıyor, gözlüğünü takıyor; otuz saniyede yine takım liderim. Buğulu camı eliyle silip dışarı bakıyor, sonra motoru çalıştırıyor. \"Pazartesi toplantı dokuzda,\" diyor. \"Geç kalma.\""
     }
   ]
 }
