@@ -4,7 +4,7 @@
  * stories.json Ã¶nce aÄŸdan gelir (yeni hikÃ¢yeler hemen gÃ¶rÃ¼nsÃ¼n), aÄŸ yoksa Ã¶nbellekten.
  * Yeni sÃ¼rÃ¼m yayÄ±nlarken VERSION'Ä± artÄ±r, eski Ã¶nbellek silinir.
  */
-const VERSION = 'carmenhub-v24';
+const VERSION = 'carmenhub-v29';
 const CORE = [
   './', './index.html', './manifest.json', './css/style.css', './js/app.js', './stories/carmenhub-hepsi.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'

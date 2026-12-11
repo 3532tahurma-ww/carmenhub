@@ -163,19 +163,19 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Giyim:** Dantel sütyen, Mini etek, Kalem etek, Gömlek, Tayt, Tayt yırtma, Çorap, Külotlu çorap, Jartiyerli çorap, Payetli elbise, Kadife elbise
 
-**Görünüş:** Sarışın, Balık etli, Olgun, Rus, Ukraynalı, Fransız, Alman, İtalyan, İspanyol, İngiliz, İskoç, İsveçli, Kızıl, Gözlüklü
+**Görünüş:** Sarışın, Balık etli, Olgun, Rus, Ukraynalı, Fransız, Alman, İtalyan, İspanyol, İngiliz, İskoç, İsveçli, İrlandalı, Kolombiyalı, Arjantinli, Portekizli, Kızıl, Gözlüklü
 
 **Ortam (ek):** Sauna, Kamp, Otel, Balkon, Dans stüdyosu, Restoran
 
 **Hamilelik:** Hamile, Süt
 
-**İlişki (ek):** Fransızca hocam, İngilizce hocam, Arkadaşımın karısı
+**İlişki (ek):** Fransızca hocam, İngilizce hocam, Arkadaşımın karısı, Eşim
 
 **Tema (ek):** Hamilelik isteği
 
 **Fetiş:** Tıpa, Lateks
 
-**Olay (ek):** Engelleme, Fışkırma, Sağma, Islak oyun, Tutma, Köpük, Anaç, Mayo, Bronz izi, Cılız, Uyuyakalma
+**Olay (ek):** Engelleme, Fışkırma, Sağma, Islak oyun, Tutma, Köpük, Anaç, Mayo, Bronz izi, Cılız, Uyuyakalma, Yarıda kesme (← Ruined; önceden konuşulmuş oyun + güvenli kelime)
 
 ## Senkron (Carmen'e aktarım)
 1. Hikayeyi `Desktop\CarmenHub\stories.json`'a ekle (kaynak burası).
