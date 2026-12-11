@@ -40,6 +40,48 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 - pozisyon durumlarını uzun anlat.
 - Kadın onun boşalma ihtiyacını sezer ve sözle teşvik eder ("rahatla canım, bırak, içime, çekinme").
 - Kadınlar, özellikle dominant olanlar, içine aldıklarında kendilerini kasıp onu daha da sıkıştırır; bu sıkıştırma zevki ve boşalma isteğini artırır, anlatıcı bunu hisseder ve tarif eder.
+- Anlatım şimdiki zamanda; yalnızca geriye dönüş bölümlerinde geçmiş zaman.
+
+## Anlatım kalitesi
+
+### Tekrarlayan kalıpları kırmak (en önemlisi)
+- Aşağıdaki her kalıp bir hikayede **en fazla bir kez**; kalan yerlerde sözlükteki başka bir söyleyiş ya da yeni bir ifade kullanılır. Aynı söyleyiş art arda iki hikayede başı çekmez.
+- Aynı sıfat (dolgun, yuvarlak, ağır, sıcak, ıslak) aynı paragrafta iki kez geçmez.
+- Konuşma bildirme: "diyor" bir paragrafta en fazla bir kez; fısıldıyor, mırıldanıyor, soluyor, gülüyor, emrediyor… ya da fiilsiz düz replik.
+
+**Çeşitleme sözlüğü**
+- **Teşvik (kadının sözü):** "Bırak canım, rahatla" · "Tutma artık, hepsini ver" · "Bekleme, içime" · "Bir damlasını bile kaçırma" · "Doldur beni" · "Gel bana, şimdi" · "Hepsi benim" · karakterin diliyle ("Davay", "İznin var", "Teyzene bırak").
+- **Doluluk hissi:** "derinine sıcak bir şey bırakıyor" · "içi ağırlaşıp kayganlaşıyor" · "sıcaklık karnının altına çöküyor" · "içi açılıp bana yapışıyor" · "her atımla aramızdaki kaygan sıcaklık büyüyor" · "içinin dolduğunu hissediyorum".
+- **Sıkıştırma:** "içini kasıyor" · "beni içinde kilitliyor" · "kökümden yakalayıp bırakmıyor" · "bir yumruk gibi kapanıyor" · "nabız gibi atan bir sıkılık" · "bir yüzük gibi sıyırıyor" · "dalga dalga sağıyor".
+- **Kadının doruğu:** "sırtı yay gibi geriliyor" · "ses çıkaramıyor, sadece ağzı açık" · "dizleri boşalıyor" · "tırnakları tenime gömülüyor" · "kalçası kontrolsüz titriyor" · "kendi dilinde bir şey söylüyor".
+- **Taşma:** "damla damla" · "ince bir iplik gibi" · "birden, sıcak bir akış" · "uyluğunda parlayan bir iz" · "çarşafta büyüyen bir leke".
+
+### Beş duyu
+- Görmenin dışında en az üçü her hikayede: **koku** (parfüm, ten, yağ, mekân), **ses** (gıcırtı, nefes, ıslak sesler, dışarıdaki gürültü), **tat** (dudak, ruj, şarap, ten), **sıcaklık/doku** (kumaş, ter, metal, soğuk cam).
+- Duyu ayrıntısı mekâna ve kadına özgü olsun (lateks atölyesinde talk ve lastik, saunada ardıç).
+
+### Kadının sesi
+- Beden tarifinin son cümlesi konuşma tarzıdır: "cümlelerini yarıda bırakır", "soru sormaz, emir verir", "araya Rusça kelime sıkıştırır", "her şeye gülerek cevap verir".
+- Bütün replikleri, teşvik cümlesi dahil, bu tarza uyar. İki kadının sesi birbirine benzemez.
+
+### Kadının nedeni
+- Kadının neden **şimdi** ve neden **onunla** istediği bir-iki cümleyle verilir (kendisi söyler ya da anlatıcı sezer): kocası uzakta, haftalardır hazırlanıyor, boşanmadan beri kimse dokunmadı, doğum günü hediyesi…
+
+### Yapı çeşitliliği
+- Varsayılan akış: tanışma → gerilim → pozisyonlar → doruk → sonrası. Art arda iki hikaye aynı yapıyı kullanmaz.
+- Seçenekler: **ortadan başlama** (ilk cümle sahnenin içinden) · **geriye dönüş** · **mesajlarla açılış** · **birkaç günlük seri** · **tek pozisyonda uzun sahne** · **sondan başlama**.
+- Kadının önce gelmesi, iki pozisyon, ikinci tur zorunlu değil; hikayeye göre seçilir.
+- Kapanış girişteki bir nesneye ya da replike geri döner (kart, musluk, tıpa, mesaj).
+
+### Tempo
+- Giriş ve gerilim: uzun, akan cümleler.
+- Pozisyonlar: orta uzunlukta; ritim cümle uzunluğuyla taşınır.
+- Doruk: kısa, kesik cümleler; tek kelimelik satırlar serbest.
+- Sonrası: yeniden yavaş ve uzun.
+
+### Anlatıcının iç sesi
+- Anlatıcı yalnızca hissetmez, düşünür: tereddüt, şaşkınlık, kendine sorduğu kısa bir soru, akla gelen bir anı ("Gerçek mi bu?").
+- Sahne başına 2–3 kısa iç ses anı; doruğa yaklaştıkça iç ses de kısalır.
 
 ## Boşalma tasvirleri
 - **İçine (vajinal) boşalma:** Her atımda içinin dolduğu anlatılır; sıcaklığın yayılması, içinin ıslanıp kayganlaşması, dolgunluk hissi. Ardından taşma: ya damla damla (dudaklarından süzülüp uyluğunun iç yüzüne inen ince bir çizgi) ya da çıkınca birden gelen bir akış. Hangisi olduğu açıkça yazılır.
@@ -97,9 +139,11 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Hamilelik:** Hamile, Süt
 
-**İlişki (ek):** Fransızca hocam, İngilizce hocam
+**İlişki (ek):** Fransızca hocam, İngilizce hocam, Arkadaşımın karısı
 
 **Tema (ek):** Hamilelik isteği
+
+**Fetiş:** Tıpa, Lateks
 
 ## Senkron (Carmen'e aktarım)
 1. Hikayeyi `Desktop\CarmenHub\stories.json`'a ekle (kaynak burası).
