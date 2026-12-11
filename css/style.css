@@ -69,6 +69,24 @@ main { max-width: 900px; margin: 0 auto; padding: 4px 14px 20px; }
 .reader .msg { margin: 8px 0; padding: 8px 12px; border-radius: 14px; max-width: 85%; background: var(--line); }
 .reader .msg.me { margin-left: auto; background: var(--c); color: var(--on-c); }
 .reader .msg b { display: block; font-size: 12px; opacity: .75; }
+.ava { --h: 20; flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 800; font-size: 19px; color: #fff; background: linear-gradient(135deg, hsl(var(--h) 70% 55%), hsl(calc(var(--h) + 40) 70% 35%)); }
+.ava.big { width: 76px; height: 76px; font-size: 34px; }
+.card.person { flex-direction: row; align-items: flex-start; gap: 10px; padding: 12px 0 0 12px; }
+.card.person .body { padding: 0 12px 12px 0; }
+.tag.trait { background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--text); }
+.who { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: var(--r); background: var(--bg); }
+.who b { font-size: 15px; }
+.who .meta { margin-top: 4px; }
+.phead { display: flex; gap: 14px; align-items: center; }
+.phead h1 { margin: 0 0 2px; }
+.rows { margin-top: 14px; display: grid; gap: 8px; }
+.rows .row { display: grid; grid-template-columns: 120px 1fr; gap: 8px; font-size: 14px; }
+.rows .row span { color: var(--muted); }
+.intro { margin-top: 14px; }
+.intro summary { cursor: pointer; font-weight: 600; }
+.intro .text { font-size: 15px; margin-top: 8px; }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 
 .btn { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text);

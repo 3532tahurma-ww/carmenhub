@@ -55,6 +55,17 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 - **Sıkıştırma:** "içini kasıyor" · "beni içinde kilitliyor" · "kökümden yakalayıp bırakmıyor" · "bir yumruk gibi kapanıyor" · "nabız gibi atan bir sıkılık" · "bir yüzük gibi sıyırıyor" · "dalga dalga sağıyor".
 - **Kadının doruğu:** "sırtı yay gibi geriliyor" · "ses çıkaramıyor, sadece ağzı açık" · "dizleri boşalıyor" · "tırnakları tenime gömülüyor" · "kalçası kontrolsüz titriyor" · "kendi dilinde bir şey söylüyor".
 - **Taşma:** "damla damla" · "ince bir iplik gibi" · "birden, sıcak bir akış" · "uyluğunda parlayan bir iz" · "çarşafta büyüyen bir leke".
+- **Gerilim:** "aramızdaki hava koyulaşıyor" · "bir nefeslik mesafe kalıyor" · "gözü dudağıma iniyor ve geri dönmüyor" · "saatin tıkırtısı birden duyulur oluyor".
+- **Giriş anı:** "bedeni bir an direniyor, sonra kapı aralanır gibi açılıyor" · "nefesini içine çekiyor, beni de onunla" · "milim milim, her milimi ayrı ayrı tanıyarak".
+- **Ritim:** "kalçası bir sarkaç gibi" · "dalganın kıyıya vurup çekilmesi gibi" · "her inişte yatak bir nota daha düşüyor".
+- **Ses:** "ıslak bir şapırtı" · "boğazından kopan yarım bir harf" · "yastığa gömülen bir çığlık" · "adımı hiç bu kadar uzun duymamıştım".
+- **Erkeğin doruğu:** "belimin dibinde bir düğüm çözülüyor" · "omurgamdan aşağı bir kıvılcım iniyor" · "görüşüm kenarlardan kararıyor" · "her atım bir öncekini itiyor".
+- **Kadının tepkisi:** "ayak parmakları kıvrılıyor" · "dudakları adımı şekillendiriyor ama ses çıkmıyor" · "bakışı hiçbir yere tutunamıyor".
+- **Kumaş ve sürtme:** "kumaş ıslaklığı içine çekip koyulaşıyor" · "dikiş bir ray gibi yol gösteriyor" · "naylon tenin üstünde fısıldıyor".
+- **Sonrası:** "terimiz soğurken" · "kalbi sırtımda yavaşlıyor" · "ilk konuşan o oluyor, sesi kısık" · "çarşafın serin kısmını arıyoruz".
+- **Yabancı dilde teşvik:** Almanca "Jetzt. Alles." · İtalyanca "Dai, dentro" · Fransızca "Viens, mon cœur" · İspanyolca "Dámelo todo" · İngilizce "Go on then, love" · İskoç "Aye, let it go, lad" · Rusça "Davay, vsyo".
+
+**Kontrol:** `powershell -ExecutionPolicy Bypass -File tools\kalip-kontrol.ps1 [id ...]` her hikayede sözlükteki kalıpları ve çok kullanılan sıfatları sayar; bir kalıp birden fazla geçerse ya da bir sıfat aynı paragrafta iki kez geçerse uyarır. Yeni hikaye eklemeden önce çalıştır.
 
 ### Beş duyu
 - Görmenin dışında en az üçü her hikayede: **koku** (parfüm, ten, yağ, mekân), **ses** (gıcırtı, nefes, ıslak sesler, dışarıdaki gürültü), **tat** (dudak, ruj, şarap, ten), **sıcaklık/doku** (kumaş, ter, metal, soğuk cam).
@@ -63,6 +74,13 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 ### Kadının sesi
 - Beden tarifinin son cümlesi konuşma tarzıdır: "cümlelerini yarıda bırakır", "soru sormaz, emir verir", "araya Rusça kelime sıkıştırır", "her şeye gülerek cevap verir".
 - Bütün replikleri, teşvik cümlesi dahil, bu tarza uyar. İki kadının sesi birbirine benzemez.
+
+### Meslek metaforu
+- Kadın kendi mesleğinin ya da tutkusunun diliyle konuşur ve sever: keman hocası tempo terimleriyle, çiftlikte büyüyen sağım benzetmeleriyle, takım lideri takvim davetleriyle. Hikayenin ritmi de bu dilden kurulabilir (metronom tempoları, geri sayım, maç skoru).
+
+### Yabancı karakterler
+- Replikler Türkçe; araya kendi dilinden kısa kelimeler girer (hikaye başına 4–8). Anlamı ya bağlamdan anlaşılır ya da anlatıcı bir kez çevirir ("Krasivo. Güzel.").
+- Milliyet `Görünüş` etiketi olarak eklenir (Rus, Alman, İtalyan…); duyu ayrıntısı memleketinden gelir (ardıç ve sauna, fesleğen, bordo şarabı, turba dumanı).
 
 ### Kadının nedeni
 - Kadının neden **şimdi** ve neden **onunla** istediği bir-iki cümleyle verilir (kendisi söyler ya da anlatıcı sezer): kocası uzakta, haftalardır hazırlanıyor, boşanmadan beri kimse dokunmadı, doğum günü hediyesi…
@@ -114,6 +132,13 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 - Hikaye başına 3–8 etiket. Büyük harfle başlar, Türkçe yazılır.
 - deephug'da Carmen sarılma adları (İngilizce: `Koala Hug Sex`, `Slow Dance Hug`…) olduğu gibi kalabilir.
 
+### `profiles` (Kişiler ekranı)
+- Üst seviyede `"profiles": [{ "id", "name", "age", "traits", "look", "voice", "likes" }]`, kişi başına tek satır.
+- `id` = `<ad>-<yaş>`, Türkçe karakter yok (`ilgin-32`). Aynı ad ama farklı yaş farklı kişidir (`ece-26`, `ece-28`).
+- Uygulama kişiyi hikayenin `👩 Ad, yaş · ilişki` satırından bulur: ad ve yaş birebir aynı olmalı.
+- `traits` 3 kısa özellik, `look` görünüşü tek satırda, `voice` konuşma tarzı (Kadının sesi), `likes` sevdiği şey (Kadının nedeni).
+- Yeni karakter = yeni profil satırı. Var olan kişiye yeni hikaye yazılırken profili okunur: saç, beden, konuşma tarzı ve özellikleri hikayede tutarlı kalır, en az biri sahnede görünür olur.
+
 ## Etiket sözlüğü
 Sağdaki → kullanılmaz, soldaki kullanılır.
 
@@ -135,7 +160,9 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Giyim:** Dantel sütyen, Mini etek, Kalem etek, Gömlek, Tayt, Tayt yırtma, Çorap, Külotlu çorap, Jartiyerli çorap, Payetli elbise, Kadife elbise
 
-**Görünüş:** Sarışın, Balık etli, Olgun, Rus, Ukraynalı, Fransız
+**Görünüş:** Sarışın, Balık etli, Olgun, Rus, Ukraynalı, Fransız, Alman, İtalyan, İspanyol, İngiliz, İskoç, Kızıl, Gözlüklü
+
+**Ortam (ek):** Sauna, Kamp, Otel, Balkon, Dans stüdyosu, Restoran
 
 **Hamilelik:** Hamile, Süt
 
@@ -144,6 +171,8 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 **Tema (ek):** Hamilelik isteği
 
 **Fetiş:** Tıpa, Lateks
+
+**Olay (ek):** Engelleme, Fışkırma, Sağma, Islak oyun, Tutma, Köpük, Anaç, Mayo, Bronz izi, Cılız, Uyuyakalma
 
 ## Senkron (Carmen'e aktarım)
 1. Hikayeyi `Desktop\CarmenHub\stories.json`'a ekle (kaynak burası).

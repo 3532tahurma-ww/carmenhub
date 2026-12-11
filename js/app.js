@@ -11,7 +11,7 @@
   };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  let DB = { categories: [], stories: [] };
+  let DB = { categories: [], profiles: [], stories: [] };
   let cat = 'all';
 
   // --- yaş girişi ---
@@ -31,6 +31,47 @@
   const catOf = id => DB.categories.find(c => c.id === id) || { id, name: id, icon: '📖' };
   const favs = () => LS.get('favs', []);
   const progress = () => LS.get('progress', {});
+
+  // --- kişiler: hikâye başlığındaki "👩 Ad, yaş · ilişki" satırından + stories.json profiles ---
+  const slug = s => s.toLocaleLowerCase('tr').replace(/[çğıöşüâ]/g, c => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a' }[c])).replace(/[^a-z0-9]+/g, '-');
+  function whoOf(s) {
+    const t = s.text || '';
+    const nl = t.indexOf('\n');
+    const head = t.startsWith('👩') && nl > 0 ? t.slice(0, nl) : '';
+    const rel = head.includes(' · ') ? head.slice(head.indexOf(' · ') + 3).trim() : '';
+    const sep = t.indexOf('\n\n— — —\n\n');
+    const intro = head && sep > nl ? t.slice(nl + 1, sep).trim() : '';
+    const list = [...head.matchAll(/(\p{Lu}\p{Ll}+), (\d+)/gu)].map(m => ({ name: m[1], age: +m[2] }));
+    if (!list.length) (s.characters || []).forEach(n => list.push({ name: n, age: 0 }));
+    return list.map(x => ({ ...x, rel, intro }));
+  }
+  function people() {
+    const map = new Map();
+    allStories().forEach(s => whoOf(s).forEach((w, _, all) => {
+      const prof = DB.profiles.find(p => p.name === w.name && (!w.age || p.age === w.age)) || {};
+      const id = prof.id || slug(w.name) + (w.age ? '-' + w.age : '');
+      if (!map.has(id)) map.set(id, { traits: [], ...prof, id, name: w.name, age: w.age || prof.age, rels: [], intro: '', stories: [] });
+      const p = map.get(id);
+      p.stories.push(s);
+      if (w.rel && !p.rels.includes(w.rel)) p.rels.push(w.rel);
+      const key = (all.length === 1 ? '1' : '0') + String(s.date || '');
+      if (w.intro && key >= (p.introKey || '')) { p.intro = w.intro; p.introKey = key; }
+    }));
+    return [...map.values()];
+  }
+  const hue = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+  const avatar = (p, cls = '') => `<span class="ava${cls}" style="--h:${hue(p.name)}">${esc(p.name[0])}</span>`;
+  const traitChips = p => p.traits?.length ? `<div class="tags">${p.traits.map(t => `<span class="tag trait">${esc(t)}</span>`).join('')}</div>` : '';
+
+  function personCard(p) {
+    return `<a class="card person" href="#/p/${encodeURIComponent(p.id)}">
+      ${avatar(p)}
+      <div class="body">
+        <h3>${esc(p.name)}${p.age ? ', ' + p.age : ''}</h3>
+        <div class="meta">${esc(p.rels[0] || '')} · 📖 ${p.stories.length}</div>
+        ${traitChips(p)}
+      </div></a>`;
+  }
 
   function words(s) {
     const t = s.text || (s.messages || []).map(m => m.text).join(' ');
@@ -93,6 +134,7 @@
         <button class="btn" id="fav">${isFav ? '🧡 Favorilerde' : '🤍 Favorilere ekle'}</button>
         ${s.imported ? '<button class="btn" id="del">🗑️ Sil</button>' : ''}
       </div>
+      ${whoBox(s)}
       ${body}
     </article>`;
 
@@ -113,6 +155,50 @@
     const saved = progress()[s.id];
     if (saved > 0 && saved < 0.98) setTimeout(() => scrollTo(0, saved * (document.body.scrollHeight - innerHeight)), 0);
     else scrollTo(0, 0);
+  }
+
+  function whoBox(s) {
+    return people().filter(p => p.stories.some(x => x.id === s.id)).map(p => `<a class="who" href="#/p/${encodeURIComponent(p.id)}">
+      ${avatar(p)}
+      <div><b>${esc(p.name)}${p.age ? ', ' + p.age : ''}</b> <span class="meta">· profil →</span>
+        ${traitChips(p)}
+        ${p.voice ? `<div class="meta">🗣️ ${esc(p.voice)}</div>` : ''}
+      </div></a>`).join('');
+  }
+
+  function peopleView() {
+    renderCats(false);
+    const q = $('#search').value.trim().toLocaleLowerCase('tr');
+    let list = people();
+    if (q) list = list.filter(p => [p.name, p.rels.join(' '), (p.traits || []).join(' '), p.look, p.likes].join(' ').toLocaleLowerCase('tr').includes(q));
+    list.sort((a, b) => b.stories.length - a.stories.length || a.name.localeCompare(b.name, 'tr'));
+    view.innerHTML = `<h2 class="sec-title">👩 Kişiler (${list.length})</h2>` +
+      (list.length ? `<div class="grid people">${list.map(personCard).join('')}</div>` : '<div class="empty">Kimse bulunamadı.</div>');
+  }
+
+  function profile(id) {
+    renderCats(false);
+    const p = people().find(x => x.id === id);
+    if (!p) { view.innerHTML = '<div class="empty">Kişi bulunamadı.</div>'; return; }
+    const list = [...p.stories].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    const cats = [...new Set(list.map(s => s.category))].map(catOf);
+    const row = (ic, label, v) => v ? `<div class="row"><span>${ic} ${label}</span><div>${esc(v)}</div></div>` : '';
+    view.innerHTML = `<article class="reader profile">
+      <div class="phead">${avatar(p, ' big')}<div>
+        <h1>${esc(p.name)}${p.age ? ', ' + p.age : ''}</h1>
+        <div class="meta">${p.rels.map(esc).join(' · ')}</div>
+        ${traitChips(p)}
+      </div></div>
+      <div class="rows">
+        ${row('👁️', 'Görünüş', p.look)}
+        ${row('🗣️', 'Konuşması', p.voice)}
+        ${row('💗', 'Sevdikleri', p.likes)}
+        ${row('🗂️', 'Kategoriler', cats.map(c => c.icon + ' ' + c.name).join(', '))}
+      </div>
+      ${p.intro ? `<details class="intro"><summary>📝 Tanıtım</summary><div class="text">${esc(p.intro)}</div></details>` : ''}
+    </article>
+    <h2 class="sec-title">📖 Hikâyeleri (${list.length})</h2>${grid(list)}`;
+    scrollTo(0, 0);
   }
 
   function listView(ids, title, empty) {
@@ -175,9 +261,11 @@
   // --- yönlendirme ---
   function route() {
     const h = location.hash.slice(1) || '/';
-    const nav = h.startsWith('/favs') ? 'favs' : h.startsWith('/history') ? 'history' : h.startsWith('/import') ? 'import' : 'home';
+    const nav = h.startsWith('/favs') ? 'favs' : h.startsWith('/history') ? 'history' : h.startsWith('/import') ? 'import' : h.startsWith('/people') || h.startsWith('/p/') ? 'people' : 'home';
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
     if (h.startsWith('/s/')) story(decodeURIComponent(h.slice(3)));
+    else if (h.startsWith('/p/')) profile(decodeURIComponent(h.slice(3)));
+    else if (nav === 'people') peopleView();
     else if (nav === 'favs') listView(favs(), '🧡 Favoriler', 'Favori hikâyen yok.');
     else if (nav === 'history') listView(LS.get('history', []), '🕘 Okuma geçmişi', 'Henüz bir şey okumadın.');
     else if (nav === 'import') importView();
@@ -196,12 +284,12 @@
     }, 250);
   }, { passive: true });
 
-  $('#search').oninput = () => { if (location.hash.length > 2) location.hash = '#/'; else home(); };
+  $('#search').oninput = () => { if (location.hash === '#/people') peopleView(); else if (location.hash.length > 2) location.hash = '#/'; else home(); };
   addEventListener('hashchange', route);
 
   fetch('stories/carmenhub-hepsi.json')
     .then(r => r.json())
-    .then(d => { DB = { categories: d.categories || [], stories: d.stories || [] }; })
+    .then(d => { DB = { categories: d.categories || [], profiles: d.profiles || [], stories: d.stories || [] }; })
     .catch(() => {})
     .finally(route);
 })();
