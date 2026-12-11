@@ -49,6 +49,7 @@ a { color: inherit; text-decoration: none; }
 
 main { max-width: 900px; margin: 0 auto; padding: 4px 14px 20px; }
 .sec-title { font-size: 17px; margin: 14px 0 10px; }
+.sec-title .btn { float: right; padding: 5px 10px; font-size: 13px; }
 .empty { text-align: center; color: var(--muted); padding: 40px 10px; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }

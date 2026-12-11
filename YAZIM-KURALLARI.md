@@ -30,6 +30,9 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 | `riskli` | 🛗 Riskli mekan | Car, Elevator, Office, Cinema, Beach (yakalanma riski) |
 | `gunluk` | ☕ Gündelik | Daily Life, Kitchen, Shower, Laundry |
 | `saklambac` | 🚪 Saklambaç | Gizli ilişki + ansızın gelen sevgili/eş: biri saklanır, gelenle kısa sevişilip bahaneyle yollanır, saklananla daha yoğun devam edilir |
+| `eskort` | 💎 Eskort | Carmen.com ilan seansları: kısa/standart/uzun/gece seans, VIP, kondom şartı ya da kondomsuz fark, süre baskısı, süre uzatma, masaj salonu paketleri |
+
+**Eskort notu:** Kadının işi ve kuralları (süre, kondom, paket, fiyat) hikayenin dili ve ritmidir (Meslek metaforu); sahnede kural bir kez esner ya da bozulur, bunu kadın kendisi yapar. Her şey önceden konuşulmuş ve iki tarafın isteğiyle.
 
 **Saklambaç iskeleti:** tanıtım + neden gizli → sevişme başlar → anahtar/zil/telefon → saklanma (her hikayede farklı yer) → gelenle kısa sevişme, saklanan duyar ya da görür → bahaneyle yollama → saklanan çıkar, kıskançlık + tahrikle daha yoğun ikinci tur → kapanışta küçük bir iz ya da risk.
 
@@ -67,6 +70,16 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 - **Kumaş ve sürtme:** "kumaş ıslaklığı içine çekip koyulaşıyor" · "dikiş bir ray gibi yol gösteriyor" · "naylon tenin üstünde fısıldıyor".
 - **Sonrası:** "terimiz soğurken" · "kalbi sırtımda yavaşlıyor" · "ilk konuşan o oluyor, sesi kısık" · "çarşafın serin kısmını arıyoruz".
 - **Yabancı dilde teşvik:** Almanca "Jetzt. Alles." · İtalyanca "Dai, dentro" · Fransızca "Viens, mon cœur" · İspanyolca "Dámelo todo" · İngilizce "Go on then, love" · İskoç "Aye, let it go, lad" · Rusça "Davay, vsyo".
+- **Yumuşak bedene sarılma:** "sarıldıkça bedeni kollarımın şeklini alıyor" · "parmaklarım belinin etine gömülüyor" · "göğüsleri göğsümde ezilip iki yana taşıyor" · "her itişte kalçası dalga dalga titreşiyor" · "kolumun üstünden karnı taşıyor" · "onu bir yorgan gibi sarıyorum" · "kollarımın içinde kaybolan bir beden" · "ne kadar sıkarsam o kadar bana açılıyor". Sıfat yerine fiil: çöküyor, gömülüyor, yayılıyor, taşıyor; doku: pamuk, hamur, kadife, tüy yastık.
+- **Tamamen içinde:** "kökümden, son milimine kadar" · "aramızda tek bir aralık kalmayana kadar" · "ucum en dipte bir şeye dayanıyor" · "çekilmeyi reddediyorum" · "kalçasını iki elimle kendime bastırıp sabitliyorum" · "geri çıkmayayım diye bacaklarını kilitliyor".
+- **İçini doldurma:** "dolgunluk karnının altına yerleşiyor" · "sıcaklık içinde göl gibi birikiyor" · "içinde yer kalmıyor, yine de geliyor" · "elini karnının altına koyuyor, oraya bakar gibi" · "her atımda gözleri biraz daha açılıyor" · "bir parçası içinde kalıyor, bir parçası süzülüyor" · "dudaklarının arasında beyaz bir köpük".
+- **Anal doldurma:** "atımlar sanki geri itiliyor" · "halka her atımda beni boğar gibi sıkıyor" · "karnının içine doğru yayılan bir sıcaklık" · "kalçası her atımda kendiliğinden geri itiyor" · "çekildiğimde bir an kapanmıyor" · "kalçasının arasından yavaşça kıvrılıp akıyor" · "kalçasını sıktıkça bir dalga daha".
+- **Erkeğin yükselişi:** "belimin dibinde bir ağırlık toplanıyor" · "her itişte bir kat daha ekleniyor" · "kasığımda bir yay kuruluyor" · "sıcaklık kasıklarımdan dizlerime iniyor" · "kalçam artık bana sormadan ileri gidiyor" · "ritmi ben tutmuyorum, ritim beni tutuyor" · "dönüşü olmayan bir noktanın kenarındayım" · "artık durursam da gelecek". Cümleler burada uzar.
+- **Eşikte tutma:** "ucuma kadar geldi, orada bekliyor" · "kökümden yükselip ucumda toplanıyor" · "tek bir ince zarın arkasında duruyor" · "ucumda zonklayan bir basınç" · "kasıklarımı sıkıp son anda geri itiyorum" · "nefesimi tutarak zar zor tutuyorum" · "bir itiş daha ve kopacak" · "tutuşum parmak uçlarımda bir ip gibi inceliyor" · "dişlerimi sıkıyorum, kalçamı kıpırdatmaya korkuyorum" · "hâlâ tutuyorum, ama artık ben değil o karar veriyor".
+- **Erkeğin boşalma zevki:** "içimde bir set yıkılıyor" · "omurgamın içinden bir şimşek geçiyor" · "atımların peşinden gidiyorum" · "kulaklarım uğulduyor" · "görüşüm beyazlaşıyor" · "boğazımdan adı olmayan bir ses" · "kollarım onu kendiliğinden daha sıkı sarıyor" · "bitmeyecek sanıyorum". Cümleler burada kısalır.
+- **Boşalmanın kesilmesi (Yarıda kesme):** önce zirve kurulur ("belimin dibi açılmış, ilk atım yolda"), sonra karşıtlık: "sıcaklık gidiyor, serin hava geliyor" · "dünya bir anda duruyor" · "dokunan bir şey yok, havada zayıf bir şerit" · "atımlar devam ediyor ama içleri boş" · "yarıda bırakılmış bir cümle gibi" · "hâlâ zonklayan, tutunacak bir şey arayan" · "kalçam boşluğa itiyor, onu arıyor". Her zaman önceden konuşulmuş oyun + güvenli kelime + kontrol cümlesi.
+- **Tamamen boşalıp rahatlama:** "son damlası sağılıp bitiyor" · "bütün ağırlık gidiyor, yerine hafiflik geliyor" · "kaslarım tek tek çözülüyor" · "bütün ağırlığımla üstüne çöküyorum" · "kollarım artık tutmuyor, yalnızca dinleniyor" · "kafamın içi pamuk gibi" · "kalbim onunkine eşitleniyor" · "zaman yeniden normal akıyor".
+- **Teknik:** zevk sıfatla değil bedenle gösterilir ("dizlerim tutmuyor"); yükselişte uzun cümle, boşalmada kısa kesik cümle, rahatlamada yine uzun ve gevşek.
 
 **Kontrol:** `powershell -ExecutionPolicy Bypass -File tools\kalip-kontrol.ps1 [id ...]` her hikayede sözlükteki kalıpları ve çok kullanılan sıfatları sayar; bir kalıp birden fazla geçerse ya da bir sıfat aynı paragrafta iki kez geçerse uyarır. Yeni hikaye eklemeden önce çalıştır.
 
@@ -105,6 +118,7 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 - Sahne başına 2–3 kısa iç ses anı; doruğa yaklaştıkça iç ses de kısalır.
 
 ## Boşalma tasvirleri
+- **Eşik (her boşalmada zorunlu):** Boşalmadan hemen önce, ayrı birkaç cümleyle: döl kökten yükselip aletin ucuna kadar geliyor, orada zar zor tutuluyor; anlatıcı nefesini, kasıklarını, kalçasını sıkıyor, ucunda bekleyen basıncı ve zonklamayı hissediyor; bir an daha, bir itiş daha. Tutuşun kopma anı (ya da Yarıda kesme'de kesilme) bunun hemen ardından gelir. Kelimeler sözlükteki **Eşikte tutma** başlığından.
 - **İçine (vajinal) boşalma:** Her atımda içinin dolduğu anlatılır; sıcaklığın yayılması, içinin ıslanıp kayganlaşması, dolgunluk hissi. Ardından taşma: ya damla damla (dudaklarından süzülüp uyluğunun iç yüzüne inen ince bir çizgi) ya da çıkınca birden gelen bir akış. Hangisi olduğu açıkça yazılır.
 - **Anal boşalma:** Aynı şekilde bağırsağının dolması (derinde sıcaklık, dolgunluk, kadının bunu hissedip söylemesi) ve çıkınca taşması: damla damla ya da birden akarak.
 - **Hamilelik isteği varsa:** Boşalmanın ardından spermin rahim ağzından içeri ilerleyişi ve yumurtaya girişi kısa, şiirsel bir paragrafla anlatılır.
@@ -163,7 +177,7 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Giyim:** Dantel sütyen, Mini etek, Kalem etek, Gömlek, Tayt, Tayt yırtma, Çorap, Külotlu çorap, Jartiyerli çorap, Payetli elbise, Kadife elbise
 
-**Görünüş:** Sarışın, Balık etli, Olgun, Rus, Ukraynalı, Fransız, Alman, İtalyan, İspanyol, İngiliz, İskoç, İsveçli, İrlandalı, Kolombiyalı, Arjantinli, Portekizli, Kızıl, Gözlüklü
+**Görünüş:** Sarışın, Balık etli, Olgun, Rus, Ukraynalı, Fransız, Alman, İtalyan, İspanyol, İngiliz, İskoç, İsveçli, İrlandalı, Kolombiyalı, Arjantinli, Portekizli, Yunan, Kızıl, Gözlüklü
 
 **Ortam (ek):** Sauna, Kamp, Otel, Balkon, Dans stüdyosu, Restoran
 
@@ -172,6 +186,10 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 **İlişki (ek):** Fransızca hocam, İngilizce hocam, Arkadaşımın karısı, Eşim
 
 **Tema (ek):** Hamilelik isteği
+
+**Eskort:** Eskort, Müdavim, Süre baskısı
+
+**Gece kulübü:** DJ, Dansçı, Hostes, Kapı görevlisi · Görünüş: Brezilyalı, Sırp
 
 **Fetiş:** Tıpa, Lateks
 

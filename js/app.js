@@ -112,10 +112,16 @@
     list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
     const p = progress();
     const cont = !q && cat === 'all' ? allStories().filter(s => p[s.id] > 0 && p[s.id] < 0.98) : [];
+    const unread = allStories().filter(s => !(p[s.id] > 0));
+    const pool = !q && cat === 'all' ? (unread.length >= 6 ? unread : allStories()) : [];
+    const disc = pool.map(s => [Math.random(), s]).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]);
     view.innerHTML =
       (cont.length ? `<h2 class="sec-title">📌 Devam et</h2>${grid(cont)}` : '') +
+      (disc.length ? `<h2 class="sec-title">🎲 Keşfet <button class="btn" id="shuffle">🔀 Karıştır</button></h2>${grid(disc)}` : '') +
       `<h2 class="sec-title">${cat === 'all' ? '🔥 Yeni hikâyeler' : catOf(cat).icon + ' ' + esc(catOf(cat).name)}</h2>` +
-      grid(list, 'Henüz hikâye yok. 📥 İçe aktar ekranından ekleyebilirsin.');
+      grid(list, 'Henüz hikâye yok.');
+    const sh = $('#shuffle');
+    if (sh) sh.onclick = home;
   }
 
   function story(id) {
