@@ -98,10 +98,26 @@
   function renderCats(show) {
     const el = $('#cats');
     el.hidden = !show;
-    el.innerHTML = [{ id: 'all', name: 'Tümü', icon: '✨' }, ...DB.categories]
-      .map(c => `<button class="chip${c.id === cat ? ' on' : ''}" data-cat="${esc(c.id)}">${c.icon} ${esc(c.name)}</button>`).join('');
+    const c = catOf(cat);
+    el.innerHTML = `<a class="chip" href="#/cats">🗂️ Kategoriler</a>` +
+      (cat === 'all' ? '' : `<button class="chip on" data-cat="all">${c.icon} ${esc(c.name)} ✕</button>`);
   }
   $('#cats').onclick = e => { const b = e.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; home(); } };
+
+  function catsView() {
+    renderCats(false);
+    const all = allStories();
+    const tiles = [{ id: 'all', name: 'Tümü', icon: '✨' }, ...DB.categories].map(c => {
+      const n = c.id === 'all' ? all.length : all.filter(s => s.category === c.id).length;
+      return `<button class="cat-tile${c.id === cat ? ' on' : ''}" data-pick="${esc(c.id)}"><span>${c.icon}</span><b>${esc(c.name)}</b><small>${n} hikâye</small></button>`;
+    }).join('');
+    view.innerHTML = `<h2 class="sec-title">🗂️ Kategoriler</h2><div class="cat-grid">${tiles}</div>`;
+    view.querySelector('.cat-grid').onclick = e => {
+      const b = e.target.closest('[data-pick]');
+      if (b) { cat = b.dataset.pick; location.hash = '#/'; }
+    };
+    scrollTo(0, 0);
+  }
 
   // --- ekranlar ---
   function home() {
@@ -111,12 +127,10 @@
     if (q) list = list.filter(s => [s.title, s.summary, ...(s.tags || []), ...(s.characters || [])].join(' ').toLocaleLowerCase('tr').includes(q));
     list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
     const p = progress();
-    const cont = !q && cat === 'all' ? allStories().filter(s => p[s.id] > 0 && p[s.id] < 0.98) : [];
     const unread = allStories().filter(s => !(p[s.id] > 0));
     const pool = !q && cat === 'all' ? (unread.length >= 6 ? unread : allStories()) : [];
     const disc = pool.map(s => [Math.random(), s]).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]);
     view.innerHTML =
-      (cont.length ? `<h2 class="sec-title">📌 Devam et</h2>${grid(cont)}` : '') +
       (disc.length ? `<h2 class="sec-title">🎲 Keşfet <button class="btn" id="shuffle">🔀 Karıştır</button></h2>${grid(disc)}` : '') +
       `<h2 class="sec-title">${cat === 'all' ? '🔥 Yeni hikâyeler' : catOf(cat).icon + ' ' + esc(catOf(cat).name)}</h2>` +
       grid(list, 'Henüz hikâye yok.');
@@ -213,6 +227,15 @@
     view.innerHTML = `<h2 class="sec-title">${title}</h2>${grid(list, empty)}`;
   }
 
+  function favsView() {
+    renderCats(false);
+    const p = progress();
+    const cont = allStories().filter(s => p[s.id] > 0 && p[s.id] < 0.98);
+    const list = favs().map(byId).filter(Boolean);
+    view.innerHTML = (cont.length ? `<h2 class="sec-title">📌 Devam et</h2>${grid(cont)}` : '') +
+      `<h2 class="sec-title">🧡 Favoriler</h2>${grid(list, 'Favori hikâyen yok.')}`;
+  }
+
   function importView() {
     renderCats(false);
     view.innerHTML = `<h2 class="sec-title">📥 Hikâye içe aktar</h2>
@@ -267,12 +290,13 @@
   // --- yönlendirme ---
   function route() {
     const h = location.hash.slice(1) || '/';
-    const nav = h.startsWith('/favs') ? 'favs' : h.startsWith('/history') ? 'history' : h.startsWith('/import') ? 'import' : h.startsWith('/people') || h.startsWith('/p/') ? 'people' : 'home';
+    const nav = h.startsWith('/favs') ? 'favs' : h.startsWith('/cats') ? 'cats' : h.startsWith('/history') ? 'history' : h.startsWith('/import') ? 'import' : h.startsWith('/people') || h.startsWith('/p/') ? 'people' : 'home';
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
     if (h.startsWith('/s/')) story(decodeURIComponent(h.slice(3)));
     else if (h.startsWith('/p/')) profile(decodeURIComponent(h.slice(3)));
     else if (nav === 'people') peopleView();
-    else if (nav === 'favs') listView(favs(), '🧡 Favoriler', 'Favori hikâyen yok.');
+    else if (nav === 'favs') favsView();
+    else if (nav === 'cats') catsView();
     else if (nav === 'history') listView(LS.get('history', []), '🕘 Okuma geçmişi', 'Henüz bir şey okumadın.');
     else if (nav === 'import') importView();
     else home();

@@ -46,6 +46,12 @@ a { color: inherit; text-decoration: none; }
 .chip { flex: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card);
   color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
 .chip.on { background: var(--c); border-color: var(--c); color: var(--on-c); font-weight: 600; }
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.cat-tile { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px; border-radius: var(--r);
+  border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
+.cat-tile span { font-size: 30px; }
+.cat-tile small { color: var(--muted); font-size: 12px; }
+.cat-tile.on { border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); }
 
 main { max-width: 900px; margin: 0 auto; padding: 4px 14px 20px; }
 .sec-title { font-size: 17px; margin: 14px 0 10px; }
