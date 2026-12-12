@@ -107,9 +107,9 @@
   function catsView() {
     renderCats(false);
     const all = allStories();
-    const tiles = [{ id: 'all', name: 'Tümü', icon: '✨' }, ...DB.categories].map(c => {
+    const tiles = [{ id: 'all', name: 'Tümü', icon: '✨', desc: 'Bütün kategorilerdeki hikâyeler, en yeniden eskiye.' }, ...DB.categories].map(c => {
       const n = c.id === 'all' ? all.length : all.filter(s => s.category === c.id).length;
-      return `<button class="cat-tile${c.id === cat ? ' on' : ''}" data-pick="${esc(c.id)}"><span>${c.icon}</span><b>${esc(c.name)}</b><small>${n} hikâye</small></button>`;
+      return `<button class="cat-tile${c.id === cat ? ' on' : ''}" data-pick="${esc(c.id)}"><span>${c.icon}</span><b>${esc(c.name)}</b>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}<small>${n} hikâye</small></button>`;
     }).join('');
     view.innerHTML = `<h2 class="sec-title">🗂️ Kategoriler</h2><div class="cat-grid">${tiles}</div>`;
     view.querySelector('.cat-grid').onclick = e => {
@@ -133,6 +133,7 @@
     view.innerHTML =
       (disc.length ? `<h2 class="sec-title">🎲 Keşfet <button class="btn" id="shuffle">🔀 Karıştır</button></h2>${grid(disc)}` : '') +
       `<h2 class="sec-title">${cat === 'all' ? '🔥 Yeni hikâyeler' : catOf(cat).icon + ' ' + esc(catOf(cat).name)}</h2>` +
+      (cat !== 'all' && catOf(cat).desc ? `<p class="cat-desc">${esc(catOf(cat).desc)}</p>` : '') +
       grid(list, 'Henüz hikâye yok.');
     const sh = $('#shuffle');
     if (sh) sh.onclick = home;

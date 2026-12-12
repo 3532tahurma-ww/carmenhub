@@ -32,9 +32,15 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 | `saklambac` | 🚪 Saklambaç | Gizli ilişki + ansızın gelen sevgili/eş: biri saklanır, gelenle kısa sevişilip bahaneyle yollanır, saklananla daha yoğun devam edilir |
 | `eskort` | 💎 Eskort | Carmen.com ilan seansları: kısa/standart/uzun/gece seans, VIP, kondom şartı ya da kondomsuz fark, süre baskısı, süre uzatma, masaj salonu paketleri |
 | `fantastik` | 🌌 Fantastik | Doğaüstü / mitolojik kadınlar: dev (ölçek), deniz kızı & Ege perisi, cadı & iksir, Şahmeran, sukkubus sözleşmesi, slime kız, Meisove meyve kızları |
+| `oyun` | 🎮 Oyun Dünyaları | Oyun evrenlerinden yetişkin karakterler (Genshin Impact: Yelan, Ningguang, Xianyun…); anlatıcı o dünyaya gelmiş bir yolcu |
+| `kizlar` | 👯 Kızlar Anlaşması | Birden çok kadın önceden kendi aralarında anlaşmış: kurallar, sıra ve güvenli kelime açıkça konuşulur, herkes biliyor ve istiyor; saklanma ya da aldatma yok. Her kadının kendi teklifi, kendi mekânı ve temposu var |
+| `sikisma` | 🧱 Alanda Sıkışma | Alan daralıyor (kaçış odası, arşiv, tünel, çadır); kıpırdayamadan sürtünme. Kadın başta çekingen, sonra o istiyor: kondom şartını o koyar, kaldıran ve "gir"/"içime" diyen de o. Anlatıcı onun sözü olmadan ilerlemez |
+| `pembegaz` | 🩷 Pembe Gaz | Pembe bir buhar arzuyu büyütür ama yaratmaz; bu kural metinde söylenir, iki taraf da sözle "istiyorum" der, çıkış/durma imkânı vardır. Bazen soyunmaya vakit yok; içeride biter |
 | `adim` | 🪜 Adım Adım | Kademeli izin: her adım bir boşalmayla açılır, açılan adım açık kalır (Klasik, Kondom, Ağız, Soyunma, İçeride, Uzun merdivenleri). Ayrıntı: `ADIM-ADIM.md` |
 
 **Fantastik notu:** Her hikâyede tek bir doğaüstü kural olur, açıkça söylenir ve sahnenin mekaniğini değiştirir (ölçek hakkı, öpüşerek nefes, iksirin etkisi + bedeli, sarmal/zehir, sözleşme maddesi ve "evet", saydam jel + sıcaklık). Kural sevilen temalara gerekçe olur (eşik, doldurma, süt, hassasiyet). Doğaüstü güç rızayı kaldırmaz (büyüyle kontrol, uyutma, zaman durdurma yok); güç kadındadır ve isteğiyle kullanır. İnsan olmayan karakterler de yetişkindir (`Ad, yaş` görünen yaş). Korunmasız sahnede hap/eczane satırı yerine doğaüstü bir gerekçe ("deniz kızları gebe kalmaz") yeterli, kısa bir eczane esprisi eklenebilir. Meisove kızları Carmen'deki Meisove.com türleridir (🍋 limon, 🍓 çilek, 🍊 portakal, 🍯 bal, 🥛 süt): jöle gibi yumuşak, türüne göre aroma ve ilan kuralları.
+
+**Oyun notu:** Karakterin oyundaki kişiliği, kıyafeti, silahı/yeteneği ve mekânları korunur ve sahnenin oyununa dönüşür (Yelan'ın zarı ve Lifeline ipliği, Ningguang'ın piposu ve Jade Chamber'ı, Xianyun'un mekanizmaları). Yaş görünen yaştır, hepsi yetişkin. Doğaüstü güç (adeptus) Fantastik notundaki gibi tek kural ve rızayla. Korunmasız sahnede eczane satırı o dünyanın diliyle (Bubu Eczanesi) ya da doğaüstü gerekçeyle. Anlatıcıya ad verilmez.
 
 **Eskort notu:** Kadının işi ve kuralları (süre, kondom, paket, fiyat) hikayenin dili ve ritmidir (Meslek metaforu); sahnede kural bir kez esner ya da bozulur, bunu kadın kendisi yapar. Her şey önceden konuşulmuş ve iki tarafın isteğiyle.
 
@@ -172,7 +178,7 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Ortam:** Ofis, Toplantı odası, Arşiv odası, Ofis koltuğu, Asansör, Araba, Plaj, Çatı terası, Banyo, Duş, Mutfak, Tezgâhta, Masa, Ayna, Cam önü, Soyunma kabini, Tek yatak, İş gezisi, Ev partisi, Parti, Yılbaşı partisi, Evde ders, Telefonda
 
-**Durum:** Gizli, Saklanma (← Dolaba saklanma), Yakalanma riski, İlk buluşma, Güven konuşması, Masaj, Dans, Battaniye, Islak, Buğulu camlar, Romantik
+**Durum:** Gizli, Aldatma, Sıkışma, Pembe gaz, Saklanma (← Dolaba saklanma), Yakalanma riski, İlk buluşma, Güven konuşması, Masaj, Dans, Battaniye, Islak, Buğulu camlar, Romantik
 
 **Pozisyon:** Misyoner, Misyoner sarılma, Arkadan (← Doggy), Kaşık, Kucakta, Koala, Ayakta, Üstte, Yüzüstü, Göğüs göğüse, Arkadan sarılma, Sıkı sarılma, Kilitli kollar
 
@@ -205,6 +211,8 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 **Fantastik:** Doğaüstü, Mitoloji, İksir, Ölçek, Sözleşme, Saydam, Su altı, Rüya, Meisove · Görünüş: Norveçli · İlişki: (👩 satırında serbest: mağaranın kraliçesi, Ege perisi, gece yarısı danışmanı, Meisove ilanı…)
 
 **Adım adım:** Adım adım
+
+**Oyun:** Genshin, Bağlama, Kumar
 
 **Olay (ek):** Engelleme, Fışkırma, Sağma, Islak oyun, Tutma, Köpük, Anaç, Mayo, Bronz izi, Cılız, Uyuyakalma, Yarıda kesme (← Ruined; önceden konuşulmuş oyun + güvenli kelime)
 

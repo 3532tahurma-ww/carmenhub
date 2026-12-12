@@ -46,7 +46,9 @@ a { color: inherit; text-decoration: none; }
 .chip { flex: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card);
   color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
 .chip.on { background: var(--c); border-color: var(--c); color: var(--on-c); font-weight: 600; }
-.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.cat-tile p { margin: 4px 0 2px; color: var(--muted); font-size: 12px; line-height: 1.35; text-align: center; }
+.cat-desc { margin: -4px 0 12px; color: var(--muted); font-size: 14px; line-height: 1.45; }
 .cat-tile { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px; border-radius: var(--r);
   border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
 .cat-tile span { font-size: 30px; }
