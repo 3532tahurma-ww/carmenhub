@@ -209,7 +209,7 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Sonrası:** Hassasiyet, Yumuşamadan devam, Çoklu boşalma, İkinci tur, İkili
 
-**Giyim:** Dantel sütyen, Mini etek, Kalem etek, Gömlek, Tayt, Tayt yırtma, Çorap, Külotlu çorap, Jartiyerli çorap, Payetli elbise, Kadife elbise
+**Giyim:** Dantel sütyen, Mini etek, Kalem etek, Gömlek, Tayt, Tayt yırtma, Çorap, Külotlu çorap, Jartiyerli çorap, Payetli elbise, Kadife elbise, Pijama, Bol kıyafet
 
 **Görünüş:** Sarışın, Balık etli, Olgun, Rus, Ukraynalı, Fransız, Alman, İtalyan, İspanyol, İngiliz, İskoç, İsveçli, İrlandalı, Kolombiyalı, Arjantinli, Portekizli, Yunan, Kızıl, Gözlüklü, Danimarkalı, Bulgar, Avusturyalı
 
