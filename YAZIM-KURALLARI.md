@@ -31,6 +31,10 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 | `gunluk` | ☕ Gündelik | Daily Life, Kitchen, Shower, Laundry |
 | `saklambac` | 🚪 Saklambaç | Gizli ilişki + ansızın gelen sevgili/eş: biri saklanır, gelenle kısa sevişilip bahaneyle yollanır, saklananla daha yoğun devam edilir |
 | `eskort` | 💎 Eskort | Carmen.com ilan seansları: kısa/standart/uzun/gece seans, VIP, kondom şartı ya da kondomsuz fark, süre baskısı, süre uzatma, masaj salonu paketleri |
+| `fantastik` | 🌌 Fantastik | Doğaüstü / mitolojik kadınlar: dev (ölçek), deniz kızı & Ege perisi, cadı & iksir, Şahmeran, sukkubus sözleşmesi, slime kız, Meisove meyve kızları |
+| `adim` | 🪜 Adım Adım | Kademeli izin: her adım bir boşalmayla açılır, açılan adım açık kalır (Klasik, Kondom, Ağız, Soyunma, İçeride, Uzun merdivenleri). Ayrıntı: `ADIM-ADIM.md` |
+
+**Fantastik notu:** Her hikâyede tek bir doğaüstü kural olur, açıkça söylenir ve sahnenin mekaniğini değiştirir (ölçek hakkı, öpüşerek nefes, iksirin etkisi + bedeli, sarmal/zehir, sözleşme maddesi ve "evet", saydam jel + sıcaklık). Kural sevilen temalara gerekçe olur (eşik, doldurma, süt, hassasiyet). Doğaüstü güç rızayı kaldırmaz (büyüyle kontrol, uyutma, zaman durdurma yok); güç kadındadır ve isteğiyle kullanır. İnsan olmayan karakterler de yetişkindir (`Ad, yaş` görünen yaş). Korunmasız sahnede hap/eczane satırı yerine doğaüstü bir gerekçe ("deniz kızları gebe kalmaz") yeterli, kısa bir eczane esprisi eklenebilir. Meisove kızları Carmen'deki Meisove.com türleridir (🍋 limon, 🍓 çilek, 🍊 portakal, 🍯 bal, 🥛 süt): jöle gibi yumuşak, türüne göre aroma ve ilan kuralları.
 
 **Eskort notu:** Kadının işi ve kuralları (süre, kondom, paket, fiyat) hikayenin dili ve ritmidir (Meslek metaforu); sahnede kural bir kez esner ya da bozulur, bunu kadın kendisi yapar. Her şey önceden konuşulmuş ve iki tarafın isteğiyle.
 
@@ -47,6 +51,11 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 - Kadın onun boşalma ihtiyacını sezer ve sözle teşvik eder ("rahatla canım, bırak, içime, çekinme").
 - Kadınlar, özellikle dominant olanlar, içine aldıklarında kendilerini kasıp onu daha da sıkıştırır; bu sıkıştırma zevki ve boşalma isteğini artırır, anlatıcı bunu hisseder ve tarif eder.
 - Anlatım şimdiki zamanda; yalnızca geriye dönüş bölümlerinde geçmiş zaman.
+
+## Doğrudan anlatım (kullanıcı isteği 2026-12-12)
+- Organlar ve boşalma adıyla söylenir: penis, haşfe, vajina, klitoris, anüs, döl/sperm, boşalmak, fışkırmak.
+- Dolaylı ifadeler tek başına kullanılmaz: "halka", "atım", "ucum", "sertliğim", "kökümden", "içine giriyorum" yerine "penisimi vajinasına sokuyorum", "haşfem", "penisimin dibinden", "döl fışkırıyor", "vajinasına boşalıyorum".
+- Aşağıdaki sözlük kalıpları (sıkıştırma, eşik, doruk) doğrudan adla birlikte kullanılır: "vajinası beni kökümden yakalıyor" değil "vajinası penisimi dibinden yakalıyor".
 
 ## Anlatım kalitesi
 
@@ -192,6 +201,10 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 **Gece kulübü:** DJ, Dansçı, Hostes, Kapı görevlisi · Görünüş: Brezilyalı, Sırp
 
 **Fetiş:** Tıpa, Lateks
+
+**Fantastik:** Doğaüstü, Mitoloji, İksir, Ölçek, Sözleşme, Saydam, Su altı, Rüya, Meisove · Görünüş: Norveçli · İlişki: (👩 satırında serbest: mağaranın kraliçesi, Ege perisi, gece yarısı danışmanı, Meisove ilanı…)
+
+**Adım adım:** Adım adım
 
 **Olay (ek):** Engelleme, Fışkırma, Sağma, Islak oyun, Tutma, Köpük, Anaç, Mayo, Bronz izi, Cılız, Uyuyakalma, Yarıda kesme (← Ruined; önceden konuşulmuş oyun + güvenli kelime)
 
