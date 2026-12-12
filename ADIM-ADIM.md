@@ -65,6 +65,13 @@ Kategori id: `adim` · Etiket: `Adım adım` · Genel yazım kuralları: `YAZIM-
 | `adim-lilit-01` | 😈 Dört Madde · Lilit, 33 | İçeride | Sözleşme ("evet") |
 | `adim-aylin-01` | 🎁 Dört Kutu · Aylin, 30 | Klasik | Karşılıklı + jeton |
 
+**Saklambaç karışımı** (kategori `saklambac`, etiket `Adım adım`): her adım arasında sevgili döner, kadın saklanır; gelen gidince sonraki adım açılır.
+| id | Başlık | Merdiven | Şart |
+|---|---|---|---|
+| `saklambac-selda-01` | 🔑 Dört Kere Unutan · Selda, 29 | Klasik | Sevgili 4 kez döner, her dönüşte başka saklanma yeri |
+| `saklambac-mina-01` | 🤫 Sessizlik Puanı · Mina, 24 | Klasik | Saklanırken ses çıkarırsa sonraki adım "hardcore" (kapı açık) |
+| `saklambac-yelda-01` | 👀 Aralıktan Ders · Yelda, 31 | Klasik | Kilerden sevgiliyle yaptığını izler, aynısını sonuna kadar ister |
+
 ## Açık fikirler
 - Yarıda kesme şartıyla bir Klasik hikâye.
 - Kucakta oturma (0. adım) ile başlayan 5 adımlı bir merdiven.
