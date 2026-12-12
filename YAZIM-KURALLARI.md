@@ -201,7 +201,7 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Pozisyon:** Misyoner, Misyoner sarılma, Arkadan (← Doggy), Kaşık, Kucakta, Koala, Ayakta, Üstte, Yüzüstü, Göğüs göğüse, Arkadan sarılma, Sıkı sarılma, Kilitli kollar
 
-**Dokunuş:** Öpüşme (← Dudaktan öpüşme), Boyun öpme, Meme emme, Meme okşama, Meme sıkma, Meme arası, Bacak arası (← Uyluk arası), Kalça arası, Tayt arası, Sürtme (← Sürtünme), Kalçaya sürtme, Kıyafetli sürtme (← Kumaş üstünden), Yağ, Oral, Anal, İki delik, Daha derine, Yavaş, Ritim (← Sallanma), Titreşim
+**Dokunuş:** Öpüşme (← Dudaktan öpüşme), Boyun öpme, Meme emme, Meme okşama, Meme sıkma, Meme arası, Bacak arası (← Uyluk arası), Kalça arası, Tayt arası, Sürtme (← Sürtünme), Kalçaya sürtme, Kıyafetli sürtme (← Kumaş üstünden), Yağ, Oral, Anal, İki delik, Daha derine, Yavaş, Ritim (← Sallanma), Titreşim, Saç çekme
 
 **Prezervatif:** Prezervatif, Prezervatifi doldurma, Prezervatifte zorlanma, Ertesi gün hapı
 
@@ -211,7 +211,7 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Giyim:** Dantel sütyen, Mini etek, Kalem etek, Gömlek, Tayt, Tayt yırtma, Çorap, Külotlu çorap, Jartiyerli çorap, Payetli elbise, Kadife elbise, Pijama, Bol kıyafet
 
-**Görünüş:** Sarışın, Balık etli, Olgun, Rus, Ukraynalı, Fransız, Alman, İtalyan, İspanyol, İngiliz, İskoç, İsveçli, İrlandalı, Kolombiyalı, Arjantinli, Portekizli, Yunan, Kızıl, Gözlüklü, Danimarkalı, Bulgar, Avusturyalı
+**Görünüş:** Sarışın, Balık etli, Olgun, Rus, Ukraynalı, Fransız, Alman, İtalyan, İspanyol, İngiliz, İskoç, İsveçli, İrlandalı, Kolombiyalı, Arjantinli, Portekizli, Yunan, Kızıl, Gözlüklü, Danimarkalı, Bulgar, Avusturyalı, Azeri
 
 **Ortam (ek):** Sauna, Kamp, Otel, Balkon, Dans stüdyosu, Restoran
 
