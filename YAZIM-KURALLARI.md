@@ -31,18 +31,34 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 | `gunluk` | ☕ Gündelik | Daily Life, Kitchen, Shower, Laundry |
 | `saklambac` | 🚪 Saklambaç | Gizli ilişki + ansızın gelen sevgili/eş: biri saklanır, gelenle kısa sevişilip bahaneyle yollanır, saklananla daha yoğun devam edilir |
 | `eskort` | 💎 Eskort | Carmen.com ilan seansları: kısa/standart/uzun/gece seans, VIP, kondom şartı ya da kondomsuz fark, süre baskısı, süre uzatma, masaj salonu paketleri |
-| `fantastik` | 🌌 Fantastik | Doğaüstü / mitolojik kadınlar: dev (ölçek), deniz kızı & Ege perisi, cadı & iksir, Şahmeran, sukkubus sözleşmesi, slime kız, Meisove meyve kızları |
-| `oyun` | 🎮 Oyun Dünyaları | Oyun evrenlerinden yetişkin karakterler (Genshin Impact: Yelan, Ningguang, Xianyun…); anlatıcı o dünyaya gelmiş bir yolcu |
+| `fantastik` | 🌌 Fantastik | Doğaüstü / mitolojik kadınlar: dev (ölçek), deniz kızı & Ege perisi, cadı & iksir, Şahmeran, sukkubus sözleşmesi, slime kız |
+| `oyun` | 🎮 Oyun Dünyaları | Genshin dışındaki oyun evrenlerinden yetişkin karakterler; anlatıcı o dünyaya gelmiş bir yolcu |
+| `genshin` | 🌠 Genshin Impact | Teyvat'ın yetişkin kadınları (Yelan, Ningguang, Xianyun, Lisa, Beidou, Raiden Ei, Yae Miko…); başka bir kategorinin teması (pembe gaz, tükenmez, yarıda kesme) etiket olur. Eski `oyun-*` id'li Genshin hikayeleri de burada; id'leri değişmez |
 | `kizlar` | 👯 Kızlar Anlaşması | Birden çok kadın önceden kendi aralarında anlaşmış: kurallar, sıra ve güvenli kelime açıkça konuşulur, herkes biliyor ve istiyor; saklanma ya da aldatma yok. Her kadının kendi teklifi, kendi mekânı ve temposu var |
 | `sikisma` | 🧱 Alanda Sıkışma | Alan daralıyor (kaçış odası, arşiv, tünel, çadır); kıpırdayamadan sürtünme. Kadın başta çekingen, sonra o istiyor: kondom şartını o koyar, kaldıran ve "gir"/"içime" diyen de o. Anlatıcı onun sözü olmadan ilerlemez |
 | `pembegaz` | 🩷 Pembe Gaz | Pembe bir buhar arzuyu büyütür ama yaratmaz; bu kural metinde söylenir, iki taraf da sözle "istiyorum" der, çıkış/durma imkânı vardır. Bazen soyunmaya vakit yok; içeride biter |
 | `adim` | 🪜 Adım Adım | Kademeli izin: her adım bir boşalmayla açılır, açılan adım açık kalır (Klasik, Kondom, Ağız, Soyunma, İçeride, Uzun merdivenleri). Ayrıntı: `ADIM-ADIM.md` |
+| `buyume` | 🍑 Doldukça Büyüme | İçine her boşalışta kadının bedeni dolgunlaşır (göğüs, kalça, balık etli); kadın değişimi ister ve "bir tane daha" der |
+| `kondomkural` | 🎈 Kondom Anlaşması | Kadınlar anlaşmış: kondom takılıysa hepsine sürtünmek/boşalmak serbest, çıkarınca herkes geri çekilir, takınca yeniden |
+| `meisove` | 🍷 Meisove | Meisove.com kızları: meyve türleri (bal, süt, limon…) ve şarap kız (göğsünü emen sarhoş olur, kendisi olmaz). Eski `fantastik-*` id'li Meisove hikayeleri de burada; id'leri değişmez |
+| `tukenmez` | ♾️ Tükenmez | Her boşalmadan sonra sert kalır; kadın sayar, her tur bir öncekinden yoğun, son tur sızar |
+| `gosteri` | 👀 Gösteri | Onay vermiş seyirci önünde (atölye, kulüp, sahne): yakalanma korkusu değil izlenme isteği |
 
-**Fantastik notu:** Her hikâyede tek bir doğaüstü kural olur, açıkça söylenir ve sahnenin mekaniğini değiştirir (ölçek hakkı, öpüşerek nefes, iksirin etkisi + bedeli, sarmal/zehir, sözleşme maddesi ve "evet", saydam jel + sıcaklık). Kural sevilen temalara gerekçe olur (eşik, doldurma, süt, hassasiyet). Doğaüstü güç rızayı kaldırmaz (büyüyle kontrol, uyutma, zaman durdurma yok); güç kadındadır ve isteğiyle kullanır. İnsan olmayan karakterler de yetişkindir (`Ad, yaş` görünen yaş). Korunmasız sahnede hap/eczane satırı yerine doğaüstü bir gerekçe ("deniz kızları gebe kalmaz") yeterli, kısa bir eczane esprisi eklenebilir. Meisove kızları Carmen'deki Meisove.com türleridir (🍋 limon, 🍓 çilek, 🍊 portakal, 🍯 bal, 🥛 süt): jöle gibi yumuşak, türüne göre aroma ve ilan kuralları.
+**Fantastik notu:** Her hikâyede tek bir doğaüstü kural olur, açıkça söylenir ve sahnenin mekaniğini değiştirir (ölçek hakkı, öpüşerek nefes, iksirin etkisi + bedeli, sarmal/zehir, sözleşme maddesi ve "evet", saydam jel + sıcaklık). Kural sevilen temalara gerekçe olur (eşik, doldurma, süt, hassasiyet). Doğaüstü güç rızayı kaldırmaz (büyüyle kontrol, uyutma, zaman durdurma yok); güç kadındadır ve isteğiyle kullanır. İnsan olmayan karakterler de yetişkindir (`Ad, yaş` görünen yaş). Korunmasız sahnede hap/eczane satırı yerine doğaüstü bir gerekçe ("deniz kızları gebe kalmaz") yeterli, kısa bir eczane esprisi eklenebilir. Meisove kızları artık `meisove` kategorisindedir; Carmen'deki Meisove.com türleridir (🍋 limon, 🍓 çilek, 🍊 portakal, 🍯 bal, 🥛 süt): jöle gibi yumuşak, türüne göre aroma ve ilan kuralları.
 
 **Oyun notu:** Karakterin oyundaki kişiliği, kıyafeti, silahı/yeteneği ve mekânları korunur ve sahnenin oyununa dönüşür (Yelan'ın zarı ve Lifeline ipliği, Ningguang'ın piposu ve Jade Chamber'ı, Xianyun'un mekanizmaları). Yaş görünen yaştır, hepsi yetişkin. Doğaüstü güç (adeptus) Fantastik notundaki gibi tek kural ve rızayla. Korunmasız sahnede eczane satırı o dünyanın diliyle (Bubu Eczanesi) ya da doğaüstü gerekçeyle. Anlatıcıya ad verilmez.
 
 **Eskort notu:** Kadının işi ve kuralları (süre, kondom, paket, fiyat) hikayenin dili ve ritmidir (Meslek metaforu); sahnede kural bir kez esner ya da bozulur, bunu kadın kendisi yapar. Her şey önceden konuşulmuş ve iki tarafın isteğiyle.
+
+**Büyüme notu:** Büyümenin kuralı (nesne/kaynak, kalıcı mı, nasıl durur) açıkça söylenir; kadın ister ve kontrol ondadır (Fantastik notu gibi). Beden tarifi sahne boyunca güncellenir: ölçü, dikiş, kıyafetin dar gelmesi; ilk tarif büyümeden önceki bedeni verir.
+
+**Kondom anlaşması notu:** Kural açılışta, herkesin onayıyla konuşulur (güvenli kelime dahil). Her kadının kendi sürtme tarzı vardır; boşalmalar kondomun içine olur ve kondomun dolması anlatılır. Kuralı bozacaksa onu koyan kadın kendisi, açıkça sorup esnetir.
+
+**Meisove notu:** Türün kuralı ilandaki dille verilir. Şarap kızda sarhoşluk anlatıcıdadır; kadın ayık kalır, sarhoşken "hâlâ istiyor musun?" diye sorar, su verir. Sarhoşluk metnin diline yansır (parça parça anılar, kayan ritim).
+
+**Tükenmez notu:** Sayan biri vardır (kronometre, skor, defter). Her turda sertlik, hassasiyet ve taşma ayrı ayrı artar; eşik her turda farklı sözle yazılır.
+
+**Gösteri notu:** Seyircinin onayı metinde görünür (form, davet, kural, güvenli kelime); seyirci dokunmaz. Seyircinin sesleri ve bakışı sahnenin duyusu olur.
 
 **Saklambaç iskeleti:** tanıtım + neden gizli → sevişme başlar → anahtar/zil/telefon → saklanma (her hikayede farklı yer) → gelenle kısa sevişme, saklanan duyar ya da görür → bahaneyle yollama → saklanan çıkar, kıskançlık + tahrikle daha yoğun ikinci tur → kapanışta küçük bir iz ya da risk.
 
@@ -213,6 +229,8 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 **Adım adım:** Adım adım
 
 **Oyun:** Genshin, Bağlama, Kumar
+
+**Yeni kategoriler:** Büyüme, Kondom anlaşması, Şarap, Sarhoşluk, Tükenmez, Gösteri, Seyirci
 
 **Olay (ek):** Engelleme, Fışkırma, Sağma, Islak oyun, Tutma, Köpük, Anaç, Mayo, Bronz izi, Cılız, Uyuyakalma, Yarıda kesme (← Ruined; önceden konuşulmuş oyun + güvenli kelime)
 
