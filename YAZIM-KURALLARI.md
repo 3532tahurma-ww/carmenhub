@@ -43,6 +43,9 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 | `meisove` | 🍷 Meisove | Meisove.com kızları: meyve türleri (bal, süt, limon…) ve şarap kız (göğsünü emen sarhoş olur, kendisi olmaz). Eski `fantastik-*` id'li Meisove hikayeleri de burada; id'leri değişmez |
 | `tukenmez` | ♾️ Tükenmez | Her boşalmadan sonra sert kalır; kadın sayar, her tur bir öncekinden yoğun, son tur sızar |
 | `gosteri` | 👀 Gösteri | Onay vermiş seyirci önünde (atölye, kulüp, sahne): yakalanma korkusu değil izlenme isteği |
+| `tedavi` | 🩺 Tedavi | Boşalma ihtiyacı bir rahatsızlık gibi ele alınır; mevcut karakterler istekle ve şefkatle rahatlatır (Carmen: Donör, Anaç). Masaj kategorisinden farkı: tema masaj değil, ihtiyacın giderilmesi |
+
+**Tedavi notu:** Mevcut karakterlerle yazılır (profil okunur). Anlatıcı ihtiyacını söyler; rahatlatmayı kadın kendisi teklif eder. Kondomsuzu anlatıcı isterse kadın da açıkça "ben de istiyorum" der ve nedenini söyler; ikisi istemeden kondom çıkmaz. Kadının mesleği ya da rolü tedavinin dilidir (eczacı: doz, reçete; anaç: çorba, ateş). Korunmasız sahnede hap/eczane satırı. Kapanış "tedavi tamam" hissiyle ve girişteki nesneye dönerek.
 
 **Fantastik notu:** Her hikâyede tek bir doğaüstü kural olur, açıkça söylenir ve sahnenin mekaniğini değiştirir (ölçek hakkı, öpüşerek nefes, iksirin etkisi + bedeli, sarmal/zehir, sözleşme maddesi ve "evet", saydam jel + sıcaklık). Kural sevilen temalara gerekçe olur (eşik, doldurma, süt, hassasiyet). Doğaüstü güç rızayı kaldırmaz (büyüyle kontrol, uyutma, zaman durdurma yok); güç kadındadır ve isteğiyle kullanır. İnsan olmayan karakterler de yetişkindir (`Ad, yaş` görünen yaş). Korunmasız sahnede hap/eczane satırı yerine doğaüstü bir gerekçe ("deniz kızları gebe kalmaz") yeterli, kısa bir eczane esprisi eklenebilir. Meisove kızları artık `meisove` kategorisindedir; Carmen'deki Meisove.com türleridir (🍋 limon, 🍓 çilek, 🍊 portakal, 🍯 bal, 🥛 süt): jöle gibi yumuşak, türüne göre aroma ve ilan kuralları.
 
@@ -224,13 +227,15 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Fetiş:** Tıpa, Lateks
 
+**BDSM (Hakimiyet):** Şaplak, Kırbaç, Göz bağı, Ayak öpme, Yüze oturma (+ Oyun'daki Bağlama). Her sahnede güvenli kelime ve sonrasında bakım (su, krem, izleri okşama) yazılır.
+
 **Fantastik:** Doğaüstü, Mitoloji, İksir, Ölçek, Sözleşme, Saydam, Su altı, Rüya, Meisove · Görünüş: Norveçli · İlişki: (👩 satırında serbest: mağaranın kraliçesi, Ege perisi, gece yarısı danışmanı, Meisove ilanı…)
 
 **Adım adım:** Adım adım
 
 **Oyun:** Genshin, Bağlama, Kumar
 
-**Yeni kategoriler:** Büyüme, Kondom anlaşması, Şarap, Sarhoşluk, Tükenmez, Gösteri, Seyirci
+**Yeni kategoriler:** Büyüme, Kondom anlaşması, Şarap, Sarhoşluk, Tükenmez, Gösteri, Seyirci, Tedavi
 
 **Olay (ek):** Engelleme, Fışkırma, Sağma, Islak oyun, Tutma, Köpük, Anaç, Mayo, Bronz izi, Cılız, Uyuyakalma, Yarıda kesme (← Ruined; önceden konuşulmuş oyun + güvenli kelime)
 
