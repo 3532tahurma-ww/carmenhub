@@ -448,3 +448,19 @@ main.fade { animation: slideIn .28s cubic-bezier(.2, .7, .2, 1); }
 /* bayrak: dikey üç şerit (soldan sağa colors sırası) */
 .flag { flex-direction: row; }
 .lh-body .flag, .land-banner .flag { width: 54px; height: 36px; margin-bottom: 8px; border: 1px solid #fff6; box-shadow: 0 2px 8px #0006; position: relative; }
+
+/* okuma v3: metin düzeni + sahne ritmi */
+.reader .text { white-space: normal; max-width: 36em; margin-inline: auto; font-kerning: normal; text-rendering: optimizeLegibility; }
+.reader .text p { margin: 0 0 .7em; overflow-wrap: break-word; }
+.reader .text p:last-child { margin-bottom: 0; }
+.reader .step-h, .reader .steps-bar, .reader .step-lock { max-width: 36em; margin-inline: auto; }
+html.book .reader .text p { margin: 0; text-indent: 1.4em; text-align: justify; hyphens: auto; }
+html.book .reader .text p.first, html.book .reader .text p.scene-start, html.book .reader .text .sep + p { text-indent: 0; }
+.reader .text p.first::first-letter { float: left; font-family: var(--serif); font-size: 3.2em; line-height: .82; padding: .06em .09em 0 0; color: var(--cc, var(--c)); font-weight: 600; }
+.reader .text p.first::first-line, .reader .text p.scene-start::first-line { font-variant: small-caps; letter-spacing: .03em; }
+.reader .text p.scene-start { margin-top: .4em; }
+.reader .text p.inner { font-style: italic; margin-left: .9em; padding-left: .8em; border-left: 2px solid color-mix(in srgb, var(--cc, var(--c)) 55%, transparent); opacity: .92; text-indent: 0; }
+.reader .text .sep.orn { margin: 1.6em auto 1.3em; max-width: 60%; font-size: 1.15em; }
+.reader .text .sep.orn span { font-family: var(--serif); }
+.intro-p p { margin: 0 0 .6em; }
+#rprog b { position: absolute; top: 0; width: 2px; height: 100%; margin-left: -1px; background: var(--text); opacity: .35; }

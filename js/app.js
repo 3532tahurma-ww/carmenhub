@@ -74,13 +74,15 @@
 
   const ACCENTS = { rose: ['#d4577a', '#fff'], wine: ['#a8324a', '#fff'], orange: ['#ff9000', '#000'], purple: ['#9b6bff', '#fff'], teal: ['#1abc9c', '#000'] };
   if (LS.get('uiv', 1) < 2) { const r0 = LS.get('reader', null); if (r0 && (r0.accent === 'orange' || r0.accent === 'pink' || r0.accent === 'red')) { r0.accent = 'rose'; LS.set('reader', r0); } LS.set('uiv', 2); }
-  const rset = () => ({ size: 17, lh: 1.75, font: 'sans', accent: 'rose', say: true, focus: true, ...LS.get('reader', {}) });
+  if (LS.get('uiv', 1) < 3) { const r0 = LS.get('reader', null); if (r0 && r0.font === 'sans') { r0.font = 'serif'; LS.set('reader', r0); } LS.set('uiv', 3); }
+  const rset = () => ({ size: 17, lh: 1.75, font: 'serif', book: false, accent: 'rose', say: true, focus: true, ...LS.get('reader', {}) });
   let RS = rset();
   const applyReader = () => {
     const r = RS = rset(), st = document.documentElement.style, a = ACCENTS[r.accent] || ACCENTS.rose;
     st.setProperty('--rs', r.size + 'px');
     st.setProperty('--rlh', r.lh);
-    st.setProperty('--rf', r.font === 'serif' ? 'Georgia, "Times New Roman", serif' : 'inherit');
+    st.setProperty('--rf', r.font === 'serif' ? 'var(--serif)' : 'inherit');
+    document.documentElement.classList.toggle('book', !!r.book);
     st.setProperty('--c', a[0]);
     st.setProperty('--on-c', a[1]);
     document.documentElement.classList.toggle('no-say', !r.say);
@@ -94,7 +96,8 @@
     el.innerHTML = `<div class="panel rs">
       <div><span>Yazı boyutu</span>${b('data-k="size" data-d="-1"', 'A−')}<b>${r.size}px</b>${b('data-k="size" data-d="1"', 'A+')}</div>
       <div><span>Satır aralığı</span>${[1.5, 1.75, 2].map(v => b(`data-k="lh" data-v="${v}"`, v, r.lh === v)).join('')}</div>
-      <div><span>Yazı tipi</span>${b('data-k="font" data-v="sans"', 'Sans', r.font === 'sans')}${b('data-k="font" data-v="serif"', '<span style="font-family:Georgia,serif">Serif</span>', r.font === 'serif')}</div>
+      <div><span>Yazı tipi</span>${b('data-k="font" data-v="sans"', 'Sans', r.font === 'sans')}${b('data-k="font" data-v="serif"', '<span style="font-family:var(--serif)">Serif</span>', r.font === 'serif')}</div>
+      <div><span>Düzen</span>${b('data-k="book" data-v=""', '¶ Paragraf', !r.book)}${b('data-k="book" data-v="1"', '📖 Kitap', r.book)}</div>
       <div><span>Tema</span>${[['dark', '🌙 Koyu'], ['light', '☀️ Açık'], ['sepia', '📜 Sepya']].map(([k, n]) => b(`data-th="${k}"`, n, th === k)).join('')}</div>
       <div><span>Vurgu rengi</span>${Object.entries(ACCENTS).map(([k, [c]]) => `<button class="swatch${r.accent === k ? ' on' : ''}" data-k="accent" data-v="${k}" style="--sw:${c}" title="${k}"></button>`).join('')}</div>
       <div><span>Okuma</span>${b('data-k="say"', '💬 Konuşmaları vurgula', r.say)}${b('data-k="focus"', '🧘 Odak modu', r.focus)}</div>
@@ -106,7 +109,7 @@
       if (x.dataset.th) { LS.set('theme', x.dataset.th); applyTheme(x.dataset.th); }
       else {
         const r = rset(), k = x.dataset.k;
-        r[k] = k === 'size' ? Math.min(26, Math.max(13, r.size + +x.dataset.d)) : k === 'lh' ? +x.dataset.v : k === 'say' || k === 'focus' ? !r[k] : x.dataset.v;
+        r[k] = k === 'size' ? Math.min(26, Math.max(13, r.size + +x.dataset.d)) : k === 'lh' ? +x.dataset.v : k === 'say' || k === 'focus' ? !r[k] : k === 'book' ? !!x.dataset.v : x.dataset.v;
         LS.set('reader', r); applyReader();
       }
       readerPanel(el);
@@ -205,6 +208,22 @@
   }
 
   // metin: "— — —" ayracı + konuşma vurgusu
+  // kitap düzeni: boş satırlar <p>, "— — —" süslü ayraç, düz tırnak → “ ” / ‘ ’, "İç ses:" ayrı, ilk paragraf büyük harfle
+  const typo = s => s.replace(/(^|[\s(“"—-])'/g, '$1‘').replace(/'/g, '’');
+  const sayHtml = s => typo(s).split(/"([^"\n]*)"/).map((x, i) => i % 2 ? `<span class="say">“${esc(x)}”</span>` : esc(x)).join('');
+  function fmtBook(t, opts = {}) {
+    const blocks = String(t || '').replace(/\r/g, '').split(/\n\s*\n+/).map(b => b.trim()).filter(Boolean);
+    let first = !!opts.drop, scene = false;
+    return blocks.map(b => {
+      if (/^—\s*—\s*—$/.test(b)) { scene = true; return '<div class="sep orn"><span>❦</span></div>'; }
+      const cls = [];
+      if (first) { cls.push('first'); first = false; }
+      else if (scene) cls.push('scene-start');
+      scene = false;
+      if (/^İç ses:/.test(b)) cls.push('inner');
+      return `<p${cls.length ? ` class="${cls.join(' ')}"` : ''}>${b.split('\n').map(sayHtml).join('<br>')}</p>`;
+    }).join('');
+  }
   function fmt(t, icon = '✦') {
     return esc(t).replace(/\n*^— — —$\n*/gm, `<div class="sep"><span>${icon}</span></div>`)
       .replace(/&quot;[^\n]*?&quot;|“[^\n”]*”/g, m => `<span class="say">${m}</span>`);
@@ -453,8 +472,8 @@
   function stepsHtml(parts, open, icon) {
     const n = parts.length - 1, intro = parts[0].body.trim();
     return `<div class="steps-bar">🪜 ${open}/${n} adım açık · ${parts.slice(1).map((_, i) => i < open ? '🟩' : '⬜').join('')}</div>` +
-      (intro ? `<div class="text">${fmt(intro, icon)}</div>` : '') +
-      parts.slice(1, open + 1).map(p => `<h3 class="step-h">${esc(p.head)}</h3><div class="text">${fmt(p.body.trim(), icon)}</div>`).join('') +
+      (intro ? `<div class="text">${fmtBook(intro, { drop: true })}</div>` : '') +
+      parts.slice(1, open + 1).map(p => `<h3 class="step-h">${esc(p.head)}</h3><div class="text">${fmtBook(p.body.trim())}</div>`).join('') +
       (open < n ? `<div class="step-lock"><p>🔒 ${n - open} adım kilitli. Bu adım bitince sonrakini aç.</p>
         <div class="actions"><button class="btn primary" id="step-next">🔓 ${open + 1}. adımı aç</button><button class="btn" id="step-all">Hepsini aç</button></div></div>` : '');
   }
@@ -544,7 +563,7 @@
     const open = steps ? Math.min(steps.length - 1, Math.max(1, LS.get('steps', {})[s.id] || 1)) : 0;
     const body = s.messages
       ? s.messages.map(m => `<div class="msg${m.me ? ' me' : ''}"><b>${esc(m.from)}</b>${esc(m.text)}</div>`).join('')
-      : steps ? stepsHtml(steps, open, c.icon) : `<div class="text">${fmt(text, c.icon)}</div>`;
+      : steps ? stepsHtml(steps, open, c.icon) : `<div class="text">${fmtBook(text, { drop: true })}</div>`;
     const note = LS.get('notes', {})[s.id] || '';
     const sim = similar(s);
     panelMode = '';
@@ -665,7 +684,7 @@
         ${traitChips(p)}
         ${p.voice ? `<div class="meta">🗣️ ${esc(p.voice)}</div>` : ''}
       </div></a>`).join('')}
-      ${sp?.intro ? `<details class="intro-d"><summary>👩 Tanıtım</summary><div class="intro-p">${fmt(sp.intro)}</div></details>` : ''}
+      ${sp?.intro ? `<details class="intro-d"><summary>👩 Tanıtım</summary><div class="intro-p">${fmtBook(sp.intro)}</div></details>` : ''}
     </div>`;
   }
 
@@ -974,6 +993,7 @@
       : /^\/(more|import|lists|l\/|quotes|stats)/.test(h) ? 'more' : h.startsWith('/people') || h.startsWith('/p/') ? 'people' : 'home';
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
     $('#rprog i').style.width = '0';
+    $('#rprog').querySelectorAll('b').forEach(x => x.remove()); scKey = ''; scY = [];
     rleft.classList.remove('show');
     qbtn.hidden = true;
     if (h.startsWith('/s/')) story(decodeURIComponent(h.slice(3)));
@@ -1001,7 +1021,17 @@
 
   const rleft = document.createElement('div');
   rleft.id = 'rleft'; document.body.append(rleft);
-  let saveT, lastY = 0;
+  let saveT, lastY = 0, scKey = '', scY = [];
+  const sceneMarks = () => {
+    const max = document.body.scrollHeight - innerHeight, key = location.hash + '|' + max + '|' + innerWidth;
+    if (key === scKey) return;
+    scKey = key;
+    const bar = $('#rprog');
+    bar.querySelectorAll('b').forEach(x => x.remove());
+    scY = [...document.querySelectorAll('.reader .sep.orn')].map(x => x.getBoundingClientRect().top + scrollY);
+    if (max > 0) scY.forEach(y => { const t = document.createElement('b'); t.style.left = Math.min(100, Math.max(0, (y - innerHeight / 2) / max * 100)) + '%'; bar.append(t); });
+  };
+  addEventListener('resize', () => { scKey = ''; });
   addEventListener('scroll', () => {
     const m = location.hash.match(/^#\/s\/(.+)/);
     const y = scrollY;
@@ -1013,7 +1043,9 @@
     const f = max > 0 ? Math.min(1, scrollY / max) : 1;
     $('#rprog i').style.width = (f * 100) + '%';
     const cur = byId(decodeURIComponent(m[1])), left = cur && !cur.messages ? Math.ceil(mins(cur) * (1 - f)) : 0;
-    rleft.textContent = left > 0 ? `≈ ${left} dk kaldı` : '';
+    sceneMarks();
+    const mid = scrollY + innerHeight / 2, k = scY.filter(y => y < mid).length + 1;
+    rleft.textContent = left > 0 ? (scY.length ? `Sahne ${k}/${scY.length + 1} · ≈ ${left} dk` : `≈ ${left} dk kaldı`) : '';
     rleft.classList.toggle('show', f > 0.03 && f < 0.97 && left > 0 && !document.body.classList.contains('hide-bars'));
     clearTimeout(saveT);
     saveT = setTimeout(() => {
