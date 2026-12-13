@@ -13,6 +13,22 @@
 
   let DB = { categories: [], profiles: [], stories: [] };
   let cat = 'all';
+  let tagSel = [];
+  let tagsOpen = false;
+  let unreadOnly = false;
+  let showAll = false;
+
+  const toast = msg => {
+    let t = $('#toast');
+    if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.append(t); }
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1800);
+  };
+  const download = (name, obj) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' }));
+    a.download = name; a.click();
+  };
 
   // --- yaş girişi ---
   if (!LS.get('adult', false)) {
@@ -20,17 +36,131 @@
     $('#gate-yes').onclick = () => { LS.set('adult', true); $('#gate').hidden = true; };
   }
 
-  // --- tema ---
-  const applyTheme = t => { document.documentElement.dataset.theme = t; $('#theme').textContent = t === 'dark' ? '☀️' : '🌙'; };
+  // --- PIN kilidi + arka planda bulanıklaştırma ---
+  async function hashPin(pin) {
+    const b = new TextEncoder().encode('carmenhub:' + pin);
+    if (crypto.subtle) return [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('');
+    return String([...b].reduce((h, c) => (h * 31 + c) >>> 0, 7));
+  }
+  const lock = () => {
+    if (!LS.get('pin', '')) return;
+    $('#lock').hidden = false; $('#lock-pin').value = ''; $('#lock-err').textContent = '';
+    setTimeout(() => $('#lock-pin').focus(), 50);
+  };
+  const tryUnlock = async () => {
+    if (await hashPin($('#lock-pin').value) === LS.get('pin', '')) $('#lock').hidden = true;
+    else { $('#lock-err').textContent = 'Yanlış PIN'; $('#lock-pin').value = ''; }
+  };
+  $('#lock-go').onclick = tryUnlock;
+  $('#lock-pin').onkeydown = e => { if (e.key === 'Enter') tryUnlock(); };
+  lock();
+  let hiddenAt = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      hiddenAt = Date.now();
+      if (LS.get('blur', true)) document.body.classList.add('blurred');
+    } else {
+      document.body.classList.remove('blurred');
+      if (Date.now() - hiddenAt >= LS.get('lockAfter', 30) * 1000) lock();
+    }
+  });
+
+  // --- tema + okuma ayarları ---
+  const THEME_ICON = { dark: '🌙', light: '☀️', sepia: '📜' };
+  const THEME_NEXT = { dark: 'light', light: 'sepia', sepia: 'dark' };
+  const applyTheme = t => { if (!THEME_ICON[t]) t = 'dark'; document.documentElement.dataset.theme = t; $('#theme').textContent = THEME_ICON[t]; };
   applyTheme(LS.get('theme', 'dark'));
-  $('#theme').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; LS.set('theme', t); applyTheme(t); };
+  $('#theme').onclick = () => { const t = THEME_NEXT[document.documentElement.dataset.theme]; LS.set('theme', t); applyTheme(t); };
+
+  const ACCENTS = { orange: ['#ff9000', '#000'], pink: ['#ff4fa3', '#000'], purple: ['#9b6bff', '#fff'], red: ['#ff4757', '#fff'], teal: ['#1abc9c', '#000'] };
+  const rset = () => ({ size: 17, lh: 1.75, font: 'sans', accent: 'orange', say: true, focus: true, ...LS.get('reader', {}) });
+  let RS = rset();
+  const applyReader = () => {
+    const r = RS = rset(), st = document.documentElement.style, a = ACCENTS[r.accent] || ACCENTS.orange;
+    st.setProperty('--rs', r.size + 'px');
+    st.setProperty('--rlh', r.lh);
+    st.setProperty('--rf', r.font === 'serif' ? 'Georgia, "Times New Roman", serif' : 'inherit');
+    st.setProperty('--c', a[0]);
+    st.setProperty('--on-c', a[1]);
+    document.documentElement.classList.toggle('no-say', !r.say);
+    if (!r.focus) document.body.classList.remove('hide-bars');
+  };
+  applyReader();
+
+  function readerPanel(el) {
+    const r = rset(), th = document.documentElement.dataset.theme;
+    const b = (attrs, label, on) => `<button class="btn${on ? ' on' : ''}" ${attrs}>${label}</button>`;
+    el.innerHTML = `<div class="panel rs">
+      <div><span>Yazı boyutu</span>${b('data-k="size" data-d="-1"', 'A−')}<b>${r.size}px</b>${b('data-k="size" data-d="1"', 'A+')}</div>
+      <div><span>Satır aralığı</span>${[1.5, 1.75, 2].map(v => b(`data-k="lh" data-v="${v}"`, v, r.lh === v)).join('')}</div>
+      <div><span>Yazı tipi</span>${b('data-k="font" data-v="sans"', 'Sans', r.font === 'sans')}${b('data-k="font" data-v="serif"', '<span style="font-family:Georgia,serif">Serif</span>', r.font === 'serif')}</div>
+      <div><span>Tema</span>${[['dark', '🌙 Koyu'], ['light', '☀️ Açık'], ['sepia', '📜 Sepya']].map(([k, n]) => b(`data-th="${k}"`, n, th === k)).join('')}</div>
+      <div><span>Vurgu rengi</span>${Object.entries(ACCENTS).map(([k, [c]]) => `<button class="swatch${r.accent === k ? ' on' : ''}" data-k="accent" data-v="${k}" style="--sw:${c}" title="${k}"></button>`).join('')}</div>
+      <div><span>Okuma</span>${b('data-k="say"', '💬 Konuşmaları vurgula', r.say)}${b('data-k="focus"', '🧘 Odak modu', r.focus)}</div>
+    </div>`;
+    el.onchange = null;
+    el.onclick = e => {
+      const x = e.target.closest('button');
+      if (!x) return;
+      if (x.dataset.th) { LS.set('theme', x.dataset.th); applyTheme(x.dataset.th); }
+      else {
+        const r = rset(), k = x.dataset.k;
+        r[k] = k === 'size' ? Math.min(26, Math.max(13, r.size + +x.dataset.d)) : k === 'lh' ? +x.dataset.v : k === 'say' || k === 'focus' ? !r[k] : x.dataset.v;
+        LS.set('reader', r); applyReader();
+      }
+      readerPanel(el);
+    };
+  }
 
   // --- veri ---
-  const allStories = () => [...LS.get('imported', []), ...DB.stories];
+  let impC = null, allC = null, peopleC = null;
+  const invalidate = () => { impC = allC = peopleC = null; };
+  const imported = () => impC ??= LS.get('imported', []);
+  const setImported = v => { LS.set('imported', v); invalidate(); };
+  const allStories = () => allC ??= [...imported(), ...DB.stories];
   const byId = id => allStories().find(s => s.id === id);
   const catOf = id => DB.categories.find(c => c.id === id) || { id, name: id, icon: '📖' };
+  const CAT_COLOR = {
+    deephug: '#e07a5f', olay: '#8e7dbe', sohbet: '#4a90d9', romantik: '#9b59b6', parti: '#ff4fa3', surtme: '#ff5722',
+    korunma: '#2ecc71', icerde: '#c0392b', onsevisme: '#e84393', masaj: '#16a085', yasak: '#3d9970', hamilelik: '#f39c9c',
+    hakimiyet: '#b8860b', fetis: '#6c5b7b', riskli: '#e67e22', gunluk: '#a0785a', saklambac: '#7f8c8d', eskort: '#d4af37',
+    fantastik: '#5b3cc4', adim: '#27ae60', oyun: '#2980b9', kizlar: '#fd79a8', sikisma: '#a0522d', pembegaz: '#ff69b4',
+    buyume: '#ff8c69', kondomkural: '#00b894', meisove: '#8e2442', tukenmez: '#6c5ce7', gosteri: '#f1c40f', genshin: '#48b0d5',
+    tedavi: '#1abc9c', selale: '#0984e3', gazino: '#b03a2e', rekabet: '#f9a825', ego: '#e74c3c'
+  };
+  const catColor = id => { const c = catOf(id); return c.color || CAT_COLOR[c.id] || `hsl(${hue(String(c.id))} 60% 50%)`; };
+  const emptyBox = (icon, text) => `<div class="empty"><span class="empty-ic">${icon}</span>${text}</div>`;
   const favs = () => LS.get('favs', []);
   const progress = () => LS.get('progress', {});
+  const ratings = () => LS.get('ratings', {});
+  const isRead = (p, id) => (p[id] || 0) >= 0.98;
+
+  const fullText = s => s.text || (s.messages || []).map(m => m.text).join(' ');
+  const wc = new WeakMap(), hay = new WeakMap();
+  function words(s) {
+    if (!wc.has(s)) wc.set(s, fullText(s).split(/\s+/).filter(Boolean).length);
+    return wc.get(s);
+  }
+  const mins = s => Math.max(1, Math.round(words(s) / 200));
+  function hayOf(s) {
+    if (!hay.has(s)) hay.set(s, [s.title, s.summary, s.series, ...(s.tags || []), ...(s.characters || []), fullText(s)].join(' ').toLocaleLowerCase('tr'));
+    return hay.get(s);
+  }
+
+  const SORTS = { new: 'En yeni', old: 'En eski', long: 'En uzun', short: 'En kısa', rating: 'En yüksek puan', title: 'A → Z' };
+  function sortList(list, by, r = ratings()) {
+    const d = s => String(s.date || '');
+    const byNew = (a, b) => d(b).localeCompare(d(a));
+    const f = {
+      new: byNew,
+      old: (a, b) => d(a).localeCompare(d(b)),
+      long: (a, b) => words(b) - words(a),
+      short: (a, b) => words(a) - words(b),
+      rating: (a, b) => (r[b.id] || 0) - (r[a.id] || 0) || byNew(a, b),
+      title: (a, b) => a.title.localeCompare(b.title, 'tr')
+    }[by] || byNew;
+    return list.sort(f);
+  }
 
   // --- kişiler: hikâye başlığındaki "👩 Ad, yaş · ilişki" satırından + stories.json profiles ---
   const slug = s => s.toLocaleLowerCase('tr').replace(/[çğıöşüâ]/g, c => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a' }[c])).replace(/[^a-z0-9]+/g, '-');
@@ -46,6 +176,7 @@
     return list.map(x => ({ ...x, rel, intro }));
   }
   function people() {
+    if (peopleC) return peopleC;
     const map = new Map();
     allStories().forEach(s => whoOf(s).forEach((w, _, all) => {
       const prof = DB.profiles.find(p => p.name === w.name && (!w.age || p.age === w.age)) || {};
@@ -57,11 +188,32 @@
       const key = (all.length === 1 ? '1' : '0') + String(s.date || '');
       if (w.intro && key >= (p.introKey || '')) { p.intro = w.intro; p.introKey = key; }
     }));
-    return [...map.values()];
+    return peopleC = [...map.values()];
   }
+  const peopleOf = s => people().filter(p => p.stories.some(x => x.id === s.id));
   const hue = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
   const avatar = (p, cls = '') => `<span class="ava${cls}" style="--h:${hue(p.name)}">${esc(p.name[0])}</span>`;
   const traitChips = p => p.traits?.length ? `<div class="tags">${p.traits.map(t => `<span class="tag trait">${esc(t)}</span>`).join('')}</div>` : '';
+  function tagChips(s, max = 99) {
+    const t = s.tags || [];
+    if (!t.length) return '';
+    const o = [...t.filter(x => tagSel.includes(x)), ...t.filter(x => !tagSel.includes(x))];
+    return `<div class="tags">${o.slice(0, max).map(x => `<span class="tag${tagSel.includes(x) ? ' on' : ''}" data-tag="${esc(x)}">#${esc(x)}</span>`).join('')}${o.length > max ? `<span class="tag more">+${o.length - max}</span>` : ''}</div>`;
+  }
+
+  // metin: "— — —" ayracı + konuşma vurgusu
+  function fmt(t, icon = '✦') {
+    return esc(t).replace(/\n*^— — —$\n*/gm, `<div class="sep"><span>${icon}</span></div>`)
+      .replace(/&quot;[^\n]*?&quot;|“[^\n”]*”/g, m => `<span class="say">${m}</span>`);
+  }
+  function splitHead(s) {
+    const t = s.text || '', SEP = '\n\n— — —\n\n';
+    if (!t.startsWith('👩')) return null;
+    const nl = t.indexOf('\n'), sep = t.indexOf(SEP);
+    if (nl < 0 || sep < nl) return null;
+    const head = t.slice(0, nl);
+    return { rel: head.includes(' · ') ? head.slice(head.indexOf(' · ') + 3).trim() : '', intro: t.slice(nl + 1, sep).trim(), rest: t.slice(sep + SEP.length) };
+  }
 
   function personCard(p) {
     return `<a class="card person" href="#/p/${encodeURIComponent(p.id)}">
@@ -73,43 +225,72 @@
       </div></a>`;
   }
 
-  function words(s) {
-    const t = s.text || (s.messages || []).map(m => m.text).join(' ');
-    return t.split(/\s+/).filter(Boolean).length;
-  }
-
-  function card(s) {
+  function card(s, p, r) {
     const c = catOf(s.category);
-    const p = progress()[s.id] || 0;
-    const cover = s.cover ? ` style="background-image:url('${esc(s.cover)}')"` : '';
+    const pr = p[s.id] || 0;
+    const w = whoOf(s)[0];
+    const style = `--cc:${catColor(s.category)}${s.cover ? `;background-image:url('${esc(s.cover)}')` : ''}`;
     return `<a class="card" href="#/s/${encodeURIComponent(s.id)}">
-      <div class="cover"${cover}>${s.cover ? '' : c.icon}</div>
-      ${p ? `<div class="bar"><i style="width:${Math.round(p * 100)}%"></i></div>` : ''}
+      <div class="cover" style="${style}">${s.cover ? '' : `<span class="cover-ic">${c.icon}</span>`}${pr >= 0.98 ? '<span class="badge">✓ Okundu</span>' : ''}${w ? `<span class="cover-who">${avatar(w, ' sm')}${esc(w.name)}${w.age ? ', ' + w.age : ''}</span>` : ''}</div>
+      ${pr ? `<div class="bar"><i style="width:${Math.round(pr * 100)}%"></i></div>` : ''}
       <div class="body">
         <h3>${esc(s.title)}</h3>
-        <div class="meta">${c.icon} ${esc(c.name)} · ${Math.max(1, Math.round(words(s) / 200))} dk${s.characters?.length ? ' · ' + esc(s.characters.join(', ')) : ''}</div>
-        ${s.summary ? `<div class="meta">${esc(s.summary)}</div>` : ''}
-        ${s.tags?.length ? `<div class="tags">${s.tags.map(t => `<span class="tag">#${esc(t)}</span>`).join('')}</div>` : ''}
+        <div class="meta">${c.icon} ${esc(c.name)} · ⏱️ ${mins(s)} dk${r[s.id] ? ' · ⭐ ' + r[s.id] : ''}${s.characters?.length ? ' · ' + esc(s.characters.join(', ')) : ''}</div>
+        ${s.series ? `<div class="meta">📚 ${esc(s.series)}${s.part ? ' · Bölüm ' + esc(s.part) : ''}</div>` : ''}
+        ${s.summary ? `<div class="meta sum">${esc(s.summary)}</div>` : ''}
+        ${tagChips(s, 3)}
       </div></a>`;
   }
 
-  const grid = (list, empty) => list.length ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="empty">${empty}</div>`;
+  function grid(list, empty, icon = '📭') {
+    if (!list.length) return emptyBox(icon, empty);
+    const p = progress(), r = ratings();
+    return `<div class="grid${LS.get('layout', 'grid') === 'list' ? ' list' : ''}">${list.map(s => card(s, p, r)).join('')}</div>`;
+  }
 
+  // --- üst çubuk: kategori, etiketler, okunmamış, sıralama ---
   function renderCats(show) {
     const el = $('#cats');
     el.hidden = !show;
-    const c = catOf(cat);
+    if (!show) return;
+    const c = catOf(cat), sort = LS.get('sort', 'new'), layout = LS.get('layout', 'grid');
     el.innerHTML = `<a class="chip" href="#/cats">🗂️ Kategoriler</a>` +
-      (cat === 'all' ? '' : `<button class="chip on" data-cat="all">${c.icon} ${esc(c.name)} ✕</button>`);
+      (cat === 'all' ? '' : `<button class="chip on cc" data-cat="all" style="--cc:${catColor(cat)}">${c.icon} ${esc(c.name)} ✕</button>`) +
+      tagSel.map(t => `<button class="chip on" data-untag="${esc(t)}">#${esc(t)} ✕</button>`).join('') +
+      `<button class="chip${tagsOpen ? ' on' : ''}" data-toggle="tags">🏷️ Etiketler</button>` +
+      `<button class="chip${unreadOnly ? ' on' : ''}" data-toggle="unread">👁️ Okunmamış</button>` +
+      `<select class="chip" id="sort">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}"${k === sort ? ' selected' : ''}>↕️ ${v}</option>`).join('')}</select>` +
+      `<button class="chip" data-toggle="layout">${layout === 'list' ? '▦ Izgara' : '☰ Liste'}</button>`;
+    $('#sort').onchange = e => { LS.set('sort', e.target.value); showAll = true; home(); };
   }
-  $('#cats').onclick = e => { const b = e.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; home(); } };
+  $('#cats').onclick = e => {
+    const b = e.target.closest('[data-cat],[data-untag],[data-toggle]');
+    if (!b) return;
+    if (b.dataset.cat) cat = b.dataset.cat;
+    else if (b.dataset.untag) tagSel = tagSel.filter(t => t !== b.dataset.untag);
+    else if (b.dataset.toggle === 'tags') tagsOpen = !tagsOpen;
+    else if (b.dataset.toggle === 'layout') { LS.set('layout', LS.get('layout', 'grid') === 'list' ? 'grid' : 'list'); showAll = true; }
+    else unreadOnly = !unreadOnly;
+    home();
+  };
+
+  // etikete dokununca filtre (kartın bağlantısını açmadan)
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-tag]');
+    if (!t) return;
+    e.preventDefault(); e.stopPropagation();
+    const v = t.dataset.tag;
+    tagSel = tagSel.includes(v) ? tagSel.filter(x => x !== v) : [...tagSel, v];
+    if (location.hash === '' || location.hash === '#/') home(); else location.hash = '#/';
+    scrollTo(0, 0);
+  }, true);
 
   function catsView() {
     renderCats(false);
     const all = allStories();
     const tiles = [{ id: 'all', name: 'Tümü', icon: '✨', desc: 'Bütün kategorilerdeki hikâyeler, en yeniden eskiye.' }, ...DB.categories].map(c => {
       const n = c.id === 'all' ? all.length : all.filter(s => s.category === c.id).length;
-      return `<button class="cat-tile${c.id === cat ? ' on' : ''}" data-pick="${esc(c.id)}"><span>${c.icon}</span><b>${esc(c.name)}</b>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}<small>${n} hikâye</small></button>`;
+      return `<button class="cat-tile${c.id === cat ? ' on' : ''}" data-pick="${esc(c.id)}" style="--cc:${c.id === 'all' ? 'var(--c)' : catColor(c.id)}"><span>${c.icon}</span><b>${esc(c.name)}</b>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}<small>${n} hikâye</small></button>`;
     }).join('');
     view.innerHTML = `<h2 class="sec-title">🗂️ Kategoriler</h2><div class="cat-grid">${tiles}</div>`;
     view.querySelector('.cat-grid').onclick = e => {
@@ -123,53 +304,234 @@
   function home() {
     renderCats(true);
     const q = $('#search').value.trim().toLocaleLowerCase('tr');
-    let list = allStories().filter(s => cat === 'all' || s.category === cat);
-    if (q) list = list.filter(s => [s.title, s.summary, ...(s.tags || []), ...(s.characters || [])].join(' ').toLocaleLowerCase('tr').includes(q));
-    list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
     const p = progress();
-    const unread = allStories().filter(s => !(p[s.id] > 0));
-    const pool = !q && cat === 'all' ? (unread.length >= 6 ? unread : allStories()) : [];
-    const disc = pool.map(s => [Math.random(), s]).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]);
-    view.innerHTML =
-      (disc.length ? `<h2 class="sec-title">🎲 Keşfet <button class="btn" id="shuffle">🔀 Karıştır</button></h2>${grid(disc)}` : '') +
-      `<h2 class="sec-title">${cat === 'all' ? '🔥 Yeni hikâyeler' : catOf(cat).icon + ' ' + esc(catOf(cat).name)}</h2>` +
+    let list = allStories().filter(s => cat === 'all' || s.category === cat);
+    if (tagSel.length) list = list.filter(s => tagSel.every(t => (s.tags || []).includes(t)));
+    if (unreadOnly) list = list.filter(s => !isRead(p, s.id));
+    if (q) list = list.filter(s => hayOf(s).includes(q));
+    const sort = LS.get('sort', 'new');
+    sortList(list, sort);
+    const filtered = q || tagSel.length || unreadOnly;
+
+    let cloud = '';
+    if (tagsOpen) {
+      const tc = {};
+      list.forEach(s => (s.tags || []).forEach(t => tc[t] = (tc[t] || 0) + 1));
+      tagSel.forEach(t => tc[t] ??= 0);
+      cloud = `<div class="tagcloud">${Object.entries(tc).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'tr'))
+        .map(([t, n]) => `<span class="tag${tagSel.includes(t) ? ' on' : ''}" data-tag="${esc(t)}">#${esc(t)} <small>${n}</small></span>`).join('')}</div>`;
+    }
+
+    if (!filtered && cat === 'all' && !showAll) {
+      view.innerHTML = cloud + homeShelves(p);
+      const sh = $('#shuffle');
+      if (sh) sh.onclick = home;
+      $('#show-all').onclick = () => { showAll = true; home(); scrollTo(0, 0); };
+      view.querySelectorAll('[data-go-cat]').forEach(b => b.onclick = () => { cat = b.dataset.goCat; home(); scrollTo(0, 0); });
+      return;
+    }
+
+    const title = cat !== 'all' ? `<span class="cdot" style="--cc:${catColor(cat)}"></span>` + catOf(cat).icon + ' ' + esc(catOf(cat).name)
+      : filtered ? '🔎 Sonuçlar' : sort === 'new' ? '🔥 Yeni hikâyeler' : '📚 Hikâyeler';
+    view.innerHTML = cloud +
+      `<h2 class="sec-title">${title} <small class="meta">(${list.length})</small></h2>` +
       (cat !== 'all' && catOf(cat).desc ? `<p class="cat-desc">${esc(catOf(cat).desc)}</p>` : '') +
-      grid(list, 'Henüz hikâye yok.');
-    const sh = $('#shuffle');
-    if (sh) sh.onclick = home;
+      grid(list, filtered ? 'Bu filtreye uyan hikâye yok.' : 'Henüz hikâye yok.', filtered ? '🔍' : '📭');
   }
 
-  function story(id) {
+  // ana sayfa: öne çıkan + yatay raflar
+  function hero(s) {
+    if (!s) return '';
+    const c = catOf(s.category);
+    return `<a class="hero" href="#/s/${encodeURIComponent(s.id)}" style="--cc:${catColor(s.category)}${s.cover ? `;background-image:url('${esc(s.cover)}')` : ''}">
+      ${s.cover ? '' : `<span class="hero-ic">${c.icon}</span>`}
+      <div class="hero-body"><small>⭐ Öne çıkan · ${c.icon} ${esc(c.name)} · ⏱️ ${mins(s)} dk</small>
+        <h2>${esc(s.title)}</h2>${s.summary ? `<p>${esc(s.summary)}</p>` : ''}<span class="btn primary">📖 Oku</span></div></a>`;
+  }
+  function homeShelves(p) {
+    const all = allStories(), r = ratings();
+    const byNew = sortList([...all], 'new');
+    const unread = byNew.filter(s => !(p[s.id] > 0));
+    const featPool = (unread.length ? unread : byNew).slice(0, 8);
+    const cont = all.filter(s => p[s.id] > 0 && p[s.id] < 0.98);
+    const since = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+    let week = byNew.filter(s => String(s.date || '') >= since), weekTitle = '🆕 Bu hafta';
+    if (week.length < 4) { week = byNew; weekTitle = '🆕 En yeniler'; }
+    const pool = unread.length >= 6 ? unread : all;
+    const disc = pool.map(s => [Math.random(), s]).sort((a, b) => a[0] - b[0]).slice(0, 10).map(x => x[1]);
+    const row = (title, list, extra = '') => list.length ? `<h2 class="sec-title">${title}${extra}</h2><div class="shelf">${list.map(s => card(s, p, r)).join('')}</div>` : '';
+    const cats = DB.categories.map(c => [c, byNew.filter(s => s.category === c.id)]).filter(x => x[1].length);
+    return hero(featPool[Math.floor(Math.random() * featPool.length)]) +
+      row('📌 Devam et', cont) +
+      row(weekTitle, week.slice(0, 12)) +
+      row('🎲 Keşfet', disc, ' <button class="btn" id="shuffle">🔀 Karıştır</button>') +
+      cats.map(([c, l]) => row(`<span class="cdot" style="--cc:${catColor(c.id)}"></span>${c.icon} ${esc(c.name)} <small class="meta">(${l.length})</small>`,
+        l.slice(0, 10), ` <button class="btn" data-go-cat="${esc(c.id)}">Tümü →</button>`)).join('') +
+      `<div class="actions center"><button class="btn primary" id="show-all">📚 Tüm hikâyeleri listele (${all.length})</button></div>`;
+  }
+
+  // --- Adım Adım: "1. Adım · Ad 🟩⬜⬜⬜" satırlarıyla bölünür ---
+  const STEP_RE = /^.{1,80}?\s[🟩⬜]{2,}$/u;
+  function stepsOf(s) {
+    if (!s.text) return null;
+    const lines = s.text.split('\n');
+    const idx = lines.map((l, i) => STEP_RE.test(l.trim()) ? i : -1).filter(i => i >= 0);
+    if (idx.length < 2) return null;
+    return [{ head: '', body: lines.slice(0, idx[0]).join('\n') },
+      ...idx.map((st, k) => ({ head: lines[st].trim(), body: lines.slice(st + 1, idx[k + 1] ?? lines.length).join('\n') }))];
+  }
+  function stepsHtml(parts, open, icon) {
+    const n = parts.length - 1, intro = parts[0].body.trim();
+    return `<div class="steps-bar">🪜 ${open}/${n} adım açık · ${parts.slice(1).map((_, i) => i < open ? '🟩' : '⬜').join('')}</div>` +
+      (intro ? `<div class="text">${fmt(intro, icon)}</div>` : '') +
+      parts.slice(1, open + 1).map(p => `<h3 class="step-h">${esc(p.head)}</h3><div class="text">${fmt(p.body.trim(), icon)}</div>`).join('') +
+      (open < n ? `<div class="step-lock"><p>🔒 ${n - open} adım kilitli. Bu adım bitince sonrakini aç.</p>
+        <div class="actions"><button class="btn primary" id="step-next">🔓 ${open + 1}. adımı aç</button><button class="btn" id="step-all">Hepsini aç</button></div></div>` : '');
+  }
+
+  // --- seriler (isteğe bağlı "series" + "part" alanları) ---
+  const seriesOf = s => s.series ? allStories().filter(x => x.series === s.series)
+    .sort((a, b) => (a.part || 0) - (b.part || 0) || String(a.date || '').localeCompare(String(b.date || ''))) : [];
+  function seriesBox(s) {
+    if (!s.series) return '';
+    const l = seriesOf(s), i = l.findIndex(x => x.id === s.id);
+    return `<div class="series">📚 <b>${esc(s.series)}</b> · Bölüm ${i + 1}/${l.length}
+      ${l.length > 1 ? `<div class="parts">${l.map((x, k) => `<a class="chip${x.id === s.id ? ' on' : ''}" href="#/s/${encodeURIComponent(x.id)}" title="${esc(x.title)}">${k + 1}</a>`).join('')}</div>` : ''}</div>`;
+  }
+
+  function navBox(s) {
+    const link = (x, label, cls = 'btn') => x ? `<a class="${cls}" href="#/s/${encodeURIComponent(x.id)}">${label}<small>${esc(x.title)}</small></a>` : '';
+    const ser = seriesOf(s), si = ser.findIndex(x => x.id === s.id);
+    const same = sortList(allStories().filter(x => x.category === s.category), 'new'), ci = same.findIndex(x => x.id === s.id);
+    const per = peopleOf(s).find(p => p.stories.length > 1);
+    let pn = null;
+    if (per) { const ps = sortList([...per.stories], 'old'); pn = ps[(ps.findIndex(x => x.id === s.id) + 1) % ps.length]; }
+    const c = catOf(s.category);
+    return `<div class="nav-next">
+      ${si >= 0 && ser[si + 1] ? link(ser[si + 1], '▶️ Sonraki bölüm', 'btn primary') : ''}
+      ${link(same[ci - 1], `← Önceki · ${c.icon}`)}${link(same[ci + 1], `Sonraki → · ${c.icon}`)}
+      ${pn ? link(pn, `👩 ${esc(per.name)} ile başka bir hikâye`, 'btn wide') : ''}
+    </div>`;
+  }
+
+  function similar(s, n = 4) {
+    const tg = new Set(s.tags || []);
+    const per = new Set(peopleOf(s).flatMap(p => p.stories.map(x => x.id)));
+    const p = progress();
+    return allStories().filter(x => x.id !== s.id)
+      .map(x => [(x.tags || []).filter(t => tg.has(t)).length * 2 + (x.category === s.category ? 1 : 0) + (per.has(x.id) ? 3 : 0) + (isRead(p, x.id) ? 0 : 1) + Math.random() * 0.5, x])
+      .filter(a => a[0] >= 3).sort((a, b) => b[0] - a[0]).slice(0, n).map(a => a[1]);
+  }
+
+  function listPanel(s) {
+    const el = $('#panel'), L = LS.get('lists', []);
+    el.innerHTML = `<div class="panel"><b>📚 Listeye ekle</b>
+      ${L.map(l => `<label><input type="checkbox" data-list="${esc(l.id)}"${l.ids.includes(s.id) ? ' checked' : ''}> ${esc(l.name)} <small class="meta">(${l.ids.length})</small></label>`).join('') || '<p class="meta">Henüz liste yok, aşağıdan oluştur.</p>'}
+      <div class="row2"><input id="newlist" placeholder="Yeni liste adı"><button class="btn" id="mklist">＋ Oluştur ve ekle</button></div></div>`;
+    el.onchange = e => {
+      const id = e.target.dataset.list;
+      if (!id) return;
+      const L = LS.get('lists', []), l = L.find(x => x.id === id);
+      if (!l) return;
+      l.ids = e.target.checked ? [...new Set([...l.ids, s.id])] : l.ids.filter(x => x !== s.id);
+      LS.set('lists', L); listPanel(s);
+    };
+    el.onclick = e => {
+      if (e.target.id !== 'mklist') return;
+      const n = $('#newlist').value.trim();
+      if (!n) return;
+      const L = LS.get('lists', []);
+      L.push({ id: 'l' + Date.now().toString(36), name: n, ids: [s.id] });
+      LS.set('lists', L); toast(`“${n}” listesine eklendi`); listPanel(s);
+    };
+  }
+
+  let panelMode = '';
+  function story(id, keep) {
     renderCats(false);
     const s = byId(id);
-    if (!s) { view.innerHTML = '<div class="empty">Hikâye bulunamadı.</div>'; return; }
+    if (!s) { view.innerHTML = emptyBox('🤷', 'Hikâye bulunamadı.'); return; }
     const c = catOf(s.category);
     const isFav = favs().includes(s.id);
+    const r = ratings()[s.id] || 0;
+    const sp = s.messages ? null : splitHead(s);
+    const text = sp ? sp.rest : s.text;
+    const steps = s.messages ? null : stepsOf({ text });
+    const open = steps ? Math.min(steps.length - 1, Math.max(1, LS.get('steps', {})[s.id] || 1)) : 0;
     const body = s.messages
       ? s.messages.map(m => `<div class="msg${m.me ? ' me' : ''}"><b>${esc(m.from)}</b>${esc(m.text)}</div>`).join('')
-      : `<div class="text">${esc(s.text)}</div>`;
-    view.innerHTML = `<article class="reader">
+      : steps ? stepsHtml(steps, open, c.icon) : `<div class="text">${fmt(text, c.icon)}</div>`;
+    const note = LS.get('notes', {})[s.id] || '';
+    const sim = similar(s);
+    panelMode = '';
+    view.innerHTML = `<article class="reader" style="--cc:${catColor(s.category)}">
       <h1>${esc(s.title)}</h1>
-      <div class="meta">${c.icon} ${esc(c.name)}${s.characters?.length ? ' · ' + esc(s.characters.join(', ')) : ''}${s.date ? ' · ' + esc(s.date) : ''}</div>
+      <div class="meta">${c.icon} ${esc(c.name)} · ⏱️ ${mins(s)} dk · ${words(s).toLocaleString('tr')} kelime${s.characters?.length ? ' · ' + esc(s.characters.join(', ')) : ''}${s.date ? ' · ' + esc(s.date) : ''}</div>
+      ${seriesBox(s)}
       <div class="actions">
         <button class="btn" id="fav">${isFav ? '🧡 Favorilerde' : '🤍 Favorilere ekle'}</button>
+        <button class="btn" id="addlist">📚 Listeye ekle</button>
+        <button class="btn" id="rset" title="Okuma ayarları">Aa</button>
         ${s.imported ? '<button class="btn" id="del">🗑️ Sil</button>' : ''}
+        <div class="stars" id="stars">${[1, 2, 3, 4, 5].map(i => `<button data-star="${i}"${i <= r ? ' class="on"' : ''} title="${i} yıldız">★</button>`).join('')}</div>
       </div>
-      ${whoBox(s)}
+      <div id="panel"></div>
+      ${tagChips(s)}
+      ${whoBox(s, sp)}
       ${body}
-    </article>`;
+      <details class="note"${note ? ' open' : ''}><summary>📝 Notum</summary><textarea id="note" placeholder="Bu hikâye hakkında notun…">${esc(note)}</textarea></details>
+      ${navBox(s)}
+    </article>
+    ${sim.length ? `<h2 class="sec-title">✨ Benzer hikâyeler</h2>${grid(sim)}` : ''}`;
 
     $('#fav').onclick = () => {
       const f = favs(), i = f.indexOf(s.id);
       i < 0 ? f.push(s.id) : f.splice(i, 1);
-      LS.set('favs', f); story(id);
+      LS.set('favs', f);
+      $('#fav').textContent = i < 0 ? '🧡 Favorilerde' : '🤍 Favorilere ekle';
     };
+    $('#stars').onclick = e => {
+      const b = e.target.closest('[data-star]');
+      if (!b) return;
+      const R = ratings(), v = +b.dataset.star;
+      R[s.id] === v ? delete R[s.id] : (R[s.id] = v);
+      LS.set('ratings', R);
+      b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+      $('#stars').querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.star <= (R[s.id] || 0)));
+    };
+    const togglePanel = (mode, fn) => {
+      if (panelMode === mode) { $('#panel').innerHTML = ''; panelMode = ''; }
+      else { panelMode = mode; fn(); }
+    };
+    $('#rset').onclick = () => togglePanel('rs', () => readerPanel($('#panel')));
+    $('#addlist').onclick = () => togglePanel('list', () => listPanel(s));
     if (s.imported) $('#del').onclick = () => {
       if (!confirm('Bu hikâye silinsin mi?')) return;
-      LS.set('imported', LS.get('imported', []).filter(x => x.id !== s.id));
+      setImported(imported().filter(x => x.id !== s.id));
       location.hash = '#/';
     };
+    const noteEl = $('#note');
+    let noteT;
+    noteEl.oninput = () => {
+      clearTimeout(noteT);
+      noteT = setTimeout(() => {
+        const N = LS.get('notes', {}), v = noteEl.value.trim();
+        v ? (N[s.id] = v) : delete N[s.id];
+        LS.set('notes', N);
+      }, 300);
+    };
+    if (steps) {
+      const setOpen = k => { const st = LS.get('steps', {}); st[s.id] = k; LS.set('steps', st); story(id, true); };
+      const nx = $('#step-next'), all = $('#step-all');
+      if (nx) nx.onclick = () => setOpen(open + 1);
+      if (all) all.onclick = () => setOpen(steps.length - 1);
+    }
 
+    if (keep) {
+      const hs = view.querySelectorAll('.step-h');
+      hs[hs.length - 1]?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
     const h = LS.get('history', []).filter(x => x !== s.id);
     h.unshift(s.id); LS.set('history', h.slice(0, 50));
 
@@ -178,13 +540,44 @@
     else scrollTo(0, 0);
   }
 
-  function whoBox(s) {
-    return people().filter(p => p.stories.some(x => x.id === s.id)).map(p => `<a class="who" href="#/p/${encodeURIComponent(p.id)}">
+  // --- alıntı: okurken metin seçilince ---
+  const qbtn = document.createElement('button');
+  qbtn.className = 'btn primary qbtn'; qbtn.textContent = '💬 Alıntıla'; qbtn.hidden = true;
+  document.body.append(qbtn);
+  let qText = '', qId = '';
+  document.addEventListener('selectionchange', () => {
+    const sel = getSelection(), txt = sel.toString().trim();
+    const m = location.hash.match(/^#\/s\/(.+)/);
+    const inText = sel.rangeCount && sel.anchorNode?.parentElement?.closest('.reader .text, .reader .msg, .reader .intro-p');
+    if (!m || txt.length < 3 || !inText) { qbtn.hidden = true; return; }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    qText = txt; qId = decodeURIComponent(m[1]);
+    qbtn.style.top = (rect.bottom + scrollY + 10) + 'px';
+    qbtn.style.left = Math.min(innerWidth - 140, Math.max(8, rect.left)) + 'px';
+    qbtn.hidden = false;
+  });
+  qbtn.onpointerdown = e => e.preventDefault();
+  qbtn.onclick = () => {
+    const Q = LS.get('quotes', []);
+    Q.unshift({ id: qId, text: qText, date: new Date().toISOString().slice(0, 10) });
+    LS.set('quotes', Q);
+    getSelection().removeAllRanges(); qbtn.hidden = true;
+    toast('💬 Alıntı kaydedildi');
+  };
+
+  function whoBox(s, sp) {
+    const ps = peopleOf(s);
+    if (!ps.length && !sp) return '';
+    return `<div class="who-card">
+      ${sp?.rel ? `<div class="who-rel">💞 ${esc(sp.rel)}</div>` : ''}
+      ${ps.map(p => `<a class="who" href="#/p/${encodeURIComponent(p.id)}">
       ${avatar(p)}
       <div><b>${esc(p.name)}${p.age ? ', ' + p.age : ''}</b> <span class="meta">· profil →</span>
         ${traitChips(p)}
         ${p.voice ? `<div class="meta">🗣️ ${esc(p.voice)}</div>` : ''}
-      </div></a>`).join('');
+      </div></a>`).join('')}
+      ${sp?.intro ? `<div class="intro-p">${fmt(sp.intro)}</div>` : ''}
+    </div>`;
   }
 
   function peopleView() {
@@ -192,18 +585,20 @@
     const q = $('#search').value.trim().toLocaleLowerCase('tr');
     let list = people();
     if (q) list = list.filter(p => [p.name, p.rels.join(' '), (p.traits || []).join(' '), p.look, p.likes].join(' ').toLocaleLowerCase('tr').includes(q));
-    list.sort((a, b) => b.stories.length - a.stories.length || a.name.localeCompare(b.name, 'tr'));
+    list = [...list].sort((a, b) => b.stories.length - a.stories.length || a.name.localeCompare(b.name, 'tr'));
     view.innerHTML = `<h2 class="sec-title">👩 Kişiler (${list.length})</h2>` +
-      (list.length ? `<div class="grid people">${list.map(personCard).join('')}</div>` : '<div class="empty">Kimse bulunamadı.</div>');
+      (list.length ? `<div class="grid people">${list.map(personCard).join('')}</div>` : emptyBox('🔍', 'Kimse bulunamadı.'));
   }
 
   function profile(id) {
     renderCats(false);
     const p = people().find(x => x.id === id);
-    if (!p) { view.innerHTML = '<div class="empty">Kişi bulunamadı.</div>'; return; }
-    const list = [...p.stories].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    if (!p) { view.innerHTML = emptyBox('🤷', 'Kişi bulunamadı.'); return; }
+    const list = sortList([...p.stories], 'new');
     const cats = [...new Set(list.map(s => s.category))].map(catOf);
+    const pr = progress();
     const row = (ic, label, v) => v ? `<div class="row"><span>${ic} ${label}</span><div>${esc(v)}</div></div>` : '';
+    const tl = [...list].reverse().map(s => `<li><a href="#/s/${encodeURIComponent(s.id)}"><span class="tl-date">${esc(s.date || '—')}</span><span>${catOf(s.category).icon}</span><b>${esc(s.title)}</b>${isRead(pr, s.id) ? ' <span class="meta">✓</span>' : ''}</a></li>`).join('');
     view.innerHTML = `<article class="reader profile">
       <div class="phead">${avatar(p, ' big')}<div>
         <h1>${esc(p.name)}${p.age ? ', ' + p.age : ''}</h1>
@@ -217,36 +612,187 @@
         ${row('🗂️', 'Kategoriler', cats.map(c => c.icon + ' ' + c.name).join(', '))}
       </div>
       ${p.intro ? `<details class="intro"><summary>📝 Tanıtım</summary><div class="text">${esc(p.intro)}</div></details>` : ''}
+      <h3 class="sec-title">🕰️ Zaman çizelgesi</h3><ol class="timeline">${tl}</ol>
     </article>
     <h2 class="sec-title">📖 Hikâyeleri (${list.length})</h2>${grid(list)}`;
     scrollTo(0, 0);
   }
 
-  function listView(ids, title, empty) {
+  function listView(ids, title, empty, icon) {
     renderCats(false);
     const list = ids.map(byId).filter(Boolean);
-    view.innerHTML = `<h2 class="sec-title">${title}</h2>${grid(list, empty)}`;
+    view.innerHTML = `<h2 class="sec-title">${title}</h2>${grid(list, empty, icon)}`;
   }
 
   function favsView() {
     renderCats(false);
-    const p = progress();
+    const p = progress(), R = ratings();
     const cont = allStories().filter(s => p[s.id] > 0 && p[s.id] < 0.98);
     const list = favs().map(byId).filter(Boolean);
+    const top = sortList(allStories().filter(s => R[s.id]), 'rating', R);
     view.innerHTML = (cont.length ? `<h2 class="sec-title">📌 Devam et</h2>${grid(cont)}` : '') +
-      `<h2 class="sec-title">🧡 Favoriler</h2>${grid(list, 'Favori hikâyen yok.')}`;
+      `<h2 class="sec-title">🧡 Favoriler</h2>${grid(list, 'Favori hikâyen yok. Bir hikâyede “🤍 Favorilere ekle”ye dokun.', '🧡')}` +
+      `<h2 class="sec-title">⭐ En sevdiklerim</h2>${grid(top, 'Bir hikâyeye yıldız verince burada sıralanır.', '⭐')}`;
+  }
+
+  function listsView() {
+    renderCats(false);
+    const L = LS.get('lists', []);
+    view.innerHTML = `<h2 class="sec-title">📚 Listelerim</h2>
+      <div class="row2"><input id="newlist" placeholder="Yeni liste adı (ör. Bu hafta)"><button class="btn primary" id="mklist">＋ Oluştur</button></div>
+      ${L.length ? `<div class="menu">${L.map(l => `<a class="menu-item" href="#/l/${encodeURIComponent(l.id)}"><span>📚</span><b>${esc(l.name)}</b><small>${l.ids.length} hikâye</small></a>`).join('')}</div>` : emptyBox('📚', 'Henüz liste yok. Yukarıdan bir tane oluştur.')}`;
+    $('#mklist').onclick = () => {
+      const n = $('#newlist').value.trim();
+      if (!n) return;
+      L.push({ id: 'l' + Date.now().toString(36), name: n, ids: [] });
+      LS.set('lists', L); listsView();
+    };
+  }
+
+  function listDetail(id) {
+    renderCats(false);
+    const L = LS.get('lists', []), l = L.find(x => x.id === id);
+    if (!l) { view.innerHTML = emptyBox('🤷', 'Liste bulunamadı.'); return; }
+    view.innerHTML = `<h2 class="sec-title">📚 ${esc(l.name)} <small class="meta">(${l.ids.length})</small>
+      <button class="btn" id="ldel">🗑️ Sil</button><button class="btn" id="lren">✏️ Ad</button></h2>
+      ${grid(l.ids.map(byId).filter(Boolean), 'Bu liste boş. Bir hikâyede “📚 Listeye ekle”ye dokun.', '📚')}`;
+    $('#lren').onclick = () => {
+      const n = prompt('Listenin yeni adı:', l.name);
+      if (!n?.trim()) return;
+      l.name = n.trim(); LS.set('lists', L); listDetail(id);
+    };
+    $('#ldel').onclick = () => {
+      if (!confirm(`“${l.name}” listesi silinsin mi? (Hikâyeler silinmez.)`)) return;
+      LS.set('lists', L.filter(x => x.id !== id));
+      location.hash = '#/lists';
+    };
+  }
+
+  function quotesView() {
+    renderCats(false);
+    const Q = LS.get('quotes', []), N = LS.get('notes', {});
+    const link = id => `<a href="#/s/${encodeURIComponent(id)}">${esc(byId(id)?.title || id)}</a>`;
+    const notes = Object.entries(N);
+    view.innerHTML = `<h2 class="sec-title">💬 Alıntılarım (${Q.length})</h2>` +
+      (Q.length ? Q.map((q, i) => `<blockquote class="quote">${esc(q.text)}<footer>— ${link(q.id)} · ${esc(q.date)}<button class="icon-btn" data-delq="${i}" title="Sil">✕</button></footer></blockquote>`).join('')
+        : emptyBox('💬', 'Okurken bir parçayı seç, “💬 Alıntıla”ya dokun.')) +
+      `<h2 class="sec-title">📝 Notlarım (${notes.length})</h2>` +
+      (notes.length ? notes.map(([id, t]) => `<blockquote class="quote note-q">${esc(t)}<footer>— ${link(id)}</footer></blockquote>`).join('')
+        : emptyBox('📝', 'Hikâyelerin altındaki “📝 Notum” alanına yazdıkların burada görünür.'));
+    view.querySelectorAll('[data-delq]').forEach(b => b.onclick = () => {
+      const Q = LS.get('quotes', []);
+      Q.splice(+b.dataset.delq, 1); LS.set('quotes', Q); quotesView();
+    });
+  }
+
+  function statsView() {
+    renderCats(false);
+    const p = progress(), R = ratings(), all = allStories();
+    const started = all.filter(s => p[s.id] > 0), read = started.filter(s => isRead(p, s.id));
+    const wr = Math.round(started.reduce((a, s) => a + words(s) * Math.min(1, p[s.id]), 0));
+    const rv = Object.values(R);
+    const tile = (v, l) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`;
+    const bars = pairs => {
+      const max = Math.max(1, ...pairs.map(x => x[1]));
+      return pairs.map(([l, n]) => `<div class="hbar"><span>${l}</span><div><i style="width:${n / max * 100}%"></i></div><b>${n}</b></div>`).join('') || emptyBox('📊', 'Okudukça burası dolacak.');
+    };
+    const top = obj => Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, 10);
+    const cc = {}, tc = {};
+    started.forEach(s => { cc[s.category] = (cc[s.category] || 0) + 1; (s.tags || []).forEach(t => tc[t] = (tc[t] || 0) + 1); });
+    const ids = new Set(started.map(s => s.id));
+    const per = people().map(x => [x, x.stories.filter(s => ids.has(s.id)).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 10)
+      .map(([x, n]) => [`<a href="#/p/${encodeURIComponent(x.id)}">${esc(x.name)}${x.age ? ', ' + x.age : ''}</a>`, n]);
+    view.innerHTML = `<h2 class="sec-title">📊 İstatistikler</h2>
+      <div class="stat-tiles">
+        ${tile(`${read.length}/${all.length}`, 'okunan hikâye')}
+        ${tile(started.length - read.length, 'yarım kalan')}
+        ${tile(wr.toLocaleString('tr'), 'okunan kelime')}
+        ${tile('~' + (Math.round(wr / 200 / 6) / 10).toLocaleString('tr') + ' sa', 'okuma süresi')}
+        ${tile('%' + Math.round(read.length / Math.max(1, all.length) * 100), 'kütüphane bitti')}
+        ${tile(favs().length, 'favori')}
+        ${tile(rv.length ? (rv.reduce((a, b) => a + b, 0) / rv.length).toFixed(1) + ' ⭐' : '—', rv.length + ' puan')}
+        ${tile(LS.get('quotes', []).length, 'alıntı')}
+      </div>
+      <h2 class="sec-title">🗂️ En çok okuduğun kategoriler</h2>${bars(top(cc).map(([c, n]) => [catOf(c).icon + ' ' + esc(catOf(c).name), n]))}
+      <h2 class="sec-title">👩 En çok okuduğun kişiler</h2>${bars(per)}
+      <h2 class="sec-title">🏷️ En çok okuduğun etiketler</h2>${bars(top(tc).map(([t, n]) => ['#' + esc(t), n]))}`;
+  }
+
+  // --- yedek: tüm ch.* verisi (PIN hariç) ---
+  function backupOut() {
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k.startsWith('ch.') || k === 'ch.pin' || k === 'ch.adult') continue;
+      try { data[k.slice(3)] = JSON.parse(localStorage.getItem(k)); } catch { }
+    }
+    download(`carmenhub-yedek-${new Date().toISOString().slice(0, 10)}.json`, { app: 'carmenhub', version: 1, date: new Date().toISOString(), data });
+  }
+  async function backupIn(file) {
+    let d;
+    try { d = JSON.parse(await file.text()); } catch (e) { alert('Dosya okunamadı: ' + e.message); return; }
+    if (d?.app !== 'carmenhub' || !d.data) { alert('Bu bir CarmenHub yedeği değil.'); return; }
+    const n = (d.data.imported || []).length;
+    if (!confirm(`${String(d.date).slice(0, 10)} tarihli yedek geri yüklensin mi?\n${n} içe aktarılmış hikâye, favoriler, ilerleme, puanlar, notlar ve listeler şimdikilerin yerine geçer.`)) return;
+    Object.entries(d.data).forEach(([k, v]) => { if (k !== 'pin' && k !== 'adult') LS.set(k, v); });
+    invalidate(); applyTheme(LS.get('theme', 'dark')); applyReader();
+    toast('💾 Yedek geri yüklendi');
+    route();
+  }
+
+  function moreView() {
+    renderCats(false);
+    const pin = LS.get('pin', ''), after = LS.get('lockAfter', 30);
+    const item = (href, ic, name, sub) => `<a class="menu-item" href="${href}"><span>${ic}</span><b>${name}</b><small>${sub}</small></a>`;
+    view.innerHTML = `<h2 class="sec-title">☰ Daha fazla</h2>
+      <div class="menu">
+        ${item('#/lists', '📚', 'Listelerim', LS.get('lists', []).length + ' liste')}
+        ${item('#/quotes', '💬', 'Alıntılar ve notlar', LS.get('quotes', []).length + ' alıntı')}
+        ${item('#/stats', '📊', 'İstatistikler', 'Okuma özetin')}
+        ${item('#/import', '📥', 'İçe aktar', 'JSON ile hikâye ekle')}
+      </div>
+      <h2 class="sec-title">Aa Okuma ayarları</h2><div id="rs-box"></div>
+      <h2 class="sec-title">🔒 Gizlilik</h2>
+      <div class="panel">
+        ${pin ? `<p>PIN kilidi açık.</p><div class="actions"><button class="btn" id="pin-set">🔑 PIN'i değiştir</button><button class="btn" id="pin-off">Kilidi kaldır</button></div>`
+        : `<p class="meta">PIN koyarsan açılışta ve uygulamaya geri dönünce sorulur.</p><div class="actions"><button class="btn primary" id="pin-set">🔑 PIN koy</button></div>`}
+        <label>Geri dönünce kilitle: <select id="lock-after">${[[0, 'hemen'], [30, '30 sn sonra'], [300, '5 dk sonra']].map(([v, t]) => `<option value="${v}"${after === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+        <label><input type="checkbox" id="blur"${LS.get('blur', true) ? ' checked' : ''}> Arka plana geçince ekranı bulanıklaştır</label>
+      </div>
+      <h2 class="sec-title">💾 Yedek</h2>
+      <div class="panel"><p class="meta">Favoriler, okuma ilerlemesi, puanlar, notlar, alıntılar, listeler, ayarlar ve içe aktarılan hikâyeler tek dosyada. Telefonla bilgisayar arasında taşımak için.</p>
+        <div class="actions"><button class="btn primary" id="bk-out">📤 Yedeği indir</button><label class="btn">📥 Yedeği geri yükle<input type="file" id="bk-in" accept=".json,application/json" hidden></label></div></div>`;
+    readerPanel($('#rs-box'));
+    $('#pin-set').onclick = async () => {
+      const a = prompt('Yeni PIN (4–8 rakam):');
+      if (a === null) return;
+      if (!/^\d{4,8}$/.test(a)) { alert('PIN 4–8 rakam olmalı.'); return; }
+      if (prompt('PIN\'i tekrar gir:') !== a) { alert('PIN\'ler aynı değil.'); return; }
+      LS.set('pin', await hashPin(a)); toast('🔑 PIN kaydedildi'); moreView();
+    };
+    if (pin) $('#pin-off').onclick = async () => {
+      const a = prompt('Mevcut PIN:');
+      if (a === null) return;
+      if (await hashPin(a) !== pin) { alert('Yanlış PIN.'); return; }
+      localStorage.removeItem('ch.pin'); toast('Kilit kaldırıldı'); moreView();
+    };
+    $('#lock-after').onchange = e => LS.set('lockAfter', +e.target.value);
+    $('#blur').onchange = e => LS.set('blur', e.target.checked);
+    $('#bk-out').onclick = backupOut;
+    $('#bk-in').onchange = e => { const f = e.target.files[0]; if (f) backupIn(f); e.target.value = ''; };
   }
 
   function importView() {
     renderCats(false);
     view.innerHTML = `<h2 class="sec-title">📥 Hikâye içe aktar</h2>
-      <p class="meta">Bir JSON dosyası seç ya da aşağıya yapıştır. Tek hikâye, hikâye dizisi ya da <code>{"stories":[…]}</code> olabilir.</p>
+      <p class="meta">Bir JSON dosyası seç ya da aşağıya yapıştır. Tek hikâye, hikâye dizisi ya da <code>{"stories":[…]}</code> olabilir. Önce önizleme gösterilir.</p>
       <div class="actions"><input type="file" id="file" accept=".json,application/json"></div>
       <textarea id="json" placeholder='[{"title":"…","category":"deephug","characters":["Vesper Laine"],"text":"…"}]'></textarea>
       <div class="actions">
-        <button class="btn primary" id="go">İçe aktar</button>
+        <button class="btn primary" id="go">🔍 Kontrol et</button>
         <button class="btn" id="export">📤 İçe aktarılanları dışa aktar</button>
       </div>
+      <div id="preview"></div>
       <h2 class="sec-title">Biçim</h2>
       <pre class="help">{
   "id": "benzersiz-id",          // boşsa otomatik
@@ -256,6 +802,8 @@
   "tags": ["etiket"],
   "summary": "Kısa özet",
   "cover": "kapak.jpg",           // isteğe bağlı
+  "series": "Seri adı",           // isteğe bağlı, aynı adı taşıyanlar bir seri
+  "part": 1,                      // isteğe bağlı, serideki bölüm sırası
   "date": "2026-12-10",
   "text": "Düz metin hikâye…"
   // ya da sohbet biçimi:
@@ -267,60 +815,105 @@
       let data;
       try { data = JSON.parse($('#json').value); } catch (err) { alert('JSON okunamadı: ' + err.message); return; }
       const arr = Array.isArray(data) ? data : data.stories || [data];
-      const valid = arr.filter(s => s && s.title && (s.text || Array.isArray(s.messages)));
-      if (!valid.length) { alert('Geçerli hikâye bulunamadı (title ve text/messages gerekli).'); return; }
-      const cur = LS.get('imported', []);
-      valid.forEach(s => {
-        s.id = s.id || 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-        s.imported = true;
-        s.date = s.date || new Date().toISOString().slice(0, 10);
-        const i = cur.findIndex(x => x.id === s.id);
-        i < 0 ? cur.unshift(s) : (cur[i] = s);
+      const known = new Set(DB.categories.map(c => c.id)), names = new Set(DB.profiles.map(p => p.name));
+      const builtin = new Set(DB.stories.map(s => s.id)), imp = new Set(imported().map(s => s.id)), seen = new Set();
+      const rows = arr.map(s => {
+        if (!s || !s.title || !(s.text || Array.isArray(s.messages))) return { s, ok: false, w: ['❌ title ve text/messages gerekli, atlanacak'] };
+        const w = [];
+        if (!known.has(s.category)) w.push(`⚠️ Bilinmeyen kategori: “${s.category ?? '—'}”`);
+        const miss = [...new Set(whoOf(s).map(x => x.name))].filter(n => !names.has(n));
+        if (miss.length) w.push('⚠️ Profili yok: ' + miss.join(', '));
+        if (s.id && seen.has(s.id)) w.push('⚠️ Dosyada aynı id iki kez var');
+        if (s.id) seen.add(s.id);
+        if (s.id && builtin.has(s.id)) w.push('⚠️ Yerleşik bir hikâyeyle aynı id (onun yerine görünür)');
+        else if (s.id && imp.has(s.id)) w.push('ℹ️ Daha önce içe aktarılanın üzerine yazılacak');
+        if (s.date && !/^\d{4}-\d{2}-\d{2}$/.test(s.date)) w.push('⚠️ Tarih YYYY-AA-GG biçiminde değil');
+        return { s, ok: true, w };
       });
-      LS.set('imported', cur);
-      alert(valid.length + ' hikâye eklendi.');
-      location.hash = '#/';
+      const valid = rows.filter(r => r.ok).map(r => r.s);
+      $('#preview').innerHTML = `<h2 class="sec-title">🔍 Önizleme · ${valid.length}/${arr.length} geçerli</h2>
+        <table class="pv">${rows.map(r => `<tr><td>${!r.ok ? '❌' : r.w.length ? '⚠️' : '✅'}</td><td><b>${esc(r.s?.title || '(başlıksız)')}</b>
+          <div class="meta">${esc(r.s?.id || 'id otomatik')} · ${esc(r.s?.category || '—')}</div>
+          ${r.w.map(x => `<div class="${r.ok ? 'warn' : 'err'}">${esc(x)}</div>`).join('')}</td></tr>`).join('')}</table>
+        ${valid.length ? `<div class="actions"><button class="btn primary" id="confirm">✅ ${valid.length} hikâyeyi içe aktar</button></div>` : ''}`;
+      if (valid.length) $('#confirm').onclick = () => {
+        const cur = [...imported()];
+        valid.forEach(s => {
+          s.id = s.id || 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+          s.imported = true;
+          s.date = s.date || new Date().toISOString().slice(0, 10);
+          const i = cur.findIndex(x => x.id === s.id);
+          i < 0 ? cur.unshift(s) : (cur[i] = s);
+        });
+        setImported(cur);
+        alert(valid.length + ' hikâye eklendi.');
+        location.hash = '#/';
+      };
     };
-    $('#export').onclick = () => {
-      const blob = new Blob([JSON.stringify({ stories: LS.get('imported', []) }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = 'carmenhub-hikayeler.json'; a.click();
-    };
+    $('#export').onclick = () => download('carmenhub-hikayeler.json', { stories: imported() });
   }
 
   // --- yönlendirme ---
   function route() {
     const h = location.hash.slice(1) || '/';
-    const nav = h.startsWith('/favs') ? 'favs' : h.startsWith('/cats') ? 'cats' : h.startsWith('/history') ? 'history' : h.startsWith('/import') ? 'import' : h.startsWith('/people') || h.startsWith('/p/') ? 'people' : 'home';
+    const nav = h.startsWith('/favs') ? 'favs' : h.startsWith('/cats') ? 'cats' : h.startsWith('/history') ? 'history'
+      : /^\/(more|import|lists|l\/|quotes|stats)/.test(h) ? 'more' : h.startsWith('/people') || h.startsWith('/p/') ? 'people' : 'home';
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
+    $('#rprog i').style.width = '0';
+    qbtn.hidden = true;
     if (h.startsWith('/s/')) story(decodeURIComponent(h.slice(3)));
     else if (h.startsWith('/p/')) profile(decodeURIComponent(h.slice(3)));
+    else if (h.startsWith('/l/')) listDetail(decodeURIComponent(h.slice(3)));
     else if (nav === 'people') peopleView();
     else if (nav === 'favs') favsView();
     else if (nav === 'cats') catsView();
-    else if (nav === 'history') listView(LS.get('history', []), '🕘 Okuma geçmişi', 'Henüz bir şey okumadın.');
-    else if (nav === 'import') importView();
+    else if (nav === 'history') listView(LS.get('history', []), '🕘 Okuma geçmişi', 'Henüz bir şey okumadın.', '🕘');
+    else if (h.startsWith('/import')) importView();
+    else if (h.startsWith('/lists')) listsView();
+    else if (h.startsWith('/quotes')) quotesView();
+    else if (h.startsWith('/stats')) statsView();
+    else if (nav === 'more') moreView();
     else home();
+    document.body.classList.remove('hide-bars');
+    view.classList.remove('fade'); void view.offsetWidth; view.classList.add('fade');
   }
 
-  let saveT;
+  $('.logo').onclick = e => {
+    cat = 'all'; tagSel = []; unreadOnly = false; showAll = false; $('#search').value = '';
+    if (location.hash === '' || location.hash === '#/') { e.preventDefault(); home(); scrollTo(0, 0); }
+  };
+
+  let saveT, lastY = 0;
   addEventListener('scroll', () => {
     const m = location.hash.match(/^#\/s\/(.+)/);
+    const y = scrollY;
+    if (m && RS.focus && y > 120 && y > lastY + 6) document.body.classList.add('hide-bars');
+    else if (!m || y < lastY - 6 || y <= 120) document.body.classList.remove('hide-bars');
+    lastY = y;
     if (!m) return;
+    const max = document.body.scrollHeight - innerHeight;
+    const f = max > 0 ? Math.min(1, scrollY / max) : 1;
+    $('#rprog i').style.width = (f * 100) + '%';
     clearTimeout(saveT);
     saveT = setTimeout(() => {
-      const max = document.body.scrollHeight - innerHeight;
       if (max <= 0) return;
-      const p = progress(); p[decodeURIComponent(m[1])] = Math.min(1, scrollY / max); LS.set('progress', p);
+      const id = decodeURIComponent(m[1]), p = progress();
+      const v = $('.step-lock') ? Math.min(f, 0.9) : f;
+      if (!isRead(p, id)) { p[id] = v; LS.set('progress', p); }
     }, 250);
   }, { passive: true });
 
-  $('#search').oninput = () => { if (location.hash === '#/people') peopleView(); else if (location.hash.length > 2) location.hash = '#/'; else home(); };
+  let qT;
+  $('#search').oninput = () => {
+    clearTimeout(qT);
+    qT = setTimeout(() => { if (location.hash === '#/people') peopleView(); else if (location.hash.length > 2) location.hash = '#/'; else home(); }, 200);
+  };
   addEventListener('hashchange', route);
 
+  view.innerHTML = `<div class="sk-hero"></div><div class="grid">${'<div class="card sk"><div class="cover"></div><div class="body"><i></i><i></i><i></i></div></div>'.repeat(6)}</div>`;
   fetch('stories/carmenhub-hepsi.json')
     .then(r => r.json())
     .then(d => { DB = { categories: d.categories || [], profiles: d.profiles || [], stories: d.stories || [] }; })
     .catch(() => {})
-    .finally(route);
+    .finally(() => { invalidate(); route(); });
 })();
