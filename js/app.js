@@ -225,13 +225,68 @@
       </div></a>`;
   }
 
+  // --- kitap kapağı: id'den üretilen SVG desen + kadının adı ---
+  function seedOf(str) {
+    let h = 2166136261;
+    for (const ch of String(str)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function rng(seed) {
+    return () => {
+      seed = (seed + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(seed ^ seed >>> 15, seed | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function coverSvg(s) {
+    const seed = seedOf(s.id || s.title), R = rng(seed), n = (a, b) => a + R() * (b - a), f = x => x.toFixed(1);
+    const C = 'fill:var(--cc)', W = 'fill:#fff';
+    let g = '';
+    switch (Math.floor(R() * 4)) {
+      case 0: // dalgalar
+        for (let i = 0; i < 4; i++) {
+          const y = n(20, 80), a = n(-25, 25);
+          g += `<path d="M0 ${f(y)} C50 ${f(y + a)} 110 ${f(y - a)} 160 ${f(y + n(-10, 10))} L160 90 L0 90Z" style="${i % 2 ? W : C};opacity:${f(n(.08, .3))}"/>`;
+        }
+        break;
+      case 1: { // iç içe daireler
+        const x = n(20, 140), y = n(10, 80);
+        for (let r = n(8, 16); r < 190; r += n(10, 20)) g += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" style="fill:none;stroke:#fff;stroke-width:${f(n(.4, 1.6))};opacity:${f(n(.08, .22))}"/>`;
+        g += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(n(6, 14))}" style="${C};opacity:.7"/>`;
+        break;
+      }
+      case 2: { // çapraz çizgiler
+        let x = -100, k = 0;
+        while (x < 260) { const w = n(3, 14); g += `<rect x="${f(x)}" y="-100" width="${f(w)}" height="300" style="${k++ % 3 ? W : C};opacity:${f(n(.06, .25))}"/>`; x += w + n(4, 18); }
+        g = `<g transform="rotate(${f(n(-60, 60))} 80 45)">${g}</g>`;
+        break;
+      }
+      default: { // renk lekeleri
+        const id = 'cv' + seed.toString(36);
+        g = `<defs><radialGradient id="${id}w"><stop offset="0" style="stop-color:#fff;stop-opacity:.35"/><stop offset="1" style="stop-color:#fff;stop-opacity:0"/></radialGradient>
+          <radialGradient id="${id}c"><stop offset="0" style="stop-color:var(--cc);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--cc);stop-opacity:0"/></radialGradient></defs>`;
+        for (let i = 0; i < 5; i++) g += `<circle cx="${f(n(0, 160))}" cy="${f(n(0, 90))}" r="${f(n(25, 60))}" fill="url(#${id}${i % 2 ? 'w' : 'c'})"/>`;
+      }
+    }
+    return `<svg class="cv-art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
+  }
+  function coverText(s, c) {
+    const ws = whoOf(s);
+    const name = ws.length ? ws.map(w => w.name).join(' · ') : s.title;
+    const sub = [ws.length === 1 && ws[0].age, ws[0]?.rel].filter(Boolean).join(' · ');
+    const col = ws.length ? `hsl(${hue(ws[0].name)} 85% 86%)` : '#fff';
+    const size = name.length > 22 ? ' sm' : name.length > 12 ? ' md' : '';
+    return `<div class="cv-text"><b class="cv-name${size}" style="color:${col}">${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>
+      <div class="cv-foot"><span>${c.icon} ${esc(c.name)}</span><span>⏱ ${mins(s)} dk</span></div>`;
+  }
+
   function card(s, p, r) {
     const c = catOf(s.category);
     const pr = p[s.id] || 0;
-    const w = whoOf(s)[0];
     const style = `--cc:${catColor(s.category)}${s.cover ? `;background-image:url('${esc(s.cover)}')` : ''}`;
     return `<a class="card" href="#/s/${encodeURIComponent(s.id)}">
-      <div class="cover" style="${style}">${s.cover ? '' : `<span class="cover-ic">${c.icon}</span>`}${pr >= 0.98 ? '<span class="badge">✓ Okundu</span>' : ''}${w ? `<span class="cover-who">${avatar(w, ' sm')}${esc(w.name)}${w.age ? ', ' + w.age : ''}</span>` : ''}</div>
+      <div class="cover" style="${style}">${s.cover ? '' : coverSvg(s) + coverText(s, c)}${pr >= 0.98 ? '<span class="badge">✓ Okundu</span>' : ''}</div>
       ${pr ? `<div class="bar"><i style="width:${Math.round(pr * 100)}%"></i></div>` : ''}
       <div class="body">
         <h3>${esc(s.title)}</h3>
@@ -344,7 +399,7 @@
     if (!s) return '';
     const c = catOf(s.category);
     return `<a class="hero" href="#/s/${encodeURIComponent(s.id)}" style="--cc:${catColor(s.category)}${s.cover ? `;background-image:url('${esc(s.cover)}')` : ''}">
-      ${s.cover ? '' : `<span class="hero-ic">${c.icon}</span>`}
+      ${s.cover ? '' : coverSvg(s)}
       <div class="hero-body"><small>⭐ Öne çıkan · ${c.icon} ${esc(c.name)} · ⏱️ ${mins(s)} dk</small>
         <h2>${esc(s.title)}</h2>${s.summary ? `<p>${esc(s.summary)}</p>` : ''}<span class="btn primary">📖 Oku</span></div></a>`;
   }
