@@ -38,7 +38,7 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 | `sikisma` | 🧱 Alanda Sıkışma | Alan daralıyor (kaçış odası, arşiv, tünel, çadır); kıpırdayamadan sürtünme. Kadın başta çekingen, sonra o istiyor: kondom şartını o koyar, kaldıran ve "gir"/"içime" diyen de o. Anlatıcı onun sözü olmadan ilerlemez |
 | `pembegaz` | 🩷 Pembe Gaz | Pembe bir buhar arzuyu büyütür ama yaratmaz; bu kural metinde söylenir, iki taraf da sözle "istiyorum" der, çıkış/durma imkânı vardır. Bazen soyunmaya vakit yok; içeride biter |
 | `adim` | 🪜 Adım Adım | Kademeli izin: her adım bir boşalmayla açılır, açılan adım açık kalır (Klasik, Kondom, Ağız, Soyunma, İçeride, Uzun merdivenleri). Ayrıntı: `ADIM-ADIM.md` |
-| `buyume` | 🍑 Doldukça Büyüme | İçine her boşalışta kadının bedeni dolgunlaşır (göğüs, kalça, balık etli); kadın değişimi ister ve "bir tane daha" der |
+| `buyume` | 🍑 Doldukça Büyüme | Kadının bedeni sahne boyunca dolgunlaşır (göğüs, kalça, balık etli): içine boşalışta, sürtünürken, ellerin altında, pembe gazla ya da dar alanda azınca. Kadın değişimi ister ve "bir tane daha" der. Pembe gaz / sıkışma / sürtme bu kategoride birleşebilir, diğeri etiket olur |
 | `kondomkural` | 🎈 Kondom Anlaşması | Kadınlar anlaşmış: kondom takılıysa hepsine sürtünmek/boşalmak serbest, çıkarınca herkes geri çekilir, takınca yeniden |
 | `meisove` | 🍷 Meisove | Meisove.com kızları: meyve türleri (bal, süt, limon…) ve şarap kız (göğsünü emen sarhoş olur, kendisi olmaz). Eski `fantastik-*` id'li Meisove hikayeleri de burada; id'leri değişmez |
 | `tukenmez` | ♾️ Tükenmez | Her boşalmadan sonra sert kalır; kadın sayar, her tur bir öncekinden yoğun, son tur sızar |
@@ -65,7 +65,23 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 
 **Eskort notu:** Kadının işi ve kuralları (süre, kondom, paket, fiyat) hikayenin dili ve ritmidir (Meslek metaforu); sahnede kural bir kez esner ya da bozulur, bunu kadın kendisi yapar. Her şey önceden konuşulmuş ve iki tarafın isteğiyle.
 
-**Büyüme notu:** Büyümenin kuralı (nesne/kaynak, kalıcı mı, nasıl durur) açıkça söylenir; kadın ister ve kontrol ondadır (Fantastik notu gibi). Beden tarifi sahne boyunca güncellenir: ölçü, dikiş, kıyafetin dar gelmesi; ilk tarif büyümeden önceki bedeni verir.
+**Büyüme notu:** Kaynak/nesne gerekmez (kullanıcı isteği 2026-12-13): büyüme fantezinin kendisidir, açıklanmaz; sarılma, öpüşme, sürtme ve döl onu tetikler. (Eski hikâyelerdeki yüksük, koza vb. serbest ama zorunlu değil.) Kadın ister; kendini tutmaya çalışsa da isteği ilk replikte söylenir. Beden tarifi sahne boyunca güncellenir: ölçü, dikiş, kıyafetin dar gelmesi; ilk tarif büyümeden önceki bedeni verir.
+
+Büyüme ayrıntısı (kullanıcı isteği 2026-12-13):
+- Büyüme bir an değil, süreçtir: her büyüme dalgası en az bir paragraf; önce işaret (ısınma, karıncalanma, kumaşın gerilmesi), sonra büyüme, sonra yeni bedenin anlatıcıya etkisi.
+- Büyüme hep anlatıcının bedeniyle ölçülür: avucuna sığmayan göğüs, kalçanın kasığına daha çok basması, sarılınca kollarının yetmemesi, sürtünürken temas alanının genişlemesi. "Daha çok hissediyorum" her dalgada somut bir yerde söylenir.
+- Beş duyu: ağırlık (göğsün avuçta ağırlaşması), sıcaklık, ses (dikiş, düğme, sutyen kopçası, kumaş), koku, görüntü (çatlamayan ama gerilen ten, meme ucunun büyümesi, kalçanın taşması).
+- Döngü: büyürken sürtünme → anlatıcı boşalır → döl/boşalma kadını tahrik eder → o daha çok büyür → yeni bedene daha çok sürtünme. Hikâye boyunca boşalma sürekli: en az 3–4 boşalma, her birinde eşik (bkz. Boşalma tasvirleri) ve hangi büyümeyi tetiklediği.
+- Pozisyon akışı: önce dışarıda (sürtme, uyluk/kalça/göğüs arası), sonra arkadan ya da önden sarılarak penetrasyon. Sarılma pozisyonlarında büyüyen göğüs/kalça anlatıcıyı sarar, sıkıştırır.
+- İçeride iki evre zorunlu: dışarıda büyürken vajina önce gevşer (yumuşak, ıslak, penis kolay kayar, kadın "bekle, şimdi" der), sonra iyice daralır ve penisi sıkıştırır. Sıkışma uzun ve ayrıntılı: haşfenin kenarında, gövde boyunca, penisin dibinde ayrı ayrı; damarların sıkıştırıldığının hissi, nabzın vajinanın içinde atması, döl yolunun sıkıştırılıp eşikte tutulması, boşalırken vajinanın sağması.
+- Kombinasyonlar (ana tema büyüme, diğeri etiket): **Pembe gaz** — gaz arzuyu büyütür ama yaratmaz (Pembe gaz kuralı geçerli), kadın soluyunca göğüs ve kalça balık etli dolgunlaşır, iki taraf "istiyorum" der. **Sürtme/sarılma** — sarılıp sürterken kalça ya da göğüs büyür; avuçlar göğsü sıkarken göğüs ellerin içinde büyür. **Sıkışma** — dar alanda yan yana geçerken kadın azar ve büyür, alan daha da daralır; ilerlemeyi kadın sözle ister (Sıkışma kuralı geçerli), anlatıcı ancak o zaman karşılık verir.
+- Kıyafet sayacı: büyüme kıyafet üzerinden de izlenir (düğme, fermuar, askı, tayt dikişi); kıyafet parça parça kendiliğinden açılır ya da kadın çıkarır.
+- Dar kıyafet zorlanır, patlar, yırtılır (kullanıcı isteği 2026-12-13): kadın baştan dar/ince bir şey giyer (tayt, kalem etek, gömlek, sutyen, body, iç çamaşırı). Her büyüme dalgasında kıyafetin hâli bir basamak ilerler: gerilme (kumaş incelir, ten ve meme ucu belirir, dikişler çizgi olur) → zorlanma (gıcırdama, düğme aralıkları açılır, kopça çatırdar) → patlama (düğme fırlar, kopça açılır, fermuar ayrılır) → yırtılma (dikiş boydan açılır, kumaş şerit şerit kalır). Sesi, anı ve taşan teni ayrı yazılır; her parça farklı biçimde gider, aynı patlama iki kez yazılmaz. Yırtık kıyafet sahnede kalabilir (yırtığın arasından sürtünme, yırtıktan girme).
+- Büyüdükçe döl ister: kadın her büyüme dalgasıyla daha çok döl ister ve bunu söyler; istek büyümeyle birlikte artar ("daha, hepsini, bir tane daha, içime doldur"). Döl onun için büyümenin yakıtıdır; boşalınca rahatlamaz, daha da acıkır.
+- Tutmaya çalışıp tutamamak (bazı hikâyelerde): anlatıcı inatla boşalmamak için tutar (nefes, düşünce, durma, geri çekilme); kadın bunu sezer ve büyüyen bedeniyle, sıkıştırmayla, sözle kışkırtır. Her tutuş bir öncekinden zor yazılır; sonunda büyüme ve tahrik direnci kırar ve anlatıcı şarıl şarıl, uzun ve bol boşalır. Tutulan her şey bu boşalmada birikmiş olarak çıkar; kadın taşmasını anlatır ve bunu daha çok büyümeyle karşılar.
+- Büyüme sözcükleri tekrar etmez: dolgunlaşmak, kabarmak, şişkinleşmek, taşmak, genişlemek, ağırlaşmak, dolmak, yayılmak, gerilmek, yuvarlaklaşmak; her biri hikâyede en fazla iki kez.
+- Güzelleşme (Kelebek serisi, 2026-12-13): büyümeye ek olarak ten, dudak, saç, bakış ve ses değişir; etiket `Güzelleşme`. Anlatıcı başta zorlanabilir, her dönüşümle zorlanması azalır; zorlanma kadını küçümsemeden, şefkatle yazılır.
+- Kapanış: yeni bedenin son tarifi (ilk tarifle karşılaştırmalı) ve kuralın sonucu (kalıcı mı, sabah inecek mi, bir daha istiyor mu).
 
 **Kondom anlaşması notu:** Kural açılışta, herkesin onayıyla konuşulur (güvenli kelime dahil). Her kadının kendi sürtme tarzı vardır; boşalmalar kondomun içine olur ve kondomun dolması anlatılır. Kuralı bozacaksa onu koyan kadın kendisi, açıkça sorup esnetir.
 
@@ -357,7 +373,7 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Oyun:** Genshin, Bağlama, Kumar
 
-**Yeni kategoriler:** Büyüme, Kondom anlaşması, Şarap, Sarhoşluk, Tükenmez, Gösteri, Seyirci, Tedavi
+**Yeni kategoriler:** Büyüme, Güzelleşme, Kondom anlaşması, Şarap, Sarhoşluk, Tükenmez, Gösteri, Seyirci, Tedavi
 
 **Olay (ek):** Engelleme, Fışkırma, Sağma, Islak oyun, Tutma, Köpük, Anaç, Mayo, Bronz izi, Cılız, Uyuyakalma, Yarıda kesme (← Ruined; önceden konuşulmuş oyun + güvenli kelime)
 
