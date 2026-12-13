@@ -46,11 +46,14 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 | `tedavi` | 🩺 Tedavi | Boşalma ihtiyacı bir rahatsızlık gibi ele alınır; mevcut karakterler istekle ve şefkatle rahatlatır (Carmen: Donör, Anaç). Masaj kategorisinden farkı: tema masaj değil, ihtiyacın giderilmesi |
 | `selale` | 🌊 Şelale | Grup anlaşması: sürtünmek herkese serbest ama anlatıcı dışarıda boşalamıyor, eşikte takılıyor; ancak içeri girince birikmiş her şey şelale gibi boşalıyor. Sonra sert kalır, başka bir kadına geçebilir |
 | `rekabet` | 🏆 Rekabet | Kadınlar birbirine karşı yarışır: her biri kendi özelliğiyle en büyük zevki yaşatmaya çalışır, kondomdaki döl ölçülür, kazanan son turu kondomsuz yapar |
+| `ego` | 🥊 Ego | Deneyimli, kendinden emin kadın "beni kimse yoramadı" diye meydan okur; sert alınmayı kendisi ister, egosu adım adım kırılır; her hikâyede içine boşalma |
 | `gazino` | 🎰 Gazino | Tavşan kostümlü garsonlar ve krupiyeler; rulet, slot, blackjack gibi kumarın kuralı sahnenin oyunu olur |
 
 **Şelale notu:** İçeri girme izni görünür bir işaretle verilir (kurdele, post-it, peştamal rengi: kırmızı içeri açık, beyaz yalnızca sürtme) ve kadın işaretini istediği an kendisi değiştirir; kimse ikna etmez. Güvenli kelime açılışta söylenir. Dışarıdaki her sürtmede eşik yazılır ama kopmaz; içerideki ilk boşalma uzun ve taşkın, sonraki daha kısa ve hassas. Her içeriye boşalmada hap/eczane satırı.
 
 **Rekabet notu:** Kurallar açılışta yazılı olur (kart, buzdolabı kâğıdı): sıra/kura, aradaki dinlenme (yemek, su, uyku) ve durma kelimesi. Ölçü aracı karakterin dünyasından gelir (ölçü kabı, ölçü kaşığı, şırınga, şot ölçeği); sonuç ölçülünce gizli tutulur, sonunda açıklanır. Her kadın kendi silahıyla yarışır (beklete beklete, durmadan, sabırla, hızla) ve kondomun dolması anlatılır. Kaybeden itiraz eder ve rövanş ister; kazanan kondomsuz son turu alır, hap/eczane satırıyla.
+
+**Ego notu:** Meydan okumayı ve sertliğin sınırını kadın kendisi koyar (mesaj, liste, fiş); durma kelimesi + el işareti açılışta. Ego adım adım kırılır: küçümseme → şaşkınlık → "lütfen" / teslim. Kadının kendi silahı (sıkma, saat, emir) bir kez boşa çıkarılır. Sonrasında bakım (su, krem, bilekleri ovmak) ve kadının neden istediği söylenir. Boşalma içine; hap/eczane satırı.
 
 **Gazino notu:** Kostüm (kulak, saten body, ponpon kuyruk, file çorap, yaka/manşet) sahnede kalır ya da oyunun kuralıyla parça parça çıkar. Kadın kendi işinin diliyle konuşur (garson: "Ne alırdınız?", krupiye: "Kart?"). Para karşılığı değil: kural ya da şans yalnızca bahanedir, kadın kendi isteğini söyler. Marka adı kullanılmaz.
 
