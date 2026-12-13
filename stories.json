@@ -38,7 +38,7 @@
   ],
   "countries": [
     { "id": "edina", "name": "Edina", "capital": "Leiden", "emoji": "🎓", "language": "Fransızca",
-      "colors": ["#6b4fa0", "#ffffff", "#3a6fb5"],
+      "colors": ["#3a6fb5", "#ffffff", "#6b4fa0"],
       "desc": "Fransızca konuşan, üniversiteleri, kütüphaneleri ve yayınevleriyle ünlü küçük, zengin ve entelektüel bir ülke. Akşamları münazara salonları dolar, şarap tartışmanın yanında içilir. Bolluk erdemdir: balık etli beden, dolu göğüs ve bilgi aynı sözcükle, olgunluk diye övülür. Bayrak: mor bilgelik, beyaz süt ve saflık, mavi kıyı ve akıl.",
       "cities": [
         { "id": "leiden", "name": "Leiden", "desc": "Başkent: üniversite, Ulusal Kütüphane, bakanlıklar, yayınevleri, münazara salonları." },

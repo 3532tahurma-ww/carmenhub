@@ -297,7 +297,7 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 ## Ülkeler (kullanıcı isteği 2026-12-13)
 Ülke bir kategori değil, kategorilerin üstünde bir katmandır: hikâye kendi kategorisinde (Sürtme, Büyüme, Hamilelik & Süt…) kalır, `"country"` alanıyla bir ülkede geçer ve o ülkenin malzeme havuzunu kullanır. Uygulamada 🗂️ Kategoriler → 🌍 Ülkeler → ülke sayfası (`#/c/<id>`); hikâye kartında ülke rozeti görünür.
 
-**Veri:** üst seviyede `"countries": [{ "id", "name", "capital", "emoji", "language", "colors": [3 renk], "desc", "cities": [{ "id", "name", "desc" }], "materials": { "dil", "icecek", "gelenek", "beden", "giyim", "mekan" } }]`. Hikâyede ve profilde isteğe bağlı `"country": "<id>"`, hikâyede ayrıca `"city": "<şehir id>"`. Ülkenin kadını = profilinde `country` olan kişi (ülke sayfasında listelenir).
+**Veri:** üst seviyede `"countries": [{ "id", "name", "capital", "emoji", "language", "colors": [3 renk, bayrakta soldan sağa], "desc", "cities": [{ "id", "name", "desc" }], "materials": { "dil", "icecek", "gelenek", "beden", "giyim", "mekan" } }]`. Hikâyede ve profilde isteğe bağlı `"country": "<id>"`, hikâyede ayrıca `"city": "<şehir id>"`. Ülkenin kadını = profilinde `country` olan kişi (ülke sayfasında listelenir).
 
 **Ortak kurallar:**
 - Her ülke hikâyesi ülkenin 6 malzeme grubundan en az 3'ünü kullanır, hepsini değil; art arda iki hikâye aynı üçlüyü kullanmaz.
@@ -306,7 +306,7 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 - Şehir adı ilk sahnede geçer; mekân `materials.mekan` listesinden ya da o şehre uygun yeni bir yer.
 
 ### 🎓 Edina
-- **Kimlik:** Fransızca konuşan, entelektüel, küçük ve zengin ülke. Başkent **Leiden**. Renkler **mor** (bilgelik), **beyaz** (süt, saflık), **mavi** (kıyı, akıl). Üniversiteler, Ulusal Kütüphane, yayınevleri, münazara salonları.
+- **Kimlik:** Fransızca konuşan, entelektüel, küçük ve zengin ülke. Başkent **Leiden**. Renkler **mor** (bilgelik), **beyaz** (süt, saflık), **mavi** (kıyı, akıl). Bayrak Fransa/İtalya gibi dikey üç şerittir: soldan sağa mavi, beyaz, mor (sağdan sola mor, beyaz, mavi). Üniversiteler, Ulusal Kütüphane, yayınevleri, münazara salonları.
 - **Şehirler:** Leiden (üniversite, kütüphane, bakanlıklar), Vauclaire (bağlar, mahzenler, bağ bozumu), Port-Lune (kıyı, mavi panjurlu kafeler, pastaneler, yaz okulu).
 - **Entelektüel katman:** Edinalı kadın bir fikir, kitap, tez ya da eser üzerinden konuşur; sevişme o konuşmanın içinden çıkar (bir argümanı bedeniyle kanıtlar, bir tezi savunur, bir dizeyi tamamlar). Konuşması zeki ve kesin; Fransızca kelimeleri zevkle seçer.
 - **Beden:** Balık etli taban. Büyüme Edina'da "olgunlaşma" diye anılır (üzüm gibi dolmak). Emzirme gündelik ve doğaldır; hamile olmadan süt serbest.

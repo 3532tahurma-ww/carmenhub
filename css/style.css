@@ -444,3 +444,7 @@ main.fade { animation: slideIn .28s cubic-bezier(.2, .7, .2, 1); }
 .grid .cv-name.md { font-size: 18px; } .grid .cv-name.sm { font-size: 15px; }
 .grid.people { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .catstrip.sm { margin-bottom: 12px; } .catstrip.sm .chip { cursor: default; font-size: 12px; }
+
+/* bayrak: dikey üç şerit (soldan sağa colors sırası) */
+.flag { flex-direction: row; }
+.lh-body .flag, .land-banner .flag { width: 54px; height: 36px; margin-bottom: 8px; border: 1px solid #fff6; box-shadow: 0 2px 8px #0006; position: relative; }
