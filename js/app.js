@@ -11,7 +11,7 @@
   };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  let DB = { categories: [], profiles: [], stories: [] };
+  let DB = { categories: [], profiles: [], stories: [], countries: [] };
   let cat = 'all';
   let tagSel = [];
   let tagsOpen = false;
@@ -72,11 +72,12 @@
   applyTheme(LS.get('theme', 'dark'));
   $('#theme').onclick = () => { const t = THEME_NEXT[document.documentElement.dataset.theme]; LS.set('theme', t); applyTheme(t); };
 
-  const ACCENTS = { orange: ['#ff9000', '#000'], pink: ['#ff4fa3', '#000'], purple: ['#9b6bff', '#fff'], red: ['#ff4757', '#fff'], teal: ['#1abc9c', '#000'] };
-  const rset = () => ({ size: 17, lh: 1.75, font: 'sans', accent: 'orange', say: true, focus: true, ...LS.get('reader', {}) });
+  const ACCENTS = { rose: ['#d4577a', '#fff'], wine: ['#a8324a', '#fff'], orange: ['#ff9000', '#000'], purple: ['#9b6bff', '#fff'], teal: ['#1abc9c', '#000'] };
+  if (LS.get('uiv', 1) < 2) { const r0 = LS.get('reader', null); if (r0 && (r0.accent === 'orange' || r0.accent === 'pink' || r0.accent === 'red')) { r0.accent = 'rose'; LS.set('reader', r0); } LS.set('uiv', 2); }
+  const rset = () => ({ size: 17, lh: 1.75, font: 'sans', accent: 'rose', say: true, focus: true, ...LS.get('reader', {}) });
   let RS = rset();
   const applyReader = () => {
-    const r = RS = rset(), st = document.documentElement.style, a = ACCENTS[r.accent] || ACCENTS.orange;
+    const r = RS = rset(), st = document.documentElement.style, a = ACCENTS[r.accent] || ACCENTS.rose;
     st.setProperty('--rs', r.size + 'px');
     st.setProperty('--rlh', r.lh);
     st.setProperty('--rf', r.font === 'serif' ? 'Georgia, "Times New Roman", serif' : 'inherit');
@@ -120,6 +121,8 @@
   const allStories = () => allC ??= [...imported(), ...DB.stories];
   const byId = id => allStories().find(s => s.id === id);
   const catOf = id => DB.categories.find(c => c.id === id) || { id, name: id, icon: '📖' };
+  const countryOf = id => DB.countries.find(c => c.id === id);
+  const flag = c => `<div class="flag">${(c.colors || []).map(x => `<i style="background:${esc(x)}"></i>`).join('')}</div>`;
   const CAT_COLOR = {
     deephug: '#e07a5f', olay: '#8e7dbe', sohbet: '#4a90d9', romantik: '#9b59b6', parti: '#ff4fa3', surtme: '#ff5722',
     korunma: '#2ecc71', icerde: '#c0392b', onsevisme: '#e84393', masaj: '#16a085', yasak: '#3d9970', hamilelik: '#f39c9c',
@@ -273,27 +276,26 @@
   }
   function coverText(s, c) {
     const ws = whoOf(s);
-    const name = ws.length ? ws.map(w => w.name).join(' · ') : s.title;
-    const sub = [ws.length === 1 && ws[0].age, ws[0]?.rel].filter(Boolean).join(' · ');
-    const col = ws.length ? `hsl(${hue(ws[0].name)} 85% 86%)` : '#fff';
+    const name = ws.length ? ws.map(w => w.name).join(' · ') : s.title.replace(/^\S+\s/, '');
+    const col = ws.length ? `hsl(${hue(ws[0].name)} 80% 88%)` : '#fff';
     const size = name.length > 22 ? ' sm' : name.length > 12 ? ' md' : '';
-    return `<div class="cv-text"><b class="cv-name${size}" style="color:${col}">${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>
-      <div class="cv-foot"><span>${c.icon} ${esc(c.name)}</span><span>⏱ ${mins(s)} dk</span></div>`;
+    return `<span class="cv-mono" aria-hidden="true">${esc(name[0] || '')}</span>
+      <div class="cv-text"><b class="cv-name${size}" style="color:${col}">${esc(name)}</b></div>`;
   }
 
   function card(s, p, r) {
     const c = catOf(s.category);
     const pr = p[s.id] || 0;
     const style = `--cc:${catColor(s.category)}${s.cover ? `;background-image:url('${esc(s.cover)}')` : ''}`;
+    const co = countryOf(s.country);
     return `<a class="card" href="#/s/${encodeURIComponent(s.id)}">
-      <div class="cover" style="${style}">${s.cover ? '' : coverSvg(s) + coverText(s, c)}${pr >= 0.98 ? '<span class="badge">✓ Okundu</span>' : ''}</div>
-      ${pr ? `<div class="bar"><i style="width:${Math.round(pr * 100)}%"></i></div>` : ''}
+      <div class="cover" style="${style}">${s.cover ? '' : coverSvg(s) + coverText(s, c)}${pr >= 0.98 ? '<span class="badge" title="Okundu">✓</span>' : ''}</div>
+      ${pr && pr < 0.98 ? `<div class="bar"><i style="width:${Math.round(pr * 100)}%"></i></div>` : ''}
       <div class="body">
         <h3>${esc(s.title)}</h3>
-        <div class="meta">${c.icon} ${esc(c.name)} · ⏱️ ${mins(s)} dk${r[s.id] ? ' · ⭐ ' + r[s.id] : ''}${s.characters?.length ? ' · ' + esc(s.characters.join(', ')) : ''}</div>
-        ${s.series ? `<div class="meta">📚 ${esc(s.series)}${s.part ? ' · Bölüm ' + esc(s.part) : ''}</div>` : ''}
+        <div class="meta">${c.icon} ${esc(c.name)} · ${mins(s)} dk${r[s.id] ? ' · ★ ' + r[s.id] : ''}${co ? ' · ' + (co.emoji || '🌍') + ' ' + esc(co.name) : ''}</div>
+        ${s.series ? `<div class="meta ser">📚 ${esc(s.series)}${s.part ? ' · ' + esc(s.part) + '. bölüm' : ''}</div>` : ''}
         ${s.summary ? `<div class="meta sum">${esc(s.summary)}</div>` : ''}
-        ${tagChips(s, 3)}
       </div></a>`;
   }
 
@@ -345,10 +347,12 @@
     const all = allStories();
     const tiles = [{ id: 'all', name: 'Tümü', icon: '✨', desc: 'Bütün kategorilerdeki hikâyeler, en yeniden eskiye.' }, ...DB.categories].map(c => {
       const n = c.id === 'all' ? all.length : all.filter(s => s.category === c.id).length;
-      return `<button class="cat-tile${c.id === cat ? ' on' : ''}" data-pick="${esc(c.id)}" style="--cc:${c.id === 'all' ? 'var(--c)' : catColor(c.id)}"><span>${c.icon}</span><b>${esc(c.name)}</b>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}<small>${n} hikâye</small></button>`;
+      return `<button class="cat-tile${c.id === cat ? ' on' : ''}" data-pick="${esc(c.id)}" style="--cc:${c.id === 'all' ? 'var(--c)' : catColor(c.id)}"><span>${c.icon}</span><b>${esc(c.name)}</b><small>${n} hikâye</small></button>`;
     }).join('');
-    view.innerHTML = `<h2 class="sec-title">🗂️ Kategoriler</h2><div class="cat-grid">${tiles}</div>`;
-    view.querySelector('.cat-grid').onclick = e => {
+    const lands = DB.countries.map(c => `<a class="cat-tile land" href="#/c/${encodeURIComponent(c.id)}" style="--cc:${esc((c.colors || [])[0] || 'var(--c)')}">${flag(c)}<b>${c.emoji || '🌍'} ${esc(c.name)}</b>${c.capital ? `<small>Başkent: ${esc(c.capital)}</small>` : ''}<small>${all.filter(s => s.country === c.id).length} hikâye</small></a>`).join('');
+    view.innerHTML = (lands ? `<h2 class="sec-title">🌍 Ülkeler</h2><div class="cat-grid">${lands}</div>` : '') +
+      `<h2 class="sec-title">🗂️ Kategoriler</h2><div class="cat-grid">${tiles}</div>`;
+    view.querySelector('.cat-grid:last-of-type').onclick = e => {
       const b = e.target.closest('[data-pick]');
       if (b) { cat = b.dataset.pick; location.hash = '#/'; }
     };
@@ -416,12 +420,23 @@
     const disc = pool.map(s => [Math.random(), s]).sort((a, b) => a[0] - b[0]).slice(0, 10).map(x => x[1]);
     const row = (title, list, extra = '') => list.length ? `<h2 class="sec-title">${title}${extra}</h2><div class="shelf">${list.map(s => card(s, p, r)).join('')}</div>` : '';
     const cats = DB.categories.map(c => [c, byNew.filter(s => s.category === c.id)]).filter(x => x[1].length);
+    const series = [...new Set(byNew.filter(s => s.series).map(s => s.series))].map(n => {
+      const l = all.filter(x => x.series === n).sort((a, b) => (a.part || 0) - (b.part || 0));
+      return { n, l, next: l.find(x => !isRead(p, x.id)) || l[0], done: l.filter(x => isRead(p, x.id)).length };
+    });
+    const scard = ({ n, l, next, done }) => `<a class="card scard" href="#/s/${encodeURIComponent(next.id)}">
+      <div class="cover" style="--cc:${catColor(next.category)}">${coverSvg(next)}<span class="cv-mono" aria-hidden="true">${esc(n[0])}</span>
+        <div class="cv-text"><b class="cv-name sm">${esc(n)}</b></div><span class="badge">${done}/${l.length}</span></div>
+      <div class="body"><h3>${esc(n)}</h3><div class="meta">📚 ${l.length} bölüm · sıradaki ${l.indexOf(next) + 1}. bölüm</div></div></a>`;
+    const lands = DB.countries.map(c => `<a class="land-banner" href="#/c/${encodeURIComponent(c.id)}" style="--f1:${esc(c.colors?.[0] || '#555')};--f2:${esc(c.colors?.[1] || '#999')};--f3:${esc(c.colors?.[2] || '#333')}">
+      <b>${c.emoji || '🌍'} ${esc(c.name)}</b><small>${c.capital ? 'Başkent ' + esc(c.capital) + ' · ' : ''}${all.filter(s => s.country === c.id).length} hikâye →</small></a>`).join('');
     return hero(featPool[Math.floor(Math.random() * featPool.length)]) +
       row('📌 Devam et', cont) +
       row(weekTitle, week.slice(0, 12)) +
+      (series.length ? `<h2 class="sec-title">📚 Seriler</h2><div class="shelf">${series.map(scard).join('')}</div>` : '') +
+      (lands ? `<h2 class="sec-title">🌍 Ülkeler</h2><div class="lands">${lands}</div>` : '') +
       row('🎲 Keşfet', disc, ' <button class="btn" id="shuffle">🔀 Karıştır</button>') +
-      cats.map(([c, l]) => row(`<span class="cdot" style="--cc:${catColor(c.id)}"></span>${c.icon} ${esc(c.name)} <small class="meta">(${l.length})</small>`,
-        l.slice(0, 10), ` <button class="btn" data-go-cat="${esc(c.id)}">Tümü →</button>`)).join('') +
+      `<h2 class="sec-title">🗂️ Kategoriler</h2><div class="catstrip">${cats.map(([c, l]) => `<button class="chip cc-chip" data-go-cat="${esc(c.id)}" style="--cc:${catColor(c.id)}">${c.icon} ${esc(c.name)} <small>${l.length}</small></button>`).join('')}</div>` +
       `<div class="actions center"><button class="btn primary" id="show-all">📚 Tüm hikâyeleri listele (${all.length})</button></div>`;
   }
 
@@ -463,10 +478,24 @@
     if (per) { const ps = sortList([...per.stories], 'old'); pn = ps[(ps.findIndex(x => x.id === s.id) + 1) % ps.length]; }
     const c = catOf(s.category);
     return `<div class="nav-next">
-      ${si >= 0 && ser[si + 1] ? link(ser[si + 1], '▶️ Sonraki bölüm', 'btn primary') : ''}
       ${link(same[ci - 1], `← Önceki · ${c.icon}`)}${link(same[ci + 1], `Sonraki → · ${c.icon}`)}
-      ${pn ? link(pn, `👩 ${esc(per.name)} ile başka bir hikâye`, 'btn wide') : ''}
+      ${pn && !(si >= 0 && ser[si + 1]) ? '' : pn ? link(pn, `👩 ${esc(per.name)} ile başka bir hikâye`, 'btn wide') : ''}
     </div>`;
+  }
+
+  // hikâyenin sonunda tek büyük "Sıradaki" kartı: seri → aynı kadın → benzer
+  function upNext(s, sim) {
+    const ser = seriesOf(s), si = ser.findIndex(x => x.id === s.id), p = progress();
+    let x = si >= 0 ? ser[si + 1] : null, why = 'Serinin sonraki bölümü';
+    if (!x) {
+      const per = peopleOf(s).find(q => q.stories.some(y => y.id !== s.id && !isRead(p, y.id)));
+      if (per) { x = sortList(per.stories.filter(y => y.id !== s.id && !isRead(p, y.id)), 'new')[0]; why = `${per.name} ile başka bir hikâye`; }
+    }
+    if (!x && sim.length) { x = sim[0]; why = 'Benzer bir hikâye'; }
+    if (!x) return '';
+    return `<a class="upnext" href="#/s/${encodeURIComponent(x.id)}" style="--cc:${catColor(x.category)}">
+      <div class="up-art">${coverSvg(x)}</div>
+      <div class="up-body"><small>▶ Sıradaki · ${esc(why)}</small><b>${esc(x.title)}</b>${x.summary ? `<span>${esc(x.summary)}</span>` : ''}</div></a>`;
   }
 
   function similar(s, n = 4) {
@@ -519,21 +548,24 @@
     const note = LS.get('notes', {})[s.id] || '';
     const sim = similar(s);
     panelMode = '';
+    const co = countryOf(s.country), city = co && s.city ? (co.cities || []).find(x => x.id === s.city)?.name || s.city : '';
     view.innerHTML = `<article class="reader" style="--cc:${catColor(s.category)}">
+      <div class="r-kicker"><a href="#/" data-go-cat="${esc(s.category)}">${c.icon} ${esc(c.name)}</a>${co ? ` · <a href="#/c/${encodeURIComponent(co.id)}">${co.emoji || '🌍'} ${esc(co.name)}${city ? ' · ' + esc(city) : ''}</a>` : ''}</div>
       <h1>${esc(s.title)}</h1>
-      <div class="meta">${c.icon} ${esc(c.name)} · ⏱️ ${mins(s)} dk · ${words(s).toLocaleString('tr')} kelime${s.characters?.length ? ' · ' + esc(s.characters.join(', ')) : ''}${s.date ? ' · ' + esc(s.date) : ''}</div>
+      <div class="meta">⏱ ${mins(s)} dk · ${words(s).toLocaleString('tr')} kelime${s.date ? ' · ' + esc(s.date) : ''}</div>
       ${seriesBox(s)}
-      <div class="actions">
-        <button class="btn" id="fav">${isFav ? '🧡 Favorilerde' : '🤍 Favorilere ekle'}</button>
-        <button class="btn" id="addlist">📚 Listeye ekle</button>
-        <button class="btn" id="rset" title="Okuma ayarları">Aa</button>
-        ${s.imported ? '<button class="btn" id="del">🗑️ Sil</button>' : ''}
+      <div class="r-actions">
+        <button class="ibtn" id="fav" title="Favori">${isFav ? '🧡' : '🤍'}</button>
+        <button class="ibtn" id="addlist" title="Listeye ekle">📚</button>
+        <button class="ibtn" id="rset" title="Okuma ayarları">Aa</button>
+        ${s.imported ? '<button class="ibtn" id="del" title="Sil">🗑️</button>' : ''}
         <div class="stars" id="stars">${[1, 2, 3, 4, 5].map(i => `<button data-star="${i}"${i <= r ? ' class="on"' : ''} title="${i} yıldız">★</button>`).join('')}</div>
       </div>
       <div id="panel"></div>
-      ${tagChips(s)}
       ${whoBox(s, sp)}
       ${body}
+      ${upNext(s, sim)}
+      ${(s.tags || []).length ? `<div class="r-tags"><div class="meta">🏷️ Etiketler</div>${tagChips(s)}</div>` : ''}
       <details class="note"${note ? ' open' : ''}><summary>📝 Notum</summary><textarea id="note" placeholder="Bu hikâye hakkında notun…">${esc(note)}</textarea></details>
       ${navBox(s)}
     </article>
@@ -543,8 +575,10 @@
       const f = favs(), i = f.indexOf(s.id);
       i < 0 ? f.push(s.id) : f.splice(i, 1);
       LS.set('favs', f);
-      $('#fav').textContent = i < 0 ? '🧡 Favorilerde' : '🤍 Favorilere ekle';
+      $('#fav').textContent = i < 0 ? '🧡' : '🤍';
+      toast(i < 0 ? '🧡 Favorilere eklendi' : 'Favorilerden çıkarıldı');
     };
+    view.querySelector('.r-kicker [data-go-cat]').onclick = () => { cat = s.category; showAll = true; };
     $('#stars').onclick = e => {
       const b = e.target.closest('[data-star]');
       if (!b) return;
@@ -631,7 +665,7 @@
         ${traitChips(p)}
         ${p.voice ? `<div class="meta">🗣️ ${esc(p.voice)}</div>` : ''}
       </div></a>`).join('')}
-      ${sp?.intro ? `<div class="intro-p">${fmt(sp.intro)}</div>` : ''}
+      ${sp?.intro ? `<details class="intro-d"><summary>👩 Tanıtım</summary><div class="intro-p">${fmt(sp.intro)}</div></details>` : ''}
     </div>`;
   }
 
@@ -664,12 +698,39 @@
         ${row('👁️', 'Görünüş', p.look)}
         ${row('🗣️', 'Konuşması', p.voice)}
         ${row('💗', 'Sevdikleri', p.likes)}
+        ${countryOf(p.country) ? `<div class="row"><span>🌍 Ülke</span><div><a href="#/c/${encodeURIComponent(p.country)}">${countryOf(p.country).emoji || ''} ${esc(countryOf(p.country).name)}</a></div></div>` : ''}
         ${row('🗂️', 'Kategoriler', cats.map(c => c.icon + ' ' + c.name).join(', '))}
       </div>
       ${p.intro ? `<details class="intro"><summary>📝 Tanıtım</summary><div class="text">${esc(p.intro)}</div></details>` : ''}
       <h3 class="sec-title">🕰️ Zaman çizelgesi</h3><ol class="timeline">${tl}</ol>
     </article>
     <h2 class="sec-title">📖 Hikâyeleri (${list.length})</h2>${grid(list)}`;
+    scrollTo(0, 0);
+  }
+
+  const MAT_LABEL = { dil: '🗣️ Dil', icecek: '🍷 İçecek', gelenek: '🎐 Gelenek', beden: '🍑 Beden', giyim: '🎀 Giyim', mekan: '🏛️ Mekân' };
+  function countryView(id, cityId) {
+    renderCats(false);
+    const c = countryOf(id);
+    if (!c) { view.innerHTML = emptyBox('🌍', 'Ülke bulunamadı.'); return; }
+    const inC = sortList(allStories().filter(s => s.country === id), 'new');
+    const city = (c.cities || []).find(x => x.id === cityId);
+    const list = city ? inC.filter(s => s.city === city.id) : inC;
+    const women = people().filter(p => p.country === id);
+    const col = c.colors || [];
+    const cities = (c.cities || []).map(x => `<a class="city${city?.id === x.id ? ' on' : ''}" href="#/c/${encodeURIComponent(id)}${city?.id === x.id ? '' : '/' + encodeURIComponent(x.id)}">
+      <b>📍 ${esc(x.name)}</b><small>${inC.filter(s => s.city === x.id).length} hikâye</small><p>${esc(x.desc || '')}</p></a>`).join('');
+    const mats = Object.entries(c.materials || {}).map(([k, v]) => `<details class="mat"><summary>${MAT_LABEL[k] || esc(k)} <small class="meta">${v.length}</small></summary><div class="tags">${v.map(x => `<span class="tag trait">${esc(x)}</span>`).join('')}</div></details>`).join('');
+    const byCat = DB.categories.map(k => [k, list.filter(s => s.category === k.id)]).filter(x => x[1].length);
+    view.innerHTML = `<section class="land-hero" style="--f1:${esc(col[0] || '#555')};--f2:${esc(col[1] || '#999')};--f3:${esc(col[2] || '#333')}">
+      <div class="lh-body"><small>${c.capital ? 'Başkent ' + esc(c.capital) : ''}${c.language ? ' · ' + esc(c.language) : ''}</small>
+        <h1>${c.emoji || '🌍'} ${esc(c.name)}</h1>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}</div></section>
+    ${cities ? `<h2 class="sec-title">🗺️ Şehirler</h2><div class="cities">${cities}</div>` : ''}
+    ${mats ? `<h2 class="sec-title">🧺 Malzemeler</h2><div class="mats">${mats}</div>` : ''}
+    ${women.length ? `<h2 class="sec-title">👩 ${esc(c.name)}lı kadınlar (${women.length})</h2><div class="shelf people-shelf">${women.map(personCard).join('')}</div>` : ''}
+    <h2 class="sec-title">📖 ${city ? esc(city.name) + "'de geçenler" : 'Hikâyeler'} <small class="meta">(${list.length})</small>${city ? ` <a class="btn" href="#/c/${encodeURIComponent(id)}">Tümü</a>` : ''}</h2>` +
+      (byCat.length ? `<div class="catstrip sm">${byCat.map(([k, l]) => `<span class="chip cc-chip" style="--cc:${catColor(k.id)}">${k.icon} ${esc(k.name)} <small>${l.length}</small></span>`).join('')}</div>` + grid(list)
+        : emptyBox('📭', city ? 'Bu şehirde geçen hikâye henüz yok.' : 'Bu ülkede geçen hikâye henüz yok.'));
     scrollTo(0, 0);
   }
 
@@ -681,12 +742,10 @@
 
   function favsView() {
     renderCats(false);
-    const p = progress(), R = ratings();
-    const cont = allStories().filter(s => p[s.id] > 0 && p[s.id] < 0.98);
+    const R = ratings();
     const list = favs().map(byId).filter(Boolean);
     const top = sortList(allStories().filter(s => R[s.id]), 'rating', R);
-    view.innerHTML = (cont.length ? `<h2 class="sec-title">📌 Devam et</h2>${grid(cont)}` : '') +
-      `<h2 class="sec-title">🧡 Favoriler</h2>${grid(list, 'Favori hikâyen yok. Bir hikâyede “🤍 Favorilere ekle”ye dokun.', '🧡')}` +
+    view.innerHTML = `<h2 class="sec-title">🧡 Favoriler</h2>${grid(list, 'Favori hikâyen yok. Bir hikâyede “🤍 Favorilere ekle”ye dokun.', '🧡')}` +
       `<h2 class="sec-title">⭐ En sevdiklerim</h2>${grid(top, 'Bir hikâyeye yıldız verince burada sıralanır.', '⭐')}`;
   }
 
@@ -911,13 +970,15 @@
   // --- yönlendirme ---
   function route() {
     const h = location.hash.slice(1) || '/';
-    const nav = h.startsWith('/favs') ? 'favs' : h.startsWith('/cats') ? 'cats' : h.startsWith('/history') ? 'history'
+    const nav = h.startsWith('/favs') ? 'favs' : h.startsWith('/cats') || h.startsWith('/c/') ? 'cats' : h.startsWith('/history') ? 'history'
       : /^\/(more|import|lists|l\/|quotes|stats)/.test(h) ? 'more' : h.startsWith('/people') || h.startsWith('/p/') ? 'people' : 'home';
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
     $('#rprog i').style.width = '0';
+    rleft.classList.remove('show');
     qbtn.hidden = true;
     if (h.startsWith('/s/')) story(decodeURIComponent(h.slice(3)));
     else if (h.startsWith('/p/')) profile(decodeURIComponent(h.slice(3)));
+    else if (h.startsWith('/c/')) countryView(...h.slice(3).split('/').map(decodeURIComponent));
     else if (h.startsWith('/l/')) listDetail(decodeURIComponent(h.slice(3)));
     else if (nav === 'people') peopleView();
     else if (nav === 'favs') favsView();
@@ -938,6 +999,8 @@
     if (location.hash === '' || location.hash === '#/') { e.preventDefault(); home(); scrollTo(0, 0); }
   };
 
+  const rleft = document.createElement('div');
+  rleft.id = 'rleft'; document.body.append(rleft);
   let saveT, lastY = 0;
   addEventListener('scroll', () => {
     const m = location.hash.match(/^#\/s\/(.+)/);
@@ -949,6 +1012,9 @@
     const max = document.body.scrollHeight - innerHeight;
     const f = max > 0 ? Math.min(1, scrollY / max) : 1;
     $('#rprog i').style.width = (f * 100) + '%';
+    const cur = byId(decodeURIComponent(m[1])), left = cur && !cur.messages ? Math.ceil(mins(cur) * (1 - f)) : 0;
+    rleft.textContent = left > 0 ? `≈ ${left} dk kaldı` : '';
+    rleft.classList.toggle('show', f > 0.03 && f < 0.97 && left > 0 && !document.body.classList.contains('hide-bars'));
     clearTimeout(saveT);
     saveT = setTimeout(() => {
       if (max <= 0) return;
@@ -968,7 +1034,7 @@
   view.innerHTML = `<div class="sk-hero"></div><div class="grid">${'<div class="card sk"><div class="cover"></div><div class="body"><i></i><i></i><i></i></div></div>'.repeat(6)}</div>`;
   fetch('stories/carmenhub-hepsi.json')
     .then(r => r.json())
-    .then(d => { DB = { categories: d.categories || [], profiles: d.profiles || [], stories: d.stories || [] }; })
+    .then(d => { DB = { categories: d.categories || [], profiles: d.profiles || [], stories: d.stories || [], countries: d.countries || [] }; })
     .catch(() => {})
     .finally(() => { invalidate(); route(); });
 })();
