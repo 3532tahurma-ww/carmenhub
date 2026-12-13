@@ -125,9 +125,71 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 - **Erkeğin boşalma zevki:** "içimde bir set yıkılıyor" · "omurgamın içinden bir şimşek geçiyor" · "atımların peşinden gidiyorum" · "kulaklarım uğulduyor" · "görüşüm beyazlaşıyor" · "boğazımdan adı olmayan bir ses" · "kollarım onu kendiliğinden daha sıkı sarıyor" · "bitmeyecek sanıyorum". Cümleler burada kısalır.
 - **Boşalmanın kesilmesi (Yarıda kesme):** önce zirve kurulur ("belimin dibi açılmış, ilk atım yolda"), sonra karşıtlık: "sıcaklık gidiyor, serin hava geliyor" · "dünya bir anda duruyor" · "dokunan bir şey yok, havada zayıf bir şerit" · "atımlar devam ediyor ama içleri boş" · "yarıda bırakılmış bir cümle gibi" · "hâlâ zonklayan, tutunacak bir şey arayan" · "kalçam boşluğa itiyor, onu arıyor". Her zaman önceden konuşulmuş oyun + güvenli kelime + kontrol cümlesi.
 - **Tamamen boşalıp rahatlama:** "son damlası sağılıp bitiyor" · "bütün ağırlık gidiyor, yerine hafiflik geliyor" · "kaslarım tek tek çözülüyor" · "bütün ağırlığımla üstüne çöküyorum" · "kollarım artık tutmuyor, yalnızca dinleniyor" · "kafamın içi pamuk gibi" · "kalbim onunkine eşitleniyor" · "zaman yeniden normal akıyor".
+- **Geçiş (sonra yerine):** "Daha o cümlesini bitirmeden" · "Bunu duyunca" · "Ben daha ne olduğunu anlamadan" · "Bir nefes boyu bekliyor, ve" · "Cevap vermiyor; onun yerine" · "Tam bırakacakken" · "Ardından gelen sessizlikte" · "Kalçası geri itince".
+- **Konuşma (fısıldıyor yerine):** "kulağımın dibine bırakıyor" · "dudaklarımın üstüne söylüyor" · "boğazından geçirerek" · "kelimeleri tek tek bastırarak" · "yarı gülerek, yarı yalvararak" · "sesi bir anda kalınlaşıyor" · "ağzını omzuma gömüp söylüyor" · "neredeyse sessiz, yalnızca dudaklarıyla".
+- **Bakış ve gerilim (ek):** "bakışı boynumdan aşağı iniyor ve kemerimde takılı kalıyor" · "dudağını ısırıp bırakıyor; dişinin izi bir an duruyor" · "bir şey söyleyecek gibi oluyor, vazgeçiyor, yine bakıyor" · "gözümün içine bakarak bir düğmeyi açıyor" · "bakma öyle diyor, ama kendisi bakmayı bırakmıyor" · "kalbinin atışı boynundaki damarda görünüyor".
+- **İlk dokunuş:** "parmak uçları bileğimden dirseğime kadar tenimi yokluyor" · "elini göğsüme koyuyor; itmek için değil, tutmak için" · "avucunu penisimin üstüne, kumaşın üstünden koyup bekletiyor" · "dokunmadan önce nefesi değiyor" · "elimi tutup kendi beline götürüyor, sonra biraz daha aşağı" · "dizi dizime değiyor ve çekmiyor".
+- **Öpüşme:** "önce yalnızca alt dudağımı alıyor" · "dili dilimi buluyor, tartıyor, geri çekiliyor" · "öpüşmenin ortasında gülüyor; gülüşü ağzıma doluyor" · "nefesimizi birbirimizden alıyoruz" · "dudaklarını ayırmadan kapıyı kilitle diyor" · "ruju dudaklarıma, çeneme, boynuma bulaşıyor".
+- **Beden hareket halinde:** göğüs: "her adımda bir kez aşağı inip geri kalkıyor" · "sütyenin kenarından taşan et" · "yan dönünce birbirinin üstüne yığılıyor" · "parmaklarımın arasından kabarıyor"; kalça: "her basamakta bir yanağı kalkıyor" · "eteğin kumaşı yarığa gömülüyor" · "çarptıkça dalga dalga titreyip duruluyor" · "avuçlarımda bölünüp taşıyor"; uyluk: "yürürken birbirine sürtünüp hışırdıyor" · "çorabın lastiği etine gömülmüş" · "iç yüzleri teninin en ince yeri"; karın: "nefes aldıkça yumuşak kıvrımı kalkıp iniyor" · "göbeğinin altında ince bir tüy çizgisi" · "elimin altında sertleşip gevşiyor".
+- **Kadının uyarılması:** "külotunun ortası koyulaşmış" · "klitorisi şişmiş, başparmağımın altında kayıyor" · "uyluklarını birbirine sürtüyor, kendini tutamıyor" · "meme uçları kumaşı iki yerden delip çıkacak gibi" · "parmağımı içine alınca vajinası emer gibi çekiyor" · "ıslaklığı uyluğunun iç yüzünden dizine doğru ince bir yol çiziyor" · "kalçası elimin peşinden geliyor" · "bak ne yaptın bana deyip elimi bacak arasına bastırıyor".
+- **Oral (onun):** "haşfemi dudaklarının arasında bir şeker gibi çeviriyor" · "penisimi dibinden kavrayıp ağzına alıyor, gözleri yüzümde" · "dili haşfemin altındaki o ince yerde oyalanıyor" · "boğazına kadar alıp bırakıyor" · "ağzı doluyken gülümsemeye çalışıyor".
+- **Oral (anlatıcının):** "vajinasının dudaklarını dilimle ayırıyorum" · "klitorisini dudaklarımın arasına alıp emiyorum" · "uylukları kulaklarımı kapatıyor, dünyada yalnızca onun sesi kalıyor" · "tadı tuzlu, hafif ekşi, onun" · "kalçası yataktan kalkıp ağzıma bastırıyor".
+- **Giriş (ek):** "haşfem girişinde duruyor; ikimiz de nefesimizi tutuyoruz" · "önce yalnızca haşfem; vajinası onu sıkıca kavrayıp bekletiyor" · "kalçasını kendisi indiriyor, bir anda, sonuna kadar" · "içi bir avuç sıcak su gibi" · "gözleri yarı kapanıyor, ağzı kendiliğinden açılıyor" · "dur, böyle kal diyor" · "her santimde yüzünde başka bir şey değişiyor".
+- **Ritim ve pozisyon (ek):** "kalçası benimkine her vuruşta tok bir sesle çarpıyor" · "kısa ve hızlı, sonra bir tane uzun ve derin" · "ritmi o koyuyor, ben yalnızca yetişmeye çalışıyorum" · "üstümde daireler çiziyor" · "dizleri göğsüne kadar çekilmiş, her itiş en dibe vuruyor" · "kalçasının altında bir yastık, her itişte yastığa biraz daha gömülüyor" · "bir bacağı kolumda; dengesi bende" · "ensesi ağzımda, her itiş küçük ama derin".
+- **Ses (ek):** "ıslak tenin tene yapışıp ayrılma sesi" · "yatağın başlığı duvara her vuruşta bir kez değiyor" · "nefesi itişlerime göre kesiliyor" · "boğazının dibinden mırıltıya benzeyen bir inilti" · "adımı hecelere bölüyor" · "yastığın içine bastırılmış bir evet" · "her girişte vajinasından ıslak, emer gibi bir ses".
+- **Kadının replikleri (tarza göre):** utangaç: "Söylemesi zor ama içime istiyorum" · "Bakma bana öyle, utanıyorum. Bakmaya devam et" · "Hiç böyle olmamıştım"; anaç: "Yorulduysan ben yaparım, sen uzan" · "Hepsini bana ver, sende kalmasın" · "Kucağıma gel, böyle, dur"; dominant: "Ben söylemeden gelmek yok" · "Bana bak. Gözlerini kaçırma" · "Daha sert. Kırılmam"; şakacı: "Bu kadar mı birikti, bütün hafta ne yaptın" · "Yavaş, maraton bu" · "Büyüdün mü sen"; açık ve aç: "Penisini istiyorum, şimdi" · "Dolsun içim, hissetmek istiyorum" · "Daha derine, en dibe".
+- **Eşik (ek):** "döl dibimden kalkıp haşfemde birikiyor; dünyam o noktaya küçülüyor" · "haşfem her zonkta biraz daha şişiyor" · "bir kıl payı. Tek bir sıkış, tek bir söz" · "ağzına kadar dolmuş bir bardak gibi; titrersem taşacak" · "kalçamı kilitliyorum; hareket edersem bitecek" · "Zonkluyor, biliyorum, buradasın".
+- **Erkeğin boşalması (ek):** "ilk fışkırma beni kendimden koparıyor" · "her atım kasıklarımı içten sıkıp bırakıyor" · "sesim kesiliyor, yalnızca nefes kalıyor" · "her atımda bir parça daha boşalıyorum" · "penisim onun içinde sarsılıyor; o her sarsıntıyı karşılıyor" · "döl kalın kalın çıkıyor".
+- **Kadının orgazmı (ek):** "nefesini tutuyor, tutuyor, ve bırakırken sarsılıyor" · "vajinası penisimi ritimsiz, kontrolsüz sıkıp bırakıyor" · "elleri çarşafı yumruk yapıyor" · "uylukları kalçamı sıkıştırıp bırakmıyor" · "yüzü hem acı çekiyor hem gülüyor" · "bitince utangaç bir kahkaha atıp yüzünü saklıyor".
+- **Sonrası (ek):** "kulağıma kendi nefesini dinletiyor" · "penisim içinde küçülürken o hâlâ hafifçe sıkıyor" · "parmağıyla göğsüme anlamsız şekiller çiziyor" · "Hâlâ içimdesin" · "ter soğuyor, battaniye geliyor, konuşma yavaşlıyor" · "birimiz gülmeye başlıyor, diğeri de gülüyor, sebepsiz".
+- **Boşalma yerleri:**
+  - vajina: "her atımda vajinası bir kez daha yutkunur gibi kasılıyor" · "döl en dibe, sıcak sıcak çarpıyor" · "dudaklarının arasında beyaz bir damla belirip duruyor" · "kalçasını kaldırıp yastığın üstünde tutuyor".
+  - anüs: "her atımı içeri hapsediyor, dışarı tek damla bırakmıyor" · "çok derin, karnımda hissediyorum" · "kapanırken beyaz bir damla itiyor".
+  - ağız: "ilk fışkırma damağına çarpıyor" · "yüzüme bakarak yutkunuyor" · "dudaklarının kenarından ince bir çizgi çenesine iniyor" · "son damlayı da dudaklarıyla sağıp alıyor" · "ağzını açıp gösteriyor".
+  - yüz: "yanağından şakağına bir şerit çiziyor" · "yüzünü kaldırıyor, yağmur bekler gibi" · "kirpiklerinde bir damla" · "parmağıyla dudağından toplayıp tadına bakıyor".
+  - göğüs: "memelerinin arasındaki tünelden fışkırıp çenesine çarpıyor" · "iki memenin arasındaki çukurda göl gibi birikiyor" · "meme ucunun üstünden bir damla sarkıyor, uzayıp kopuyor" · "avuçlarıyla memelerine yayıyor, krem gibi".
+  - karın: "göbeğinin çukuruna doluyor" · "nefes aldıkça beyaz göl kıpırdıyor" · "parmağıyla göbeğinin etrafında daireler çiziyor" · "az kalsın içeriye kaçıyordu".
+  - sırt ve kalça: "belinin çukurunda küçük bir göl" · "kalçasının iki yanağının arasından yarığa süzülüyor" · "omzunun üstünden bakıp görmeye çalışıyor" · "kalçasını bilerek sıkıyor".
+  - uyluk arası: "uyluklarının arasından fışkırıp öbür taraftan çıkıyor" · "kayganlık ikimizi birbirimize yapıştırıyor" · "iç yüzlerinden dizlerine doğru iki paralel iz".
+  - el: "avucunu haşfemin üstüne kapatıp hepsini topluyor" · "ağırlığını tartar gibi bakıyor" · "parmaklarının arasında ince köprüler".
+  - ayak: "tabanlarının arasından fışkırıp ayak bileklerine iniyor" · "ayak parmaklarını kıvırıyor, damlalar aralarına doluyor" · "çorabın kumaşı emiyor, koyu bir leke büyüyor".
+  - kumaş: "külotun lastiğinin altına" · "siyah eteğin üstünde beyaz bir yıldız" · "gömleği iliklerken kumaş göğsüne yapışıyor" · "naylonun üstünde parlıyor, emmiyor".
+  - prezervatif: "ucu şişiyor, haşfemin etrafında sıcak bir kese" · "ucunu iki parmağıyla tutup ışığa kaldırıyor" · "bir su balonu gibi sarkıyor" · "bunun hepsi içimde olsaydı".
+  - saç: "perçemine yapışıyor" · "kâkülü beyaz telleriyle alnına iniyor" · "şimdi duş şart".
+- **Boşalırken sarılış ve ten:**
+  - kollar: "belinin altından geçip onu yataktan koparırcasına kendime çekiyor" · "parmaklarım saçının köküne gömülü" · "her atımda kollarım bir tur daha sıkıyor" · "onu bırakmamak için değil, kendimi kaybetmemek için tutunuyorum" · "kollarımın arasında bir yere sığdırmaya çalışıyorum onu".
+  - göğüs göğüse: "meme uçları tenime batıyor" · "iki kalp üst üste; hangisinin hangisi olduğunu ayıramıyorum" · "kalbi benimkine ters vuruyor, sonra aynı ritme geliyor" · "göğsünün her inip kalkışı göğsüme bir dalga gibi geçiyor" · "ayrılsak ses çıkacak".
+  - ten: "teni ateş gibi; bütün sıcaklığı bana akıyor" · "sırtı terden kaygan, avuçlarım üstünde kayıyor" · "nabzı dudaklarımın altında atıyor" · "her atımda karnının titrediğini hissediyorum" · "ıslak ipek gibi" · "omzundaki tüyler diken diken, avucumun altında pütür pütür" · "uyluklarının iç yüzü kalçama değdiği yerde en sıcak".
+  - nefes ve boyun: "yüzümü boynuna gömüyorum" · "nefesim boynunda sıcak bir nokta açıyor" · "onun nefesi kulağımın içinde" · "ısırmıyorum, tutunuyorum".
+  - onun sarılışı: "kolları sırtımda çaprazlanıyor" · "elleri kalçama iniyor, beni kendine bastırıyor" · "benim atımlarıma onun sarılmaları cevap" · "başımı göğsüne bastırıp saçımı okşuyor" · "bacakları kollarından daha sıkı".
+  - pozisyon: misyoner "altımda ezilmek istiyor, söylüyor bunu" · kaşık "boşalırken alnımı ensesine dayıyorum" · "kalçası her atımda geri itiyor, kucağıma daha çok oturuyor" · koala "bütün bedeni bana asılı" · üstte "kaçmasın diye değil, en dipte kalsın diye".
+  - beden tipi: balık etli "bütün bedeni bir jöle gibi titreşiyor" · "karnının kıvrımı karnıma oturuyor"; sportif "sırtındaki kas çizgileri avuçlarımın altında"; ince "kalbi ince göğüs kafesinden doğrudan elime vuruyor"; olgun "nereye bastıracağını biliyor".
+  - sonra: "tutuş, sarılışa dönüyor" · "küçük ıslak seslerle ayrılıyor tenimiz" · "her titremede ben de titriyorum" · "alnını öpüyorum, tuz" · "iki beden, aynı nefes".
+- **İçinde kalma:**
+  - karar: "topuklarını kalçama bastırıyor: Nereye? Daha değil" · "elini kalçama koyup beni yerimde tutuyor" · "Yumuşasan da kal. Sabaha kadar" · "vajinası beni bırakmıyor".
+  - yumuşarken: "vajinası her milimini takip edip sarıyor" · "ufak artçılar" · "aramızda ılık bir yastık oluyor" · "içini sıkıp beni geri çekiyor".
+  - hareketsiz: "her kahkahasında vajinası beni sıkıyor" · "içinde bir milim gidip geliyorum" · "tuhaf, sakin, yuva gibi" · "uykusunda bile içi arada bir kasılıyor".
+  - yeniden: "içinde yeniden kalınlaştığımı hissediyor" · "Bak sen. Hiç çıkmadan" · "döl yüzünden daha kaygan" · "döl her geri çekilişte dışarı taşıyor".
+- **Boşaldıktan sonra devam:**
+  - hassasiyet: "haşfem elektrik gibi" · "o durmuyor, yavaşlıyor yalnızca" · "gıdıklanmayla acı arasında bir yer" · "kalçamı geri çekmeye çalışıyorum, uylukları izin vermiyor".
+  - onun devamı: "Geçecek. Biraz daha dayan" · "kalçasını küçük daireler halinde döndürüyor, durmadan" · "sıkmıyor, yalnızca ısıtıyor" · "dili yalnızca bir kez dokunuyor".
+  - dönüşüm: "bir eşikte acı çözülüyor" · "bu kez dibinden değil, haşfemin ucundan yükseliyor" · "sertliğim gitmiyor, gidemiyor" · "ilkinden başka türlü: derinden, uzun".
+  - ikinci boşalma: "az, ama daha uzun" · "fışkırmıyor, sızıyor" · "bacaklarım yok, kollarım yok, yalnızca ten".
+  - sağma: "son bir kez beni sağıyor" · "son damlayı başparmağıyla alıyor" · "Gerçekten bitti mi? Bir daha bakalım".
+- **Islak (duş, küvet, yağmur, havuz, deniz, hamam, yağ):**
+  - görüntü: "su göğüslerinin arasından iki dere halinde karnına akıyor" · "ıslak saçı kalçasına kadar yapışmış" · "ıslak kumaş onu çıplaktan daha çıplak gösteriyor" · "köpük kalçasının kıvrımında birikip yarığa kayıyor" · "fayans soğuk, teni sıcak" · "suyun değil onun kayganlığını buluyor" · "duşun sesinde boğulan bir şapırtı" · "dışarısı ılık, içi kızgın".
+  - boşalma: "su incelterek akıtıyor" · "akışla gidiyor; elini altına tutup bakıyor" · "suyun yüzünde ince bulutlar gibi dağılıyor" · "damlalar dölü kumaşın üstünde aşağı sürüklüyor" · "havuz suyundan ayrılan tek ılık çizgi".
+  - replik: "Önce sabunsuz" · "Su soğumadan bitir" · "Arkamı sen yıka. Her yerini" · "Islandım, ama sudan değil".
+- **Sarılma + ıslak:**
+  - ısı: "sırtı sudan soğuk, göğsü benim göğsüme değdiği yerde kızgın" · "su ikimizin arasından çekiliyor, yerini ten alıyor" · "su soğudukça kolları daha sıkı".
+  - kayganlık: "kollarım ıslak teninde kayıyor; her kayışta daha sıkı kavrıyorum" · "yağlı karnı karnımın üstünde dönüyor" · "köpük göğüslerinin arasından fışkırıyor".
+  - ıslak kumaş: "ıslak elbise ikinci bir ten gibi" · "sarılırken kumaş da sarılıyor".
+  - su: "su ikimizin arasında dalgalanıp yeniden kapanıyor" · "su onu taşıyor, ben yalnızca tutuyorum" · "ikimizi tek bir dere birleştiriyor".
+  - boşalma: "dünya yalnızca su sesi" · "hangisi su, hangisi döl, bilmiyoruz" · "havlu ikimizi birden sarıyor".
+  - replik: "Isıt beni. Bütün bedeninle" · "Kollarını çözme, kayıp düşerim" · "Su soğusa da çıkmak yok" · "Islak sarılınca daha çok hissediyorum seni".
 - **Teknik:** zevk sıfatla değil bedenle gösterilir ("dizlerim tutmuyor"); yükselişte uzun cümle, boşalmada kısa kesik cümle, rahatlamada yine uzun ve gevşek.
 
-**Kontrol:** `powershell -ExecutionPolicy Bypass -File tools\kalip-kontrol.ps1 [id ...]` her hikayede sözlükteki kalıpları ve çok kullanılan sıfatları sayar; bir kalıp birden fazla geçerse ya da bir sıfat aynı paragrafta iki kez geçerse uyarır. Yeni hikaye eklemeden önce çalıştır.
+**Kontrol:** `powershell -ExecutionPolicy Bypass -File tools\kalip-kontrol.ps1 [id ...]` her hikayede sözlükteki kalıpları ve çok kullanılan sıfatları sayar; bir kalıp birden fazla geçerse ya da bir sıfat aynı paragrafta iki kez geçerse uyarır. Ayrıca "Tahrik teknikleri"ndeki kelime sınırlarını, son iki hikayeyle alet tekrarını ve son on hikayeyle ortak 4 kelimelik kalıpları uyarır; bakışma, kadının bedeni ve tat yoksa ipucu verir. Yeni hikaye eklemeden önce çalıştır.
 
 ### Beş duyu
 - Görmenin dışında en az üçü her hikayede: **koku** (parfüm, ten, yağ, mekân), **ses** (gıcırtı, nefes, ıslak sesler, dışarıdaki gürültü), **tat** (dudak, ruj, şarap, ten), **sıcaklık/doku** (kumaş, ter, metal, soğuk cam).
@@ -162,6 +224,50 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 ### Anlatıcının iç sesi
 - Anlatıcı yalnızca hissetmez, düşünür: tereddüt, şaşkınlık, kendine sorduğu kısa bir soru, akla gelen bir anı ("Gerçek mi bu?").
 - Sahne başına 2–3 kısa iç ses anı; doruğa yaklaştıkça iç ses de kısalır.
+
+## Tahrik teknikleri (kullanıcı isteği 2026-12-13)
+
+Ölçüm (353 hikaye, hikaye başına): sonra 7.4, yavaş 4.7, ağır 4.1, fısıldıyor 2.9 → fazla; klitoris 0.2, tat 0.4, göz göze 0.03 → az. Hedef bu dengeyi çevirmek.
+
+### Kelime sınırları (hikaye başına, kök sayılır)
+- ağır ≤ 4 · yavaş ≤ 4 · fısıldıyor ≤ 4 · sıcak ≤ 5 · nefes ≤ 5 · sonra ≤ 6.
+- "Sonra" yerine geçişi bedenin kendisi yapar: "Kalçası geri itince…", "Daha cümlesi bitmeden…", ya da hiç bağlaç olmadan yeni bir hareket.
+- "Fısıldıyor" yerine sesin dokusu: soluyarak, dişlerinin arasından, gülerek, kesik kesik, ağzı dolu, sesi çatlayarak; ya da fiilsiz replik.
+
+### Bekletme
+- Dokunmadan önce en az 2–3 "neredeyse" anı: dudak bir nefeslik mesafede kalır, el kalçaya iner ve durur, fermuar yarıda kalır.
+- Ertelenen giriş: haşfe vajinanın girişinde bir paragraf bekler; kadın önce "daha değil", sonra kendisi "şimdi" der.
+- Kesinti (zil, telefon, kadının bilerek durması) gerilimi düşürmez, katlar: dönüşte her şey bir derece daha yoğun.
+
+### Kadının hazzı bedende
+- Her hikayede kadının uyarılması fiziksel olarak görünür: klitorisin şişmesi, ıslaklığın uyluğa sızması, meme uçlarının sertleşmesi, karnının kasılması, ıslaklığın sesi.
+- Haz haritası: her kadının bir zayıf noktası olur (ense, meme ucu, uyluğun iç yüzü, kulak arkası…); açılışta ya da profilde ima edilir, sahnede bulunur, doruğa giden yol oradan geçer.
+- İstemsiz tepkiler seçilmiş tepkilerden değerlidir: kalçası kendiliğinden geri itiyor, cümlesi yarıda kopuyor, eli çarşafı arıyor.
+
+### Konuşma merdiveni
+- Replikler sahne boyunca cesurlaşır: ima ("bütün gün seni düşündüm") → istek ("içimde hissetmek istiyorum") → açık emir ya da yalvarış.
+- Kadın soru sorar ("Hissediyor musun?" "Burası mı?" "Ne kadar kaldı?"); anlatıcı cevap verir ya da veremez.
+- Kadın kendi bedenini adıyla söyler: "ıslandım", "içim seni sıkıyor", "dolduğumu hissediyorum"; kendi kelimesiyle (memelerim, kalçacığım…), karakterin sesine uygun.
+
+### Bakış
+- Her hikayede en az bir bakışma anı: doruğa yaklaşırken "bana bak", boşalırken göz göze, ayna / telefon ekranı / cam yansımasında kendilerini izlemek.
+
+### Ağır çekim
+- Doruğun en yoğun 2–3 saniyesi bir paragrafa yayılır: ilk fışkırma, kadının yüzü, iç ses. Önce zaman yavaşlar, boşalmada kesik cümlelerle hızlanır, sonrasında genişler.
+
+### Her adımda bir şey yükselir
+- Yeni her sahne adımı şunlardan en az birini artırır: çıplaklık · yoğunluk · risk · yakınlık · dilin açıklığı. Hiçbirini artırmayan adım kesilir.
+
+### Alet ekonomisi
+- Kart, kural, sayma, çizelge/defter, kapanış notu: art arda üç hikayede en fazla birinde. Kontrol aracı son iki hikayeyle çakışmayı uyarır; aynı serinin bölümleri arasında seri motifi (örn. Bachata Kursu'nun kartı) serbesttir.
+- Bitiş çeşitliliği: İçeride çok baskın (347'de 206). Son anda çekme, sırta / göğse / karna / kumaşa / ağza boşalma, prezervatif içinde bitiş daha sık seçilir.
+
+### Ek sözlük (tırnaksız; tekrar sınırı yok, çeşit için)
+- **Hareket fiilleri:** sıvazlamak, burgulamak, kavramak, emmek, yalamak, dişlemek, öğütmek, bastırmak, kıvranmak, sağmak, yutmak, savurmak, sürtmek, dolanmak, sıyırmak, gömmek, çekiştirmek, ezmek, kenetlemek.
+- **Doku:** yapışkan, kaygan, ipeksi, kadife, pütürlü, ıslak sabun gibi, yağ gibi, bal gibi, köpüklü, nemli, kızgın, buz gibi, pürüzsüz, gergin, esnek.
+- **Ses:** şapırtı, cıvıltılı bir kahkaha, hırıltı, hıçkırık, inilti, kesik soluk, yarım kalmış kelime, yay iniltisi, tenin tene çarpması, yutkunma, dişlerin arasından çıkan ıslık.
+- **Tat ve koku:** tuz, ter, misk, ruj, nane, şarap, kahve, ten, metal, bal, portakal kabuğu, sabun, yağmur.
+- **Ağır / yavaş yerine:** sarkan, dolu dolu, avuç taşıran, salınan, dalgalanan; ağır ağır yerine milim milim, damla damla, ağızdan ağıza, nefes nefese değil nefesi kesilerek, vakit tanıyarak, acele etmeden, bekleterek.
 
 ## Boşalma tasvirleri
 - **Eşik (her boşalmada zorunlu):** Boşalmadan hemen önce, ayrı birkaç cümleyle: döl kökten yükselip aletin ucuna kadar geliyor, orada zar zor tutuluyor; anlatıcı nefesini, kasıklarını, kalçasını sıkıyor, ucunda bekleyen basıncı ve zonklamayı hissediyor; bir an daha, bir itiş daha. Tutuşun kopma anı (ya da Yarıda kesme'de kesilme) bunun hemen ardından gelir. Kelimeler sözlükteki **Eşikte tutma** başlığından.
