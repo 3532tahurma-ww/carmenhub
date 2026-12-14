@@ -493,7 +493,8 @@
       <div class="body"><h3>${esc(n)}</h3><div class="meta">📚 ${l.length} bölüm · sıradaki ${l.indexOf(next) + 1}. bölüm</div></div></a>`;
     const lands = DB.countries.map(c => `<a class="land-banner" href="#/c/${encodeURIComponent(c.id)}" style="--f1:${esc(c.colors?.[0] || '#555')};--f2:${esc(c.colors?.[1] || '#999')};--f3:${esc(c.colors?.[2] || '#333')}">
       ${flag(c)}<b>${c.emoji || '🌍'} ${esc(c.name)}</b><small>${c.capital ? 'Başkent ' + esc(c.capital) + ' · ' : ''}${all.filter(s => s.country === c.id).length} hikâye →</small></a>`).join('');
-    return hero(featPool[Math.floor(Math.random() * featPool.length)]) +
+    const recAsk = `<a class="menu-item rec-cta" href="${LS.get('rec', null) ? '#/rec/sonuc' : '#/rec'}"><span>🔮</span><b>Ne okusam?</b><small>${LS.get('rec', null) ? 'Önerilerine bak →' : 'Birkaç soru, sana uygun öneriler →'}</small></a>`;
+    return hero(featPool[Math.floor(Math.random() * featPool.length)]) + recAsk +
       row('📌 Devam et', cont) +
       row(weekTitle, week.slice(0, 12)) +
       (series.length ? `<h2 class="sec-title">📚 Seriler</h2><div class="shelf">${series.map(scard).join('')}</div>` : '') +
@@ -546,10 +547,51 @@
     </div>`;
   }
 
-  // hikâyenin sonunda tek büyük "Sıradaki" kartı: seri → aynı kadın → benzer
+  // --- 🪝 kancalar: "hook" = sonunda açılan kanca, "follows" = kancasını kapattığı hikâyenin id'si ---
+  const followersOf = s => allStories().filter(x => x.follows === s.id);
+  function hookOf(s) {
+    if (s.hook) return { text: s.hook, per: peopleOf(s)[0] };
+    const newest = p => p.stories.reduce((a, b) => String(b.date || '') >= String(a.date || '') ? b : a);
+    const per = peopleOf(s).find(p => p.ledger?.sonraki && newest(p) === s);
+    return per ? { text: per.ledger.sonraki, per, led: true } : null;
+  }
+  const hookPre = (s, h) => ({ p1: h?.per?.id || peopleOf(s)[0]?.id || '', cat: s.category, ser: s.series || '', co: s.country || '', hook: h?.text || '', follows: s.id });
+  const hookWrite = (s, h, label = '💡 Devamını yazdır') => `<a class="btn" href="#/idea" data-hook-pre="${esc(JSON.stringify(hookPre(s, h)))}">${label}</a>`;
+  const bindHookPre = el => el.querySelectorAll('[data-hook-pre]').forEach(a => a.onclick = () => LS.set('ideaPre', JSON.parse(a.dataset.hookPre)));
+  function hookPrev(s) {
+    const pv = s.follows && byId(s.follows);
+    if (!pv) return '';
+    const h = hookOf(pv);
+    return `<a class="hook-prev" href="#/s/${encodeURIComponent(pv.id)}">↩ 🪝 <b>${esc(pv.title)}</b> hikâyesindeki kancanın devamı${h ? `<small>“${esc(h.text)}”</small>` : ''}</a>`;
+  }
+  function hookBox(s) {
+    const h = hookOf(s), nx = followersOf(s);
+    if (!h && !nx.length) return '';
+    return `<div class="hookbox"><small>🪝 Kanca${h?.led ? ` · ${esc(h.per.name)} defterinden` : ''}</small>${h ? `<p>${esc(h.text)}</p>` : ''}
+      ${nx.length ? nx.map(x => `<a class="hook-next" href="#/s/${encodeURIComponent(x.id)}">▶ Devamı: <b>${esc(x.title)}</b></a>`).join('')
+        : `<div class="actions"><span class="meta">Devamı henüz yazılmadı.</span>${hookWrite(s, h)}</div>`}</div>`;
+  }
+  function hooksView() {
+    renderCats(false);
+    const all = sortList([...allStories()], 'new');
+    const open = all.map(s => [s, hookOf(s)]).filter(([s, h]) => h && !followersOf(s).length).sort((a, b) => !!a[1].led - !!b[1].led);
+    const closed = all.filter(s => s.follows && byId(s.follows));
+    const row = (s, h) => `<li><a href="#/s/${encodeURIComponent(s.id)}"><b>${esc(s.title)}</b></a><div class="meta">${catOf(s.category).icon} ${esc(s.date || '')}${h.led ? ' · profil defterinden' : ''}</div><p>🪝 ${esc(h.text)}</p>${hookWrite(s, h, '💡 Yazdır')}</li>`;
+    view.innerHTML = `<h2 class="sec-title">🪝 Kancalar</h2>
+      <p class="meta">Hikâyelerin sonunda açık kalan kancalar ve onları kapatan devam hikâyeleri. Hikâyede <code>hook</code> yoksa kişinin profil defterindeki "sonraki" satırı en yeni hikâyesinin kancası sayılır.</p>
+      <h2 class="sec-title">⏳ Açık (${open.length})</h2>
+      ${open.length ? `<ul class="hooks hooklist">${open.map(([s, h]) => row(s, h)).join('')}</ul>` : emptyBox('🪝', 'Açık kanca yok.')}
+      <h2 class="sec-title">✅ Kapananlar (${closed.length})</h2>
+      ${closed.length ? `<ul class="hooks hooklist">${closed.map(s => { const pv = byId(s.follows), h = hookOf(pv); return `<li><a href="#/s/${encodeURIComponent(pv.id)}">${esc(pv.title)}</a> → <a href="#/s/${encodeURIComponent(s.id)}"><b>${esc(s.title)}</b></a>${h ? `<p class="meta">🪝 ${esc(h.text)}</p>` : ''}</li>`; }).join('')}</ul>` : emptyBox('🔗', 'Henüz "follows" alanıyla bağlanmış hikâye yok.')}`;
+    bindHookPre(view);
+    scrollTo(0, 0);
+  }
+
+  // hikâyenin sonunda tek büyük "Sıradaki" kartı: seri → kancanın devamı → aynı kadın → benzer
   function upNext(s, sim) {
     const ser = seriesOf(s), si = ser.findIndex(x => x.id === s.id), p = progress();
     let x = si >= 0 ? ser[si + 1] : null, why = 'Serinin sonraki bölümü';
+    if (!x) { x = followersOf(s)[0]; why = '🪝 Kancanın devamı'; }
     if (!x) {
       const per = peopleOf(s).find(q => q.stories.some(y => y.id !== s.id && !isRead(p, y.id)));
       if (per) { x = sortList(per.stories.filter(y => y.id !== s.id && !isRead(p, y.id)), 'new')[0]; why = `${per.name} ile başka bir hikâye`; }
@@ -619,6 +661,7 @@
       <h1>${esc(s.title)}</h1>
       <div class="meta">⏱ ${mins(s)} dk · ${words(s).toLocaleString('tr')} kelime${s.date ? ' · ' + esc(s.date) : ''}</div>
       ${seriesBox(s)}
+      ${hookPrev(s)}
       <div class="r-actions">
         <button class="ibtn" id="fav" title="Favori">${isFav ? '🧡' : '🤍'}</button>
         <button class="ibtn" id="addlist" title="Listeye ekle">📚</button>
@@ -631,6 +674,7 @@
       ${whoBox(s, sp)}
       <div id="rbody">${flipped ? `<div class="other-h">🔄 Öbür taraf · ${esc(s.other.who || '')} gözünden${s.other.title ? ` — <b>${esc(s.other.title)}</b>` : ''}</div><div class="text">${fmtBook(s.other.text, { drop: true })}</div>` : body}</div>
       ${s.other ? `<button class="other-cta" id="flip2">${flipped ? '↩ Asıl hikâyeye dön' : `🔄 Aynı sahneyi ${esc(s.other.who || 'onun')} gözünden oku${s.other.title ? ' · ' + esc(s.other.title) : ''}`}</button>` : ''}
+      ${hookBox(s)}
       ${upNext(s, sim)}
       ${(s.tags || []).length ? `<div class="r-tags"><div class="meta">🏷️ Etiketler</div>${tagChips(s)}</div>` : ''}
       <details class="note"${note ? ' open' : ''}><summary>📝 Notum</summary><textarea id="note" placeholder="Bu hikâye hakkında notun…">${esc(note)}</textarea></details>
@@ -646,6 +690,7 @@
       toast(i < 0 ? '🧡 Favorilere eklendi' : 'Favorilerden çıkarıldı');
     };
     view.querySelector('.r-kicker [data-go-cat]').onclick = () => { cat = s.category; showAll = true; };
+    bindHookPre(view);
     $('#stars').onclick = e => {
       const b = e.target.closest('[data-star]');
       if (!b) return;
@@ -847,6 +892,9 @@
   // --- 💡 fikir kutusu: seçimlerden YAZIM-KURALLARI'na uygun istem metni ---
   function ideaView(pid) {
     renderCats(false);
+    const pre = LS.get('ideaPre', null);
+    localStorage.removeItem('ch.ideaPre');
+    if (pre?.p1) pid = pre.p1;
     const ps = [...people()].sort((a, b) => a.name.localeCompare(b.name, 'tr') || (a.age || 0) - (b.age || 0));
     const opt = (v, l, sel) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(l)}</option>`;
     const pOpts = sel => opt('', '— seç / yeni karakter —') + ps.map(p => opt(p.id, `${p.name}${p.age ? ', ' + p.age : ''} (${p.stories.length})`, p.id === sel)).join('');
@@ -896,6 +944,7 @@
       const who = [P, P2].filter(Boolean);
       const nm = P ? P.id.replace(/-\d+$/, '') : '<ad>';
       const re = new RegExp('^' + c.id + '-' + nm + '-(\\d+)$');
+      const fw = pre?.follows && byId(pre.follows);
       const nx = Math.max(0, ...allStories().map(s => +((s.id.match(re) || [])[1] || 0))) + 1;
       $('#i-out').value = [
         "CarmenHub için yeni bir hikâye yaz ve Desktop\\CarmenHub\\stories.json'a ekle.",
@@ -908,10 +957,12 @@
         !!co && `Ülke: ${co.emoji || ''} ${co.name}${co.desc ? ' — ' + co.desc : ''} ("country": "${co.id}"; Ülkeler kurallarına uy)`,
         !!m && `Mekân: ${m.icon || ''} ${m.name} — ${m.desc || ''} (bitince places içindeki "${m.id}" listesine id'yi ekle)`,
         !!g('ser') && `Seri: ${g('ser')} (series + part alanları; serinin önceki bölümlerini oku)`,
+        !!fw && `Devam: bu hikâye "${fw.title}" [${fw.id}] hikâyesinin sonundaki kancayı kapatıyor; önce onun sonunu oku ve "follows": "${fw.id}" alanını ekle.`,
         !!g('hook') && `Kanca / fikir: ${g('hook')}`,
         !!g('tags') && `İstenen etiketler: ${g('tags')}`,
         `Uzunluk: ${$('#i-len').selectedOptions[0].text}`,
         '',
+        'Hikâye yeni bir kancayla bitiyorsa onu tek cümleyle "hook" alanına yaz; daha önceki bir kancayı kapatıyorsa "follows" alanına o hikâyenin id\'sini yaz.',
         'Bitince: tools\\kalip-kontrol.ps1 <id> çalıştır; kişinin profilindeki "ledger" (kondom / kelime / sinir / sonraki) ve gerekirse "rel" alanlarını güncelle; stories.json → stories/carmenhub-hepsi.json kopyala; Carmen build-hub.ps1; iki sw sürümünü artır.'
       ].filter(x => typeof x === 'string').join('\n');
     };
@@ -921,7 +972,117 @@
       try { await navigator.clipboard.writeText(t.value); } catch { t.select(); document.execCommand('copy'); }
       toast('📋 İstem kopyalandı');
     };
-    fill(); build();
+    fill();
+    if (pre) {
+      ['p2', 'cat', 'co', 'ser', 'len', 'tags', 'hook'].forEach(k => { if (pre[k]) $('#i-' + k).value = pre[k]; });
+      if (pre.follows || pre.rec) view.querySelector('.sec-title').insertAdjacentHTML('afterend', `<p class="meta pre-note">${pre.follows ? `🪝 <b>${esc(byId(pre.follows)?.title || pre.follows)}</b> kancasının devamı için dolduruldu.` : '🔮 "Ne okusam?" cevaplarından dolduruldu.'}</p>`);
+    }
+    build();
+    scrollTo(0, 0);
+  }
+
+  // --- 🔮 ne okusam? soru sor, cevaplara göre öner ---
+  const REC_LEN = { k: ['⚡ Kısa', '≤ 8 dk', m => m <= 8], o: ['☕ Orta', '8–20 dk', m => m > 8 && m <= 20], u: ['🌙 Uzun', '20 dk +', m => m > 20] };
+  const REC_READ = { new: ['🆕 Hiç okumadıklarım'], half: ['📌 Yarım kalanlar'], again: ['❤️ Sevdiklerimi tekrar'], all: ['📚 Fark etmez'] };
+  const REC_SER = { one: ['📄 Tek hikâye'], ser: ['📚 Seri olsun'], any: ['🤷 Fark etmez'] };
+  let recStep = 0;
+  function recView(showRes) {
+    renderCats(false);
+    const A = { len: [], cats: [], want: [], skip: [], who: [], read: 'new', ser: 'any', ...LS.get('rec', {}) };
+    const save = () => LS.set('rec', A);
+    const all = allStories(), p = progress(), r = ratings();
+    const tc = {};
+    all.forEach(s => (s.tags || []).forEach(t => tc[t] = (tc[t] || 0) + 1));
+    const tags = Object.entries(tc).sort((a, b) => b[1] - a[1]).slice(0, 40).map(x => x[0]);
+    const ps = [...people()].filter(q => q.stories.length > 1).sort((a, b) => b.stories.length - a.stories.length).slice(0, 36);
+    const multi = (k, items) => `<div class="catstrip rec-opts">${items.map(([v, l, n]) => `<button class="chip${A[k].includes(v) ? ' on' : ''}" data-k="${k}" data-v="${esc(v)}">${l}${n ? ` <small>${n}</small>` : ''}</button>`).join('')}</div>`;
+    const single = (k, map) => `<div class="catstrip rec-opts">${Object.entries(map).map(([v, [l, sub]]) => `<button class="chip${A[k] === v ? ' on' : ''}" data-one="${k}" data-v="${v}">${l}${sub ? ` <small>${sub}</small>` : ''}</button>`).join('')}</div>`;
+    const STEPS = [
+      ['⏱️ Ne kadar vaktin var?', 'Birden çok seçebilirsin; boş bırakırsan fark etmez.', () => multi('len', Object.entries(REC_LEN).map(([v, [l, sub]]) => [v, l, sub]))],
+      ['🗂️ Hangi türlerden olsun?', 'Seçersen yalnızca bu türlerden önerilir.', () => multi('cats', DB.categories.map(c => [c.id, c.icon + ' ' + esc(c.name), all.filter(s => s.category === c.id).length]).filter(x => x[2]))],
+      ['🏷️ Neler olsun?', 'Seçtiğin her etiket hikâyeyi öne çıkarır.', () => multi('want', tags.map(t => [t, '#' + esc(t), tc[t]]))],
+      ['🚫 Neler olmasın?', 'Bu etiketlerden biri olan hikâyeler hiç önerilmez.', () => multi('skip', tags.map(t => [t, '#' + esc(t), tc[t]]))],
+      ['👩 Kimi okumak istersin?', 'Seçtiğin kadınların hikâyeleri öne çıkar.', () => multi('who', ps.map(q => [q.id, esc(q.name) + (q.age ? ', ' + q.age : ''), q.stories.length]))],
+      ['📖 Nasıl bir okuma?', '', () => single('read', REC_READ) + '<h3 class="rec-sub">Seri</h3>' + single('ser', REC_SER)]
+    ];
+    const taste = {};
+    all.filter(s => (r[s.id] || 0) >= 4 || favs().includes(s.id)).forEach(s => (s.tags || []).forEach(t => taste[t] = (taste[t] || 0) + 1));
+    const results = () => {
+      const who = new Set(A.who), skip = new Set(A.skip);
+      return all.map(s => {
+        const st = s.tags || [], m = mins(s), pr = p[s.id] || 0, why = [];
+        if (A.cats.length && !A.cats.includes(s.category)) return null;
+        if (st.some(t => skip.has(t))) return null;
+        if (A.read === 'new' && pr > 0) return null;
+        if (A.read === 'half' && !(pr > 0 && pr < 0.98)) return null;
+        if (A.read === 'again' && !((r[s.id] || 0) >= 4 || favs().includes(s.id))) return null;
+        let sc = Math.random() * 0.6;
+        const hit = st.filter(t => A.want.includes(t));
+        if (hit.length) { sc += hit.length * 3; why.push(hit.map(t => '#' + t).join(' ')); }
+        const ws = peopleOf(s).filter(q => who.has(q.id));
+        if (ws.length) { sc += ws.length * 4; why.push('👩 ' + ws.map(q => q.name).join(', ')); }
+        const lenOk = !A.len.length || A.len.some(k => REC_LEN[k][2](m));
+        if (A.len.length) { if (lenOk) { sc += 2; why.push('⏱️ ' + m + ' dk'); } else sc -= 1.5; }
+        const full = (!A.want.length || hit.length > 0) && (!A.who.length || ws.length > 0) && lenOk && (A.ser !== 'ser' || !!s.series);
+        if (A.ser === 'ser') { if (s.series) { sc += 1.5; why.push('📚 ' + s.series); } else sc -= 1; }
+        if (A.ser === 'one' && s.series) sc -= 1;
+        const tt = st.reduce((n, t) => n + (taste[t] ? 1 : 0), 0);
+        if (tt) { sc += Math.min(2, tt * 0.5); if (tt >= 2) why.push('💗 zevkine yakın'); }
+        if (r[s.id]) sc += r[s.id] * 0.3;
+        return { s, sc, why, full };
+      }).filter(Boolean).sort((a, b) => b.sc - a.sc);
+    };
+    const summary = () => [
+      A.len.map(k => REC_LEN[k][0]).join(' / '),
+      A.cats.map(id => catOf(id).icon + ' ' + catOf(id).name).join(', '),
+      A.want.length && A.want.map(t => '#' + t).join(' '),
+      A.skip.length && '🚫 ' + A.skip.map(t => '#' + t).join(' '),
+      A.who.length && '👩 ' + A.who.map(id => (people().find(q => q.id === id) || { name: id }).name).join(', '),
+      REC_READ[A.read][0], A.ser !== 'any' && REC_SER[A.ser][0]
+    ].filter(Boolean).map(x => `<span class="tag">${esc(x)}</span>`).join('');
+
+    const draw = () => {
+      if (showRes) {
+        const list = results(), top = list.slice(0, 12), good = list.filter(x => x.full).length;
+        const cards = top.map(({ s, why }) => card(s, p, r).replace('<div class="body">', `<div class="body">${why.length ? `<div class="meta why">✨ ${esc(why.join(' · '))}</div>` : ''}`)).join('');
+        view.innerHTML = `<h2 class="sec-title">🔮 Sana önerilenler <small class="meta">(${list.length} uygun)</small></h2>
+          <div class="tags rec-sum">${summary()}</div>
+          <div class="actions"><button class="btn" id="rec-edit">✏️ Cevapları değiştir</button><button class="btn" id="rec-more">🔀 Başka öneriler</button>${top.length ? '<button class="btn primary" id="rec-luck">🎲 Şansıma biri</button>' : ''}<button class="btn ghost" id="rec-reset">↺ Baştan</button></div>
+          ${good < 4 ? `<div class="hookbox rec-gap"><small>💡 Aradığın tam olarak yok</small><p>${good ? `Cevaplarına tam uyan yalnızca ${good} hikâye var.` : 'Cevaplarına tam uyan hikâye yok.'} Bu isteği yeni bir hikâyeye çevir.</p><div class="actions"><a class="btn primary" href="#/idea" id="rec-write">💡 Bunu yazdır</a></div></div>` : ''}
+          ${top.length ? `<div class="grid${LS.get('layout', 'grid') === 'list' ? ' list' : ''}">${cards}</div>` : emptyBox('🔍', 'Bu cevaplara uyan hikâye yok. Türleri ya da "Nasıl bir okuma?" seçimini gevşet.')}
+          ${good >= 4 ? '<div class="actions center"><a class="btn" href="#/idea" id="rec-write">💡 Bu isteği yeni hikâye olarak yazdır</a></div>' : ''}`;
+        $('#rec-write').onclick = () => {
+          const wish = [A.want.length && A.want.map(t => '#' + t).join(' '), A.who.length && A.who.map(id => (people().find(q => q.id === id) || { name: id }).name).join(', ') + ' ile'].filter(Boolean).join(', ');
+          LS.set('ideaPre', { rec: true, p1: A.who[0] || '', p2: A.who[1] || '', cat: A.cats[0] || '', len: A.len[0] || '', tags: A.want.join(', '),
+            hook: [wish && 'Okumak istediğim: ' + wish, A.cats.length > 1 && 'Türler: ' + A.cats.map(id => catOf(id).name).join(' / '), A.skip.length && 'Olmasın: ' + A.skip.map(t => '#' + t).join(' ')].filter(Boolean).join('. ') });
+        };
+        $('#rec-edit').onclick = () => { showRes = false; recStep = 0; draw(); };
+        $('#rec-more').onclick = draw;
+        if (top.length) $('#rec-luck').onclick = () => { location.hash = '#/s/' + encodeURIComponent(top[Math.floor(Math.random() * Math.min(5, top.length))].s.id); };
+        $('#rec-reset').onclick = () => { localStorage.removeItem('ch.rec'); recStep = 0; recView(false); };
+        return;
+      }
+      const [q, hint, body] = STEPS[recStep], last = recStep === STEPS.length - 1;
+      view.innerHTML = `<h2 class="sec-title">🔮 Ne okusam?</h2>
+        <div class="rec-dots">${STEPS.map((_, i) => `<i class="${i === recStep ? 'on' : i < recStep ? 'done' : ''}"></i>`).join('')}</div>
+        <div class="panel rec-q"><h3>${q}</h3>${hint ? `<p class="meta">${hint}</p>` : ''}${body()}</div>
+        <div class="actions">${recStep ? '<button class="btn" id="rec-back">← Geri</button>' : ''}
+          ${last ? '' : '<button class="btn ghost" id="rec-skip">Atla</button>'}
+          <button class="btn primary" id="rec-next">${last ? '🔮 Önerileri göster' : 'İleri →'}</button>
+          <small class="meta">${recStep + 1}/${STEPS.length} · şu an ${results().length} uygun hikâye</small></div>`;
+      view.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+        const k = b.dataset.k, v = b.dataset.v, i = A[k].indexOf(v);
+        i < 0 ? A[k].push(v) : A[k].splice(i, 1);
+        if (k === 'want') A.skip = A.skip.filter(t => t !== v);
+        if (k === 'skip') A.want = A.want.filter(t => t !== v);
+        save(); draw();
+      });
+      view.querySelectorAll('[data-one]').forEach(b => b.onclick = () => { A[b.dataset.one] = b.dataset.v; save(); draw(); });
+      if (recStep) $('#rec-back').onclick = () => { recStep--; draw(); };
+      if (!last) $('#rec-skip').onclick = () => { const k = ['len', 'cats', 'want', 'skip', 'who'][recStep]; A[k] = []; save(); recStep++; draw(); };
+      $('#rec-next').onclick = () => { if (last) { showRes = true; recStep = 0; } else recStep++; draw(); scrollTo(0, 0); };
+    };
+    draw();
     scrollTo(0, 0);
   }
 
@@ -1127,8 +1288,10 @@
     const item = (href, ic, name, sub) => `<a class="menu-item" href="${href}"><span>${ic}</span><b>${name}</b><small>${sub}</small></a>`;
     view.innerHTML = `<h2 class="sec-title">☰ Daha fazla</h2>
       <div class="menu">
+        ${item('#/rec', '🔮', 'Ne okusam?', 'Birkaç soru, sana uygun öneriler')}
         ${item('#/stats', '📊', 'İstatistikler', 'Okuma özetin')}
         ${item('#/idea', '💡', 'Fikir kutusu', 'Yeni hikâye için istem hazırla')}
+        ${item('#/hooks', '🪝', 'Kancalar', 'Açık kalanlar ve devamları')}
         ${item('#/health', '🩺', 'Sağlık raporu', 'Neyi yazmalıyım?')}
         ${item('#/import', '📥', 'İçe aktar', 'JSON ile hikâye ekle')}
       </div>
@@ -1185,6 +1348,8 @@
   "cover": "kapak.jpg",           // isteğe bağlı
   "series": "Seri adı",           // isteğe bağlı, aynı adı taşıyanlar bir seri
   "part": 1,                      // isteğe bağlı, serideki bölüm sırası
+  "hook": "Cumartesi Kadıköy…",   // isteğe bağlı, sonunda açık kalan kanca
+  "follows": "baska-hikaye-id",   // isteğe bağlı, kancasını kapattığı hikâye
   "date": "2026-12-10",
   "text": "Düz metin hikâye…"
   // ya da sohbet biçimi:
@@ -1238,7 +1403,7 @@
   function route() {
     const h = location.hash.slice(1) || '/';
     const nav = /^\/(favs|history|lists|l\/|quotes)/.test(h) ? 'favs' : h.startsWith('/cats') || h.startsWith('/c/') || h.startsWith('/m/') ? 'cats'
-      : /^\/(more|import|stats|idea|health)/.test(h) ? 'more' : h.startsWith('/people') || h.startsWith('/p/') ? 'people' : 'home';
+      : /^\/(more|import|stats|idea|health|hooks)/.test(h) ? 'more' : h.startsWith('/people') || h.startsWith('/p/') ? 'people' : 'home';
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
     $('#rprog i').style.width = '0';
     $('#rprog').querySelectorAll('b').forEach(x => x.remove()); scKey = ''; scY = [];
@@ -1251,6 +1416,8 @@
     else if (h.startsWith('/m/')) placeView(decodeURIComponent(h.slice(3)));
     else if (h.startsWith('/idea')) ideaView(decodeURIComponent(h.slice(6)));
     else if (h.startsWith('/health')) healthView();
+    else if (h.startsWith('/hooks')) hooksView();
+    else if (h.startsWith('/rec')) { recStep = 0; recView(h === '/rec/sonuc'); }
     else if (nav === 'people') peopleView();
     else if (h.startsWith('/favs')) favsView();
     else if (nav === 'cats') catsView();

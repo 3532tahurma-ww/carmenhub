@@ -5967,6 +5967,7 @@
     },
     {
       "id": "kirmizi-liva-01",
+      "hook": "Gelecek sefer kapıda Liva karşılar.",
       "title": "🏮 Fener Evi · Sibel, 34, Valeria, 27, Nora, 30, Ilay, 23 ve Liva, 28",
       "category": "kirmizi",
       "characters": [
@@ -5992,6 +5993,7 @@
     },
     {
       "id": "parti-sude-01",
+      "hook": "Yarın sabah yedide boş havuzda bir boy yarış; kazanırsam kabin yine benim.",
       "title": "🌇 Çatı Havuzu · Mercan, 28, Valeria, 27, Selenay, 25 ve Sude, 25",
       "category": "parti",
       "characters": [
@@ -6016,6 +6018,7 @@
     },
     {
       "id": "parti-goksen-01",
+      "hook": "Haftaya pazartesi sabah altıda bir boy daha, rekor denemesi.",
       "title": "🏋️ Kapanış Partisi · Sare, 26, Mavi, 25 ve Gökşen, 33",
       "category": "parti",
       "characters": [
@@ -6039,6 +6042,7 @@
     },
     {
       "id": "kizlar-lidya-01",
+      "hook": "Yarın sabah yedide tekne; rüzgâr iyiyse halatı bırakırız.",
       "title": "🏡 Bodrum Villası · Sanem, 23, Nilsu, 26, Bengü, 28, Aras, 24 ve Lidya, 27",
       "category": "kizlar",
       "characters": [
@@ -6063,6 +6067,7 @@
     },
     {
       "id": "izleme-feraye-01",
+      "hook": "Cumartesi saat on birde Kadıköy çarşısı; Feraye kırmızı giyecek, bu sefer on beş adım.",
       "title": "🌊 Moda Sahili · Feraye, 29",
       "category": "izleme",
       "characters": [
@@ -6084,6 +6089,7 @@
     },
     {
       "id": "izleme-valeria-01",
+      "hook": "Yarın gece kırmızı süet ayakkabılarla podyumda; ön sırada tek seyirci ben.",
       "title": "🛍️ Nişantaşı Vitrinleri · Valeria, 27",
       "category": "izleme",
       "characters": [
@@ -6105,6 +6111,8 @@
     },
     {
       "id": "izleme-sude-01",
+      "follows": "parti-sude-01",
+      "hook": "Pazar sabahı bisiklet yolu; roller değişiyor, ben öndeyim, Sude yirmi metre arkamda.",
       "title": "🏃‍♀️ Koşu Parkuru · Sude, 25",
       "category": "izleme",
       "characters": [
@@ -6126,6 +6134,8 @@
     },
     {
       "id": "izleme-lidya-01",
+      "follows": "kizlar-lidya-01",
+      "hook": "Rüzgâr geldi: yarın yedide iskelede, halat bırakmak için.",
       "title": "⛱️ Bodrum Çarşısı · Lidya, 27",
       "category": "izleme",
       "characters": [
@@ -6147,6 +6157,8 @@
     },
     {
       "id": "izleme-goksen-01",
+      "follows": "parti-goksen-01",
+      "hook": "Cuma federasyon yemeği; Gökşen elbiseyle, yirmi adım, süre bende.",
       "title": "🚇 Metro Çıkışı · Gökşen, 33",
       "category": "izleme",
       "characters": [
@@ -6188,6 +6200,7 @@
     },
     {
       "id": "surtme-sude-01",
+      "hook": "Gelecek hafta havuzda statik dalış; ben su altında, Sude üstünde, süreyi o tutuyor.",
       "title": "🚆 Marmaray Arızası · Sude, 25",
       "category": "surtme",
       "characters": [
@@ -6208,6 +6221,7 @@
     },
     {
       "id": "izleme-goksen-02",
+      "follows": "izleme-goksen-01",
       "title": "🚋 Tramvay Durağı · Gökşen, 33",
       "category": "izleme",
       "characters": [
@@ -6272,6 +6286,8 @@
     },
     {
       "id": "kizlar-lidya-02",
+      "follows": "izleme-lidya-01",
+      "hook": "Haftaya villada rövanş: bu sefer içeri iki kişi.",
       "title": "⛵ Tekne Partisi · Bengü, 28, Nilsu, 26, Aras, 24, Sanem, 23 ve Lidya, 27",
       "category": "kizlar",
       "characters": [
@@ -6297,6 +6313,8 @@
     },
     {
       "id": "parti-valeria-02",
+      "follows": "izleme-valeria-01",
+      "hook": "Gelecek cuma yağ partisi; içeri de serbest.",
       "title": "🫧 Köpük Partisi · Mercan, 28, Selenay, 25 ve Valeria, 27",
       "category": "parti",
       "characters": [
@@ -6318,6 +6336,7 @@
     },
     {
       "id": "kirmizi-sibel-01",
+      "follows": "kirmizi-liva-01",
       "title": "🏮 Fenerlerin Gecesi · Liva, 28, Valeria, 27, Nora, 30, Ilay, 23 ve Sibel, 34",
       "category": "kirmizi",
       "characters": [
@@ -6343,6 +6362,7 @@
     },
     {
       "id": "kirmizi-eleni-02",
+      "hook": "Rövanş Galata'da; Sibel'e söylenecek, hakem yine Eleni.",
       "title": "🗺️ Galata–İzmir Turu · Liva, 28, Nora, 30, Ilay, 23, Selenay, 25 ve Eleni, 38",
       "category": "kirmizi",
       "characters": [
@@ -6415,6 +6435,7 @@
     },
     {
       "id": "kizlar-sanem-08",
+      "follows": "kizlar-lidya-02",
       "title": "🏡 Villa Rövanşı · Nilsu, 26, Aras, 24, Lidya, 27 ve Sanem, 23",
       "category": "kizlar",
       "characters": [
@@ -6438,6 +6459,7 @@
     },
     {
       "id": "parti-feride-01",
+      "follows": "parti-valeria-02",
       "title": "🫒 Yağ Partisi · Valeria, 27, Mercan, 28, Selenay, 25 ve Feride, 45",
       "category": "parti",
       "characters": [
@@ -6487,6 +6509,7 @@
     },
     {
       "id": "surtme-nilsu-01",
+      "follows": "surtme-sude-01",
       "title": "🌊 Statik Dalış · Sude, 25, Gökşen, 33 ve Nilsu, 26",
       "category": "surtme",
       "characters": [

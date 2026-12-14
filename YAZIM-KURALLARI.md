@@ -367,6 +367,11 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 ### `other` (Öbür taraf)
 - Hikayeye isteğe bağlı `"other": { "who": "Ad, yaş", "title": "", "text": "" }`: aynı sahne kadının ağzından, birinci tekil (ben = kadın), 600–1200 kelime. Asıl hikayeyi tekrar anlatmaz; onun bilmediğini, düşündüğünü, saydığını ekler. Diyaloglar asıl metinle birebir aynı kalır, olay sırası değişmez. Eşik ve "istiyorum" kuralları onun gözünden de geçerlidir. İlk örnek: `rolplay-hale-02`.
 
+### `hook` / `follows` (Kancalar)
+- Hikâye açık bir kancayla bitiyorsa (bir sonraki buluşma, rövanş, söz) `"hook"` alanına tek cümle, birinci tekil, kişi adıyla yaz: `"hook": "Cumartesi saat on birde Kadıköy çarşısı; Feraye kırmızı giyecek."`
+- Önceki bir hikâyenin kancasını kapatıyorsa `"follows": "<o hikâyenin id'si>"` ekle; o hikâyenin sonunu oku, sözü birebir tut. Hem kapatıp hem yeni kanca açabilir.
+- Okuyucu bunlarla "↩ kancanın devamı" bağlantısını, sondaki 🪝 kutusunu ve ☰ → 🪝 Kancalar sayfasını çizer. Kişinin `ledger.sonraki` satırını da aynı kancayla güncelle.
+
 ## Etiket sözlüğü
 Sağdaki → kullanılmaz, soldaki kullanılır.
 

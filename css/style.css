@@ -500,3 +500,30 @@ html.book .reader .text p.first, html.book .reader .text p.scene-start, html.boo
 .top #menu.on { opacity: 1; color: var(--c); }
 .libtabs { margin-top: 10px; }
 .libtabs .chip { text-decoration: none; }
+/* 🔮 Ne okusam? */
+.rec-cta { margin-top: 14px; border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line)); border-radius: var(--r);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 16%, var(--card)), var(--card)); text-decoration: none; color: var(--text); }
+.rec-dots { display: flex; gap: 6px; margin: 4px 0 10px; }
+.rec-dots i { flex: 1; height: 4px; border-radius: 4px; background: var(--line); }
+.rec-dots i.done { background: color-mix(in srgb, var(--c) 50%, var(--line)); }
+.rec-dots i.on { background: var(--c); }
+.rec-q h3 { margin: 0; font-size: 20px; }
+.rec-q h3.rec-sub { font-size: 15px; margin-top: 6px; }
+.rec-opts .chip { cursor: pointer; }
+.rec-sum { margin: 4px 0 6px; }
+.card .meta.why { color: var(--c); font-weight: 600; margin-bottom: 2px; }
+/* 🪝 Kancalar */
+.hookbox { margin-top: 24px; padding: 14px; border-radius: var(--r); border: 1px dashed color-mix(in srgb, var(--c) 55%, var(--line));
+  background: color-mix(in srgb, var(--c) 8%, var(--bg)); display: grid; gap: 8px; }
+.hookbox > small { color: var(--c); font-weight: 700; letter-spacing: .02em; }
+.hookbox p { margin: 0; font-style: italic; }
+.hookbox .actions { margin: 0; align-items: center; }
+.hook-next, .hook-prev { display: block; padding: 10px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.hook-prev { margin: 10px 0 4px; font-size: 14px; }
+.hook-prev small { display: block; color: var(--muted); font-style: italic; margin-top: 2px; }
+.hooklist { list-style: none; padding: 0; }
+.hooklist li { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin: 8px 0; }
+.hooklist li p { margin: 6px 0; }
+.hooklist li .btn { padding: 4px 12px; }
+.rec-gap { margin: 12px 0; }
+.pre-note { color: var(--c); }
