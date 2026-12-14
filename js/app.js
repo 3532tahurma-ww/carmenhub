@@ -75,7 +75,7 @@
   const ACCENTS = { rose: ['#d4577a', '#fff'], wine: ['#a8324a', '#fff'], orange: ['#ff9000', '#000'], purple: ['#9b6bff', '#fff'], teal: ['#1abc9c', '#000'] };
   if (LS.get('uiv', 1) < 2) { const r0 = LS.get('reader', null); if (r0 && (r0.accent === 'orange' || r0.accent === 'pink' || r0.accent === 'red')) { r0.accent = 'rose'; LS.set('reader', r0); } LS.set('uiv', 2); }
   if (LS.get('uiv', 1) < 3) { const r0 = LS.get('reader', null); if (r0 && r0.font === 'sans') { r0.font = 'serif'; LS.set('reader', r0); } LS.set('uiv', 3); }
-  const rset = () => ({ size: 17, lh: 1.75, font: 'serif', book: false, accent: 'rose', say: true, focus: true, ...LS.get('reader', {}) });
+  const rset = () => ({ size: 17, lh: 1.75, font: 'serif', book: false, accent: 'rose', say: true, focus: true, gloss: true, ...LS.get('reader', {}) });
   let RS = rset();
   const applyReader = () => {
     const r = RS = rset(), st = document.documentElement.style, a = ACCENTS[r.accent] || ACCENTS.rose;
@@ -86,6 +86,7 @@
     st.setProperty('--c', a[0]);
     st.setProperty('--on-c', a[1]);
     document.documentElement.classList.toggle('no-say', !r.say);
+    document.documentElement.classList.toggle('no-gl', !r.gloss);
     if (!r.focus) document.body.classList.remove('hide-bars');
   };
   applyReader();
@@ -100,7 +101,7 @@
       <div><span>Düzen</span>${b('data-k="book" data-v=""', '¶ Paragraf', !r.book)}${b('data-k="book" data-v="1"', '📖 Kitap', r.book)}</div>
       <div><span>Tema</span>${[['dark', '🌙 Koyu'], ['light', '☀️ Açık'], ['sepia', '📜 Sepya']].map(([k, n]) => b(`data-th="${k}"`, n, th === k)).join('')}</div>
       <div><span>Vurgu rengi</span>${Object.entries(ACCENTS).map(([k, [c]]) => `<button class="swatch${r.accent === k ? ' on' : ''}" data-k="accent" data-v="${k}" style="--sw:${c}" title="${k}"></button>`).join('')}</div>
-      <div><span>Okuma</span>${b('data-k="say"', '💬 Konuşmaları vurgula', r.say)}${b('data-k="focus"', '🧘 Odak modu', r.focus)}${b('data-k="rhythm"', '🎵 Ritim modu', r.rhythm)}</div>
+      <div><span>Okuma</span>${b('data-k="say"', '💬 Konuşmaları vurgula', r.say)}${b('data-k="focus"', '🧘 Odak modu', r.focus)}${b('data-k="rhythm"', '🎵 Ritim modu', r.rhythm)}${b('data-k="gloss"', '🔎 Ayrıntı panelleri', r.gloss)}</div>
     </div>`;
     el.onchange = null;
     el.onclick = e => {
@@ -109,7 +110,7 @@
       if (x.dataset.th) { LS.set('theme', x.dataset.th); applyTheme(x.dataset.th); }
       else {
         const r = rset(), k = x.dataset.k;
-        r[k] = k === 'size' ? Math.min(26, Math.max(13, r.size + +x.dataset.d)) : k === 'lh' ? +x.dataset.v : k === 'say' || k === 'focus' || k === 'rhythm' ? !r[k] : k === 'book' ? !!x.dataset.v : x.dataset.v;
+        r[k] = k === 'size' ? Math.min(26, Math.max(13, r.size + +x.dataset.d)) : k === 'lh' ? +x.dataset.v : k === 'say' || k === 'focus' || k === 'rhythm' || k === 'gloss' ? !r[k] : k === 'book' ? !!x.dataset.v : x.dataset.v;
         LS.set('reader', r); applyReader();
       }
       readerPanel(el);
@@ -271,6 +272,63 @@
     return esc(t).replace(/\n*^— — —$\n*/gm, `<div class="sep"><span>${icon}</span></div>`)
       .replace(/&quot;[^\n]*?&quot;|“[^\n”]*”/g, m => `<span class="say">${m}</span>`);
   }
+  // --- ayrıntı panelleri: metindeki kıyafet/mekân/nesne/kişi ilk geçtiği yerde işaretlenir, dokununca alttan panel ---
+  const GL_KIND = { giyim: ['👗', 'Kıyafet'], mekan: ['🏠', 'Sahne'], nesne: ['🧴', 'Nesne'], yemek: ['🍲', 'Yiyecek'], kisi: ['👩', 'Kişi'] };
+  const glNorm = x => String(x).toLocaleLowerCase('tr').replace(/[‘’]/g, "'");
+  function glossOf(s) {
+    const out = new Map(), add = (term, e) => { const k = glNorm(term); if (k.length > 2 && !out.has(k)) out.set(k, { term, ...e }); };
+    Object.entries(s.gloss || {}).forEach(([t, e]) => { add(t, e); (e.alias || []).forEach(a => add(a, { ...e, t: e.t || t })); });
+    Object.entries(DB.glossary || {}).forEach(([t, e]) => {
+      if (e.in && !e.in.some(x => x === s.id || x === s.category)) return;
+      add(t, e); (e.alias || []).forEach(a => add(a, { ...e, t: e.t || t }));
+    });
+    placesOf(s).forEach(m => add(m.name, { k: 'mekan', t: m.name, icon: m.icon, d: m.desc, href: '#/m/' + encodeURIComponent(m.id) }));
+    peopleOf(s).forEach(p => p.look && add(p.name, { k: 'kisi', t: p.name + (p.age ? ', ' + p.age : ''), d: p.look, s: p.voice, href: '#/p/' + encodeURIComponent(p.id), cs: true }));
+    return [...out.values()].sort((a, b) => b.term.length - a.term.length);
+  }
+  function glossify(box, s) {
+    if (!box) return;
+    const list = glossOf(s);
+    if (!list.length) return;
+    const isL = ch => !!ch && /[\p{L}\p{N}]/u.test(ch);
+    list.forEach((e, i) => {
+      const key = glNorm(e.term), w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.gl, .other-h, .step-h') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+      for (let n; (n = w.nextNode());) {
+        const raw = n.textContent, low = e.cs ? raw.replace(/[‘’]/g, "'") : glNorm(raw), k = e.cs ? e.term : key;
+        let at = -1;
+        for (let j = low.indexOf(k); j >= 0; j = low.indexOf(k, j + 1)) if (!isL(low[j - 1]) && (k.length >= 6 || !isL(low[j + k.length]))) { at = j; break; }
+        if (at < 0) continue;
+        const tail = low.slice(at + k.length).match(/^['’]?[\p{L}\p{N}]*/u)[0];
+        const mid = n.splitText(at); mid.splitText(k.length + (/[\p{L}\p{N}]/u.test(tail) ? tail.length : 0));
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'gl gl-' + (e.k || 'nesne'); b.dataset.gl = i;
+        b.textContent = mid.textContent; mid.replaceWith(b);
+        break;
+      }
+    });
+    box.onclick = ev => { const b = ev.target.closest('.gl'); if (b && RS.gloss) { ev.stopPropagation(); glSheet(list[+b.dataset.gl]); } };
+  }
+  function glSheet(e) {
+    if (!e) return;
+    document.querySelector('.gl-sheet')?.remove();
+    const [ic, kn] = GL_KIND[e.k] || GL_KIND.nesne, w = document.createElement('div');
+    w.className = 'gl-sheet';
+    w.innerHTML = `<div class="gl-bg"></div><div class="gl-card" role="dialog" aria-label="${esc(e.t || e.term)}">
+      <div class="gl-top"><span class="gl-kind">${e.icon || ic} ${kn}</span><button class="ibtn gl-x" title="Kapat">✕</button></div>
+      <h3>${e.c ? `<i class="gl-sw" style="background:${esc(e.c)}"></i>` : ''}${esc(e.t || e.term[0].toLocaleUpperCase('tr') + e.term.slice(1))}</h3>
+      <p>${esc(e.d || '')}</p>
+      ${e.s ? `<p class="gl-scene">${e.k === 'kisi' ? '🗣️ ' : '🎬 Bu sahnede: '}${esc(e.s)}</p>` : ''}
+      ${e.href ? `<a class="btn" href="${e.href}">${e.k === 'kisi' ? '👩 Profili aç' : '📍 Mekâna git'}</a>` : ''}
+    </div>`;
+    const close = () => { w.classList.remove('on'); setTimeout(() => w.remove(), 200); removeEventListener('keydown', esc_); };
+    const esc_ = ev => ev.key === 'Escape' && close();
+    w.querySelector('.gl-bg').onclick = w.querySelector('.gl-x').onclick = close;
+    w.querySelector('a')?.addEventListener('click', close);
+    addEventListener('keydown', esc_);
+    document.body.append(w);
+    requestAnimationFrame(() => w.classList.add('on'));
+  }
+
   function splitHead(s) {
     const t = s.text || '', SEP = '\n\n— — —\n\n';
     if (!t.startsWith('👩')) return null;
@@ -770,6 +828,7 @@
     $('#addlist').onclick = () => togglePanel('list', () => listPanel(s));
     if ($('#rhy')) $('#rhy').onclick = () => { const r = rset(); r.rhythm = !r.rhythm; LS.set('reader', r); applyReader(); toast(r.rhythm ? '🎵 Ritim modu açık' : 'Ritim modu kapalı'); story(id, 'rhy'); };
     rhOff();
+    glossify($('#rbody'), s);
     const rh = RS.rhythm && !steps && !flipped && rhInit(s, view.querySelector('.reader'));
     if (s.imported) $('#del').onclick = () => {
       if (!confirm('Bu hikâye silinsin mi?')) return;
@@ -895,7 +954,6 @@
     const list = sortList([...p.stories], 'new');
     const cats = [...new Set(list.map(s => s.category))].map(catOf);
     const pr = progress();
-    const row = (ic, label, v) => v ? `<div class="row"><span>${ic} ${label}</span><div>${esc(v)}</div></div>` : '';
     const L = p.ledger || {}, first = list[list.length - 1], last = list[0];
     const lrow = (ic, label, v) => v ? `<div class="row"><span>${ic} ${label}</span><div>${v}</div></div>` : '';
     const slink = s => `<a href="#/s/${encodeURIComponent(s.id)}">${esc(s.title)}</a> <span class="meta">${esc(s.date || '')}</span>`;
@@ -903,41 +961,63 @@
       .sort((a, b) => b[0].types.length - a[0].types.length || b[0].shared - a[0].shared);
     const ids = new Set(list.map(s => s.id)), pls = DB.places.filter(m => (m.stories || []).some(x => ids.has(x)));
     const tl = [...list].reverse().map(s => `<li><a href="#/s/${encodeURIComponent(s.id)}"><span class="tl-date">${esc(s.date || '—')}</span><span>${catOf(s.category).icon}</span><b>${esc(s.title)}</b>${isRead(pr, s.id) ? ' <span class="meta">✓</span>' : ''}</a></li>`).join('');
-    view.innerHTML = `<article class="reader profile">
-      <div class="phead">${avatar(p, ' big')}<div>
-        <h1>${esc(p.name)}${p.age ? ', ' + p.age : ''}</h1>
-        <div class="meta">${p.rels.map(esc).join(' · ')}</div>
-        ${traitChips(p)}
-      </div></div>
-      <div class="rows">
-        ${row('👁️', 'Görünüş', p.look)}
-        ${row('🗣️', 'Konuşması', p.voice)}
-        ${row('💗', 'Sevdikleri', p.likes)}
-        ${countryOf(p.country) ? `<div class="row"><span>🌍 Ülke</span><div><a href="#/c/${encodeURIComponent(p.country)}">${countryOf(p.country).emoji || ''} ${esc(countryOf(p.country).name)}</a></div></div>` : ''}
-        ${row('🗂️', 'Kategoriler', cats.map(c => c.icon + ' ' + c.name).join(', '))}
-        ${lrow('📍', 'Mekânlar', pls.map(m => `<a href="#/m/${encodeURIComponent(m.id)}">${m.icon || '📍'} ${esc(m.name)}</a>`).join(', '))}
-      </div>
-      ${p.intro ? `<details class="intro"><summary>📝 Tanıtım</summary><div class="text">${esc(p.intro)}</div></details>` : ''}
-      ${p.photos?.length ? `<h3 class="sec-title">📸 Fotoğraflarım <small class="meta">${p.photos.length}</small></h3>
-        <div class="ph-grid">${p.photos.map((x, i) => phPanel(p, x, i, true)).join('')}</div>` : ''}
-      <h3 class="sec-title">📒 Durum defteri</h3>
-      <div class="rows ledger">
+    const parts = v => String(v || '').split(/;\s*/).map(x => x.trim()).filter(Boolean);
+    const bullets = v => `<ul class="pp-list">${parts(v).map(x => `<li>${esc(x[0].toLocaleUpperCase('tr') + x.slice(1))}</li>`).join('')}</ul>`;
+    const quotes = v => {
+      const q = [...String(v || '').matchAll(/"([^"]+)"/g)].map(m => m[1]), lead = String(v || '').replace(/"[^"]+"/g, '').replace(/[\s:;,.]+$/, '').trim();
+      return (lead ? `<p class="pp-lead">${esc(lead)}</p>` : '') + (q.length ? `<div class="pp-say">${q.map(x => `<div class="bub">“${esc(x)}”</div>`).join('')}</div>` : '');
+    };
+    const co = countryOf(p.country);
+    const read = list.filter(s => isRead(pr, s.id)).length;
+    const S = [
+      p.look && ['look', '👁️', 'Görünüş', '', bullets(p.look)],
+      p.voice && ['voice', '🗣️', 'Konuşması', '', quotes(p.voice)],
+      p.likes && ['likes', '💗', 'Sevdikleri', '', `<div class="tags pp-chips">${parts(p.likes).map(x => `<span class="tag trait">${esc(x)}</span>`).join('')}</div>`],
+      p.intro && ['intro', '📝', 'Tanıtım', '', `<div class="text">${fmtBook(p.intro)}</div>`],
+      p.photos?.length && ['photos', '📸', 'Fotoğrafları', p.photos.length, `<div class="ph-grid">${p.photos.map((x, i) => phPanel(p, x, i, true)).join('')}</div>`],
+      ['ledger', '📒', 'Durum defteri', '', `<div class="rows ledger">
         ${lrow('1️⃣', 'İlk hikâye', first && slink(first))}
         ${list.length > 1 ? lrow('🕘', 'Son hikâye', slink(last)) : ''}
         ${lrow('🎈', 'Kondom', esc(L.kondom || ''))}
         ${lrow('🛑', 'Güvenli kelime', esc(L.kelime || ''))}
         ${lrow('🚧', 'Sınırlar', esc(L.sinir || ''))}
         ${lrow('🪝', 'Sıradaki', esc(L.sonraki || ''))}
-      </div>
-      <div class="actions"><a class="btn" href="#/idea/${encodeURIComponent(p.id)}">💡 Bu kişiyle yeni hikâye fikri</a></div>
-      ${rels.length ? `<h3 class="sec-title">🕸️ İlişkileri</h3><div class="rel-list">${rels.map(([r, q]) => `<a class="rel" href="#/p/${encodeURIComponent(q.id)}">${avatar(q)}<div><b>${esc(q.name)}${q.age ? ', ' + q.age : ''}</b>
-        <small>${esc(r.types.join(' · ') || 'aynı hikâyede')}${r.shared ? ` · ${r.shared} ortak hikâye` : ''}</small></div></a>`).join('')}</div>` : ''}
-      <h3 class="sec-title">🕰️ Zaman çizelgesi</h3><ol class="timeline">${tl}</ol>
-    </article>
-    <h2 class="sec-title">📖 Hikâyeleri (${list.length})</h2>${grid(list)}`;
-    view.querySelectorAll('.ph-grid [data-ph]').forEach(b => b.onclick = () => phOpen(p, +b.dataset.ph));
+      </div><div class="actions"><a class="btn" href="#/idea/${encodeURIComponent(p.id)}">💡 Bu kişiyle yeni hikâye fikri</a></div>`],
+      ['world', '🗺️', 'Dünyası', '', `<div class="rows">
+        ${co ? `<div class="row"><span>🌍 Ülke</span><div><a href="#/c/${encodeURIComponent(p.country)}">${co.emoji || ''} ${esc(co.name)}</a></div></div>` : ''}
+        ${lrow('🗂️', 'Kategoriler', `<div class="tags">${cats.map(c => `<span class="tag">${c.icon} ${esc(c.name)}</span>`).join('')}</div>`)}
+        ${lrow('📍', 'Mekânlar', pls.map(m => `<a href="#/m/${encodeURIComponent(m.id)}">${m.icon || '📍'} ${esc(m.name)}</a>`).join(', '))}
+      </div>`],
+      rels.length && ['rels', '🕸️', 'İlişkileri', rels.length, `<div class="rel-list">${rels.map(([r, q]) => `<a class="rel" href="#/p/${encodeURIComponent(q.id)}">${avatar(q)}<div><b>${esc(q.name)}${q.age ? ', ' + q.age : ''}</b>
+        <small>${esc(r.types.join(' · ') || 'aynı hikâyede')}${r.shared ? ` · ${r.shared} ortak hikâye` : ''}</small></div></a>`).join('')}</div>`],
+      ['tl', '🕰️', 'Zaman çizelgesi', '', `<ol class="timeline">${tl}</ol>`],
+      ['stories', '📖', 'Hikâyeleri', list.length, grid(list)]
+    ].filter(Boolean);
+    if (!S.some(x => x[0] === profTab)) profTab = S[0][0];
+    view.innerHTML = `<article class="reader profile">
+      <div class="phead">${avatar(p, ' big')}<div>
+        <h1>${esc(p.name)}${p.age ? ', ' + p.age : ''}</h1>
+        <div class="meta">${p.rels.map(esc).join(' · ')}</div>
+        ${traitChips(p)}
+        <div class="meta pp-stat">📖 ${list.length} hikâye · ✓ ${read} okundu${co ? ` · ${co.emoji || '🌍'} ${esc(co.name)}` : ''}</div>
+      </div></div>
+      <div class="ptabs" role="tablist">${S.map(([k, ic, lb, n]) => `<button class="ptab${k === profTab ? ' on' : ''}" data-pt="${k}" role="tab"><span class="pt-ic">${ic}</span><b>${lb}</b>${n ? `<small>${n}</small>` : ''}</button>`).join('')}</div>
+      <section class="ppanel" id="ppanel"></section>
+    </article>`;
+    const show = k => {
+      profTab = k;
+      const sec = S.find(x => x[0] === k);
+      view.querySelectorAll('.ptab').forEach(b => b.classList.toggle('on', b.dataset.pt === k));
+      const pn = $('#ppanel');
+      pn.innerHTML = `<h3 class="pp-h">${sec[1]} ${sec[2]}${sec[3] ? ` <small class="meta">${sec[3]}</small>` : ''}</h3>${sec[4]}`;
+      pn.classList.remove('pp-in'); void pn.offsetWidth; pn.classList.add('pp-in');
+      pn.querySelectorAll('.ph-grid [data-ph]').forEach(b => b.onclick = () => phOpen(p, +b.dataset.ph));
+    };
+    view.querySelector('.ptabs').onclick = e => { const b = e.target.closest('[data-pt]'); if (b) show(b.dataset.pt); };
+    show(profTab);
     scrollTo(0, 0);
   }
+  let profTab = '';
 
   const MAT_LABEL = { dil: '🗣️ Dil', icecek: '🍷 İçecek', gelenek: '🎐 Gelenek', beden: '🍑 Beden', giyim: '🎀 Giyim', mekan: '🏛️ Mekân' };
   function countryView(id, cityId) {
@@ -1838,7 +1918,7 @@
   view.innerHTML = `<div class="sk-hero"></div><div class="grid">${'<div class="card sk"><div class="cover"></div><div class="body"><i></i><i></i><i></i></div></div>'.repeat(6)}</div>`;
   fetch('stories/carmenhub-hepsi.json')
     .then(r => r.json())
-    .then(d => { DB = { categories: d.categories || [], profiles: d.profiles || [], stories: d.stories || [], countries: d.countries || [], places: d.places || [] }; })
+    .then(d => { DB = { categories: d.categories || [], profiles: d.profiles || [], stories: d.stories || [], countries: d.countries || [], places: d.places || [], glossary: d.glossary || {} }; })
     .catch(() => {})
     .finally(() => { invalidate(); route(); });
 })();

@@ -378,6 +378,13 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 - Önceki bir hikâyenin kancasını kapatıyorsa `"follows": "<o hikâyenin id'si>"` ekle; o hikâyenin sonunu oku, sözü birebir tut. Hem kapatıp hem yeni kanca açabilir.
 - Okuyucu bunlarla "↩ kancanın devamı" bağlantısını, sondaki 🪝 kutusunu ve ☰ → 🪝 Kancalar sayfasını çizer. Kişinin `ledger.sonraki` satırını da aynı kancayla güncelle.
 
+### `gloss` (Ayrıntı panelleri)
+- Her yeni hikâyede `"gloss"`: 3–6 ayrıntı, en az 1 kıyafet + 1 mekân. Anahtar = metinde **sahnede** (tanıtım paragrafında değil) geçen ifade, ekinden önceki kökü: `"pileli yeşil midi etek"`, `"kafeterya"` ("kafeteryaya"yı da yakalar). Okuyucu yalnızca ilk geçtiği yeri işaretler; büyük/küçük harf fark etmez. 6 harften kısa anahtar tam kelime olmalı.
+- Değer: `{"k": "giyim|mekan|nesne|yemek", "c": "#renk" (kıyafette), "d": "...", "s": "..." (isteğe bağlı)}`. `d` 3–4 cümle: renk/kumaş/malzeme → bedene nasıl oturur ya da mekânda ne nerede → ses/koku/dokunuş. `s` = "Bu sahnede" tek satır.
+- Panel metni hikâyedeki cümleyi tekrarlamaz, tamamlar. Sürpriz bozmaz. Profil `look`'una ve `places.desc`'e aykırı olmaz.
+- Tekrar eden şeyler (Süt kadehi, kâğıt fener, kronometre…) üst seviye `"glossary"`'ye bir kez yazılır; `"in": [id ya da kategori]` ile kapsam daraltılır. Hikâyedeki `gloss` aynı anahtarda ortak sözlüğü ezer.
+- Mekânlar (`places`) ve `look`'u olan kişiler otomatik bağlanır; onları `gloss`'a yazma.
+
 ## Etiket sözlüğü
 Sağdaki → kullanılmaz, soldaki kullanılır.
 
