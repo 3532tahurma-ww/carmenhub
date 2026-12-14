@@ -527,3 +527,49 @@ html.book .reader .text p.first, html.book .reader .text p.scene-start, html.boo
 .hooklist li .btn { padding: 4px 12px; }
 .rec-gap { margin: 12px 0; }
 .pre-note { color: var(--c); }
+/* 🗺️ Zevk Okuması */
+.yol-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 12px; }
+.yol-stats div { padding: 10px 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); text-align: center; display: grid; gap: 2px; }
+.yol-stats b { font-size: 17px; color: var(--c); }
+.yol-stats small { color: var(--muted); font-size: 11px; }
+.yol-map { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.yol-pill { flex: none; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.yol-pill.done { background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--text); }
+.yol-pill.on { background: var(--c); color: var(--on-c); border-color: var(--c); font-weight: 700; }
+.yol-tasks { display: grid; gap: 10px; }
+.yol-task { padding: 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--cc); display: grid; gap: 4px; }
+.yol-task.done { opacity: .6; }
+.yt-head { display: flex; justify-content: space-between; font-size: 12px; }
+.yt-type { color: var(--cc); font-weight: 700; filter: brightness(1.3); }
+.yt-ok { color: var(--muted); }
+.yt-title { font-size: 16px; }
+.yol-task .actions { margin: 6px 0 0; }
+.yt-intro:empty { display: none; }
+.yt-intro { display: grid; gap: 8px; margin-top: 6px; }
+.yol-intro { padding: 12px; border-radius: 12px; background: var(--bg); border: 1px dashed color-mix(in srgb, var(--cc, var(--c)) 60%, var(--line)); display: grid; gap: 4px; }
+.yol-intro small { color: var(--c); font-weight: 700; }
+.yol-intro b { font-size: 17px; }
+.yol-intro p { margin: 0; font-size: 14px; color: var(--muted); }
+.yol-intro .ava { width: 40px; height: 40px; }
+.yol-badge { display: inline-block; margin: 8px 0 2px; padding: 5px 12px; border-radius: 999px; font-size: 13px; text-decoration: none;
+  background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--text); border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line)); }
+.yol-back { display: block; text-align: center; margin-top: 18px; text-decoration: none; }
+.yol-quiz .yq { padding: 8px 0; border-top: 1px solid var(--line); }
+.yq-clue { font-style: italic; }
+.chip.bad { background: #b33; border-color: #b33; color: #fff; }
+.yol-album { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.ya { display: grid; justify-items: center; gap: 2px; padding: 8px 4px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); text-decoration: none; color: var(--text); text-align: center; }
+.ya b { font-size: 13px; } .ya small { font-size: 10px; color: var(--muted); }
+.ya.sil { opacity: .45; } .ya.sil .ava { background: var(--line); color: var(--muted); }
+.chip.yl { opacity: .5; cursor: default; }
+/* 🗺️ bölüm adı + misyon */
+.yol-chap { margin: 18px 0 12px; padding: 16px; border-radius: var(--r); border: 1px solid color-mix(in srgb, var(--c) 40%, var(--line));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 14%, var(--card)), var(--card)); display: grid; gap: 8px; }
+.yol-chap > small { color: var(--muted); letter-spacing: .04em; text-transform: uppercase; font-size: 11px; }
+.yol-chap h2 { margin: 0; font-family: Georgia, serif; font-style: italic; font-size: 26px; line-height: 1.15; }
+.yol-mission { display: grid; gap: 4px; }
+.yol-mission > b { color: var(--c); font-size: 13px; }
+.ym-open { margin: 0; font-style: italic; }
+.yol-mission ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.yol-bonus { font-size: 13px; padding: 6px 10px; border-radius: 10px; border: 1px dashed var(--line); }
+.yol-bonus.ok { border-color: var(--c); color: var(--c); }

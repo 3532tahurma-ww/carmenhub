@@ -494,7 +494,7 @@
     const lands = DB.countries.map(c => `<a class="land-banner" href="#/c/${encodeURIComponent(c.id)}" style="--f1:${esc(c.colors?.[0] || '#555')};--f2:${esc(c.colors?.[1] || '#999')};--f3:${esc(c.colors?.[2] || '#333')}">
       ${flag(c)}<b>${c.emoji || '🌍'} ${esc(c.name)}</b><small>${c.capital ? 'Başkent ' + esc(c.capital) + ' · ' : ''}${all.filter(s => s.country === c.id).length} hikâye →</small></a>`).join('');
     const recAsk = `<a class="menu-item rec-cta" href="${LS.get('rec', null) ? '#/rec/sonuc' : '#/rec'}"><span>🔮</span><b>Ne okusam?</b><small>${LS.get('rec', null) ? 'Önerilerine bak →' : 'Birkaç soru, sana uygun öneriler →'}</small></a>`;
-    return hero(featPool[Math.floor(Math.random() * featPool.length)]) + recAsk +
+    return hero(featPool[Math.floor(Math.random() * featPool.length)]) + yolCard() + recAsk +
       row('📌 Devam et', cont) +
       row(weekTitle, week.slice(0, 12)) +
       (series.length ? `<h2 class="sec-title">📚 Seriler</h2><div class="shelf">${series.map(scard).join('')}</div>` : '') +
@@ -550,7 +550,10 @@
   // --- 🪝 kancalar: "hook" = sonunda açılan kanca, "follows" = kancasını kapattığı hikâyenin id'si ---
   const followersOf = s => allStories().filter(x => x.follows === s.id);
   function hookOf(s) {
-    if (s.hook) return { text: s.hook, per: peopleOf(s)[0] };
+    if (s.hook) {
+      const ps = peopleOf(s), key = s.id.split('-').slice(1, -1).join('-');
+      return { text: s.hook, per: ps.find(p => slug(p.name) === key) || ps.find(p => s.hook.includes(p.name)) || ps[0] };
+    }
     const newest = p => p.stories.reduce((a, b) => String(b.date || '') >= String(a.date || '') ? b : a);
     const per = peopleOf(s).find(p => p.ledger?.sonraki && newest(p) === s);
     return per ? { text: per.ledger.sonraki, per, led: true } : null;
@@ -662,6 +665,7 @@
       <div class="meta">⏱ ${mins(s)} dk · ${words(s).toLocaleString('tr')} kelime${s.date ? ' · ' + esc(s.date) : ''}</div>
       ${seriesBox(s)}
       ${hookPrev(s)}
+      ${yolBadge(s)}
       <div class="r-actions">
         <button class="ibtn" id="fav" title="Favori">${isFav ? '🧡' : '🤍'}</button>
         <button class="ibtn" id="addlist" title="Listeye ekle">📚</button>
@@ -675,6 +679,7 @@
       <div id="rbody">${flipped ? `<div class="other-h">🔄 Öbür taraf · ${esc(s.other.who || '')} gözünden${s.other.title ? ` — <b>${esc(s.other.title)}</b>` : ''}</div><div class="text">${fmtBook(s.other.text, { drop: true })}</div>` : body}</div>
       ${s.other ? `<button class="other-cta" id="flip2">${flipped ? '↩ Asıl hikâyeye dön' : `🔄 Aynı sahneyi ${esc(s.other.who || 'onun')} gözünden oku${s.other.title ? ' · ' + esc(s.other.title) : ''}`}</button>` : ''}
       ${hookBox(s)}
+      ${yolBack(s)}
       ${upNext(s, sim)}
       ${(s.tags || []).length ? `<div class="r-tags"><div class="meta">🏷️ Etiketler</div>${tagChips(s)}</div>` : ''}
       <details class="note"${note ? ' open' : ''}><summary>📝 Notum</summary><textarea id="note" placeholder="Bu hikâye hakkında notun…">${esc(note)}</textarea></details>
@@ -979,6 +984,264 @@
     }
     build();
     scrollTo(0, 0);
+  }
+
+  // --- 🗺️ zevk okuması: karışık bölümler (devam / yeni tür / yeni yüz / tanıdık / sürpriz) ---
+  const YOL_T = { devam: ['🪝', 'Devam'], tur: ['🆕', 'Yeni tür'], yuz: ['👩', 'Yeni yüz'], tanidik: ['💞', 'Tanıdık'], surpriz: ['🎲', 'Sürpriz'] };
+  const YOL_LV = [[0, 'Okur'], [60, 'Meraklı'], [180, 'Müdavim'], [480, 'Tutkun'], [1000, 'Sırdaş'], [2000, 'Efsane']];
+  const yolGet = () => ({ seed: 0, done: [], cur: null, acks: [], ...LS.get('yol', {}) });
+  const yolSet = Y => LS.set('yol', Y);
+  function yolState(Y) {
+    const chs = [...Y.done, ...(Y.cur ? [Y.cur] : [])], used = new Set(), met = new Set(), cats = new Set();
+    chs.forEach(c => c.tasks.forEach(t => { used.add(t.id); (t.meet || []).forEach(x => met.add(x)); if (t.unlock) cats.add(t.unlock); }));
+    return { chs, used, met, cats };
+  }
+  const yolDone = (c, t, i, p = progress()) => isRead(p, t.id) || c.skip === i;
+  function yolMake(Y) {
+    const { used, met, cats } = yolState(Y), p = progress(), n = Y.done.length + 1;
+    const R = rng(Y.seed + n * 7919), pick = l => l[Math.floor(R() * l.length)];
+    const known = id => used.has(id) || isRead(p, id);
+    const ready = s => (!s.follows || !byId(s.follows) || known(s.follows)) && seriesOf(s).filter(x => (x.part || 0) < (s.part || 0)).every(x => known(x.id));
+    const pool = () => allStories().filter(s => !used.has(s.id) && ready(s));
+    const prefer = l => { const u = l.filter(s => !isRead(p, s.id)); return u.length ? u : l; };
+    const pidsOf = s => peopleOf(s).map(q => q.id);
+    const tasks = [], cc = {};
+    const catOk = s => (cc[s.category] || 0) < 2;
+    const add = (type, s) => {
+      const meet = pidsOf(s).filter(x => !met.has(x)), unlock = cats.has(s.category) ? '' : s.category;
+      meet.forEach(x => met.add(x)); if (unlock) cats.add(unlock);
+      used.add(s.id); cc[s.category] = (cc[s.category] || 0) + 1;
+      tasks.push({ type, id: s.id, ...(meet.length ? { meet } : {}), ...(unlock ? { unlock } : {}) });
+    };
+    const prev = Y.done[Y.done.length - 1];
+    const fol = pool().filter(s => s.follows && known(s.follows));
+    if (fol.length) add('devam', fol.find(s => s.follows === prev?.teaser?.from) || pick(prefer(fol)));
+    for (let k = n === 1 ? 2 : 1; k > 0; k--) {
+      const locked = DB.categories.filter(c => !cats.has(c.id) && pool().some(s => s.category === c.id));
+      if (locked.length) { const c = pick(locked); add('tur', pick(prefer(pool().filter(s => s.category === c.id)))); }
+    }
+    const open = s => cats.has(s.category) && catOk(s);
+    const fresh = pool().filter(s => open(s) && pidsOf(s).some(x => !met.has(x)));
+    if (fresh.length) add('yuz', pick(prefer(fresh)));
+    for (let k = 0; k < 2; k++) { const l = pool().filter(s => open(s) && pidsOf(s).length && pidsOf(s).every(x => met.has(x))); if (l.length) add('tanidik', pick(prefer(l))); }
+    let l = pool().filter(open);
+    if (l.length) add('surpriz', pick(prefer(l)));
+    while (tasks.length < 6) {
+      l = pool().filter(open);
+      if (!l.length) {
+        const locked = DB.categories.filter(c => !cats.has(c.id) && pool().some(s => s.category === c.id));
+        if (locked.length) { const c = pick(locked); add('tur', pick(prefer(pool().filter(s => s.category === c.id)))); continue; }
+      }
+      if (!l.length) l = pool().filter(s => cats.has(s.category));
+      if (!l.length) l = pool();
+      if (!l.length) break;
+      const s = pick(prefer(l));
+      add(pidsOf(s).every(x => met.has(x)) ? 'tanidik' : 'yuz', s);
+    }
+    if (!tasks.length) return null;
+    const head = tasks[0].type === 'devam' ? [tasks.shift()] : [];
+    let best = tasks;
+    for (let k = 0; k < 30; k++) {
+      const t = [...tasks].sort(() => R() - 0.5), seq = [...head, ...t];
+      best = t;
+      if (seq.every((x, i) => !i || byId(x.id).category !== byId(seq[i - 1].id).category)) break;
+    }
+    return yolDress({ n, tasks: [...head, ...best] }, Y);
+  }
+  // her bölümün adı, misyon brifingi ve ek hedefi
+  const YOL_NAMES = {
+    deephug: ['Aramızda Hiç Boşluk Yok', 'Kilitli Kollar', '{ad} Sımsıkı'], olay: ['Zincirin Halkaları', 'Bir Şey Oldu', 'Olaylar Silsilesi'],
+    sohbet: ['Yazıyor…', 'Son Görülme', 'Ekranda Başlayan'], romantik: ['Yavaş Yanan', 'Önce Kalp', '{ad} ile Uzun Bir Gece'],
+    parti: ['Müzik Durunca', 'Kalabalıkta İkimiz', 'Son Şarkı'], surtme: ['Kumaşın Öbür Yanı', 'İnce Bir Tayt Kadar', 'İçeri Girmeden'],
+    korunma: ['Lastik Meselesi', 'Son Paket', '{ad} Kural Koyuyor'], icerde: ['Taşan Bardak', 'En Dipte', 'Hiçbir Damla Dışarıda'],
+    onsevisme: ['Henüz Değil', 'Beklemenin Tadı', 'Dudak Payı'], masaj: ['Yağlı Eller', 'Bakım Saati', 'Krem Kokusu'],
+    yasak: ['Başkasının Yüzüğü', 'Kapı Kilitli', 'Kimse Bilmeyecek'], hamilelik: ['Süt Beyazı', 'Dolgun Aylar', '{ad} Bekliyor'],
+    hakimiyet: ['Kural Onda', 'İzin İste', 'Bekle Dediğinde'], fetis: ['Lateks ve Dantel', 'Jartiyer Kopçası', 'Eldivenli El'],
+    riskli: ['Asansör Durmadan', 'Yakalanmadan Önce', 'Kilerde Sessizlik'], gunluk: ['Sıradan Bir Salı', 'Sabah Kahvesi', 'Komşu Kapısı'],
+    saklambac: ['Dolabın İçi', 'Nefesini Tut', 'Perde Arkası'], eskort: ['Saat İşliyor', 'Paketin Dışında', 'Saati {ad} Tutar'],
+    fantastik: ['Mitlerin Kıyısı', 'Tek Bir Kural', 'Büyü Bozulmadan'], adim: ['Basamak Basamak', 'Bir Sonraki Kilit', 'Merdivenin Başı'],
+    oyun: ['Başka Bir Dünya', 'Yolcu', 'Yeni Oyun'], kizlar: ['Kızlar Anlaştı', 'Sıra Kimde', 'Güvenli Kelime'],
+    sikisma: ['Kıpırdayacak Yer Yok', 'Dar Alan', 'Sıkışınca'], pembegaz: ['Pembe Buhar', 'Sis Dağılmadan', 'Nefes Nefese'],
+    buyume: ['Doldukça', 'Dar Gelen Elbise', '{ad} Taşarken'], kondomkural: ['Takılıysa Serbest', 'Anlaşma Maddesi', 'Lastik Herkes İçin'],
+    meisove: ['Bal ve Şarap', 'Jöle Ten', 'Meisove Vitrini'], tukenmez: ['Bitmeyen Tur', 'Say Bakalım', 'Hâlâ Sert'],
+    gosteri: ['Seyirci Var', 'Bakanlar İçin', 'Sahne Işığı'], genshin: ['Teyvat Yolcusu', 'Element Gücü', 'Liman Işıkları'],
+    tedavi: ['Şifa Saati', 'Reçete', 'Şefkatli Eller'], selale: ['Şelalenin Altında', 'Dışarıda Değil', 'Akıntı'],
+    gazino: ['Masada Kural', 'Rulet Döner', 'Tavşan Kulakları'], rekabet: ['Kim Kazanır', 'Yarış Başladı', 'Silahını Seç'],
+    ego: ['Beni Kimse Yoramadı', 'Meydan Okuma', 'Gurur Meselesi'], rolplay: ['Senaryo Hazır', 'Kostüm ve Kelepçe', 'Rolden Çıkma'],
+    kirmizi: ['Fenerin Işığı', 'Kırmızı Kapı', 'Ev Kuralları'], izleme: ['Arkasından', 'On Beş Adım', 'İzlenmek İstiyor']
+  };
+  const YOL_OPEN = ['Bu gece şehir senin.', 'Yeni bir bölüm, yeni kurallar.', 'Kapılar birer birer açılıyor.', 'Bu bölümde kimse acele etmiyor.',
+    'Yolculuk hızlanıyor.', 'Bazı sözler tutulmak için verilir.', 'Tanıdık sesler, yeni kokular.', 'Bu sefer kuralı başkası koyuyor.', 'Hava ağır, gece uzun.'];
+  const YOL_BONUS = {
+    noskip: ['⏭', 'Atlama hakkını kullanmadan bitir', c => c.skip == null],
+    rate: ['★', 'Bölümdeki bütün hikâyeleri puanla', c => { const r = ratings(); return c.tasks.every(t => r[t.id]); }],
+    fav: ['🧡', 'Bölümden en az bir hikâyeyi favorilere ekle', c => c.tasks.some(t => favs().includes(t.id))],
+    quote: ['💬', 'Bölümdeki bir hikâyeden alıntı kaydet', c => LS.get('quotes', []).some(q => c.tasks.some(t => t.id === q.id))],
+    note: ['📝', 'Bölümdeki bir hikâyeye not yaz', c => { const N = LS.get('notes', {}); return c.tasks.some(t => N[t.id]); }]
+  };
+  function yolDress(c, Y) {
+    const R = rng(Y.seed + c.n * 131), pick = l => l[Math.floor(R() * l.length)];
+    const pp = people(), nameOf = id => (pp.find(q => q.id === id) || {}).name;
+    const st = c.tasks.map(t => ({ t, s: byId(t.id) })).filter(x => x.s);
+    const lead = st.find(x => x.t.type === 'tur') || st.find(x => x.t.type === 'devam') || st.find(x => x.t.type === 'yuz') || st[0];
+    const ad = nameOf(st.find(x => x.t.meet)?.t.meet[0]) || (lead ? peopleOf(lead.s)[0]?.name : '');
+    const taken = new Set(Y.done.map(d => d.nameKey || d.title));
+    const opts = cat => (YOL_NAMES[cat] || []).filter(x => (ad || !x.includes('{ad}')) && !taken.has(x));
+    let names = lead ? opts(lead.s.category) : [];
+    if (!names.length) names = [...new Set(st.map(x => x.s.category))].flatMap(opts);
+    if (!names.length) names = Object.values(YOL_NAMES).flat().filter(x => !x.includes('{ad}') && !taken.has(x));
+    c.nameKey = names.length ? pick(names) : '';
+    c.title = c.nameKey ? c.nameKey.replace('{ad}', ad) : (lead ? catOf(lead.s.category).name : 'Yol') + ' · ' + c.n;
+    const lines = [];
+    st.forEach(({ t, s }) => {
+      if (t.type === 'devam') { const pv = byId(s.follows), h = pv && hookOf(pv); lines.push(`🪝 ${h?.per ? h.per.name + ' ile yarım kalan söz' : 'Yarım kalan bir söz'}${h ? `: “${h.text}”` : ''} Sözü tut.`); }
+      if (t.type === 'tur') { const k = catOf(t.unlock || s.category), d = (k.desc || '').split(/[:;.]/)[0].trim(); lines.push(`🆕 ${k.icon} ${k.name} kapısını arala${d ? ' — ' + d + '.' : '.'}`); }
+      if (t.type === 'yuz') {
+        const ws = (t.meet || []).map(id => pp.find(q => q.id === id)).filter(Boolean);
+        if (ws.length) lines.push(`👩 ${ws.map(q => q.name + (q.rels[0] ? ` (${q.rels[0]})` : '')).join(', ')} ile tanış.`);
+      }
+    });
+    const fam = [...new Set(st.filter(x => x.t.type === 'tanidik').flatMap(x => peopleOf(x.s).map(q => q.name)))];
+    if (fam.length) lines.push(`💞 ${fam.slice(0, 3).join(', ')}${fam.length > 3 ? ' ve diğerleri' : ''} seni yeniden bekliyor.`);
+    if (st.some(x => x.t.type === 'surpriz')) lines.push('🎲 Bir kapının ardında da kimsenin söylemediği bir sürpriz var.');
+    c.mission = { open: pick(YOL_OPEN), lines };
+    c.bonus = pick(Object.keys(YOL_BONUS));
+    return c;
+  }
+  function yolTeaser(c, used) {
+    const st = c.tasks.map(t => byId(t.id)).filter(Boolean);
+    const withNext = st.find(s => hookOf(s) && followersOf(s).some(f => !used.has(f.id)));
+    if (withNext) return { from: withNext.id, text: hookOf(withNext).text, who: hookOf(withNext).per?.name || '' };
+    const openH = st.find(s => hookOf(s) && !followersOf(s).length);
+    return openH ? { from: openH.id, text: hookOf(openH).text, who: hookOf(openH).per?.name || '', none: true } : null;
+  }
+  const yolMins = Y => { const p = progress(); return [...yolState(Y).used].map(byId).filter(s => s && isRead(p, s.id)).reduce((a, s) => a + mins(s), 0); };
+  const yolLevel = m => { let i = 0; YOL_LV.forEach(([v], k) => { if (m >= v) i = k; }); return { name: YOL_LV[i][1], next: YOL_LV[i + 1] }; };
+  function yolBadge(s) {
+    const Y = yolGet(), c = Y.cur, i = c ? c.tasks.findIndex(t => t.id === s.id) : -1;
+    if (i < 0) return '';
+    const [ic, lb] = YOL_T[c.tasks[i].type];
+    return `<a class="yol-badge" href="#/yol">🗺️ Bölüm ${c.n} · ${esc(c.title || '')} · Görev ${i + 1}/${c.tasks.length} · ${ic} ${lb}</a>`;
+  }
+  function yolBack(s) {
+    const Y = yolGet(), c = Y.cur;
+    if (!c || !c.tasks.some(t => t.id === s.id)) return '';
+    const p = progress(), d = c.tasks.filter((t, i) => yolDone(c, t, i, p) || t.id === s.id).length;
+    return `<a class="btn primary yol-back" href="#/yol">🗺️ Yolculuğa dön · ${d}/${c.tasks.length} görev</a>`;
+  }
+  function yolCard() {
+    const Y = yolGet(), c = Y.cur;
+    if (!c) return `<a class="menu-item rec-cta yol-cta" href="#/yol"><span>🗺️</span><b>Zevk Okuması</b><small>${Y.done.length ? 'Yolculuk tamamlandı ✓' : 'Bölüm bölüm yolculuğa başla →'}</small></a>`;
+    const p = progress(), k = c.tasks.findIndex((t, i) => !yolDone(c, t, i, p)), t = c.tasks[k], s = t && byId(t.id);
+    const nx = !t ? 'Bölüm sonu: sınav seni bekliyor' : `Sıradaki: ${YOL_T[t.type][0]} ${t.type === 'surpriz' && !Y.acks.includes('s:' + t.id) ? '❓❓❓' : esc(s?.title || '')}`;
+    return `<a class="menu-item rec-cta yol-cta" href="#/yol"><span>🗺️</span><b>Bölüm ${c.n} · ${esc(c.title || '')}</b><small>${c.tasks.filter((x, i) => yolDone(c, x, i, p)).length}/${c.tasks.length} · ${nx}</small></a>`;
+  }
+  function yolQuiz(c, met) {
+    const pp = people(), byPid = id => pp.find(q => q.id === id);
+    const clue = q => q.look || (q.traits?.length ? q.traits.join(', ') : '') || q.voice || '';
+    const ok = q => q && clue(q);
+    const own = c.tasks.flatMap(t => t.meet || []).map(byPid).filter(ok);
+    const rest = [...met].map(byPid).filter(q => ok(q) && !own.includes(q));
+    const R = Math.random, sh = l => [...l].sort(() => R() - 0.5);
+    const asked = [...sh(own), ...sh(rest)].filter((q, i, a) => a.findIndex(x => x.name === q.name) === i).slice(0, 3);
+    const names = [...new Set(pp.map(q => q.name))];
+    if (asked.length < 3 || names.length < 3) return [];
+    return asked.map(q => {
+      const re = new RegExp(q.name, 'g'), tx = clue(q).replace(re, '…');
+      return { name: q.name, clue: tx.length > 220 ? tx.slice(0, 220) + '…' : tx, opts: sh([q.name, ...sh(names.filter(x => x !== q.name)).slice(0, 2)]) };
+    });
+  }
+  function yolView(msg) {
+    renderCats(false);
+    const Y = yolGet();
+    if (!Y.seed) { Y.seed = Math.floor(Math.random() * 1e9) + 1; Y.cur = yolMake(Y); yolSet(Y); }
+    if (Y.cur && !Y.cur.mission) { yolDress(Y.cur, Y); yolSet(Y); }
+    const c = Y.cur, p = progress(), st = yolState(Y), m = yolMins(Y), lv = yolLevel(m), medals = Y.done.filter(d => d.medal).length;
+    const pp = people(), byPid = id => pp.find(q => q.id === id);
+    const map = `<div class="yol-map">${Y.done.map(d => `<span class="yol-pill done" title="${esc(d.title)}">${d.medal ? '🏅' : '✓'} ${d.n} · ${esc(d.title)}</span>`).join('')}${c ? `<span class="yol-pill on">${c.n} · ${esc(c.title)}</span>` : ''}${c ? [1, 2, 3].map(k => `<span class="yol-pill">🔒 ${c.n + k}</span>`).join('') : ''}</div>`;
+    const head = `<h2 class="sec-title">🗺️ Zevk Okuması</h2>
+      <div class="yol-stats"><div><b>${lv.name}</b><small>seviye${medals ? ' · 🏅 ' + medals : ''}</small></div><div><b>${m}</b><small>okuma dk${lv.next ? ' · ' + lv.next[1] + ' için ' + (lv.next[0] - m) : ''}</small></div><div><b>${st.met.size}</b><small>tanışılan</small></div><div><b>${st.cats.size}/${DB.categories.length}</b><small>tür</small></div></div>${map}`;
+    if (!c) { view.innerHTML = head + emptyBox('🏁', 'Yolculuk tamamlandı: bütün hikâyeler bölümlere girdi. Yeni hikâye eklenince yeni bölümler açılır.') + yolAlbum(st); if (allStories().some(s => !st.used.has(s.id))) { Y.cur = yolMake(Y); yolSet(Y); yolView(); } return; }
+    const tasks = c.tasks.map((t, i) => ({ t, i, s: byId(t.id) })).filter(x => x.s);
+    const allDone = tasks.every(({ t, i }) => yolDone(c, t, i, p));
+    const intro = t => {
+      const cards = [];
+      if (t.unlock && !Y.acks.includes('c:' + t.unlock)) { const k = catOf(t.unlock); cards.push(`<div class="yol-intro" style="--cc:${catColor(k.id)}"><small>🆕 Yeni tür açıldı</small><b>${k.icon} ${esc(k.name)}</b>${k.desc ? `<p>${esc(k.desc)}</p>` : ''}</div>`); }
+      (t.meet || []).filter(x => !Y.acks.includes('p:' + x)).map(byPid).filter(Boolean).forEach(q => cards.push(`<div class="yol-intro">${avatar(q)}<small>👩 Tanışma</small><b>${esc(q.name)}${q.age ? ', ' + q.age : ''}</b>${q.rels[0] ? `<div class="meta">${esc(q.rels[0])}</div>` : ''}${traitChips(q)}${q.look ? `<p>👁️ ${esc(q.look)}</p>` : ''}${q.voice ? `<p>🗣️ ${esc(q.voice)}</p>` : ''}</div>`));
+      return cards.join('');
+    };
+    const row = ({ t, i, s }) => {
+      const dn = yolDone(c, t, i, p), [ic, lb] = YOL_T[t.type], hid = t.type === 'surpriz' && !dn && !Y.acks.includes('s:' + t.id);
+      const pr = p[s.id] || 0, cc = catOf(s.category);
+      return `<div class="yol-task${dn ? ' done' : ''}" style="--cc:${catColor(s.category)}" data-i="${i}">
+        <div class="yt-head"><span class="yt-type">${ic} ${lb}</span>${dn ? `<span class="yt-ok">${c.skip === i ? '⏭ atlandı' : isRead(p, s.id) ? '✓ okundu' : ''}</span>` : pr ? `<span class="yt-ok">%${Math.round(pr * 100)}</span>` : ''}</div>
+        <b class="yt-title">${hid ? '❓❓❓' : esc(s.title)}</b>
+        <div class="meta">${hid ? 'Açınca belli olacak' : `${cc.icon} ${esc(cc.name)} · ${mins(s)} dk`}</div>
+        ${dn ? '' : `<div class="actions"><button class="btn primary" data-go="${i}">${intro(t) ? '👋 Tanış ve oku' : pr ? '📖 Devam et' : '📖 Oku'}</button>${c.skip == null ? `<button class="btn ghost" data-skip="${i}">⏭ Atla</button>` : ''}</div>`}
+        <div class="yt-intro"></div></div>`;
+    };
+    const ended = c.quizOk ? `<div class="hookbox yol-end"><small>🎬 Bölüm ${c.n} bitti · ${esc(c.title)}</small>
+        <p>${c.medal ? '🏅 Ek hedefi tamamladın: madalya kazandın!' : 'Ek hedef bu sefer kaçtı; madalya yok.'}</p>
+        ${c.teaser ? `<p><b>Gelecek bölümde…</b> ${c.teaser.who ? esc(c.teaser.who) + ': ' : ''}“${esc(c.teaser.text)}”</p>${c.teaser.none ? `<div class="actions"><span class="meta">Bu kancanın devamı henüz yazılmadı.</span>${hookWrite(byId(c.teaser.from), hookOf(byId(c.teaser.from)), '💡 Yazdır')}</div>` : ''}` : ''}
+        <div class="actions"><button class="btn primary" id="yol-next">▶ Bölüm ${c.n + 1}'e geç</button></div></div>` : '';
+    const B = YOL_BONUS[c.bonus], bOk = B && B[2](c) && (c.bonus !== 'noskip' || allDone);
+    view.innerHTML = head + `<div class="yol-chap">
+        <small>Bölüm ${c.n} · ${tasks.filter(({ t, i }) => yolDone(c, t, i, p)).length}/${tasks.length} görev</small>
+        <h2>${esc(c.title)}</h2>
+        ${msg ? `<p class="meta pre-note">${msg}</p>` : ''}
+        <div class="yol-mission"><b>🎯 Misyon</b><p class="ym-open">${esc(c.mission.open)}</p><ul>${c.mission.lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        ${B ? `<div class="yol-bonus${bOk ? ' ok' : ''}">🏅 Ek hedef: ${B[0]} ${esc(B[1])} <b>${bOk ? '✓' : '…'}</b></div>` : ''}
+      </div>
+      <div class="yol-tasks">${tasks.map(row).join('')}</div>
+      ${allDone && !c.quizOk ? '<div id="yol-quiz"></div>' : ended}
+      ${yolAlbum(st)}`;
+    bindHookPre(view);
+    view.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
+      const { t, s } = tasks.find(x => x.i === +b.dataset.go), box = b.closest('.yol-task').querySelector('.yt-intro'), h = intro(t);
+      const go = () => {
+        const Z = yolGet();
+        Z.acks = [...new Set([...Z.acks, ...(t.unlock ? ['c:' + t.unlock] : []), ...(t.meet || []).map(x => 'p:' + x), 's:' + t.id])];
+        yolSet(Z); location.hash = '#/s/' + encodeURIComponent(s.id);
+      };
+      if (!h) return go();
+      box.innerHTML = h + '<div class="actions"><button class="btn primary">✓ Tanıştım, hikâyeye geç →</button></div>';
+      box.querySelector('button').onclick = go;
+      b.closest('.actions').remove();
+    });
+    view.querySelectorAll('[data-skip]').forEach(b => b.onclick = () => {
+      if (!confirm('Bu görev atlansın mı? Her bölümde yalnızca bir atlama hakkın var.')) return;
+      const Z = yolGet(); Z.cur.skip = +b.dataset.skip; yolSet(Z); yolView();
+    });
+    const nx = $('#yol-next');
+    if (nx) nx.onclick = () => { const Z = yolGet(); Z.done.push(Z.cur); Z.cur = yolMake(Z); yolSet(Z); yolView(Z.cur ? `Bölüm ${Z.cur.n} açıldı.` : ''); scrollTo(0, 0); };
+    if (allDone && !c.quizOk) {
+      const Q = yolQuiz(c, st.met), el = $('#yol-quiz'), ans = [];
+      const pass = () => { const Z = yolGet(); Z.cur.quizOk = true; Z.cur.medal = !!YOL_BONUS[Z.cur.bonus]?.[2](Z.cur); Z.cur.teaser = yolTeaser(Z.cur, yolState(Z).used); yolSet(Z); yolView(); };
+      if (!Q.length) { pass(); return; }
+      el.innerHTML = `<div class="hookbox yol-quiz"><small>❓ Bölüm sonu · Kim bu?</small><p>Tarife bakıp doğru kişiyi seç. En az 2 doğru gerekli.</p>
+        ${Q.map((q, k) => `<div class="yq" data-q="${k}"><p class="yq-clue">“${esc(q.clue)}”</p><div class="catstrip">${q.opts.map(o => `<button class="chip" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`).join('')}
+        <div class="actions" id="yq-res"></div></div>`;
+      el.querySelectorAll('.yq').forEach(d => d.onclick = e => {
+        const b = e.target.closest('[data-a]'), k = +d.dataset.q;
+        if (!b || ans[k] != null) return;
+        ans[k] = b.dataset.a === Q[k].name;
+        d.querySelectorAll('[data-a]').forEach(x => { x.disabled = true; if (x.dataset.a === Q[k].name) x.classList.add('on'); else if (x === b) x.classList.add('bad'); });
+        if (ans.filter(x => x != null).length < Q.length) return;
+        const ok = ans.filter(Boolean).length, res = $('#yq-res');
+        res.innerHTML = ok >= 2 ? `<span class="meta">✓ ${ok}/${Q.length} doğru!</span><button class="btn primary">🏅 Bölümü kapat</button>` : `<span class="meta">${ok}/${Q.length} doğru.</span><button class="btn">↺ Yeniden dene</button>`;
+        res.querySelector('button').onclick = ok >= 2 ? pass : () => yolView();
+      });
+    }
+    if (!msg) scrollTo(0, 0);
+  }
+  function yolAlbum(st) {
+    const p = progress(), pp = [...people()].filter(q => q.stories.length).sort((a, b) => st.met.has(b.id) - st.met.has(a.id) || b.stories.length - a.stories.length);
+    const lvl = q => { const r = q.stories.filter(s => isRead(p, s.id)).length; return r === q.stories.length && r ? '💎 sırdaş' : r >= 3 ? '💗 yakın' : '🤝 tanıştın'; };
+    return `<h2 class="sec-title">👩 Karakter albümü <small class="meta">${st.met.size}/${pp.length}</small></h2>
+      <div class="yol-album">${pp.filter(q => st.met.has(q.id)).map(q => `<a class="ya" href="#/p/${encodeURIComponent(q.id)}">${avatar(q)}<b>${esc(q.name)}</b><small>${lvl(q)}</small></a>`).join('')}
+        ${pp.length > st.met.size ? `<span class="ya sil"><span class="ava">?</span><b>+${pp.length - st.met.size}</b><small>🔒 tanışılmadı</small></span>` : ''}</div>
+      <h2 class="sec-title">🗂️ Tür koleksiyonu <small class="meta">${st.cats.size}/${DB.categories.length}</small></h2>
+      <div class="catstrip">${DB.categories.map(k => st.cats.has(k.id) ? `<span class="chip on cc" style="--cc:${catColor(k.id)}">${k.icon} ${esc(k.name)}</span>` : '<span class="chip yl">🔒 ???</span>').join('')}</div>`;
   }
 
   // --- 🔮 ne okusam? soru sor, cevaplara göre öner ---
@@ -1288,6 +1551,7 @@
     const item = (href, ic, name, sub) => `<a class="menu-item" href="${href}"><span>${ic}</span><b>${name}</b><small>${sub}</small></a>`;
     view.innerHTML = `<h2 class="sec-title">☰ Daha fazla</h2>
       <div class="menu">
+        ${item('#/yol', '🗺️', 'Zevk Okuması', 'Bölüm bölüm görevler, karakter albümü')}
         ${item('#/rec', '🔮', 'Ne okusam?', 'Birkaç soru, sana uygun öneriler')}
         ${item('#/stats', '📊', 'İstatistikler', 'Okuma özetin')}
         ${item('#/idea', '💡', 'Fikir kutusu', 'Yeni hikâye için istem hazırla')}
@@ -1417,6 +1681,7 @@
     else if (h.startsWith('/idea')) ideaView(decodeURIComponent(h.slice(6)));
     else if (h.startsWith('/health')) healthView();
     else if (h.startsWith('/hooks')) hooksView();
+    else if (h.startsWith('/yol')) yolView();
     else if (h.startsWith('/rec')) { recStep = 0; recView(h === '/rec/sonuc'); }
     else if (nav === 'people') peopleView();
     else if (h.startsWith('/favs')) favsView();
