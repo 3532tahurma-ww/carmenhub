@@ -135,7 +135,7 @@
     hakimiyet: '#b8860b', fetis: '#6c5b7b', riskli: '#e67e22', gunluk: '#a0785a', saklambac: '#7f8c8d', eskort: '#d4af37',
     fantastik: '#5b3cc4', adim: '#27ae60', oyun: '#2980b9', kizlar: '#fd79a8', sikisma: '#a0522d', pembegaz: '#ff69b4',
     buyume: '#ff8c69', kondomkural: '#00b894', meisove: '#8e2442', tukenmez: '#6c5ce7', gosteri: '#f1c40f', genshin: '#48b0d5',
-    tedavi: '#1abc9c', selale: '#0984e3', gazino: '#b03a2e', rekabet: '#f9a825', ego: '#e74c3c', rolplay: '#1f3a93'
+    tedavi: '#1abc9c', selale: '#0984e3', gazino: '#b03a2e', rekabet: '#f9a825', ego: '#e74c3c', rolplay: '#1f3a93', kirmizi: '#d7263d', izleme: '#0e9aa7'
   };
   const catColor = id => { const c = catOf(id); return c.color || CAT_COLOR[c.id] || `hsl(${hue(String(c.id))} 60% 50%)`; };
   const emptyBox = (icon, text) => `<div class="empty"><span class="empty-ic">${icon}</span>${text}</div>`;

@@ -48,6 +48,7 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 | `rekabet` | 🏆 Rekabet | Kadınlar birbirine karşı yarışır: her biri kendi özelliğiyle en büyük zevki yaşatmaya çalışır, kondomdaki döl ölçülür, kazanan son turu kondomsuz yapar |
 | `ego` | 🥊 Ego | Deneyimli, kendinden emin kadın "beni kimse yoramadı" diye meydan okur; sert alınmayı kendisi ister, egosu adım adım kırılır; her hikâyede içine boşalma |
 | `gazino` | 🎰 Gazino | Tavşan kostümlü garsonlar ve krupiyeler; rulet, slot, blackjack gibi kumarın kuralı sahnenin oyunu olur |
+| `izleme` | 🕶️ İzleme | Mesajla kurulan oyun: anlatıcı onu sokakta dikizleyeceğini yazar, kadın kabul edip mesafe/kapı/kelime kurallarını koyar; uzun yürüyüş, evde üst araması, kıyafet çıkmadan sevişme |
 | `rolplay` | 🚓 Rol Oyunu | Önceden konuşulmuş senaryo: iki yetişkin kostümle rol yapar (polis, şüpheli, gardiyan, tutuklu…); herkes bunun oyun olduğunu bilir |
 
 **Şelale notu:** İçeri girme izni görünür bir işaretle verilir (kurdele, post-it, peştamal rengi: kırmızı içeri açık, beyaz yalnızca sürtme) ve kadın işaretini istediği an kendisi değiştirir; kimse ikna etmez. Güvenli kelime açılışta söylenir. Dışarıdaki her sürtmede eşik yazılır ama kopmaz; içerideki ilk boşalma uzun ve taşkın, sonraki daha kısa ve hassas. Her içeriye boşalmada hap/eczane satırı.
@@ -60,7 +61,11 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 
 **Rol notu (kullanıcı isteği 2026-12-14):** Senaryo açılışta kurulur (mesaj, not ya da sözle): roller, sınırlar, güvenli kelime. Penetrasyondan önce kadın bir cümleliğine rolden çıkıp "istiyorum" der, sonra role döner. Gerçek yetki ve gerçek ceza yoktur: kostüm, oyuncak kelepçe, kiralık stüdyo ya da evin bir odası; baskı replikleri oyunun parçasıdır ve kararı kadın verir ya da onaylar, ağzından gerçek bir "hayır/dur" çıkmaz. Kostümün dili konuşulur (ifade, tutanak, telsiz kodu, hakların okunması). Korunmasız sahnede hap/eczane satırı.
 
-**Tedavi notu:** Mevcut karakterlerle yazılır (profil okunur). Anlatıcı ihtiyacını söyler; rahatlatmayı kadın kendisi teklif eder. Kondomsuzu anlatıcı isterse kadın da açıkça "ben de istiyorum" der ve nedenini söyler; ikisi istemeden kondom çıkmaz. Kadının mesleği ya da rolü tedavinin dilidir (eczacı: doz, reçete; anaç: çorba, ateş). Korunmasız sahnede hap/eczane satırı. Kapanış "tedavi tamam" hissiyle ve girişteki nesneye dönerek.
+**Kırmızı Işık notu (kullanıcı isteği 2026-12-14):** Evi kadınlar işletir (ev sahibesi kapıda kuralları ve güvenli kelimeyi söyler); borç, zorlama, aracı yok. Önce renk renk köşeler (sarılma/öpme, sürtünme, şaplak, koltukta öpüşme; her biri kısa, kadının oyunu), sonra kadının seçtiği biriyle iki tur. Lastik evin kuralıdır; kuralı yalnızca kadın esnetir, kendi kararıyla ve hap/test satırıyla. Mekân: `fener-evi`. İlk örnek: `kirmizi-liva-01`. Havuz partisi hikâyeleri `parti`/`kizlar` içinde kalır (kalabalıkta tek erkek, beğendiğim kızı kabine takip). Mevcut karakterlerle yazılır (profil okunur). Anlatıcı ihtiyacını söyler; rahatlatmayı kadın kendisi teklif eder. Kondomsuzu anlatıcı isterse kadın da açıkça "ben de istiyorum" der ve nedenini söyler; ikisi istemeden kondom çıkmaz. Kadının mesleği ya da rolü tedavinin dilidir (eczacı: doz, reçete; anaç: çorba, ateş). Korunmasız sahnede hap/eczane satırı. Kapanış "tedavi tamam" hissiyle ve girişteki nesneye dönerek.
+
+**İzleme notu (kullanıcı isteği 2026-12-14):** Açılış mesajı anlatıcıdan ("seni dikizleyeceğim, arkandan yürüyeceğim, tahrik edici yürü, en seksi kıyafetini giy", her hikâyede farklı sözle); kadın kabul eder ve kuralı kendisi koyar: mesafe (adım/metre), yolda dokunmak yok, kapı işareti (aralık = gir), güvenli kelime. Yürüyüş uzun anlatılır: kalça ve göğsün her adımdaki hareketi, kumaşın gerilmesi, eğilme/çömelme, yaz sıcağında ter ve çıkarılan parça (gömlek, ceket, rüzgârlık, pareo), cam/vitrin yansımasında bakışma; kadın yolda mesafe mesajı atar. Evde Rol oyunundaki tempoyla üst araması (bilek → kol → koltuk altı → kaburga → bel → göğüs → kalça → iç bacak); aranan bir nesne ya da tersine arama serbest. Kıyafetler çıkmaz: sıyrılır, kenara çekilir, dizlere iner; önce kumaş üstünden sürtme, kadın "istiyorum" deyince giriş. İçine boşalma + hap/test satırı. Kapanışta kadın bir sonraki güzergâhı mesajla önerir. Seri motifi (mesafe kuralı, sayma) bölümler arasında serbest. İlk örnekler: `izleme-feraye-01`, `izleme-valeria-01`, `izleme-sude-01`, `izleme-lidya-01`, `izleme-goksen-01`.
+
+**Toplu taşıma notu (kullanıcı isteği 2026-12-14):** Kalabalık araçta (metrobüs, Marmaray, tramvay, vapur) sürtme yalnızca önceden konuşulmuş oyunla ya da kadının açık ilk adımı ve sorusuyla ("Devam mı?") olur; tanımadık birine izinsiz sürtünme yazılmaz. Çevredekiler dekordur: fark etmez, katılmaz, kimse onlara dokunmaz; araçta her şey kıyafet üstünden kalır. Kadın oyunun kuralını koyar (durak sayısı, kronometre, dalış sayımı). Tutma bölümleri uzun yazılır: her eşik ayrı bir dalga, her birinde farklı tutma tekniği (soluk, sayma, acı, bakışa tutunma, gevşeme) ve farklı söz; dalga her seferinde öncekinin kalıntısının üstüne biner. Boşalma araçtan inince (evde, kapı girişinde). Örnekler: `surtme-goksen-01`, `surtme-sude-01`.
 
 **Fantastik notu:** Her hikâyede tek bir doğaüstü kural olur, açıkça söylenir ve sahnenin mekaniğini değiştirir (ölçek hakkı, öpüşerek nefes, iksirin etkisi + bedeli, sarmal/zehir, sözleşme maddesi ve "evet", saydam jel + sıcaklık). Kural sevilen temalara gerekçe olur (eşik, doldurma, süt, hassasiyet). Doğaüstü güç rızayı kaldırmaz (büyüyle kontrol, uyutma, zaman durdurma yok); güç kadındadır ve isteğiyle kullanır. İnsan olmayan karakterler de yetişkindir (`Ad, yaş` görünen yaş). Korunmasız sahnede hap/eczane satırı yerine doğaüstü bir gerekçe ("deniz kızları gebe kalmaz") yeterli, kısa bir eczane esprisi eklenebilir. Meisove kızları artık `meisove` kategorisindedir; Carmen'deki Meisove.com türleridir (🍋 limon, 🍓 çilek, 🍊 portakal, 🍯 bal, 🥛 süt): jöle gibi yumuşak, türüne göre aroma ve ilan kuralları.
 
@@ -309,7 +314,7 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 - Şehir adı ilk sahnede geçer; mekân `materials.mekan` listesinden ya da o şehre uygun yeni bir yer.
 
 ### 🎓 Edina
-- **Kimlik:** Fransızca konuşan, entelektüel, küçük ve zengin ülke. Başkent **Leiden**. Renkler **mor** (bilgelik), **beyaz** (süt, saflık), **mavi** (kıyı, akıl). Bayrak Fransa/İtalya gibi dikey üç şerittir: soldan sağa mavi, beyaz, mor (sağdan sola mor, beyaz, mavi). Üniversiteler, Ulusal Kütüphane, yayınevleri, münazara salonları.
+- **Kimlik:** Fransızca konuşan, entelektüel, küçük ve zengin ülke. Başkent **Leiden**. Renkler **mor** (bilgelik), **beyaz** (süt, saflık), **mavi** (kıyı, akıl). Bayrak Fransa/İtalya gibi dikey üç şerittir: soldan sağa mor, beyaz, mavi (kullanıcı isteği 2026-12-14: mor solda). Üniversiteler, Ulusal Kütüphane, yayınevleri, münazara salonları.
 - **Şehirler:** Leiden (üniversite, kütüphane, bakanlıklar), Vauclaire (bağlar, mahzenler, bağ bozumu), Port-Lune (kıyı, mavi panjurlu kafeler, pastaneler, yaz okulu).
 - **Entelektüel katman:** Edinalı kadın bir fikir, kitap, tez ya da eser üzerinden konuşur; sevişme o konuşmanın içinden çıkar (bir argümanı bedeniyle kanıtlar, bir tezi savunur, bir dizeyi tamamlar). Konuşması zeki ve kesin; Fransızca kelimeleri zevkle seçer.
 - **Beden:** Balık etli taban. Büyüme Edina'da "olgunlaşma" diye anılır (üzüm gibi dolmak). Emzirme gündelik ve doğaldır; hamile olmadan süt serbest.
@@ -381,13 +386,13 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Giyim:** Dantel sütyen, Mini etek, Kalem etek, Gömlek, Tayt, Tayt yırtma, Çorap, Külotlu çorap, Jartiyerli çorap, Payetli elbise, Kadife elbise, Pijama, Bol kıyafet
 
-**Görünüş:** Sarışın, Balık etli, Olgun, Rus, Ukraynalı, Fransız, Alman, İtalyan, İspanyol, İngiliz, İskoç, İsveçli, İrlandalı, Kolombiyalı, Arjantinli, Portekizli, Yunan, Kızıl, Gözlüklü, Danimarkalı, Bulgar, Avusturyalı, Azeri, Rumen, Macar
+**Görünüş:** Sarışın, Balık etli, Olgun, Rus, Ukraynalı, Fransız, Alman, İtalyan, İspanyol, İngiliz, İskoç, İsveçli, İrlandalı, Kolombiyalı, Arjantinli, Portekizli, Yunan, Kızıl, Gözlüklü, Danimarkalı, Bulgar, Avusturyalı, Azeri, Rumen, Macar, Letonyalı, Rum
 
 **Şelale & Parti oyunları:** Şelale, Hamam, Şişe çevirmece, Rekabet
 
 **Gazino:** Gazino, Tavşan kostümü, File çorap
 
-**Ortam (ek):** Sauna, Kamp, Otel, Balkon, Dans stüdyosu, Restoran
+**Ortam (ek):** Sauna, Kamp, Otel, Balkon, Dans stüdyosu, Restoran, Havuz, Kırmızı ışık, Toplu taşıma, Tekne
 
 **Hamilelik:** Hamile, Süt
 
@@ -412,6 +417,8 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 **Ülkeler:** Edina, Coquette, Akademi, Lait-vin, Goûter, Kütüphane, Mahzen, Kadeh turu
 
 **Yeni kategoriler:** Büyüme, Güzelleşme, Kondom anlaşması, Şarap, Sarhoşluk, Tükenmez, Gösteri, Seyirci, Tedavi
+
+**İzleme:** Takip, Yürüyüş, Sıyırma, Ter
 
 **Rol oyunu:** Rol oyunu, Polis kostümü, Kelepçe, Güvenli kelime, Senaryo, Üst araması, Sorgu, Nezarethane
 
