@@ -48,6 +48,7 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 | `rekabet` | 🏆 Rekabet | Kadınlar birbirine karşı yarışır: her biri kendi özelliğiyle en büyük zevki yaşatmaya çalışır, kondomdaki döl ölçülür, kazanan son turu kondomsuz yapar |
 | `ego` | 🥊 Ego | Deneyimli, kendinden emin kadın "beni kimse yoramadı" diye meydan okur; sert alınmayı kendisi ister, egosu adım adım kırılır; her hikâyede içine boşalma |
 | `gazino` | 🎰 Gazino | Tavşan kostümlü garsonlar ve krupiyeler; rulet, slot, blackjack gibi kumarın kuralı sahnenin oyunu olur |
+| `rolplay` | 🚓 Rol Oyunu | Önceden konuşulmuş senaryo: iki yetişkin kostümle rol yapar (polis, şüpheli, gardiyan, tutuklu…); herkes bunun oyun olduğunu bilir |
 
 **Şelale notu:** İçeri girme izni görünür bir işaretle verilir (kurdele, post-it, peştamal rengi: kırmızı içeri açık, beyaz yalnızca sürtme) ve kadın işaretini istediği an kendisi değiştirir; kimse ikna etmez. Güvenli kelime açılışta söylenir. Dışarıdaki her sürtmede eşik yazılır ama kopmaz; içerideki ilk boşalma uzun ve taşkın, sonraki daha kısa ve hassas. Her içeriye boşalmada hap/eczane satırı.
 
@@ -56,6 +57,8 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 **Ego notu:** Meydan okumayı ve sertliğin sınırını kadın kendisi koyar (mesaj, liste, fiş); durma kelimesi + el işareti açılışta. Ego adım adım kırılır: küçümseme → şaşkınlık → "lütfen" / teslim. Kadının kendi silahı (sıkma, saat, emir) bir kez boşa çıkarılır. Sonrasında bakım (su, krem, bilekleri ovmak) ve kadının neden istediği söylenir. Boşalma içine; hap/eczane satırı.
 
 **Gazino notu:** Kostüm (kulak, saten body, ponpon kuyruk, file çorap, yaka/manşet) sahnede kalır ya da oyunun kuralıyla parça parça çıkar. Kadın kendi işinin diliyle konuşur (garson: "Ne alırdınız?", krupiye: "Kart?"). Para karşılığı değil: kural ya da şans yalnızca bahanedir, kadın kendi isteğini söyler. Marka adı kullanılmaz.
+
+**Rol notu (kullanıcı isteği 2026-12-14):** Senaryo açılışta kurulur (mesaj, not ya da sözle): roller, sınırlar, güvenli kelime. Penetrasyondan önce kadın bir cümleliğine rolden çıkıp "istiyorum" der, sonra role döner. Gerçek yetki ve gerçek ceza yoktur: kostüm, oyuncak kelepçe, kiralık stüdyo ya da evin bir odası; baskı replikleri oyunun parçasıdır ve kararı kadın verir ya da onaylar, ağzından gerçek bir "hayır/dur" çıkmaz. Kostümün dili konuşulur (ifade, tutanak, telsiz kodu, hakların okunması). Korunmasız sahnede hap/eczane satırı.
 
 **Tedavi notu:** Mevcut karakterlerle yazılır (profil okunur). Anlatıcı ihtiyacını söyler; rahatlatmayı kadın kendisi teklif eder. Kondomsuzu anlatıcı isterse kadın da açıkça "ben de istiyorum" der ve nedenini söyler; ikisi istemeden kondom çıkmaz. Kadının mesleği ya da rolü tedavinin dilidir (eczacı: doz, reçete; anaç: çorba, ateş). Korunmasız sahnede hap/eczane satırı. Kapanış "tedavi tamam" hissiyle ve girişteki nesneye dönerek.
 
@@ -400,6 +403,8 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 **Ülkeler:** Edina, Coquette, Akademi, Lait-vin, Goûter, Kütüphane, Mahzen, Kadeh turu
 
 **Yeni kategoriler:** Büyüme, Güzelleşme, Kondom anlaşması, Şarap, Sarhoşluk, Tükenmez, Gösteri, Seyirci, Tedavi
+
+**Rol oyunu:** Rol oyunu, Polis kostümü, Kelepçe, Güvenli kelime, Senaryo, Üst araması, Sorgu, Nezarethane
 
 **Olay (ek):** Engelleme, Fışkırma, Sağma, Islak oyun, Tutma, Köpük, Anaç, Mayo, Bronz izi, Cılız, Uyuyakalma, Yarıda kesme (← Ruined; önceden konuşulmuş oyun + güvenli kelime)
 
