@@ -350,6 +350,15 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 - Uygulama kişiyi hikayenin `👩 Ad, yaş · ilişki` satırından bulur: ad ve yaş birebir aynı olmalı.
 - `traits` 3 kısa özellik, `look` görünüşü tek satırda, `voice` konuşma tarzı (Kadının sesi), `likes` sevdiği şey (Kadının nedeni).
 - Yeni karakter = yeni profil satırı. Var olan kişiye yeni hikaye yazılırken profili okunur: saç, beden, konuşma tarzı ve özellikleri hikayede tutarlı kalır, en az biri sahnede görünür olur.
+- `rel` (isteğe bağlı): diğer kadınlarla ilişki, `[{ "to": "<profil id>", "type": "arkadaş | iş arkadaşı | komşu | rakip | …" }]`. Tek yönde yazmak yeter; uygulama iki yönde gösterir. Aynı hikayede geçmek zaten otomatik bağ sayılır. Grup hikayesinde kadınların birbirini nasıl tanıdığı buna uyar.
+- `ledger` (durum defteri, isteğe bağlı): `{ "kondom", "kelime", "sinir", "sonraki" }` kısa metinler. Kişiye yeni hikaye yazmadan önce okunur: yeni hikaye defterin geldiği yerden başlar (kaldırılmış sınır geri gelmez, güvenli kelime/kondom kuralı tutarlı kalır, `sonraki` kancası ya kapatılır ya bilerek ertelenir). Hikayeyi ekleyince defter güncellenir; kanca kapandıysa `sonraki` yeni kancayla değişir ya da silinir.
+
+### `places` (Mekânlar)
+- Üst seviyede `"places": [{ "id", "name", "icon", "desc", "country"?, "city"?, "stories": [id…] }]`. Tekrar eden, adı olan yerler (Köşedeki eczane, Gazino, Lavanta Salonu…). Hikaye o mekânda geçiyor ya da mekân anılıyorsa id'si `stories` listesine eklenir. Yeni mekân en az iki hikayede geçecekse açılır.
+- Mekânın `desc`'i ile hikayedeki tarif çelişmez (ışık, koku, eşyalar aynı kalır).
+
+### `other` (Öbür taraf)
+- Hikayeye isteğe bağlı `"other": { "who": "Ad, yaş", "title": "", "text": "" }`: aynı sahne kadının ağzından, birinci tekil (ben = kadın), 600–1200 kelime. Asıl hikayeyi tekrar anlatmaz; onun bilmediğini, düşündüğünü, saydığını ekler. Diyaloglar asıl metinle birebir aynı kalır, olay sırası değişmez. Eşik ve "istiyorum" kuralları onun gözünden de geçerlidir. İlk örnek: `rolplay-hale-02`.
 
 ## Etiket sözlüğü
 Sağdaki → kullanılmaz, soldaki kullanılır.

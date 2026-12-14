@@ -11,7 +11,7 @@
   };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  let DB = { categories: [], profiles: [], stories: [], countries: [] };
+  let DB = { categories: [], profiles: [], stories: [], countries: [], places: [] };
   let cat = 'all';
   let tagSel = [];
   let tagsOpen = false;
@@ -117,8 +117,8 @@
   }
 
   // --- veri ---
-  let impC = null, allC = null, peopleC = null;
-  const invalidate = () => { impC = allC = peopleC = null; };
+  let impC = null, allC = null, peopleC = null, relC = null;
+  const invalidate = () => { impC = allC = peopleC = relC = null; };
   const imported = () => impC ??= LS.get('imported', []);
   const setImported = v => { LS.set('imported', v); invalidate(); };
   const allStories = () => allC ??= [...imported(), ...DB.stories];
@@ -126,6 +126,9 @@
   const catOf = id => DB.categories.find(c => c.id === id) || { id, name: id, icon: '📖' };
   const countryOf = id => DB.countries.find(c => c.id === id);
   const flag = c => `<div class="flag">${(c.colors || []).map(x => `<i style="background:${esc(x)}"></i>`).join('')}</div>`;
+  const placeOf = id => DB.places.find(m => m.id === id);
+  const placesOf = s => DB.places.filter(m => (m.stories || []).includes(s.id));
+  const placeTile = m => `<a class="cat-tile" href="#/m/${encodeURIComponent(m.id)}"><span>${m.icon || '📍'}</span><b>${esc(m.name)}</b><small>${(m.stories || []).filter(byId).length} hikâye</small></a>`;
   const CAT_COLOR = {
     deephug: '#e07a5f', olay: '#8e7dbe', sohbet: '#4a90d9', romantik: '#9b59b6', parti: '#ff4fa3', surtme: '#ff5722',
     korunma: '#2ecc71', icerde: '#c0392b', onsevisme: '#e84393', masaj: '#16a085', yasak: '#3d9970', hamilelik: '#f39c9c',
@@ -197,6 +200,46 @@
     return peopleC = [...map.values()];
   }
   const peopleOf = s => people().filter(p => p.stories.some(x => x.id === s.id));
+  // ilişkiler: profillerdeki "rel" + aynı hikâyede birlikte geçmek
+  function relEdges() {
+    if (relC) return relC;
+    const ps = people(), ids = new Set(ps.map(p => p.id)), E = new Map(), bySt = {};
+    const add = (a, b, type) => {
+      if (a === b || !ids.has(a) || !ids.has(b)) return;
+      const [x, y] = a < b ? [a, b] : [b, a], k = x + '|' + y;
+      const e = E.get(k) || { a: x, b: y, types: [], shared: 0 };
+      if (type) { if (!e.types.includes(type)) e.types.push(type); } else e.shared++;
+      E.set(k, e);
+    };
+    DB.profiles.forEach(p => (p.rel || []).forEach(r => add(p.id, r.to, r.type)));
+    ps.forEach(p => p.stories.forEach(s => (bySt[s.id] ??= []).push(p.id)));
+    Object.values(bySt).forEach(l => l.forEach((x, i) => l.slice(i + 1).forEach(y => add(x, y, ''))));
+    return relC = [...E.values()];
+  }
+  const relsOf = p => relEdges().filter(e => e.a === p.id || e.b === p.id).map(e => ({ ...e, other: e.a === p.id ? e.b : e.a }));
+  function relMap(E) {
+    const adj = {};
+    E.forEach(e => { (adj[e.a] ??= []).push(e.b); (adj[e.b] ??= []).push(e.a); });
+    const P = Object.fromEntries(people().map(p => [p.id, p])), order = [], seen = new Set();
+    Object.keys(adj).sort((a, b) => adj[b].length - adj[a].length).forEach(st => {
+      if (seen.has(st)) return;
+      const q = [st]; seen.add(st);
+      while (q.length) { const x = q.shift(); order.push(x); adj[x].forEach(y => { if (!seen.has(y)) { seen.add(y); q.push(y); } }); }
+    });
+    if (order.length < 2) return '';
+    const n = order.length, C = 500, R = 340, pos = {}, f = x => x.toFixed(1);
+    order.forEach((id, i) => { const a = i / n * 2 * Math.PI - Math.PI / 2; pos[id] = [C + R * Math.cos(a), C + R * Math.sin(a), a]; });
+    const lines = E.map(e => {
+      const [x1, y1] = pos[e.a], [x2, y2] = pos[e.b];
+      return `<path d="M${f(x1)} ${f(y1)} Q${C} ${C} ${f(x2)} ${f(y2)}"${e.types.length ? ' class="typed"' : ''} style="stroke-width:${Math.min(6, 1 + e.shared)}"><title>${esc(P[e.a].name)} – ${esc(P[e.b].name)}: ${esc([...e.types, e.shared ? e.shared + ' ortak hikâye' : ''].filter(Boolean).join(', '))}</title></path>`;
+    }).join('');
+    const nodes = order.map(id => {
+      const [x, y, a] = pos[id], p = P[id], r = 5 + Math.min(8, p.stories.length), right = Math.cos(a) >= -1e-9, deg = a * 180 / Math.PI + (right ? 0 : 180);
+      return `<a href="#/p/${encodeURIComponent(id)}"><circle cx="${f(x)}" cy="${f(y)}" r="${r}" style="fill:hsl(${hue(p.name)} 55% 55%)"/>
+        <text x="${f(x + (right ? r + 5 : -r - 5))}" y="${f(y + 5)}" text-anchor="${right ? 'start' : 'end'}" transform="rotate(${f(deg)} ${f(x)} ${f(y)})">${esc(p.name)}${p.age ? ' ' + p.age : ''}</text></a>`;
+    }).join('');
+    return `<svg viewBox="-80 -80 1160 1160" role="img" aria-label="İlişki haritası">${lines}${nodes}</svg>`;
+  }
   const hue = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
   const avatar = (p, cls = '') => `<span class="ava${cls}" style="--h:${hue(p.name)}">${esc(p.name[0])}</span>`;
   const traitChips = p => p.traits?.length ? `<div class="tags">${p.traits.map(t => `<span class="tag trait">${esc(t)}</span>`).join('')}</div>` : '';
@@ -370,6 +413,7 @@
     }).join('');
     const lands = DB.countries.map(c => `<a class="cat-tile land" href="#/c/${encodeURIComponent(c.id)}" style="--cc:${esc((c.colors || [])[0] || 'var(--c)')}">${flag(c)}<b>${c.emoji || '🌍'} ${esc(c.name)}</b>${c.capital ? `<small>Başkent: ${esc(c.capital)}</small>` : ''}<small>${all.filter(s => s.country === c.id).length} hikâye</small></a>`).join('');
     view.innerHTML = (lands ? `<h2 class="sec-title">🌍 Ülkeler</h2><div class="cat-grid">${lands}</div>` : '') +
+      (DB.places.length ? `<h2 class="sec-title">📍 Mekânlar</h2><div class="cat-grid">${DB.places.map(placeTile).join('')}</div>` : '') +
       `<h2 class="sec-title">🗂️ Kategoriler</h2><div class="cat-grid">${tiles}</div>`;
     view.querySelector('.cat-grid:last-of-type').onclick = e => {
       const b = e.target.closest('[data-pick]');
@@ -549,11 +593,13 @@
     };
   }
 
-  let panelMode = '';
+  let panelMode = '', flipId = '';
   function story(id, keep) {
     renderCats(false);
     const s = byId(id);
     if (!s) { view.innerHTML = emptyBox('🤷', 'Hikâye bulunamadı.'); return; }
+    if (!keep) flipId = '';
+    const flipped = !!s.other && flipId === s.id;
     const c = catOf(s.category);
     const isFav = favs().includes(s.id);
     const r = ratings()[s.id] || 0;
@@ -569,7 +615,7 @@
     panelMode = '';
     const co = countryOf(s.country), city = co && s.city ? (co.cities || []).find(x => x.id === s.city)?.name || s.city : '';
     view.innerHTML = `<article class="reader" style="--cc:${catColor(s.category)}">
-      <div class="r-kicker"><a href="#/" data-go-cat="${esc(s.category)}">${c.icon} ${esc(c.name)}</a>${co ? ` · <a href="#/c/${encodeURIComponent(co.id)}">${co.emoji || '🌍'} ${esc(co.name)}${city ? ' · ' + esc(city) : ''}</a>` : ''}</div>
+      <div class="r-kicker"><a href="#/" data-go-cat="${esc(s.category)}">${c.icon} ${esc(c.name)}</a>${co ? ` · <a href="#/c/${encodeURIComponent(co.id)}">${co.emoji || '🌍'} ${esc(co.name)}${city ? ' · ' + esc(city) : ''}</a>` : ''}${placesOf(s).map(m => ` · <a href="#/m/${encodeURIComponent(m.id)}">${m.icon || '📍'} ${esc(m.name)}</a>`).join('')}</div>
       <h1>${esc(s.title)}</h1>
       <div class="meta">⏱ ${mins(s)} dk · ${words(s).toLocaleString('tr')} kelime${s.date ? ' · ' + esc(s.date) : ''}</div>
       ${seriesBox(s)}
@@ -578,11 +624,13 @@
         <button class="ibtn" id="addlist" title="Listeye ekle">📚</button>
         <button class="ibtn" id="rset" title="Okuma ayarları">Aa</button>
         ${s.imported ? '<button class="ibtn" id="del" title="Sil">🗑️</button>' : ''}
+        ${s.other ? `<button class="btn flip${flipped ? ' on' : ''}" id="flip" title="Aynı sahne kadının gözünden">${flipped ? '↩ Asıl hikâye' : '🔄 Öbür taraf'}</button>` : ''}
         <div class="stars" id="stars">${[1, 2, 3, 4, 5].map(i => `<button data-star="${i}"${i <= r ? ' class="on"' : ''} title="${i} yıldız">★</button>`).join('')}</div>
       </div>
       <div id="panel"></div>
       ${whoBox(s, sp)}
-      ${body}
+      <div id="rbody">${flipped ? `<div class="other-h">🔄 Öbür taraf · ${esc(s.other.who || '')} gözünden${s.other.title ? ` — <b>${esc(s.other.title)}</b>` : ''}</div><div class="text">${fmtBook(s.other.text, { drop: true })}</div>` : body}</div>
+      ${s.other ? `<button class="other-cta" id="flip2">${flipped ? '↩ Asıl hikâyeye dön' : `🔄 Aynı sahneyi ${esc(s.other.who || 'onun')} gözünden oku${s.other.title ? ' · ' + esc(s.other.title) : ''}`}</button>` : ''}
       ${upNext(s, sim)}
       ${(s.tags || []).length ? `<div class="r-tags"><div class="meta">🏷️ Etiketler</div>${tagChips(s)}</div>` : ''}
       <details class="note"${note ? ' open' : ''}><summary>📝 Notum</summary><textarea id="note" placeholder="Bu hikâye hakkında notun…">${esc(note)}</textarea></details>
@@ -635,6 +683,11 @@
       if (all) all.onclick = () => setOpen(steps.length - 1);
     }
 
+    if (s.other) $('#flip').onclick = $('#flip2').onclick = () => { flipId = flipped ? '' : s.id; story(id, 'flip'); };
+    if (keep === 'flip') {
+      scrollTo(0, $('#rbody').getBoundingClientRect().top + scrollY - 70);
+      return;
+    }
     if (keep) {
       const hs = view.querySelectorAll('.step-h');
       hs[hs.length - 1]?.scrollIntoView({ behavior: 'smooth' });
@@ -694,7 +747,9 @@
     let list = people();
     if (q) list = list.filter(p => [p.name, p.rels.join(' '), (p.traits || []).join(' '), p.look, p.likes].join(' ').toLocaleLowerCase('tr').includes(q));
     list = [...list].sort((a, b) => b.stories.length - a.stories.length || a.name.localeCompare(b.name, 'tr'));
+    const map = q ? '' : relMap(relEdges());
     view.innerHTML = `<h2 class="sec-title">👩 Kişiler (${list.length})</h2>` +
+      (map ? `<details class="relmap"><summary>🕸️ İlişki haritası <small class="meta">· renkli çizgi: tanımlı ilişki, gri: aynı hikâyede</small></summary>${map}</details>` : '') +
       (list.length ? `<div class="grid people">${list.map(personCard).join('')}</div>` : emptyBox('🔍', 'Kimse bulunamadı.'));
   }
 
@@ -706,6 +761,12 @@
     const cats = [...new Set(list.map(s => s.category))].map(catOf);
     const pr = progress();
     const row = (ic, label, v) => v ? `<div class="row"><span>${ic} ${label}</span><div>${esc(v)}</div></div>` : '';
+    const L = p.ledger || {}, first = list[list.length - 1], last = list[0];
+    const lrow = (ic, label, v) => v ? `<div class="row"><span>${ic} ${label}</span><div>${v}</div></div>` : '';
+    const slink = s => `<a href="#/s/${encodeURIComponent(s.id)}">${esc(s.title)}</a> <span class="meta">${esc(s.date || '')}</span>`;
+    const rels = relsOf(p).map(r => [r, people().find(x => x.id === r.other)]).filter(x => x[1])
+      .sort((a, b) => b[0].types.length - a[0].types.length || b[0].shared - a[0].shared);
+    const ids = new Set(list.map(s => s.id)), pls = DB.places.filter(m => (m.stories || []).some(x => ids.has(x)));
     const tl = [...list].reverse().map(s => `<li><a href="#/s/${encodeURIComponent(s.id)}"><span class="tl-date">${esc(s.date || '—')}</span><span>${catOf(s.category).icon}</span><b>${esc(s.title)}</b>${isRead(pr, s.id) ? ' <span class="meta">✓</span>' : ''}</a></li>`).join('');
     view.innerHTML = `<article class="reader profile">
       <div class="phead">${avatar(p, ' big')}<div>
@@ -719,8 +780,21 @@
         ${row('💗', 'Sevdikleri', p.likes)}
         ${countryOf(p.country) ? `<div class="row"><span>🌍 Ülke</span><div><a href="#/c/${encodeURIComponent(p.country)}">${countryOf(p.country).emoji || ''} ${esc(countryOf(p.country).name)}</a></div></div>` : ''}
         ${row('🗂️', 'Kategoriler', cats.map(c => c.icon + ' ' + c.name).join(', '))}
+        ${lrow('📍', 'Mekânlar', pls.map(m => `<a href="#/m/${encodeURIComponent(m.id)}">${m.icon || '📍'} ${esc(m.name)}</a>`).join(', '))}
       </div>
       ${p.intro ? `<details class="intro"><summary>📝 Tanıtım</summary><div class="text">${esc(p.intro)}</div></details>` : ''}
+      <h3 class="sec-title">📒 Durum defteri</h3>
+      <div class="rows ledger">
+        ${lrow('1️⃣', 'İlk hikâye', first && slink(first))}
+        ${list.length > 1 ? lrow('🕘', 'Son hikâye', slink(last)) : ''}
+        ${lrow('🎈', 'Kondom', esc(L.kondom || ''))}
+        ${lrow('🛑', 'Güvenli kelime', esc(L.kelime || ''))}
+        ${lrow('🚧', 'Sınırlar', esc(L.sinir || ''))}
+        ${lrow('🪝', 'Sıradaki', esc(L.sonraki || ''))}
+      </div>
+      <div class="actions"><a class="btn" href="#/idea/${encodeURIComponent(p.id)}">💡 Bu kişiyle yeni hikâye fikri</a></div>
+      ${rels.length ? `<h3 class="sec-title">🕸️ İlişkileri</h3><div class="rel-list">${rels.map(([r, q]) => `<a class="rel" href="#/p/${encodeURIComponent(q.id)}">${avatar(q)}<div><b>${esc(q.name)}${q.age ? ', ' + q.age : ''}</b>
+        <small>${esc(r.types.join(' · ') || 'aynı hikâyede')}${r.shared ? ` · ${r.shared} ortak hikâye` : ''}</small></div></a>`).join('')}</div>` : ''}
       <h3 class="sec-title">🕰️ Zaman çizelgesi</h3><ol class="timeline">${tl}</ol>
     </article>
     <h2 class="sec-title">📖 Hikâyeleri (${list.length})</h2>${grid(list)}`;
@@ -745,6 +819,7 @@
       <div class="lh-body">${flag(c)}<small>${c.capital ? 'Başkent ' + esc(c.capital) : ''}${c.language ? ' · ' + esc(c.language) : ''}</small>
         <h1>${c.emoji || '🌍'} ${esc(c.name)}</h1>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}</div></section>
     ${cities ? `<h2 class="sec-title">🗺️ Şehirler</h2><div class="cities">${cities}</div>` : ''}
+    ${DB.places.some(m => m.country === id) ? `<h2 class="sec-title">📍 Mekânlar</h2><div class="cat-grid">${DB.places.filter(m => m.country === id).map(placeTile).join('')}</div>` : ''}
     ${mats ? `<h2 class="sec-title">🧺 Malzemeler</h2><div class="mats">${mats}</div>` : ''}
     ${women.length ? `<h2 class="sec-title">👩 ${esc(c.name)}lı kadınlar (${women.length})</h2><div class="shelf people-shelf">${women.map(personCard).join('')}</div>` : ''}
     <h2 class="sec-title">📖 ${city ? esc(city.name) + "'de geçenler" : 'Hikâyeler'} <small class="meta">(${list.length})</small>${city ? ` <a class="btn" href="#/c/${encodeURIComponent(id)}">Tümü</a>` : ''}</h2>` +
@@ -753,25 +828,198 @@
     scrollTo(0, 0);
   }
 
+  function placeView(id) {
+    renderCats(false);
+    const m = placeOf(id);
+    if (!m) { view.innerHTML = emptyBox('📍', 'Mekân bulunamadı.'); return; }
+    const ids = new Set(m.stories || []);
+    const list = sortList(allStories().filter(s => ids.has(s.id)), 'new');
+    const co = countryOf(m.country), city = co && m.city ? (co.cities || []).find(x => x.id === m.city)?.name || m.city : '';
+    const women = people().filter(p => p.stories.some(s => ids.has(s.id))).sort((a, b) => b.stories.length - a.stories.length);
+    view.innerHTML = `<section class="place-hero"><span>${m.icon || '📍'}</span><div><h1>${esc(m.name)}</h1>
+      ${co ? `<div class="meta"><a href="#/c/${encodeURIComponent(co.id)}${m.city ? '/' + encodeURIComponent(m.city) : ''}">${co.emoji || '🌍'} ${esc(co.name)}${city ? ' · ' + esc(city) : ''}</a></div>` : ''}
+      ${m.desc ? `<p>${esc(m.desc)}</p>` : ''}</div></section>
+      ${women.length ? `<h2 class="sec-title">👩 Burada görülenler (${women.length})</h2><div class="shelf people-shelf">${women.map(personCard).join('')}</div>` : ''}
+      <h2 class="sec-title">📖 Burada geçen ya da anılan hikâyeler <small class="meta">(${list.length})</small></h2>${grid(list, 'Bu mekânda henüz hikâye yok.', '📍')}`;
+    scrollTo(0, 0);
+  }
+
+  // --- 💡 fikir kutusu: seçimlerden YAZIM-KURALLARI'na uygun istem metni ---
+  function ideaView(pid) {
+    renderCats(false);
+    const ps = [...people()].sort((a, b) => a.name.localeCompare(b.name, 'tr') || (a.age || 0) - (b.age || 0));
+    const opt = (v, l, sel) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(l)}</option>`;
+    const pOpts = sel => opt('', '— seç / yeni karakter —') + ps.map(p => opt(p.id, `${p.name}${p.age ? ', ' + p.age : ''} (${p.stories.length})`, p.id === sel)).join('');
+    view.innerHTML = `<h2 class="sec-title">💡 Fikir kutusu</h2>
+      <p class="meta">Seç ve doldur; aşağıda YAZIM-KURALLARI'na uygun bir istem metni oluşur. Kopyalayıp Claude'a yapıştır.</p>
+      <div class="panel idea">
+        <label><span>👩 Karakter</span><select id="i-p1">${pOpts(pid)}</select></label>
+        <label><span>👯 İkinci karakter</span><select id="i-p2">${pOpts('')}</select></label>
+        <label><span>🗂️ Kategori</span><select id="i-cat">${DB.categories.map(c => opt(c.id, c.icon + ' ' + c.name)).join('')}</select></label>
+        <label><span>🌍 Ülke</span><select id="i-co">${opt('', '—')}${DB.countries.map(c => opt(c.id, (c.emoji || '🌍') + ' ' + c.name)).join('')}</select></label>
+        <label><span>📍 Mekân</span><select id="i-pl">${opt('', '—')}${DB.places.map(m => opt(m.id, (m.icon || '📍') + ' ' + m.name)).join('')}</select></label>
+        <label><span>📚 Seri</span><input id="i-ser" placeholder="Seri adı (isteğe bağlı)"></label>
+        <label><span>📏 Uzunluk</span><select id="i-len">${opt('k', 'Kısa (~1500 kelime)')}${opt('o', 'Orta (~3000 kelime)', true)}${opt('u', 'Uzun (~5000 kelime)')}</select></label>
+        <label><span>🏷️ Etiketler</span><input id="i-tags" placeholder="virgülle: Sıkı sarılma, Ofis"></label>
+        <label><span>🪝 Kanca / fikir</span><textarea id="i-hook" placeholder="Ne olsun? Açık bir kanca, yeni bir fantezi…"></textarea></label>
+      </div>
+      <h2 class="sec-title">📝 İstem <button class="btn primary" id="i-copy">📋 Kopyala</button></h2>
+      <textarea id="i-out" class="idea-out" readonly></textarea>`;
+    const g = k => $('#i-' + k).value.trim();
+    const pick = id => ps.find(p => p.id === id);
+    const nameOf = id => { const q = pick(id); return q ? q.name : id; };
+    let autoHook = '';
+    const fill = () => {
+      const P = pick(g('p1'));
+      if (!P) return;
+      const h = $('#i-hook'), last = sortList([...P.stories], 'new')[0];
+      if (!h.value.trim() || h.value === autoHook) h.value = autoHook = P.ledger?.sonraki || '';
+      if (last) { $('#i-cat').value = last.category; $('#i-ser').value = last.series || ''; $('#i-co').value = last.country || ''; }
+    };
+    const pLine = q => {
+      const L = q.ledger || {}, prev = sortList([...q.stories], 'new').slice(0, 3);
+      const rel = relsOf(q).filter(r => r.types.length).map(r => `${nameOf(r.other)} (${r.types.join(', ')})`);
+      const led = [L.kondom && 'kondom: ' + L.kondom, L.kelime && 'güvenli kelimeler: ' + L.kelime, L.sinir && 'sınırlar: ' + L.sinir, L.sonraki && 'sıradaki: ' + L.sonraki].filter(Boolean);
+      return [`- ${q.name}${q.age ? ', ' + q.age : ''} (profil: ${q.id})`,
+        q.traits?.length && `  Özellikler: ${q.traits.join(', ')}`,
+        q.look && `  Görünüş: ${q.look}`,
+        q.voice && `  Konuşması: ${q.voice}`,
+        q.likes && `  Sevdikleri: ${q.likes}`,
+        q.rels.length && `  Anlatıcıyla ilişkisi: ${q.rels.join(' / ')}`,
+        rel.length && `  Diğer kadınlarla: ${rel.join(', ')}`,
+        led.length && `  Durum defteri: ${led.join(' | ')}`,
+        `  Önceki hikâyeleri (${q.stories.length}, son ${prev.length}): ` + prev.map(s => `${s.title} [${s.id}, ${s.date || '—'}]: ${s.summary || ''}`).join(' · ')
+      ].filter(x => typeof x === 'string').join('\n');
+    };
+    const build = () => {
+      const P = pick(g('p1')), P2 = pick(g('p2')), c = catOf(g('cat')), co = countryOf(g('co')), m = placeOf(g('pl'));
+      const who = [P, P2].filter(Boolean);
+      const nm = P ? P.id.replace(/-\d+$/, '') : '<ad>';
+      const re = new RegExp('^' + c.id + '-' + nm + '-(\\d+)$');
+      const nx = Math.max(0, ...allStories().map(s => +((s.id.match(re) || [])[1] || 0))) + 1;
+      $('#i-out').value = [
+        "CarmenHub için yeni bir hikâye yaz ve Desktop\\CarmenHub\\stories.json'a ekle.",
+        "Desktop\\CarmenHub\\YAZIM-KURALLARI.md'deki bütün kurallara uy (Biçim, Eşik, Anlatım kalitesi, Tahrik teknikleri, etiket sözlüğü, kategori notu).",
+        '',
+        `Kategori: ${c.icon} ${c.name} (${c.id})${c.desc ? ' — ' + c.desc : ''}`,
+        `Önerilen id: ${c.id}-${nm}-${String(nx).padStart(2, '0')} · tarih: ${new Date().toISOString().slice(0, 10)}`,
+        '',
+        who.length ? (who.length > 1 ? 'Karakterler:\n' : 'Karakter:\n') + who.map(pLine).join('\n') : 'Karakter: yeni bir kadın; profiles satırını da ekle.',
+        !!co && `Ülke: ${co.emoji || ''} ${co.name}${co.desc ? ' — ' + co.desc : ''} ("country": "${co.id}"; Ülkeler kurallarına uy)`,
+        !!m && `Mekân: ${m.icon || ''} ${m.name} — ${m.desc || ''} (bitince places içindeki "${m.id}" listesine id'yi ekle)`,
+        !!g('ser') && `Seri: ${g('ser')} (series + part alanları; serinin önceki bölümlerini oku)`,
+        !!g('hook') && `Kanca / fikir: ${g('hook')}`,
+        !!g('tags') && `İstenen etiketler: ${g('tags')}`,
+        `Uzunluk: ${$('#i-len').selectedOptions[0].text}`,
+        '',
+        'Bitince: tools\\kalip-kontrol.ps1 <id> çalıştır; kişinin profilindeki "ledger" (kondom / kelime / sinir / sonraki) ve gerekirse "rel" alanlarını güncelle; stories.json → stories/carmenhub-hepsi.json kopyala; Carmen build-hub.ps1; iki sw sürümünü artır.'
+      ].filter(x => typeof x === 'string').join('\n');
+    };
+    view.querySelector('.idea').oninput = e => { if (e.target.id === 'i-p1') fill(); build(); };
+    $('#i-copy').onclick = async () => {
+      const t = $('#i-out');
+      try { await navigator.clipboard.writeText(t.value); } catch { t.select(); document.execCommand('copy'); }
+      toast('📋 İstem kopyalandı');
+    };
+    fill(); build();
+    scrollTo(0, 0);
+  }
+
+  // --- 🩺 sağlık raporu: neyi yazmalıyım? ---
+  let tagDict = null;
+  const parseDict = md => {
+    const sec = (md.split('## Etiket sözlüğü')[1] || '').split('\n## ')[0], set = new Set();
+    sec.split('\n').filter(l => l.startsWith('**')).forEach(l => l.replace(/\*\*[^*]+\*\*/g, '|').replace(/\([^)]*\)/g, '').split(/[|,·]/)
+      .forEach(x => { x = x.replace(/\.\s.*$/, '').replace(/^[^:]*:/, '').trim(); if (x && x.length < 30) set.add(x); }));
+    return set;
+  };
+  function healthView() {
+    renderCats(false);
+    if (tagDict === null) {
+      tagDict = undefined;
+      fetch('YAZIM-KURALLARI.md').then(r => r.ok ? r.text() : '').then(md => { tagDict = parseDict(md); }).catch(() => { tagDict = new Set(); })
+        .finally(() => { if (location.hash.startsWith('#/health')) healthView(); });
+    }
+    const all = allStories(), ps = people(), now = Date.now();
+    const cnt = {}, last = {}, tags = {};
+    all.forEach(s => {
+      cnt[s.category] = (cnt[s.category] || 0) + 1;
+      if (String(s.date || '') > (last[s.category] || '')) last[s.category] = String(s.date || '');
+      (s.tags || []).forEach(t => { const o = tags[t] ??= { n: 0, cats: new Set() }; o.n++; o.cats.add(s.category); });
+    });
+    const ago = d => d ? Math.max(0, Math.round((now - Date.parse(d)) / 864e5)) + ' gün önce' : 'hiç';
+    const hb = (label, n, max) => `<div class="hbar"><span>${label}</span><div><i style="width:${n / Math.max(1, max) * 100}%"></i></div><b>${n}</b></div>`;
+    const tile = (v, l) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`;
+    const plink = p => `<a class="tag trait" href="#/p/${encodeURIComponent(p.id)}">${esc(p.name)}${p.age ? ', ' + p.age : ''}</a>`;
+    const catLink = c => `<a href="#/" data-go-cat="${esc(c.id)}">${c.icon} ${esc(c.name)}</a>`;
+    const maxC = Math.max(1, ...Object.values(cnt));
+    const catsAsc = DB.categories.map(c => [c, cnt[c.id] || 0]).sort((a, b) => a[1] - b[1]);
+    const stale = DB.categories.map(c => [c, last[c.id] || '']).sort((a, b) => a[1].localeCompare(b[1])).slice(0, 8);
+    const one = ps.filter(p => p.stories.length === 1).sort((a, b) => String(b.stories[0].date || '').localeCompare(String(a.stories[0].date || '')));
+    const noProf = ps.filter(p => !DB.profiles.some(q => q.id === p.id));
+    const noStory = DB.profiles.filter(q => !ps.some(p => p.id === q.id));
+    const hooks = ps.filter(p => p.ledger?.sonraki);
+    const lands = DB.countries.map(c => {
+      const inC = all.filter(s => s.country === c.id);
+      return hb(`<a href="#/c/${encodeURIComponent(c.id)}">${c.emoji || '🌍'} ${esc(c.name)}</a>`, inC.length, maxC) +
+        (c.cities || []).map(x => hb(`&nbsp;&nbsp;📍 ${esc(x.name)}`, inC.filter(s => s.city === x.id).length, maxC)).join('');
+    }).join('');
+    const placeIds = new Set(all.map(s => s.id));
+    const places = DB.places.map(m => [m, (m.stories || []).filter(x => placeIds.has(x)).length]).sort((a, b) => a[1] - b[1])
+      .map(([m, n]) => hb(`<a href="#/m/${encodeURIComponent(m.id)}">${m.icon || '📍'} ${esc(m.name)}</a>`, n, maxC)).join('');
+    const onceT = Object.keys(tags).filter(t => tags[t].n === 1).sort((a, b) => a.localeCompare(b, 'tr'));
+    const dict = tagDict instanceof Set && tagDict.size ? tagDict : null;
+    const unused = dict ? [...dict].filter(t => !tags[t]).sort((a, b) => a.localeCompare(b, 'tr')) : [];
+    const offDict = dict ? Object.keys(tags).filter(t => !dict.has(t) && ![...tags[t].cats].every(c => c === 'deephug')).sort((a, b) => tags[b].n - tags[a].n) : [];
+    const chips = (list, click) => list.length ? `<div class="tags">${list.map(t => `<span class="tag"${click ? ` data-tag="${esc(t)}"` : ''}>#${esc(t)}${tags[t] ? ` <small>${tags[t].n}</small>` : ''}</span>`).join('')}</div>` : '<p class="meta">Yok.</p>';
+    view.innerHTML = `<div class="health"><h2 class="sec-title">🩺 Sağlık raporu</h2>
+      <p class="meta">Neyi yazmalıyım? Az hikâyesi olan, uzun süredir dokunulmamış ya da yarım kalmış yerler.</p>
+      <div class="stat-tiles">
+        ${tile(all.length, 'hikâye')}${tile(DB.categories.length, 'kategori')}${tile(ps.length, 'kişi')}
+        ${tile(one.length, 'tek hikâyeli kişi')}${tile(hooks.length, 'açık kanca')}${tile(dict ? unused.length : '…', 'kullanılmamış etiket')}
+      </div>
+      <h2 class="sec-title">🪝 Açık kancalar (${hooks.length})</h2>
+      ${hooks.length ? `<ul class="hooks">${hooks.map(p => `<li>${plink(p)} ${esc(p.ledger.sonraki)} <a class="btn" href="#/idea/${encodeURIComponent(p.id)}">💡</a></li>`).join('')}</ul>` : emptyBox('🪝', 'Profillerde "ledger.sonraki" yok.')}
+      <h2 class="sec-title">🗂️ Kategoriler · en azdan çoğa</h2>${catsAsc.map(([c, n]) => hb(catLink(c), n, maxC)).join('')}
+      <h2 class="sec-title">⏳ En uzun süredir yazılmayanlar</h2>
+      <div class="rows">${stale.map(([c, d]) => `<div class="row"><span>${catLink(c)}</span><div>${d ? esc(d) + ' · ' + ago(d) : 'hiç'} · ${cnt[c.id] || 0} hikâye</div></div>`).join('')}</div>
+      ${lands ? `<h2 class="sec-title">🌍 Ülkeler ve şehirler</h2>${lands}` : ''}
+      ${places ? `<h2 class="sec-title">📍 Mekânlar</h2>${places}` : ''}
+      <h2 class="sec-title">👩 Tek hikâyesi olan kişiler (${one.length})</h2>
+      ${one.length ? `<div class="tags">${one.map(plink).join('')}</div>` : '<p class="meta">Yok.</p>'}
+      <h2 class="sec-title">🪪 Profili olmayan kişiler (${noProf.length})</h2>
+      ${noProf.length ? `<div class="tags">${noProf.map(plink).join('')}</div>` : '<p class="meta">Herkesin profili var.</p>'}
+      ${noStory.length ? `<h2 class="sec-title">📭 Profili var, hikâyesi yok (${noStory.length})</h2><div class="tags">${noStory.map(q => `<span class="tag trait">${esc(q.name)}${q.age ? ', ' + q.age : ''}</span>`).join('')}</div>` : ''}
+      <h2 class="sec-title">🏷️ Hiç kullanılmamış etiketler (${dict ? unused.length : '…'})</h2>
+      ${dict ? chips(unused) : `<p class="meta">${tagDict === undefined ? 'Etiket sözlüğü yükleniyor…' : 'YAZIM-KURALLARI.md okunamadı.'}</p>`}
+      <h2 class="sec-title">1️⃣ Bir kez kullanılan etiketler (${onceT.length})</h2>${chips(onceT, true)}
+      ${offDict.length ? `<h2 class="sec-title">❓ Sözlükte olmayan etiketler (${offDict.length})</h2><p class="meta">DeepHugging'in İngilizce sarılma adları hariç.</p>${chips(offDict, true)}` : ''}
+    </div>`;
+    view.querySelectorAll('[data-go-cat]').forEach(a => a.onclick = () => { cat = a.dataset.goCat; showAll = true; });
+  }
+
   function listView(ids, title, empty, icon) {
     renderCats(false);
     const list = ids.map(byId).filter(Boolean);
     view.innerHTML = `<h2 class="sec-title">${title}</h2>${grid(list, empty, icon)}`;
   }
 
+  // Kitaplığım: favoriler, geçmiş, listeler, alıntılar tek sekmede
+  const libTabs = on => `<div class="catstrip libtabs">${[['favs', '🧡 Favoriler'], ['history', '🕘 Geçmiş'], ['lists', '📚 Listelerim'], ['quotes', '💬 Alıntılar']]
+    .map(([k, n]) => `<a class="chip${k === on ? ' on' : ''}" href="#/${k}">${n}</a>`).join('')}</div>`;
   function favsView() {
     renderCats(false);
     const R = ratings();
     const list = favs().map(byId).filter(Boolean);
     const top = sortList(allStories().filter(s => R[s.id]), 'rating', R);
-    view.innerHTML = `<h2 class="sec-title">🧡 Favoriler</h2>${grid(list, 'Favori hikâyen yok. Bir hikâyede “🤍 Favorilere ekle”ye dokun.', '🧡')}` +
+    view.innerHTML = libTabs('favs') + `<h2 class="sec-title">🧡 Favoriler</h2>${grid(list, 'Favori hikâyen yok. Bir hikâyede “🤍 Favorilere ekle”ye dokun.', '🧡')}` +
       `<h2 class="sec-title">⭐ En sevdiklerim</h2>${grid(top, 'Bir hikâyeye yıldız verince burada sıralanır.', '⭐')}`;
   }
 
   function listsView() {
     renderCats(false);
     const L = LS.get('lists', []);
-    view.innerHTML = `<h2 class="sec-title">📚 Listelerim</h2>
+    view.innerHTML = libTabs('lists') + `<h2 class="sec-title">📚 Listelerim</h2>
       <div class="row2"><input id="newlist" placeholder="Yeni liste adı (ör. Bu hafta)"><button class="btn primary" id="mklist">＋ Oluştur</button></div>
       ${L.length ? `<div class="menu">${L.map(l => `<a class="menu-item" href="#/l/${encodeURIComponent(l.id)}"><span>📚</span><b>${esc(l.name)}</b><small>${l.ids.length} hikâye</small></a>`).join('')}</div>` : emptyBox('📚', 'Henüz liste yok. Yukarıdan bir tane oluştur.')}`;
     $('#mklist').onclick = () => {
@@ -806,7 +1054,7 @@
     const Q = LS.get('quotes', []), N = LS.get('notes', {});
     const link = id => `<a href="#/s/${encodeURIComponent(id)}">${esc(byId(id)?.title || id)}</a>`;
     const notes = Object.entries(N);
-    view.innerHTML = `<h2 class="sec-title">💬 Alıntılarım (${Q.length})</h2>` +
+    view.innerHTML = libTabs('quotes') + `<h2 class="sec-title">💬 Alıntılarım (${Q.length})</h2>` +
       (Q.length ? Q.map((q, i) => `<blockquote class="quote">${esc(q.text)}<footer>— ${link(q.id)} · ${esc(q.date)}<button class="icon-btn" data-delq="${i}" title="Sil">✕</button></footer></blockquote>`).join('')
         : emptyBox('💬', 'Okurken bir parçayı seç, “💬 Alıntıla”ya dokun.')) +
       `<h2 class="sec-title">📝 Notlarım (${notes.length})</h2>` +
@@ -879,9 +1127,9 @@
     const item = (href, ic, name, sub) => `<a class="menu-item" href="${href}"><span>${ic}</span><b>${name}</b><small>${sub}</small></a>`;
     view.innerHTML = `<h2 class="sec-title">☰ Daha fazla</h2>
       <div class="menu">
-        ${item('#/lists', '📚', 'Listelerim', LS.get('lists', []).length + ' liste')}
-        ${item('#/quotes', '💬', 'Alıntılar ve notlar', LS.get('quotes', []).length + ' alıntı')}
         ${item('#/stats', '📊', 'İstatistikler', 'Okuma özetin')}
+        ${item('#/idea', '💡', 'Fikir kutusu', 'Yeni hikâye için istem hazırla')}
+        ${item('#/health', '🩺', 'Sağlık raporu', 'Neyi yazmalıyım?')}
         ${item('#/import', '📥', 'İçe aktar', 'JSON ile hikâye ekle')}
       </div>
       <h2 class="sec-title">Aa Okuma ayarları</h2><div id="rs-box"></div>
@@ -989,8 +1237,8 @@
   // --- yönlendirme ---
   function route() {
     const h = location.hash.slice(1) || '/';
-    const nav = h.startsWith('/favs') ? 'favs' : h.startsWith('/cats') || h.startsWith('/c/') ? 'cats' : h.startsWith('/history') ? 'history'
-      : /^\/(more|import|lists|l\/|quotes|stats)/.test(h) ? 'more' : h.startsWith('/people') || h.startsWith('/p/') ? 'people' : 'home';
+    const nav = /^\/(favs|history|lists|l\/|quotes)/.test(h) ? 'favs' : h.startsWith('/cats') || h.startsWith('/c/') || h.startsWith('/m/') ? 'cats'
+      : /^\/(more|import|stats|idea|health)/.test(h) ? 'more' : h.startsWith('/people') || h.startsWith('/p/') ? 'people' : 'home';
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
     $('#rprog i').style.width = '0';
     $('#rprog').querySelectorAll('b').forEach(x => x.remove()); scKey = ''; scY = [];
@@ -1000,10 +1248,13 @@
     else if (h.startsWith('/p/')) profile(decodeURIComponent(h.slice(3)));
     else if (h.startsWith('/c/')) countryView(...h.slice(3).split('/').map(decodeURIComponent));
     else if (h.startsWith('/l/')) listDetail(decodeURIComponent(h.slice(3)));
+    else if (h.startsWith('/m/')) placeView(decodeURIComponent(h.slice(3)));
+    else if (h.startsWith('/idea')) ideaView(decodeURIComponent(h.slice(6)));
+    else if (h.startsWith('/health')) healthView();
     else if (nav === 'people') peopleView();
-    else if (nav === 'favs') favsView();
+    else if (h.startsWith('/favs')) favsView();
     else if (nav === 'cats') catsView();
-    else if (nav === 'history') listView(LS.get('history', []), '🕘 Okuma geçmişi', 'Henüz bir şey okumadın.', '🕘');
+    else if (h.startsWith('/history')) { listView(LS.get('history', []), '🕘 Okuma geçmişi', 'Henüz bir şey okumadın.', '🕘'); view.insertAdjacentHTML('afterbegin', libTabs('history')); }
     else if (h.startsWith('/import')) importView();
     else if (h.startsWith('/lists')) listsView();
     else if (h.startsWith('/quotes')) quotesView();
@@ -1066,7 +1317,7 @@
   view.innerHTML = `<div class="sk-hero"></div><div class="grid">${'<div class="card sk"><div class="cover"></div><div class="body"><i></i><i></i><i></i></div></div>'.repeat(6)}</div>`;
   fetch('stories/carmenhub-hepsi.json')
     .then(r => r.json())
-    .then(d => { DB = { categories: d.categories || [], profiles: d.profiles || [], stories: d.stories || [], countries: d.countries || [] }; })
+    .then(d => { DB = { categories: d.categories || [], profiles: d.profiles || [], stories: d.stories || [], countries: d.countries || [], places: d.places || [] }; })
     .catch(() => {})
     .finally(() => { invalidate(); route(); });
 })();
