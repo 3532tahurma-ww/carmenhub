@@ -367,6 +367,12 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 ### `other` (Öbür taraf)
 - Hikayeye isteğe bağlı `"other": { "who": "Ad, yaş", "title": "", "text": "" }`: aynı sahne kadının ağzından, birinci tekil (ben = kadın), 600–1200 kelime. Asıl hikayeyi tekrar anlatmaz; onun bilmediğini, düşündüğünü, saydığını ekler. Diyaloglar asıl metinle birebir aynı kalır, olay sırası değişmez. Eşik ve "istiyorum" kuralları onun gözünden de geçerlidir. İlk örnek: `rolplay-hale-02`.
 
+### `photos` (Fotoğraflarım)
+- Profile isteğe bağlı `"photos": [{ "t": "", "yer": "", "lv": 1, "d": "" }]`: metinli fotoğraf, profilde renkli panel olarak görünür (CarmenFans karelerinin karşılığı).
+- `t` = kadının kendi altyazısı, kendi konuşma tarzında (Sanem sevgi sözcükleri, Sueda tek kelime, Katya Rusça kelime…). `yer` = kısa mekân. `lv` = 1 giyinik / iç çamaşırı, 2 açık / yarı çıplak, 3 çıplak.
+- `d` = 3–4 cümle, şimdiki zaman, üçüncü şahıs: poz → kıyafet → pozun bedende yaptığı etki (eğilince göğüslerin sarkması ve sütyenin görünmesi, oturunca kalçanın yayılması, kol kalkınca kumaşın gerilmesi). Beden profildeki `look` ile birebir tutarlı; her karede başka poz ve başka mekân.
+- Bir kişide 10 kare; aynı poz iki kez yok.
+
 ### `hook` / `follows` (Kancalar)
 - Hikâye açık bir kancayla bitiyorsa (bir sonraki buluşma, rövanş, söz) `"hook"` alanına tek cümle, birinci tekil, kişi adıyla yaz: `"hook": "Cumartesi saat on birde Kadıköy çarşısı; Feraye kırmızı giyecek."`
 - Önceki bir hikâyenin kancasını kapatıyorsa `"follows": "<o hikâyenin id'si>"` ekle; o hikâyenin sonunu oku, sözü birebir tut. Hem kapatıp hem yeni kanca açabilir.

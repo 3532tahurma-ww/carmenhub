@@ -100,7 +100,7 @@
       <div><span>Düzen</span>${b('data-k="book" data-v=""', '¶ Paragraf', !r.book)}${b('data-k="book" data-v="1"', '📖 Kitap', r.book)}</div>
       <div><span>Tema</span>${[['dark', '🌙 Koyu'], ['light', '☀️ Açık'], ['sepia', '📜 Sepya']].map(([k, n]) => b(`data-th="${k}"`, n, th === k)).join('')}</div>
       <div><span>Vurgu rengi</span>${Object.entries(ACCENTS).map(([k, [c]]) => `<button class="swatch${r.accent === k ? ' on' : ''}" data-k="accent" data-v="${k}" style="--sw:${c}" title="${k}"></button>`).join('')}</div>
-      <div><span>Okuma</span>${b('data-k="say"', '💬 Konuşmaları vurgula', r.say)}${b('data-k="focus"', '🧘 Odak modu', r.focus)}</div>
+      <div><span>Okuma</span>${b('data-k="say"', '💬 Konuşmaları vurgula', r.say)}${b('data-k="focus"', '🧘 Odak modu', r.focus)}${b('data-k="rhythm"', '🎵 Ritim modu', r.rhythm)}</div>
     </div>`;
     el.onchange = null;
     el.onclick = e => {
@@ -109,7 +109,7 @@
       if (x.dataset.th) { LS.set('theme', x.dataset.th); applyTheme(x.dataset.th); }
       else {
         const r = rset(), k = x.dataset.k;
-        r[k] = k === 'size' ? Math.min(26, Math.max(13, r.size + +x.dataset.d)) : k === 'lh' ? +x.dataset.v : k === 'say' || k === 'focus' ? !r[k] : k === 'book' ? !!x.dataset.v : x.dataset.v;
+        r[k] = k === 'size' ? Math.min(26, Math.max(13, r.size + +x.dataset.d)) : k === 'lh' ? +x.dataset.v : k === 'say' || k === 'focus' || k === 'rhythm' ? !r[k] : k === 'book' ? !!x.dataset.v : x.dataset.v;
         LS.set('reader', r); applyReader();
       }
       readerPanel(el);
@@ -638,6 +638,62 @@
     };
   }
 
+  // --- 🎵 ritim modu: metin paragraf paragraf, son sahne cümle cümle açılır ---
+  let rhNext = null;
+  const rhBar = document.createElement('div');
+  rhBar.id = 'rh-bar'; rhBar.hidden = true; document.body.append(rhBar);
+  const rhOff = () => { rhNext = null; rhBar.hidden = true; view.classList.remove('rh-on'); };
+  function rhSplit(p) {
+    const groups = [[]];
+    [...p.childNodes].forEach(n => {
+      if (n.nodeType !== 3) { groups[groups.length - 1].push(n); return; }
+      const parts = n.textContent.split(/(?<=[.!?…])\s+/);
+      parts.forEach((x, i) => { if (i) groups.push([]); if (x) groups[groups.length - 1].push(document.createTextNode(x + (i < parts.length - 1 ? ' ' : ''))); });
+    });
+    p.textContent = '';
+    return groups.filter(g => g.length).map(g => { const sp = document.createElement('span'); sp.className = 'rh-s'; sp.append(...g); p.append(sp, ' '); return sp; });
+  }
+  function rhInit(s, art) {
+    const box = $('#rbody');
+    let units = [...box.querySelectorAll('.text > p, .text > .sep, .msg')];
+    if (units.length < 4) return false;
+    const seps = [...box.querySelectorAll('.text > .sep.orn')], ps = units.filter(u => u.tagName === 'P');
+    const lastScene = seps.length ? ps.filter(p => seps[seps.length - 1].compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING) : ps;
+    const climax = lastScene.slice(-Math.min(8, Math.ceil(lastScene.length * 0.4)));
+    units = units.flatMap(u => climax.includes(u) ? rhSplit(u) : [u]);
+    const n = units.length, R = LS.get('rh', {});
+    let k = isRead(progress(), s.id) ? n - 1 : Math.min(n - 1, R[s.id] || 1);
+    const hide = (u, on) => { u.classList.toggle('rh-hide', on); if (u.classList.contains('rh-s')) { const p = u.parentElement; p.classList.toggle('rh-hide', ![...p.children].some(x => !x.classList.contains('rh-hide'))); } };
+    units.forEach((u, i) => hide(u, i > k));
+    const done = () => k >= n - 1;
+    const bar = () => {
+      art.classList.toggle('rh-on', !done()); view.classList.toggle('rh-on', !done());
+      rhBar.hidden = done();
+      rhBar.innerHTML = `<button class="btn primary" id="rh-go">▼ Devam <small>${k + 1}/${n}</small></button><button class="btn" id="rh-all" title="Hepsini aç">⏭</button>`;
+      $('#rh-go').onclick = () => rhNext();
+      $('#rh-all').onclick = () => { while (!done()) step(false); bar(); };
+    };
+    const step = (anim = true) => {
+      if (done()) return;
+      k++;
+      const u = units[k];
+      hide(u, false);
+      if (anim) { u.classList.remove('rh-in'); void u.offsetWidth; u.classList.add('rh-in'); }
+      const R2 = LS.get('rh', {}); R2[s.id] = k; LS.set('rh', R2);
+      const r = u.getBoundingClientRect();
+      if (anim && r.bottom > innerHeight * 0.7) scrollBy({ top: r.bottom - innerHeight * 0.55, behavior: 'smooth' });
+    };
+    rhNext = () => { step(); bar(); };
+    box.onclick = e => { if (!done() && getSelection().isCollapsed && !e.target.closest('a,button')) rhNext(); };
+    bar();
+    if (k > 1 && !done()) setTimeout(() => units[k].scrollIntoView({ block: 'center' }), 0);
+    return !done();
+  }
+  addEventListener('keydown', e => {
+    if (!rhNext || rhBar.hidden || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); rhNext(); }
+  });
+
   let panelMode = '', flipId = '';
   function story(id, keep) {
     renderCats(false);
@@ -670,6 +726,7 @@
         <button class="ibtn" id="fav" title="Favori">${isFav ? '🧡' : '🤍'}</button>
         <button class="ibtn" id="addlist" title="Listeye ekle">📚</button>
         <button class="ibtn" id="rset" title="Okuma ayarları">Aa</button>
+        ${steps ? '' : `<button class="ibtn${RS.rhythm ? ' on' : ''}" id="rhy" title="Ritim modu: paragraf paragraf aç">🎵</button>`}
         ${s.imported ? '<button class="ibtn" id="del" title="Sil">🗑️</button>' : ''}
         ${s.other ? `<button class="btn flip${flipped ? ' on' : ''}" id="flip" title="Aynı sahne kadının gözünden">${flipped ? '↩ Asıl hikâye' : '🔄 Öbür taraf'}</button>` : ''}
         <div class="stars" id="stars">${[1, 2, 3, 4, 5].map(i => `<button data-star="${i}"${i <= r ? ' class="on"' : ''} title="${i} yıldız">★</button>`).join('')}</div>
@@ -711,6 +768,9 @@
     };
     $('#rset').onclick = () => togglePanel('rs', () => readerPanel($('#panel')));
     $('#addlist').onclick = () => togglePanel('list', () => listPanel(s));
+    if ($('#rhy')) $('#rhy').onclick = () => { const r = rset(); r.rhythm = !r.rhythm; LS.set('reader', r); applyReader(); toast(r.rhythm ? '🎵 Ritim modu açık' : 'Ritim modu kapalı'); story(id, 'rhy'); };
+    rhOff();
+    const rh = RS.rhythm && !steps && !flipped && rhInit(s, view.querySelector('.reader'));
     if (s.imported) $('#del').onclick = () => {
       if (!confirm('Bu hikâye silinsin mi?')) return;
       setImported(imported().filter(x => x.id !== s.id));
@@ -734,6 +794,7 @@
     }
 
     if (s.other) $('#flip').onclick = $('#flip2').onclick = () => { flipId = flipped ? '' : s.id; story(id, 'flip'); };
+    if (keep === 'rhy') return;
     if (keep === 'flip') {
       scrollTo(0, $('#rbody').getBoundingClientRect().top + scrollY - 70);
       return;
@@ -747,7 +808,8 @@
     h.unshift(s.id); LS.set('history', h.slice(0, 50));
 
     const saved = progress()[s.id];
-    if (saved > 0 && saved < 0.98) setTimeout(() => scrollTo(0, saved * (document.body.scrollHeight - innerHeight)), 0);
+    if (rh) { if (!((LS.get('rh', {})[s.id] || 0) > 1)) scrollTo(0, 0); }
+    else if (saved > 0 && saved < 0.98) setTimeout(() => scrollTo(0, saved * (document.body.scrollHeight - innerHeight)), 0);
     else scrollTo(0, 0);
   }
 
@@ -803,6 +865,29 @@
       (list.length ? `<div class="grid people">${list.map(personCard).join('')}</div>` : emptyBox('🔍', 'Kimse bulunamadı.'));
   }
 
+  // --- 📸 metinli fotoğraflar: profil "photos" [{t, d, yer, lv}] → renkli panel ---
+  const phBg = (p, i) => { const h = (hue(p.name) + i * 47) % 360; return `linear-gradient(150deg, hsl(${h} 55% 34%), hsl(${(h + 40) % 360} 60% 18%))`; };
+  const phPanel = (p, x, i, small) => `<button class="ph${small ? '' : ' big'}" data-ph="${i}" style="background:${phBg(p, i)}">
+      <span class="ph-top"><span>📍 ${esc(x.yer || '')}</span><span title="Cesaret">${'🔥'.repeat(x.lv || 1)}</span></span>
+      <span class="ph-cap">“${esc(x.t)}”</span>
+      ${small ? '<span class="ph-hint">Dokun, bak</span>' : `<span class="ph-d">${esc(x.d)}</span>`}
+      <span class="ph-who">${esc(p.name)} · ${i + 1}/${p.photos.length}</span></button>`;
+  function phOpen(p, i) {
+    let box = $('#ph-box');
+    if (!box) { box = document.createElement('div'); box.id = 'ph-box'; document.body.append(box); }
+    const n = p.photos.length, show = k => {
+      i = (k + n) % n;
+      box.innerHTML = `<div class="ph-wrap">${phPanel(p, p.photos[i], i, false)}
+        <div class="ph-nav"><button class="btn" data-d="-1">←</button><button class="btn" data-x>✕ Kapat</button><button class="btn" data-d="1">→</button></div></div>`;
+    };
+    box.onclick = e => { const b = e.target.closest('[data-d]'); if (b) show(i + +b.dataset.d); else if (e.target === box || e.target.closest('[data-x]')) phClose(); };
+    box.hidden = false; document.body.classList.add('ph-lock'); show(i);
+    phKey = e => { if (e.key === 'Escape') phClose(); if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); };
+  }
+  let phKey = null;
+  const phClose = () => { const b = $('#ph-box'); if (b) b.hidden = true; document.body.classList.remove('ph-lock'); phKey = null; };
+  addEventListener('keydown', e => phKey && phKey(e));
+
   function profile(id) {
     renderCats(false);
     const p = people().find(x => x.id === id);
@@ -833,6 +918,8 @@
         ${lrow('📍', 'Mekânlar', pls.map(m => `<a href="#/m/${encodeURIComponent(m.id)}">${m.icon || '📍'} ${esc(m.name)}</a>`).join(', '))}
       </div>
       ${p.intro ? `<details class="intro"><summary>📝 Tanıtım</summary><div class="text">${esc(p.intro)}</div></details>` : ''}
+      ${p.photos?.length ? `<h3 class="sec-title">📸 Fotoğraflarım <small class="meta">${p.photos.length}</small></h3>
+        <div class="ph-grid">${p.photos.map((x, i) => phPanel(p, x, i, true)).join('')}</div>` : ''}
       <h3 class="sec-title">📒 Durum defteri</h3>
       <div class="rows ledger">
         ${lrow('1️⃣', 'İlk hikâye', first && slink(first))}
@@ -848,6 +935,7 @@
       <h3 class="sec-title">🕰️ Zaman çizelgesi</h3><ol class="timeline">${tl}</ol>
     </article>
     <h2 class="sec-title">📖 Hikâyeleri (${list.length})</h2>${grid(list)}`;
+    view.querySelectorAll('.ph-grid [data-ph]').forEach(b => b.onclick = () => phOpen(p, +b.dataset.ph));
     scrollTo(0, 0);
   }
 
@@ -1673,6 +1761,7 @@
     $('#rprog').querySelectorAll('b').forEach(x => x.remove()); scKey = ''; scY = [];
     rleft.classList.remove('show');
     qbtn.hidden = true;
+    rhOff(); phClose();
     if (h.startsWith('/s/')) story(decodeURIComponent(h.slice(3)));
     else if (h.startsWith('/p/')) profile(decodeURIComponent(h.slice(3)));
     else if (h.startsWith('/c/')) countryView(...h.slice(3).split('/').map(decodeURIComponent));
@@ -1734,7 +1823,7 @@
     saveT = setTimeout(() => {
       if (max <= 0) return;
       const id = decodeURIComponent(m[1]), p = progress();
-      const v = $('.step-lock') ? Math.min(f, 0.9) : f;
+      const v = $('.step-lock') || $('#rbody .rh-hide') ? Math.min(f, 0.9) : f;
       if (!isRead(p, id)) { p[id] = v; LS.set('progress', p); }
     }, 250);
   }, { passive: true });
