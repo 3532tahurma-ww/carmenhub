@@ -377,6 +377,22 @@ Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket o
 - `t` = kadının kendi altyazısı, kendi konuşma tarzında (Sanem sevgi sözcükleri, Sueda tek kelime, Katya Rusça kelime…). `yer` = kısa mekân. `lv` = 1 giyinik / iç çamaşırı, 2 açık / yarı çıplak, 3 çıplak.
 - `d` = 3–4 cümle, şimdiki zaman, üçüncü şahıs: poz → kıyafet → pozun bedende yaptığı etki (eğilince göğüslerin sarkması ve sütyenin görünmesi, oturunca kalçanın yayılması, kol kalkınca kumaşın gerilmesi). Beden profildeki `look` ile birebir tutarlı; her karede başka poz ve başka mekân.
 - Bir kişide 10 kare; aynı poz iki kez yok.
+- Okuyucuda kareler okudukça açılır: `lv` 1 → o kadının 1 hikâyesi okununca, 2 → 2, 3 → 3. Kilitli kare bulanık görünür; gece serisi 🔑 anahtarı bir kareyi erken açar.
+
+### `📷{…}` (Hikâye içinde gelen fotoğraf)
+- Metinde tek başına bir paragraf (önünde ve arkasında boş satır). Okuyucuda "📱 Ad bir fotoğraf gönderdi · saat" mesaj kartı olarak görünür; o kadının profil albümüne "📱 Ondan gelenler" altında düşer, hikâye okunana kadar kilitli kalır.
+- İki biçim:
+  - Profildeki bir kare: `📷{sanem-23#7}` (profil id'si + 1'den başlayan sıra). Kare hikâyeyle uyuşmalı (yer, kıyafet).
+  - Yeni kare: `📷{Yer | Altyazı | Açıklama | lv}`. Altyazı ve açıklama `photos` kurallarıyla aynı (altyazı kadının kendi sesiyle, açıklama 2–4 cümle, şimdiki zaman, üçüncü şahıs, `look` ile tutarlı). `lv` boşsa 2 sayılır.
+- Gönderen: id'deki ad (`izleme-rozalia-01` → Rozalia), yoksa hikâyenin ilk kişisi. Başka biri ya da adı id'ye benzemeyen biri (Bérénice gibi) gönderiyorsa başına `@profil-id ` ekle: `📷{@berenice-44 Mahzen | Santé. | …}`.
+- Hikâyede en fazla 2 tane. Yeri:
+  - **Davet (açılışta):** Sahneyi başlatan kare. "Bir dakika sonra bir fotoğraf geliyor." gibi tek cümle ve ardından kare.
+  - **Hatıra (sonda, kancanın yanında):** "Ertesi sabah bir fotoğraf geliyor. Melek'ten." gibi tek cümle ve ardından kare.
+- Sahnenin ortasına konmaz: anlatıcı o sırada telefona bakmaz.
+- Karedeki kıyafet ya da mekân sahneyle uyuşmuyorsa kare sahneden önceye ya da sonraya konur.
+- `📷` satırı kelime sınırlarına ve kalıp kontrolüne sayılmaz ama altyazısı başka hikâyelerdeki altyazıları tekrar etmez.
+- Fotoğraf gönderen kadının hikâyesi Zevk Okuması'nda bölüm sonunda "🔑 Ona cevap yaz" kapısını açar: okurun cevabı o kadının bir sonraki hikâyesidir.
+- Örnekler: `izleme-rozalia-01` (davet), `boga-melek-01`, `sikisma-sule-01`, `rolplay-saadet-02`, `buyume-berenice-02`, `deephug-sanem-02` (hatıra, profil karesi).
 
 ### `hook` / `follows` (Kancalar)
 - Hikâye açık bir kancayla bitiyorsa (bir sonraki buluşma, rövanş, söz) `"hook"` alanına tek cümle, birinci tekil, kişi adıyla yaz: `"hook": "Cumartesi saat on birde Kadıköy çarşısı; Feraye kırmızı giyecek."`
