@@ -49,6 +49,7 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 | `ego` | 🥊 Ego | Deneyimli, kendinden emin kadın "beni kimse yoramadı" diye meydan okur; sert alınmayı kendisi ister, egosu adım adım kırılır; her hikâyede içine boşalma |
 | `gazino` | 🎰 Gazino | Tavşan kostümlü garsonlar ve krupiyeler; rulet, slot, blackjack gibi kumarın kuralı sahnenin oyunu olur |
 | `izleme` | 🕶️ İzleme | Mesajla kurulan oyun: anlatıcı onu sokakta dikizleyeceğini yazar, kadın kabul edip mesafe/kapı/kelime kurallarını koyar; uzun yürüyüş, evde üst araması, kıyafet çıkmadan sevişme |
+| `boga` | 🐂 Boğa | Cuckold: kocası/sevgilisi biliyor, istiyor ve izliyor; anlatıcı "boğa". Gizli `yasak`tan farkı: saklanma yok |
 | `rolplay` | 🚓 Rol Oyunu | Önceden konuşulmuş senaryo: iki yetişkin kostümle rol yapar (polis, şüpheli, gardiyan, tutuklu…); herkes bunun oyun olduğunu bilir |
 
 **Şelale notu:** İçeri girme izni görünür bir işaretle verilir (kurdele, post-it, peştamal rengi: kırmızı içeri açık, beyaz yalnızca sürtme) ve kadın işaretini istediği an kendisi değiştirir; kimse ikna etmez. Güvenli kelime açılışta söylenir. Dışarıdaki her sürtmede eşik yazılır ama kopmaz; içerideki ilk boşalma uzun ve taşkın, sonraki daha kısa ve hassas. Her içeriye boşalmada hap/eczane satırı.
@@ -60,6 +61,10 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 **Gazino notu:** Kostüm (kulak, saten body, ponpon kuyruk, file çorap, yaka/manşet) sahnede kalır ya da oyunun kuralıyla parça parça çıkar. Kadın kendi işinin diliyle konuşur (garson: "Ne alırdınız?", krupiye: "Kart?"). Para karşılığı değil: kural ya da şans yalnızca bahanedir, kadın kendi isteğini söyler. Marka adı kullanılmaz.
 
 **Rol notu (kullanıcı isteği 2026-12-14):** Senaryo açılışta kurulur (mesaj, not ya da sözle): roller, sınırlar, güvenli kelime. Penetrasyondan önce kadın bir cümleliğine rolden çıkıp "istiyorum" der, sonra role döner. Gerçek yetki ve gerçek ceza yoktur: kostüm, oyuncak kelepçe, kiralık stüdyo ya da evin bir odası; baskı replikleri oyunun parçasıdır ve kararı kadın verir ya da onaylar, ağzından gerçek bir "hayır/dur" çıkmaz. Kostümün dili konuşulur (ifade, tutanak, telsiz kodu, hakların okunması). Korunmasız sahnede hap/eczane satırı.
+
+**Boğa notu (kullanıcı isteği 2026-12-15):** Kocanın/sevgilinin onayı metinde açıkça görünür (mesaj, kahvede konuşulan kurallar, kendi sözü); güvenli kelime kadında da kocada da. Koca dokunmaz, katılmaz, yalnızca izler; sesi ve bakışı sahnenin duyusudur, aşağılama yok. Kadın oyunu kurar, "istiyorum" der, kocasına bakarak bana gelir; kocasının kendi küçük kuralı olabilir (Tolga: tek kelime "devam", susarsa beklenir). Lastik kararı kadının, kocası "evet" der; içine boşalmada hap/eczane satırı. Kapanışta kadın kocasına döner. İlk örnek: `boga-melek-01`.
+
+**Rahibe notu (kullanıcı isteği 2026-12-15):** Rahibe fantezisi her zaman kostüm oyunudur (Rol notu geçerli): cüppeleri Saadet diker, mekân `kilise` = Kuzguncuk'ta ibadete kapanmış, Rozalia'nın onardığı taş kilise. Haç, sunak, tespih gibi dinî nesneler sahneye girmez; yalnızca taş, ahşap, vitray ışığı, çan, kabin, mahzen. Seri: "Sessizlik Yemini" (`rolplay-saadet-02` → `kizlar-rozalia-01`).
 
 **Kırmızı Işık notu (kullanıcı isteği 2026-12-14):** Evi kadınlar işletir (ev sahibesi kapıda kuralları ve güvenli kelimeyi söyler); borç, zorlama, aracı yok. Önce renk renk köşeler (sarılma/öpme, sürtünme, şaplak, koltukta öpüşme; her biri kısa, kadının oyunu), sonra kadının seçtiği biriyle iki tur. Lastik evin kuralıdır; kuralı yalnızca kadın esnetir, kendi kararıyla ve hap/test satırıyla. Mekân: `fener-evi`. İlk örnek: `kirmizi-liva-01`. Havuz partisi hikâyeleri `parti`/`kizlar` içinde kalır (kalabalıkta tek erkek, beğendiğim kızı kabine takip). Mevcut karakterlerle yazılır (profil okunur). Anlatıcı ihtiyacını söyler; rahatlatmayı kadın kendisi teklif eder. Kondomsuzu anlatıcı isterse kadın da açıkça "ben de istiyorum" der ve nedenini söyler; ikisi istemeden kondom çıkmaz. Kadının mesleği ya da rolü tedavinin dilidir (eczacı: doz, reçete; anaç: çorba, ateş). Korunmasız sahnede hap/eczane satırı. Kapanış "tedavi tamam" hissiyle ve girişteki nesneye dönerek.
 
@@ -439,6 +444,10 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 **Yeni kategoriler:** Büyüme, Güzelleşme, Kondom anlaşması, Şarap, Sarhoşluk, Tükenmez, Gösteri, Seyirci, Tedavi
 
 **İzleme:** Takip, Yürüyüş, Sıyırma, Ter
+
+**Boğa:** Kocası izliyor
+
+**Rahibe:** Rahibe kostümü, Kilise, Sessizlik · Görünüş: Polonyalı
 
 **Rol oyunu:** Rol oyunu, Polis kostümü, Kelepçe, Güvenli kelime, Senaryo, Üst araması, Sorgu, Nezarethane
 
