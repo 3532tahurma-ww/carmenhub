@@ -66,16 +66,41 @@
   });
 
   // --- tema + okuma ayarları ---
-  const THEME_ICON = { dark: '🌙', light: '☀️', sepia: '📜' };
-  const THEME_NEXT = { dark: 'light', light: 'sepia', sepia: 'dark' };
-  const applyTheme = t => { if (!THEME_ICON[t]) t = 'dark'; document.documentElement.dataset.theme = t; $('#theme').textContent = THEME_ICON[t]; };
+  // [ikon, ad, açılma koşulu (yoksa baştan açık), önizleme]
+  const THEMES = {
+    dark: ['🌙', 'Koyu', '', 'linear-gradient(135deg,#0e0c0d 55%,#d4577a 55%)'],
+    light: ['☀️', 'Açık', '', 'linear-gradient(135deg,#f6f3f1 55%,#d4577a 55%)'],
+    sepia: ['📜', 'Sepya', '', 'linear-gradient(135deg,#efe6d0 55%,#7d6c55 55%)'],
+    kitap: ['📖', 'Eski Kitap', '', 'repeating-linear-gradient(0deg,#e9dfc7 0 6px,#e3d7bb 6px 7px),#e9dfc7'],
+    ege: ['🌊', 'Ege Yazı', '', 'linear-gradient(180deg,#f7fbfd 50%,#1f7fbf 50% 80%,#ffc93c 80%)'],
+    gece: ['🕯️', 'Gece Lambası', '7 gecelik seri', 'radial-gradient(circle at 50% 30%,#e8a24a 0 12%,#3a2414 40%,#120d0a 70%)'],
+    kirmizi: ['🏮', 'Kırmızı Işık', 'Kırmızı Işık türünden 3 hikâye oku', 'linear-gradient(135deg,#14060a 50%,#ff3d7f 50% 60%,#220c12 60%)'],
+    edina: ['🎓', 'Edina', 'Edina\'da geçen 3 hikâye oku', 'linear-gradient(90deg,#5b3fa8 33%,#fff 33% 66%,#2c5aa0 66%)'],
+    saten: ['🖤', 'Saten', 'Zevk Okuması\'nda ilk 🏅 madalya', 'linear-gradient(160deg,#1b1916 45%,#e6c98a 50%,#a8823d 55%,#0f0e0d 60%)'],
+    telefon: ['📱', 'Telefon', 'Hikâyelerden 5 fotoğraf gelsin', 'linear-gradient(180deg,#2a9d8f 0 22%,#eef1f5 22%),#eef1f5']
+  };
+  const TH_OWN = ['kitap', 'ege', 'gece', 'kirmizi', 'edina', 'saten', 'telefon']; // kendi vurgu rengi olanlar
+  let curMood = '';
+  const thIsOpen = k => !!THEMES[k] && (!THEMES[k][2] || LS.get('thOpen', []).includes(k));
+  const thAuto = () => { const h = new Date().getHours(); return h >= 7 && h < 18 ? 'light' : h >= 18 && h < 23 ? 'sepia' : thIsOpen('gece') ? 'gece' : 'dark'; };
+  const applyTheme = t => {
+    if (LS.get('themeAuto', false)) t = thAuto();
+    if (!THEMES[t]) t = 'dark';
+    document.documentElement.dataset.theme = t; $('#theme').textContent = THEMES[t][0];
+  };
   applyTheme(LS.get('theme', 'dark'));
-  $('#theme').onclick = () => { const t = THEME_NEXT[document.documentElement.dataset.theme]; LS.set('theme', t); applyTheme(t); };
+  setInterval(() => { if (LS.get('themeAuto', false)) applyTheme(''); }, 6e5);
+  $('#theme').onclick = () => {
+    const ks = Object.keys(THEMES).filter(thIsOpen), t = ks[(ks.indexOf(document.documentElement.dataset.theme) + 1) % ks.length];
+    LS.set('themeAuto', false); LS.set('theme', t); applyTheme(t); toast(`${THEMES[t][0]} ${THEMES[t][1]}`);
+  };
+  const applyCards = () => { document.documentElement.dataset.cards = LS.get('cards', 'kapak'); };
+  applyCards();
 
   const ACCENTS = { rose: ['#d4577a', '#fff'], wine: ['#a8324a', '#fff'], orange: ['#ff9000', '#000'], purple: ['#9b6bff', '#fff'], teal: ['#1abc9c', '#000'] };
   if (LS.get('uiv', 1) < 2) { const r0 = LS.get('reader', null); if (r0 && (r0.accent === 'orange' || r0.accent === 'pink' || r0.accent === 'red')) { r0.accent = 'rose'; LS.set('reader', r0); } LS.set('uiv', 2); }
   if (LS.get('uiv', 1) < 3) { const r0 = LS.get('reader', null); if (r0 && r0.font === 'sans') { r0.font = 'serif'; LS.set('reader', r0); } LS.set('uiv', 3); }
-  const rset = () => ({ size: 17, lh: 1.75, font: 'serif', book: false, accent: 'rose', say: true, focus: true, gloss: true, ...LS.get('reader', {}) });
+  const rset = () => ({ size: 17, lh: 1.75, font: 'serif', book: false, accent: 'rose', say: true, focus: true, gloss: true, mood: true, ...LS.get('reader', {}) });
   let RS = rset();
   const applyReader = () => {
     const r = RS = rset(), st = document.documentElement.style, a = ACCENTS[r.accent] || ACCENTS.rose;
@@ -92,26 +117,32 @@
   applyReader();
 
   function readerPanel(el) {
-    const r = rset(), th = document.documentElement.dataset.theme;
+    const r = rset(), th = document.documentElement.dataset.theme, auto = LS.get('themeAuto', false);
     const b = (attrs, label, on) => `<button class="btn${on ? ' on' : ''}" ${attrs}>${label}</button>`;
     el.innerHTML = `<div class="panel rs">
       <div><span>Yazı boyutu</span>${b('data-k="size" data-d="-1"', 'A−')}<b>${r.size}px</b>${b('data-k="size" data-d="1"', 'A+')}</div>
       <div><span>Satır aralığı</span>${[1.5, 1.75, 2].map(v => b(`data-k="lh" data-v="${v}"`, v, r.lh === v)).join('')}</div>
       <div><span>Yazı tipi</span>${b('data-k="font" data-v="sans"', 'Sans', r.font === 'sans')}${b('data-k="font" data-v="serif"', '<span style="font-family:var(--serif)">Serif</span>', r.font === 'serif')}</div>
       <div><span>Düzen</span>${b('data-k="book" data-v=""', '¶ Paragraf', !r.book)}${b('data-k="book" data-v="1"', '📖 Kitap', r.book)}</div>
-      <div><span>Tema</span>${[['dark', '🌙 Koyu'], ['light', '☀️ Açık'], ['sepia', '📜 Sepya']].map(([k, n]) => b(`data-th="${k}"`, n, th === k)).join('')}</div>
-      <div><span>Vurgu rengi</span>${Object.entries(ACCENTS).map(([k, [c]]) => `<button class="swatch${r.accent === k ? ' on' : ''}" data-k="accent" data-v="${k}" style="--sw:${c}" title="${k}"></button>`).join('')}</div>
-      <div><span>Okuma</span>${b('data-k="say"', '💬 Konuşmaları vurgula', r.say)}${b('data-k="focus"', '🧘 Odak modu', r.focus)}${b('data-k="rhythm"', '🎵 Ritim modu', r.rhythm)}${b('data-k="gloss"', '🔎 Ayrıntı panelleri', r.gloss)}</div>
+      <div><span>Tema</span>${Object.entries(THEMES).map(([k, [ic, n, req]]) => thIsOpen(k) ? b(`data-th="${k}"`, `${ic} ${n}`, th === k && !auto) : `<button class="btn lk" data-th="${k}" title="${esc(req)}">🔒 ${n}</button>`).join('')}${b('data-auto="1"', '🕐 Saate göre', auto)}</div>
+      <div><span>Vurgu rengi</span>${Object.entries(ACCENTS).map(([k, [c]]) => `<button class="swatch${r.accent === k ? ' on' : ''}" data-k="accent" data-v="${k}" style="--sw:${c}" title="${k}"></button>`).join('')}${TH_OWN.includes(th) ? '<small class="meta">Bu temanın kendi rengi var</small>' : ''}</div>
+      <div><span>Kartlar</span>${[['kapak', '📕 Kapak'], ['polaroid', '📸 Polaroid'], ['mektup', '💌 Mektup']].map(([k, n]) => b(`data-cards="${k}"`, n, LS.get('cards', 'kapak') === k)).join('')}</div>
+      <div><span>Okuma</span>${b('data-k="say"', '💬 Konuşmaları vurgula', r.say)}${b('data-k="focus"', '🧘 Odak modu', r.focus)}${b('data-k="rhythm"', '🎵 Ritim modu', r.rhythm)}${b('data-k="gloss"', '🔎 Ayrıntı panelleri', r.gloss)}${b('data-k="mood"', '🎭 Hikâyenin havası', r.mood)}</div>
     </div>`;
     el.onchange = null;
     el.onclick = e => {
       const x = e.target.closest('button');
       if (!x) return;
-      if (x.dataset.th) { LS.set('theme', x.dataset.th); applyTheme(x.dataset.th); }
+      if (x.dataset.th) {
+        if (!thIsOpen(x.dataset.th)) return toast(`🔒 ${THEMES[x.dataset.th][1]}: ${THEMES[x.dataset.th][2]}`);
+        LS.set('themeAuto', false); LS.set('theme', x.dataset.th); applyTheme(x.dataset.th);
+      } else if (x.dataset.auto) { LS.set('themeAuto', !LS.get('themeAuto', false)); applyTheme(LS.get('theme', 'dark')); }
+      else if (x.dataset.cards) { LS.set('cards', x.dataset.cards); applyCards(); }
       else {
         const r = rset(), k = x.dataset.k;
-        r[k] = k === 'size' ? Math.min(26, Math.max(13, r.size + +x.dataset.d)) : k === 'lh' ? +x.dataset.v : k === 'say' || k === 'focus' || k === 'rhythm' || k === 'gloss' ? !r[k] : k === 'book' ? !!x.dataset.v : x.dataset.v;
+        r[k] = k === 'size' ? Math.min(26, Math.max(13, r.size + +x.dataset.d)) : k === 'lh' ? +x.dataset.v : k === 'say' || k === 'focus' || k === 'rhythm' || k === 'gloss' || k === 'mood' ? !r[k] : k === 'book' ? !!x.dataset.v : x.dataset.v;
         LS.set('reader', r); applyReader();
+        if (k === 'mood') document.documentElement.dataset.mood = r.mood ? curMood : '';
       }
       readerPanel(el);
     };
@@ -507,6 +538,21 @@
     LS.set('streak', S);
     return `🔥 ${S.n}. gece` + (msg.length ? ' · ' + msg.join(' · ') : '');
   }
+  // 🎨 açılabilir temalar: koşul bir kez sağlanınca kalıcı (LS thOpen)
+  const TH_REQ = {
+    gece: () => streak().best >= 7,
+    kirmizi: p => allStories().filter(s => s.category === 'kirmizi' && isRead(p, s.id)).length >= 3,
+    edina: p => allStories().filter(s => s.country === 'edina' && isRead(p, s.id)).length >= 3,
+    saten: () => yolGet().done.some(d => d.medal),
+    telefon: p => allStories().filter(s => isRead(p, s.id)).reduce((a, s) => a + storyPhotos(s).length, 0) >= 5
+  };
+  function thCheck(p = progress()) {
+    const was = LS.get('thOpen', []), now = Object.keys(TH_REQ).filter(k => was.includes(k) || TH_REQ[k](p));
+    if (now.length !== was.length) LS.set('thOpen', now);
+    return now.filter(k => !was.includes(k));
+  }
+  const moodOf = s => s.category === 'kirmizi' ? 'kirmizi' : DB.places.some(q => q.id === 'kilise' && (q.stories || []).includes(s.id)) ? 'kilise'
+    : s.country === 'edina' ? 'edina' : (s.tags || []).some(t => /^(Havuz|Plaj|Tekne|Mayo)$/.test(t)) ? 'ege' : '';
   function onRead(id, before) {
     const s = byId(id);
     if (!s) return;
@@ -517,6 +563,7 @@
     LS.set('rlog', Object.fromEntries(Object.entries(L).sort().slice(-60)));
     const g = streakHit();
     if (g) msgs.unshift(g);
+    thCheck(after).forEach(k => msgs.push(`🎨 Yeni tema açıldı: ${THEMES[k][0]} ${THEMES[k][1]}`));
     if (msgs.length) toast(msgs.join(' · '));
   }
   const lastSeen = LS.get('seenDay', '');
@@ -838,6 +885,7 @@
     renderCats(false);
     const s = byId(id);
     if (!s) { view.innerHTML = emptyBox('🤷', 'Hikâye bulunamadı.'); return; }
+    curMood = moodOf(s); document.documentElement.dataset.mood = RS.mood ? curMood : '';
     if (!keep) flipId = '';
     const flipped = !!s.other && flipId === s.id;
     const c = catOf(s.category);
@@ -1496,7 +1544,7 @@
     // sonradan eklenen hikâyeler: açık bölüme 🆕 görevi olarak girer (bölüm başına en çok 3; hazır olmayan sonra)
     if (Y.cur && !Y.cur.quizOk) {
       const seen = new Set(Y.seen || allStories().filter(s => !isNewS(s)).map(s => s.id));
-      const s0 = yolState(Y), rd = yolReady(s0.used, progress()), room = Math.max(0, 3 - Y.cur.tasks.filter(t => t.type === 'yeni').length);
+      const s0 = yolState(Y), rd = yolReady(s0.used, progress()), room = Math.max(0, 3 - Y.cur.tasks.filter(t => t.type === 'yeni' || t.inj).length);
       const fresh = allStories().filter(s => !seen.has(s.id) && !s0.used.has(s.id)).reverse();
       const add = [], pr0 = progress(), pre = new Set();
       fresh.forEach(s => {
@@ -1510,7 +1558,7 @@
       add.forEach(s => {
         const meet = peopleOf(s).map(q => q.id).filter(x => !s0.met.has(x)), unlock = s0.cats.has(s.category) ? '' : s.category;
         meet.forEach(x => s0.met.add(x)); if (unlock) s0.cats.add(unlock);
-        Y.cur.tasks.push({ type: pre.has(s.id) ? 'devam' : 'yeni', id: s.id, ...(meet.length ? { meet } : {}), ...(unlock ? { unlock } : {}) });
+        Y.cur.tasks.push({ type: pre.has(s.id) ? 'devam' : 'yeni', ...(pre.has(s.id) ? { inj: 1 } : {}), id: s.id, ...(meet.length ? { meet } : {}), ...(unlock ? { unlock } : {}) });
       });
       if (add.length) {
         Y.cur.mission.lines.push(`🆕 Yeni gelenler bölüme katıldı: ${add.filter(s => !pre.has(s.id)).map(s => s.title.replace(/ · .*$/, '')).join(', ')}.`);
@@ -1523,6 +1571,7 @@
     const c = Y.cur, p = progress(), st = yolState(Y), m = yolMins(Y), lv = yolLevel(m), medals = Y.done.filter(d => d.medal).length;
     const pp = people(), byPid = id => pp.find(q => q.id === id);
     const map = `<div class="yol-map">${Y.done.map(d => `<span class="yol-pill done" title="${esc(d.title)}">${d.medal ? '🏅' : '✓'} ${d.n} · ${esc(d.title)}</span>`).join('')}${c ? `<span class="yol-pill on">${c.n} · ${esc(c.title)}</span>` : ''}${c ? [1, 2, 3].map(k => `<span class="yol-pill">🔒 ${c.n + k}</span>`).join('') : ''}</div>`;
+    thCheck(p).forEach(k => toast(`🎨 Yeni tema açıldı: ${THEMES[k][0]} ${THEMES[k][1]}`));
     const S = streakNow(), keys = phKeys().n, lvBase = (YOL_LV.find(x => x[1] === lv.name) || [0])[0];
     const pct = lv.next ? Math.min(100, Math.round((m - lvBase) / (lv.next[0] - lvBase) * 100)) : 100;
     if (msg) LS.set('yolTab', 'bolum');
@@ -1542,6 +1591,9 @@
       ['🚪', 'Kapı karakteri', !!dTop && dTop[1] >= 3], ...YOL_LV.slice(1).map(([v, n]) => ['⭐', n, m >= v])];
     const kol = () => `<h2 class="sec-title">📱 Gelen fotoğraflar <small class="meta">${got.length}${frames[1] ? ` · albümlerde ${frames[0]}/${frames[1]} kare açık` : ''}</small></h2>
       ${got.length ? `<div class="yol-photos">${got.map((r, k) => `<div class="yp" data-ph="${k}">${phPanel(r.p, r.x, k, true)}<small>${esc(r.p.name)}</small></div>`).join('')}</div>` : '<p class="meta">Hikâyelerde sana gönderilen fotoğraflar burada birikir. 📱 işaretli görevleri oku.</p>'}
+      <h2 class="sec-title">🎨 Temalar <small class="meta">${Object.keys(THEMES).filter(thIsOpen).length}/${Object.keys(THEMES).length}</small></h2>
+      <div class="yol-themes">${Object.entries(THEMES).map(([k, [ic, n, req, pv]]) => { const op = thIsOpen(k), on = document.documentElement.dataset.theme === k;
+        return `<button class="yth${op ? '' : ' lk'}${on ? ' on' : ''}" data-yth="${k}" style="--pv:${pv}"><i></i><b>${op ? ic : '🔒'} ${esc(n)}</b>${op ? (on ? '<small>✓ kullanılıyor</small>' : '<small>dokun, giy</small>') : `<small>${esc(req)}</small>`}</button>`; }).join('')}</div>
       <h2 class="sec-title">🏆 Rozetler <small class="meta">${BADGES.filter(b => b[2]).length}/${BADGES.length}</small></h2>
       <div class="yol-badges">${BADGES.map(([ic, n, ok]) => `<span class="yb${ok ? ' ok' : ''}"><i>${ok ? ic : '🔒'}</i><small>${esc(n)}</small></span>`).join('')}</div>
       ${yolAlbum(st)}`;
@@ -1558,6 +1610,11 @@
     const bindYol = () => {
       view.querySelectorAll('[data-yt]').forEach(b => b.onclick = () => { LS.set('yolTab', b.dataset.yt); yolView(); });
       view.querySelectorAll('[data-ph]').forEach(el => el.onclick = () => phOpen(got.map(r => ({ p: r.p, x: r.x })), +el.dataset.ph));
+      view.querySelectorAll('[data-yth]').forEach(el => el.onclick = () => {
+        const k = el.dataset.yth;
+        if (!thIsOpen(k)) return toast(`🔒 ${THEMES[k][1]}: ${THEMES[k][2]}`);
+        LS.set('themeAuto', false); LS.set('theme', k); applyTheme(k); toast(`${THEMES[k][0]} ${THEMES[k][1]} giyildi`); yolView();
+      });
     };
     if (!c) { view.innerHTML = head + emptyBox('🏁', 'Yolculuk tamamlandı: bütün hikâyeler bölümlere girdi. Yeni hikâye eklenince yeni bölümler açılır.') + kol(); bindYol(); if (allStories().some(s => !st.used.has(s.id))) { Y.cur = yolMake(Y); yolSet(Y); yolView(); } return; }
     if (tab !== 'bolum') { view.innerHTML = head + (tab === 'kol' ? kol() : gid()); bindHookPre(view); bindYol(); scrollTo(0, 0); return; }
@@ -2094,6 +2151,7 @@
     const nav = /^\/(favs|history|lists|l\/|quotes)/.test(h) ? 'favs' : h.startsWith('/cats') || h.startsWith('/c/') || h.startsWith('/m/') ? 'cats'
       : /^\/(more|import|stats|idea|health|hooks)/.test(h) ? 'more' : h.startsWith('/yol') ? 'yol' : h.startsWith('/people') || h.startsWith('/p/') ? 'people' : 'home';
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
+    if (!h.startsWith('/s/')) { curMood = ''; document.documentElement.dataset.mood = ''; }
     const yb = $('[data-nav="yol"]');
     if (yb) { const c = yolGet().cur, pr = progress(); yb.dataset.n = c ? c.tasks.filter((t, i) => !yolDone(c, t, i, pr)).length || '' : ''; }
     $('#rprog i').style.width = '0';
@@ -2188,5 +2246,5 @@
     .then(r => r.json())
     .then(d => { DB = { categories: d.categories || [], profiles: d.profiles || [], stories: d.stories || [], countries: d.countries || [], places: d.places || [], glossary: d.glossary || {} }; })
     .catch(() => {})
-    .finally(() => { invalidate(); route(); });
+    .finally(() => { invalidate(); thCheck(); route(); });
 })();
