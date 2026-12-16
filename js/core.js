@@ -70,10 +70,10 @@ const THEMES = {
   kitap: ['📖', 'Eski Kitap', '', 'repeating-linear-gradient(0deg,#e9dfc7 0 6px,#e3d7bb 6px 7px),#e9dfc7'],
   ege: ['🌊', 'Ege Yazı', '', 'linear-gradient(180deg,#f7fbfd 50%,#1f7fbf 50% 80%,#ffc93c 80%)'],
   gece: ['🕯️', 'Gece Lambası', '7 gecelik seri', 'radial-gradient(circle at 50% 30%,#e8a24a 0 12%,#3a2414 40%,#120d0a 70%)'],
-  kirmizi: ['🏮', 'Kırmızı Işık', 'Kırmızı Işık türünden 3 hikâye oku', 'linear-gradient(135deg,#14060a 50%,#ff3d7f 50% 60%,#220c12 60%)'],
-  edina: ['🎓', 'Edina', 'Edina\'da geçen 3 hikâye oku', 'linear-gradient(90deg,#5b3fa8 33%,#fff 33% 66%,#2c5aa0 66%)'],
-  saten: ['🖤', 'Saten', 'Zevk Okuması\'nda ilk 🏅 madalya', 'linear-gradient(160deg,#1b1916 45%,#e6c98a 50%,#a8823d 55%,#0f0e0d 60%)'],
-  telefon: ['📱', 'Telefon', 'Hikâyelerden 5 fotoğraf gelsin', 'linear-gradient(180deg,#2a9d8f 0 22%,#eef1f5 22%),#eef1f5']
+  kirmizi: ['🏮', 'Kırmızı Işık', 'Kırmızı Işık türünden 3 video izle', 'linear-gradient(135deg,#14060a 50%,#ff3d7f 50% 60%,#220c12 60%)'],
+  edina: ['🎓', 'Edina', 'Edina\'da geçen 3 video izle', 'linear-gradient(90deg,#5b3fa8 33%,#fff 33% 66%,#2c5aa0 66%)'],
+  saten: ['🖤', 'Saten', 'Zevk Seyirleri\'nde ilk 🏅 madalya', 'linear-gradient(160deg,#1b1916 45%,#e6c98a 50%,#a8823d 55%,#0f0e0d 60%)'],
+  telefon: ['📱', 'Telefon', 'Videolardan 5 fotoğraf gelsin', 'linear-gradient(180deg,#2a9d8f 0 22%,#eef1f5 22%),#eef1f5']
 };
 const TH_OWN = ['kitap', 'ege', 'gece', 'kirmizi', 'edina', 'saten', 'telefon']; // kendi vurgu rengi olanlar
 let curMood = '';
@@ -123,7 +123,7 @@ function readerPanel(el) {
     <div><span>Tema</span>${Object.entries(THEMES).map(([k, [ic, n, req]]) => thIsOpen(k) ? b(`data-th="${k}"`, `${ic} ${n}`, th === k && !auto) : `<button class="btn lk" data-th="${k}" title="${esc(req)}">🔒 ${n}</button>`).join('')}${b('data-auto="1"', '🕐 Saate göre', auto)}</div>
     <div><span>Vurgu rengi</span>${Object.entries(ACCENTS).map(([k, [c]]) => `<button class="swatch${r.accent === k ? ' on' : ''}" data-k="accent" data-v="${k}" style="--sw:${c}" title="${k}"></button>`).join('')}${TH_OWN.includes(th) ? '<small class="meta">Bu temanın kendi rengi var</small>' : ''}</div>
     <div><span>Kartlar</span>${[['kapak', '📕 Kapak'], ['polaroid', '📸 Polaroid'], ['mektup', '💌 Mektup']].map(([k, n]) => b(`data-cards="${k}"`, n, LS.get('cards', 'kapak') === k)).join('')}</div>
-    <div><span>Okuma</span>${b('data-k="say"', '💬 Konuşmaları vurgula', r.say)}${b('data-k="focus"', '🧘 Odak modu', r.focus)}${b('data-k="rhythm"', '🎵 Ritim modu', r.rhythm)}${b('data-k="gloss"', '🔎 Ayrıntı panelleri', r.gloss)}${b('data-k="mood"', '🎭 Hikâyenin havası', r.mood)}</div>
+    <div><span>Metin</span>${b('data-k="say"', '💬 Konuşmaları vurgula', r.say)}${b('data-k="focus"', '🧘 Odak modu', r.focus)}${b('data-k="rhythm"', '🎵 Ritim modu', r.rhythm)}${b('data-k="gloss"', '🔎 Ayrıntı panelleri', r.gloss)}${b('data-k="mood"', '🎭 Videonun havası', r.mood)}</div>
   </div>`;
   el.onchange = null;
   el.onclick = e => {

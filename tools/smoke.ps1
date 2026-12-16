@@ -109,7 +109,7 @@ window.SM = {
   },
   async read(s) {
     await SM.wait(60); // Chromium drops hash changes above about 200 per 10 s
-    const v = document.querySelector('#view'); v.innerHTML = ''; location.hash = '#/s/' + encodeURIComponent(s.id);
+    const v = document.querySelector('#view'); v.innerHTML = ''; location.hash = '#/r/' + encodeURIComponent(s.id);
     const want = SM.flat(s.text.split('\n\n').filter(x => !x.startsWith('\u{1F4F7}')).pop()).slice(-40);
     const steps = /[\u{1F7E9}⬜]{2,}$/mu.test(s.text);
     const ok = await SM.until(() => { const b = v.querySelector('#rbody'); return b && (steps ? b.textContent.length > 200 : SM.flat(b.textContent).includes(want)); });
@@ -147,7 +147,7 @@ try {
     Show-Result 'boot' ($boot + @($script:errs)) "$n stories in stories.json, $ms KB loaded at start"; $script:errs.Clear()
 
     $pages = Invoke-Js @'
-[ '#/', '#/cats', '#/people', '#/yol', '#/favs', '#/history', '#/lists', '#/quotes', '#/stats', '#/more', '#/import', '#/health', '#/hooks', '#/rec', '#/idea',
+[ '#/', '#/cats', '#/people', '#/yol', '#/favs', '#/history', '#/lists', '#/quotes', '#/moments', '#/lib', '#/later', '#/subs', '#/y/kitchen', '#/stats', '#/more', '#/import', '#/health', '#/hooks', '#/rec', '#/idea',
   ...SM.T.profiles.slice(0, 3).concat(SM.T.profiles.filter(p => p.photos).slice(0, 2), SM.T.profiles.slice(-2)).map(p => '#/p/' + p.id),
   ...(SM.T.countries || []).map(c => '#/c/' + c.id), ...(SM.T.places || []).map(m => '#/m/' + m.id) ]
 '@
@@ -168,6 +168,50 @@ try {
 '@
     Show-Result 'search' (@($r) + @($script:errs)) 'full text'; $script:errs.Clear()
 
+    $script:at = 'watch'
+    $r = Invoke-Js @'
+(async () => {
+  const out = [], box = document.querySelector('#watch');
+  await loadTexts();
+  SM.T.stories.forEach(s => {
+    const c = wtBuild(byId(s.id)), t = SM.flat(c.filter(x => x.k === 'text').map(x => x.raw).join(''));
+    const src = SM.flat(s.text.split('\n').filter((l, i) => i && !l.startsWith('\u{1F4F7}') && !STEP_RE.test(l.trim())).join(''));
+    if (t !== src) out.push(s.id + ': subtitles differ from the story text');
+    if (c.some(x => !c.plan[x.sc] || !SC_PLACES[c.plan[x.sc].place])) out.push(s.id + ': scene without a place');
+    const nf = c.plan.flatMap(x => x.cast).find(q => !figUrl(q.id)); if (nf) out.push(s.id + ': no figure for ' + nf.id + ' (build-covers.ps1 -Layers -Missing)');
+    if (c.some(x => !(x.d > 0) || SM.bad(x.html || ''))) out.push(s.id + ': bad subtitle');
+  });
+  const s = SM.T.stories.find(x => x.follows), id = encodeURIComponent(s.id);
+  location.hash = '#/s/' + id;
+  if (!await SM.until(() => W && W.s.id === s.id && W.play)) return [...out, 'player did not start'];
+  if (document.querySelectorAll('.vside .vrow').length < 5) out.push('too few suggestions');
+  if (SM.bad(document.querySelector('#view').innerText)) out.push('broken text: ' + SM.bad(document.querySelector('#view').innerText));
+  wtExpand(true); if (box.parentElement !== document.body) out.push('player does not expand'); wtExpand(false); if (!box.closest('#vslot')) out.push('player does not go back into the page');
+  if (!document.querySelector('#watch .st-p img')) out.push('no layered stage');
+  const sb = document.querySelector('.vch [data-sub]'); sb.click(); if (!subs()[sb.dataset.sub]) out.push('subscribe does not work');
+  const qa = document.querySelector('#vlist [data-qadd]'); qa.click(); if (!W.nx || W.nx.x.id !== qa.dataset.qadd) out.push('queue does not come next'); qa.click();
+  wtSeek(W.total / 3); momentSave(); if (moments().length !== 1) out.push('moment not saved'); wtSeek(0);
+  const t0 = W.t; await SM.wait(600); if (!(W.t > t0)) out.push('player does not advance');
+  wtSeek(W.total / 2); const k = W.k; location.hash = '#/'; await SM.wait(300);
+  if (!document.querySelector('#view .shelf a[href="#/s/' + id + '"]')) out.push('not in the continue watching shelf');
+  location.hash = '#/s/' + id; await SM.until(() => W); if (W.k !== k) out.push('did not resume: ' + W.k + ' / ' + k);
+  wtSeek(W.total - 0.1); if (!await SM.until(() => W.ended)) out.push('no end screen');
+  if (!isRead(progress(), s.id)) out.push('not marked as read');
+  const nx = W.next && W.next.id; if (!await SM.until(() => W && W.s.id === nx, 9000)) out.push('next story did not start');
+  const ch = yolGet().cur || (location.hash = '#/yol', await SM.until(() => yolGet().cur), yolGet().cur), P = progress(); ch.tasks.slice(0, -1).forEach(t => { P[t.id] = 1; }); delete P[ch.tasks[ch.tasks.length - 1].id]; LS.set('progress', P);
+  const lt = byId(ch.tasks[ch.tasks.length - 1].id); location.hash = '#/s/' + encodeURIComponent(lt.id); await SM.until(() => W && W.s === lt); wtFinish();
+  for (let i = 0; i < 3; i++) { if (!await SM.until(() => document.querySelector('.wt-end [data-a]:not(:disabled)'), 4000)) { out.push('no quiz in the player'); break; } const a = document.querySelector('.wt-end .st-p').dataset.p; [...document.querySelectorAll('.wt-end [data-a]')].find(b => b.dataset.a === people().find(q => q.id === a).name).click(); await SM.wait(1800); }
+  document.querySelector('.wt-end .btn.primary')?.click(); if (!await SM.until(() => location.hash === '#/yol' && document.querySelector('.yol-doors'))) out.push('chapter does not close after the quiz');
+  location.hash = '#/cats'; await SM.wait(200); document.querySelector('[data-ex="fx:rain"]').click(); if (!await SM.until(() => document.querySelectorAll('#ex-body .card').length > 3, 20000)) out.push('explore filter finds nothing');
+  location.hash = '#/p/' + SM.T.profiles[0].id; await SM.until(() => document.querySelector('#chplay')); document.querySelector('#chplay').click(); if (!await SM.until(() => document.querySelector('#chban .ww'))) out.push('no trailer');
+  location.hash = '#/moments'; await SM.until(() => document.querySelector('#mplay')); document.querySelector('#mplay').click(); if (!await SM.until(() => document.querySelector('#mreel .ww'))) out.push('moments do not play');
+  location.hash = '#/kisalar'; if (!await SM.until(() => document.querySelectorAll('#shorts .sh').length >= 3)) out.push('shorts are empty'); if (!await SM.until(() => document.querySelector('#shorts .ww'))) out.push('shorts do not play');
+  if (!box.hidden) out.push('player stays open over shorts');
+  location.hash = '#/'; await SM.wait(200); if (document.body.classList.contains('watching')) out.push('overlay did not close');
+  return out;
+})()
+'@
+    Show-Result 'watch' (@($r) + @($script:errs)) "subtitles of $n stories match, player, next story, shorts"; $script:errs.Clear()
     $ids = if ($Ids) { $Ids } elseif ($All) { Invoke-Js 'SM.T.stories.map(s => s.id)' } else { Invoke-Js @'
 [...new Set([SM.T.stories[0], SM.T.stories[SM.T.stories.length - 1], ...['other', 'series', 'hook', 'follows', 'country'].map(k => SM.T.stories.find(s => s[k])),
   SM.T.stories.find(s => /^\u{1F4F7}/mu.test(s.text)), SM.T.stories.find(s => s.category === 'adim')].filter(Boolean).map(s => s.id))]

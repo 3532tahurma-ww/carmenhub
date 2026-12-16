@@ -4,13 +4,7 @@
 const COVER = (() => {
   const low = s => String(s || '').toLocaleLowerCase('tr');
   const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; h ^= h >>> 13; return Math.imul(h, 2654435761) >>> 0; };
-  const SCENE = {
-    elevator: /asansör/g,     hospital: /eczane|eczac|hastane|klinik|muayene|hemşire/g, casino: /gazino|rulet|krupiye|kumarhane|casino/g, club: /gece kulüb|kulüp|\bdj\b|dans pisti|pistte/g, pub: /\bbar(da|ın|a|dan)?\b|barmen|meyhane|parti|kadeh/g,
-    police: /karakol|polis|ifade odası/g, beach: /plaj|sahil|kumsal|deniz|tekne|yelken|iskele/g, gym: /spor salon|dojo|karate|antrenman|soyunma oda|fitness|yoga|minder/g, spa: /sauna|hamam|masaj|buğu/g,
-    school: /okul|üniversite|kütüphane|sınıf|mezuniyet|kampüs|dönem sonu/g, kitchen: /mutfak|tezg[aâ]h|menemen|fırın|ocak/g, cafe: /kafe|kahveci|barista/g, farm: /çiftlik|bağ ev|yayla|ahır/g,
-    hotel: /otel|resepsiyon|lobi/g, cinema: /sinema|tiyatro|sahne arkası/g, mall: /mağaza|butik|terzi|kabin|avm/g, office: /ofis|toplantı|yönetim kurulu|mesai/g, car: /araba|otopark|arka koltuk|direksiyon/g,
-    park: /\bpark(ta|ın|a)?\b|orman|bahçe/g, fair: /festival|lunapark|panayır/g, church: /düğün|kilise|nik[aâ]h/g, home: /salon(da|un)?\b|kanepe|koltuk|ev arkadaş|komşu|kapı(yı|da)/g
-  };
+  const SCENE = Object.fromEntries(Object.entries(SC_PLACES).map(([k, v]) => [k, v[1]])); // js/scenes.js
   const POSE = ['hip', 'three', 'over', 'lean', 'smile', 'shy'];
   // clothes that suit the place; elsewhere the portrait's own outfit stays
   const WEAR = {
@@ -71,5 +65,24 @@ const COVER = (() => {
     const foot = o.createLinearGradient(0, H * .5, 0, H); foot.addColorStop(0, 'rgba(15,8,20,0)'); foot.addColorStop(1, 'rgba(15,8,20,.62)'); o.fillStyle = foot; o.fillRect(0, 0, W, H);
     return out;
   }
-  return { pick, wear, draw };
+  // player layers: the empty place, and one person on a transparent canvas (head to hips) with four faces
+  function place(F, scene, night, W) {
+    const out = document.createElement('canvas'), sq = document.createElement('canvas'), H = W * 9 / 16; out.width = sq.width = sq.height = W; out.height = H;
+    backdrop(F, sq.getContext('2d'), W, { scene, night });
+    const o = out.getContext('2d'); o.filter = `blur(${W / 1280}px)`; o.drawImage(sq, 0, -W * (BG_TOP[scene] ?? .26)); o.filter = 'none';
+    o.globalCompositeOperation = 'multiply'; o.fillStyle = night ? '#8680b4' : '#f2eaec'; o.fillRect(0, 0, W, H);
+    return out;
+  }
+  function cutouts(F, { L, d }, id) {
+    const k = 10, W = 54 * k, H = 62 * k, pose = POSE[hash(id) % POSE.length], out = {};
+    for (const [x, e] of Object.entries({ c: d.expr, g: 'laugh', s: 'surprised', y: 'shy' })) {
+      const fl = document.createElement('canvas'), sh = document.createElement('canvas'), cv = document.createElement('canvas'); fl.width = sh.width = cv.width = W; fl.height = sh.height = cv.height = H;
+      F.draw(fl.getContext('2d'), W / 2, -TOP * k, 100 * k / L.h, { pose, t: 2, look: L, dir: -1, expr: typeof e === 'object' ? F.exprOf(e) : e });
+      const s = sh.getContext('2d'), g = cv.getContext('2d'); s.drawImage(fl, 0, 0); s.globalCompositeOperation = 'source-in'; s.fillStyle = '#4a2236'; s.fillRect(0, 0, W, H);
+      g.globalAlpha = .75; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g.drawImage(sh, Math.cos(a) * 1.8, Math.sin(a) * 1.8); } g.globalAlpha = 1; g.drawImage(fl, 0, 0);
+      out[x] = cv;
+    }
+    return out;
+  }
+  return { pick, wear, draw, place, cutouts };
 })();

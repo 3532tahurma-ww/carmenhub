@@ -56,17 +56,17 @@ function coverText(s, c) {
     <div class="cv-text"><b class="cv-name${size}" style="color:${col}">${esc(name)}</b></div>`;
 }
 
-function card(s, p, r) {
+function card(s, p, r, w) { // w: yeniden izlenen videonun çubuğu
   const c = catOf(s.category);
-  const pr = p[s.id] || 0;
+  const pr = w ?? (p[s.id] || 0);
   const style = `--cc:${catColor(s.category)}${s.cover ? `;background-image:url('${esc(s.cover)}')` : ''}`;
   const co = countryOf(s.country);
   return `<a class="card" href="#/s/${encodeURIComponent(s.id)}">
-    <div class="cover" style="${style}">${s.cover ? '' : coverArt(s) + coverText(s, c)}${pr >= 0.98 ? '<span class="badge" title="Okundu">✓</span>' : isNewS(s) ? '<span class="nbadge">🆕 yeni geldi</span>' : ''}</div>
+    <div class="cover" style="${style}"><span class="wdur">▶ ${mins(s)} dk</span>${s.cover ? '' : coverArt(s) + coverText(s, c)}${pr >= 0.98 ? '<span class="badge" title="İzlendi">✓</span>' : isNewS(s) ? '<span class="nbadge">🆕 yeni geldi</span>' : ''}</div>
     ${pr && pr < 0.98 ? `<div class="bar"><i style="width:${Math.round(pr * 100)}%"></i></div>` : ''}
     <div class="body">
       <h3>${esc(s.title)}</h3>
-      <div class="meta">${c.icon} ${esc(c.name)} · ${mins(s)} dk${r[s.id] ? ' · ★ ' + r[s.id] : ''}${co ? ' · ' + (co.emoji || '🌍') + ' ' + esc(co.name) : ''}</div>
+      <div class="meta">${c.icon} ${esc(c.name)}${r[s.id] ? ' · ★ ' + r[s.id] : ''}${co ? ' · ' + (co.emoji || '🌍') + ' ' + esc(co.name) : ''}</div>
       ${s.series ? `<div class="meta ser">📚 ${esc(s.series)}${s.part ? ' · ' + esc(s.part) + '. bölüm' : ''}</div>` : ''}
       ${s.summary ? `<div class="meta sum">${esc(s.summary)}</div>` : ''}
     </div></a>`;
@@ -88,7 +88,7 @@ function renderCats(show) {
     (cat === 'all' ? '' : `<button class="chip on cc" data-cat="all" style="--cc:${catColor(cat)}">${c.icon} ${esc(c.name)} ✕</button>`) +
     tagSel.map(t => `<button class="chip on" data-untag="${esc(t)}">#${esc(t)} ✕</button>`).join('') +
     `<button class="chip${tagsOpen ? ' on' : ''}" data-toggle="tags">🏷️ Etiketler</button>` +
-    `<button class="chip${unreadOnly ? ' on' : ''}" data-toggle="unread">👁️ Okunmamış</button>` +
+    `<button class="chip${unreadOnly ? ' on' : ''}" data-toggle="unread">👁️ İzlenmemiş</button>` +
     `<select class="chip" id="sort">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}"${k === sort ? ' selected' : ''}>↕️ ${v}</option>`).join('')}</select>` +
     `<button class="chip" data-toggle="layout">${layout === 'list' ? '▦ Izgara' : '☰ Liste'}</button>`;
   $('#sort').onchange = e => { LS.set('sort', e.target.value); showAll = true; home(); };
@@ -114,24 +114,6 @@ document.addEventListener('click', e => {
   if (location.hash === '' || location.hash === '#/') home(); else location.hash = '#/';
   scrollTo(0, 0);
 }, true);
-
-function catsView() {
-  renderCats(false);
-  const all = allStories();
-  const tiles = [{ id: 'all', name: 'Tümü', icon: '✨', desc: 'Bütün kategorilerdeki hikâyeler, en yeniden eskiye.' }, ...DB.categories].map(c => {
-    const n = c.id === 'all' ? all.length : all.filter(s => s.category === c.id).length;
-    return `<button class="cat-tile${c.id === cat ? ' on' : ''}" data-pick="${esc(c.id)}" style="--cc:${c.id === 'all' ? 'var(--c)' : catColor(c.id)}"><span>${c.icon}</span><b>${esc(c.name)}</b><small>${n} hikâye</small></button>`;
-  }).join('');
-  const lands = DB.countries.map(c => `<a class="cat-tile land" href="#/c/${encodeURIComponent(c.id)}" style="--cc:${esc((c.colors || [])[0] || 'var(--c)')}">${flag(c)}<b>${c.emoji || '🌍'} ${esc(c.name)}</b>${c.capital ? `<small>Başkent: ${esc(c.capital)}</small>` : ''}<small>${all.filter(s => s.country === c.id).length} hikâye</small></a>`).join('');
-  view.innerHTML = (lands ? `<h2 class="sec-title">🌍 Ülkeler</h2><div class="cat-grid">${lands}</div>` : '') +
-    (DB.places.length ? `<h2 class="sec-title">📍 Mekânlar</h2><div class="cat-grid">${DB.places.map(placeTile).join('')}</div>` : '') +
-    `<h2 class="sec-title">🗂️ Kategoriler</h2><div class="cat-grid">${tiles}</div>`;
-  view.querySelector('.cat-grid:last-of-type').onclick = e => {
-    const b = e.target.closest('[data-pick]');
-    if (b) { cat = b.dataset.pick; location.hash = '#/'; }
-  };
-  scrollTo(0, 0);
-}
 
 // --- 🔥 gece serisi: gün 05:00'te döner; her 7 gecede bir 🌙 izin gecesi (en çok 3), 7/21/30. gecede 🔑 anahtar ---
 const nightOf = (t = Date.now()) => { const d = new Date(t - 5 * 36e5); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -198,7 +180,7 @@ function nightCards(p) {
   const h = recapOn && byId(LS.get('history', [])[0]);
   if (h) {
     const done = isRead(p, h.id), hk = hookOf(h), nx = followersOf(h).find(x => !isRead(p, x.id)), ph = done && storyPhotos(h).slice(-1)[0];
-    const go = !done ? `<a class="btn primary" href="#/s/${encodeURIComponent(h.id)}">📌 Kaldığın paragraftan devam et</a>`
+    const go = !done ? `<a class="btn primary" href="#/s/${encodeURIComponent(h.id)}">📌 Kaldığın yerden devam et</a>`
       : nx ? `<a class="btn primary" href="#/s/${encodeURIComponent(nx.id)}">▶ Kancanın devamı: ${esc(nx.title)}</a>` : '';
     out.push(`<div class="night-recap" style="--cc:${catColor(h.category)}"><button class="ibtn nr-x" id="nr-x" title="Kapat">✕</button>
       <small>🌙 Önceki gece…</small><b>${esc(h.title)}</b>${h.summary ? `<p>${esc(h.summary)}</p>` : ''}
@@ -251,11 +233,13 @@ function home() {
   }
 
   const title = cat !== 'all' ? `<span class="cdot" style="--cc:${catColor(cat)}"></span>` + catOf(cat).icon + ' ' + esc(catOf(cat).name)
-    : filtered ? '🔎 Sonuçlar' : sort === 'new' ? '🔥 Yeni hikâyeler' : '📚 Hikâyeler';
+    : filtered ? '🔎 Sonuçlar' : sort === 'new' ? '🔥 Yeni videolar' : '🎬 Videolar';
   view.innerHTML = cloud +
     `<h2 class="sec-title">${title} <small class="meta">(${list.length}${q && !textsReady ? ' · metinler aranıyor…' : ''})</small></h2>` +
+    (cat !== 'all' || filtered ? playBtns(cat !== 'all' ? catOf(cat).name : 'Sonuçlar', list.slice(0, 100).map(s => s.id)) : '') +
+    (cat !== 'all' ? `<div class="actions">${lessBtn(cat)}</div>` : '') +
     (cat !== 'all' && catOf(cat).desc ? `<p class="cat-desc">${esc(catOf(cat).desc)}</p>` : '') +
-    grid(list, filtered ? 'Bu filtreye uyan hikâye yok.' : 'Henüz hikâye yok.', filtered ? '🔍' : '📭');
+    grid(list, filtered ? 'Bu filtreye uyan video yok.' : 'Henüz video yok.', filtered ? '🔍' : '📭');
 }
 
 // ana sayfa: öne çıkan + yatay raflar
@@ -265,14 +249,25 @@ function hero(s) {
   return `<a class="hero" href="#/s/${encodeURIComponent(s.id)}" style="--cc:${catColor(s.category)}${s.cover ? `;background-image:url('${esc(s.cover)}')` : ''}">
     ${s.cover ? '' : coverArt(s)}
     <div class="hero-body"><small>⭐ Öne çıkan · ${c.icon} ${esc(c.name)} · ⏱️ ${mins(s)} dk</small>
-      <h2>${esc(s.title)}</h2>${s.summary ? `<p>${esc(s.summary)}</p>` : ''}<span class="btn primary">📖 Oku</span></div></a>`;
+      <h2>${esc(s.title)}</h2>${s.summary ? `<p>${esc(s.summary)}</p>` : ''}<span class="btn primary">▶ İzle</span></div></a>`;
+}
+// son izlenenler, favoriler ve 4+ yıldızların etiket / kişi / türüne en yakın izlenmemişler
+function forYou(p, n = 10) {
+  const r = ratings(), seeds = [...new Set([...LS.get('history', []).slice(0, 8), ...favs(), ...Object.keys(r).filter(k => r[k] >= 4)])].map(byId).filter(Boolean);
+  if (!seeds.length) return [];
+  const w = {}, add = (k, v) => { w[k] = (w[k] || 0) + v; };
+  seeds.forEach(s => { (s.tags || []).forEach(t => add('#' + t, 1)); (s.characters || []).forEach(c => add('@' + c, 2)); add(s.category, 2); });
+  return allStories().filter(s => !(p[s.id] > 0) && !seeds.includes(s))
+    .map(s => [((s.tags || []).reduce((a, t) => a + (w['#' + t] || 0), 0) + (s.characters || []).reduce((a, c) => a + (w['@' + c] || 0), 0) + (w[s.category] || 0)) * (0.8 + Math.random() * 0.4) * (less()[s.category] ? 0.2 : 1), s])
+    .filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, n).map(x => x[1]);
 }
 function homeShelves(p) {
   const all = allStories(), r = ratings();
   const byNew = sortList([...all], 'new');
   const unread = byNew.filter(s => !(p[s.id] > 0));
-  const featPool = (unread.length ? unread : byNew).slice(0, 8);
-  const cont = all.filter(s => p[s.id] > 0 && p[s.id] < 0.98);
+  const L = less(), fp = (unread.length ? unread : byNew).filter(s => !L[s.category]), featPool = (fp.length ? fp : byNew).slice(0, 8);
+  const wl = watching(p), wids = new Set(wl.map(x => x[0].id)), fy = forYou(p);
+  const cont = all.filter(s => p[s.id] > 0 && p[s.id] < 0.98 && !wids.has(s.id));
   const since = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
   let week = byNew.filter(s => String(s.date || '') >= since), weekTitle = '🆕 Bu hafta';
   if (week.length < 4) { week = byNew; weekTitle = '🆕 En yeniler'; }
@@ -289,14 +284,17 @@ function homeShelves(p) {
       <div class="cv-text"><b class="cv-name sm">${esc(n)}</b></div><span class="badge">${done}/${l.length}</span></div>
     <div class="body"><h3>${esc(n)}</h3><div class="meta">📚 ${l.length} bölüm · sıradaki ${l.indexOf(next) + 1}. bölüm</div></div></a>`;
   const lands = DB.countries.map(c => `<a class="land-banner" href="#/c/${encodeURIComponent(c.id)}" style="--f1:${esc(c.colors?.[0] || '#555')};--f2:${esc(c.colors?.[1] || '#999')};--f3:${esc(c.colors?.[2] || '#333')}">
-    ${flag(c)}<b>${c.emoji || '🌍'} ${esc(c.name)}</b><small>${c.capital ? 'Başkent ' + esc(c.capital) + ' · ' : ''}${all.filter(s => s.country === c.id).length} hikâye →</small></a>`).join('');
-  const recAsk = `<a class="menu-item rec-cta" href="${LS.get('rec', null) ? '#/rec/sonuc' : '#/rec'}"><span>🔮</span><b>Ne okusam?</b><small>${LS.get('rec', null) ? 'Önerilerine bak →' : 'Birkaç soru, sana uygun öneriler →'}</small></a>`;
-  return nightCards(p) + hero(featPool[Math.floor(Math.random() * featPool.length)]) + yolCard() + recAsk +
-    row('📌 Devam et', cont) +
+    ${flag(c)}<b>${c.emoji || '🌍'} ${esc(c.name)}</b><small>${c.capital ? 'Başkent ' + esc(c.capital) + ' · ' : ''}${all.filter(s => s.country === c.id).length} video →</small></a>`).join('');
+  const recAsk = `<a class="menu-item rec-cta" href="${LS.get('rec', null) ? '#/rec/sonuc' : '#/rec'}"><span>🔮</span><b>Ne izlesem?</b><small>${LS.get('rec', null) ? 'Önerilerine bak →' : 'Birkaç soru, sana uygun öneriler →'}</small></a>`;
+  const shortsAsk = `<a class="menu-item rec-cta" href="#/kisalar"><span>🎞️</span><b>Kısalar</b><small>Kaydır, beğendiğini izle →</small></a>`;
+  return nightCards(p) + hero(featPool[Math.floor(Math.random() * featPool.length)]) + `<div class="ctas">${yolCard()}${recAsk}${shortsAsk}</div>` +
+    (wl.length + cont.length ? `<h2 class="sec-title">▶ İzlemeye devam et</h2><div class="shelf">${[...wl, ...cont.map(s => [s, p[s.id]])].map(([s, q]) => card(s, p, r, q)).join('')}</div>` : '') +
+    row('🔔 Aboneliklerin', subFeed(p).slice(0, 12)) +
+    (fy.length ? `<h2 class="sec-title">✨ Sana önerilen</h2>${grid(fy)}` : '') +
     row(weekTitle, week.slice(0, 12)) +
     (series.length ? `<h2 class="sec-title">📚 Seriler</h2><div class="shelf">${series.map(scard).join('')}</div>` : '') +
     (lands ? `<h2 class="sec-title">🌍 Ülkeler</h2><div class="lands">${lands}</div>` : '') +
     row('🎲 Keşfet', disc, ' <button class="btn" id="shuffle">🔀 Karıştır</button>') +
     `<h2 class="sec-title">🗂️ Kategoriler</h2><div class="catstrip">${cats.map(([c, l]) => `<button class="chip cc-chip" data-go-cat="${esc(c.id)}" style="--cc:${catColor(c.id)}">${c.icon} ${esc(c.name)} <small>${l.length}</small></button>`).join('')}</div>` +
-    `<div class="actions center"><button class="btn primary" id="show-all">📚 Tüm hikâyeleri listele (${all.length})</button></div>`;
+    `<div class="actions center"><button class="btn primary" id="show-all">🎬 Tüm videoları listele (${all.length})</button></div>`;
 }

@@ -8,8 +8,8 @@ function peopleView() {
   const chips = Object.entries(PEOPLE_F).map(([k, [lb]]) => [k, lb, count(k)]).filter(([k, , n]) => n || k === F || k === 'all');
   list = list.filter(p => PEOPLE_F[F][1](p, pr)).sort((a, b) => b.stories.length - a.stories.length || a.name.localeCompare(b.name, 'tr'));
   const map = q || F !== 'all' ? '' : relMap(relEdges());
-  view.innerHTML = `<h2 class="sec-title">👩 Kişiler (${list.length})</h2>` +
-    (map ? `<details class="relmap"><summary>🕸️ İlişki haritası <small class="meta">· renkli çizgi: tanımlı ilişki, gri: aynı hikâyede</small></summary>${map}</details>` : '') +
+  view.innerHTML = (q ? '' : haloRow(pr)) + `<h2 class="sec-title">👩 Kanallar <small class="meta">(${list.length})</small></h2>` +
+    (map ? `<details class="relmap"><summary>🕸️ İlişki haritası <small class="meta">· renkli çizgi: tanımlı ilişki, gri: aynı videoda</small></summary>${map}</details>` : '') +
     `<div class="pgal-f">${chips.map(([k, lb, n]) => `<button class="chip${k === F ? ' on' : ''}" data-pf="${k}" aria-pressed="${k === F}">${lb} <small>${n}</small></button>`).join('')}</div>` +
     (list.length ? `<div class="pgal">${list.map(p => galCard(p, pr)).join('')}</div>` : emptyBox('🔍', 'Kimse bulunamadı.'));
   view.querySelector('.pgal-f').onclick = e => { const b = e.target.closest('[data-pf]'); if (!b) return; const x = b.parentNode.scrollLeft; pplF = b.dataset.pf; peopleView(); view.querySelector('.pgal-f').scrollLeft = x; };
@@ -20,6 +20,7 @@ const hairTxt = p => String(p.look || '').toLocaleLowerCase('tr').split(/[;,.(]/
 const PEOPLE_F = {
   all: ['👩 Hepsi', () => true],
   met: ['💞 Tanıştıklarım', (p, pr) => p.stories.some(s => isRead(pr, s.id))],
+  subs: ['🔔 Aboneliklerim', p => !!subs()[p.id]],
   hook: ['🪝 Seni bekleyenler', (p, pr) => !!p.ledger?.sonraki && p.stories.some(s => isRead(pr, s.id))],
   fresh: ['🆕 Yeni', p => p.stories.some(isNewS)],
   blonde: ['Sarışın', p => /sarı(?!l)|platin|bal (sarısı|köpüğü|rengi)/.test(hairTxt(p))],
@@ -33,7 +34,7 @@ const galCard = (p, pr) => {
   const read = p.stories.filter(s => isRead(pr, s.id)).length, say = (String(p.voice || '').match(/"([^"]{7,48})"/) || [])[1];
   return `<a class="pcard" href="#/p/${encodeURIComponent(p.id)}" style="--h:${hue(p.name)}">
     ${portraitOf(p, true) ? `<img src="${portraitOf(p, true)}" alt="" loading="lazy">` : `<span class="pc-l">${esc(p.name[0])}</span>`}
-    <span class="pc-n">📖 ${read ? read + '/' : ''}${p.stories.length}</span>
+    <span class="pc-n">${subs()[p.id] ? '🔔 ' : ''}🎬 ${read ? read + '/' : ''}${p.stories.length}</span>
     <span class="pc-b"><b>${esc(p.name)}${p.age ? ', ' + p.age : ''}</b><small>${esc(p.rels[0] || '')}</small>${say ? `<i>“${esc(say)}”</i>` : ''}</span></a>`;
 };
 
@@ -78,11 +79,11 @@ function albumOf(p, pr = progress()) {
   const refs = new Set(rd.flatMap(s => storyPhotos(s).filter(r => r.ref).map(r => r.ref)));
   const own = (p.photos || []).map((x, i) => {
     const key = p.id + '#' + (i + 1), need = (x.lv || 1) - rd.length;
-    return { p, x, key, lock: need > 0 && !refs.has(key) && !K.open.includes(key) ? `🔒 ${p.name} · ${need} hikâye daha` : '' };
+    return { p, x, key, lock: need > 0 && !refs.has(key) && !K.open.includes(key) ? `🔒 ${p.name} · ${need} video daha` : '' };
   });
   const got = sortList([...p.stories], 'old').flatMap(s => storyPhotos(s).filter(r => !r.ref && r.p.id === p.id).map((r, j) => {
     const key = s.id + '@' + j;
-    return { p, x: r.x, key, sid: s.id, lock: isRead(pr, s.id) || K.open.includes(key) ? '' : `🔒 “${s.title}” hikâyesinde` };
+    return { p, x: r.x, key, sid: s.id, lock: isRead(pr, s.id) || K.open.includes(key) ? '' : `🔒 “${s.title}” videosunda` };
   }));
   return [...own, ...got];
 }
@@ -147,10 +148,11 @@ function profile(id) {  renderCats(false);
   const LG = lookGroups(p.look), tile = (ic, lb, v) => v ? `<div class="pf-tile"><small>${ic} ${lb}</small><div>${v}</div></div>` : '';
   const brief = k => { const g = LG.find(x => x[2] === k); const v = g && (g[3].find(x => /göz(?!lük)/i.test(x)) || g[3][0]); return v ? swatch(v) + esc(cap(v)) : ''; };
   const sum = `<div class="pf-tiles">${LG.slice(0, 3).map(g => tile(g[1], g[2], brief(g[2]))).join('')}${tile('💗', 'En sevdiği', p.likes ? esc(cap(parts(p.likes)[0])) : '')}</div>
-    ${rels.length ? `<h4 class="pp-sub">🕸️ Yakın çevresi</h4><div class="pf-circle">${rels.slice(0, 6).map(([r, q]) => `<a href="#/p/${encodeURIComponent(q.id)}">${avatar(q)}<b>${esc(q.name)}</b><small>${esc(r.types[0] || 'aynı hikâyede')}</small></a>`).join('')}</div>` : ''}
+    ${rels.length ? `<h4 class="pp-sub">🕸️ Yakın çevresi</h4><div class="pf-circle">${rels.slice(0, 6).map(([r, q]) => `<a href="#/p/${encodeURIComponent(q.id)}">${avatar(q)}<b>${esc(q.name)}</b><small>${esc(r.types[0] || 'aynı videoda')}</small></a>`).join('')}</div>` : ''}
     <h4 class="pp-sub">🗂️ Birlikte en çok</h4>${bars(catN.slice(0, 4))}
     ${tagN.length ? `<h4 class="pp-sub">🏷️ Sık geçen etiketler</h4><div class="tags pp-chips">${tagN.map(([k, n]) => `<span class="tag">${esc(k)}${n > 1 ? ` <small>×${n}</small>` : ''}</span>`).join('')}</div>` : ''}`;
   const S = [
+    ['stories', '🎬', 'Videoları', list.length, playBtns(p.name, old.map(s => s.id)) + grid(list)],
     ['sum', '🪪', 'Özet', '', sum],
     p.look && ['look', '👁️', 'Görünüş', '', `<div class="pf-look">${LG.map(([, ic, lb, v]) => `<div><h4>${ic} ${lb}</h4><ul>${v.map(x => `<li>${swatch(x)}${esc(cap(x))}</li>`).join('')}</ul></div>`).join('')}</div>`],
     p.voice && ['voice', '🗣️', 'Konuşması', '', quotes(p.voice)],
@@ -159,47 +161,44 @@ function profile(id) {  renderCats(false);
     alb.length && ['photos', '📸', 'Fotoğrafları', `${alb.filter(a => !a.lock).length}/${alb.length}`, (() => {
       const sec = (l, h) => l.length ? `${h}<div class="ph-grid">${l.map(a => phPanel(p, a.x, alb.indexOf(a), true, 0, a.lock)).join('')}</div>` : '';
       const keys = phKeys().n;
-      return `<p class="meta">Kareler okudukça açılır: 🔥 1 hikâye, 🔥🔥 2, 🔥🔥🔥 3.${keys ? ` · 🔑 ${keys} anahtarın var: kilitli bir kareye dokun.` : ''}</p>`
+      return `<p class="meta">Kareler izledikçe açılır: 🔥 1 video, 🔥🔥 2, 🔥🔥🔥 3.${keys ? ` · 🔑 ${keys} anahtarın var: kilitli bir kareye dokun.` : ''}</p>`
         + sec(alb.filter(a => !a.sid), '') + sec(alb.filter(a => a.sid), '<h4 class="pp-sub">📱 Ondan gelenler</h4>');
     })()],
     ['ledger', '📒', 'Durum defteri', '', `<div class="rows ledger">
-      ${lrow('1️⃣', 'İlk hikâye', first && slink(first))}
-      ${list.length > 1 ? lrow('🕘', 'Son hikâye', slink(last)) : ''}
+      ${lrow('1️⃣', 'İlk video', first && slink(first))}
+      ${list.length > 1 ? lrow('🕘', 'Son video', slink(last)) : ''}
       ${lrow('🎈', 'Kondom', esc(L.kondom || ''))}
       ${lrow('🛑', 'Güvenli kelime', esc(L.kelime || ''))}
       ${lrow('🚧', 'Sınırlar', esc(L.sinir || ''))}
       ${lrow('🪝', 'Sıradaki', esc(L.sonraki || ''))}
-    </div><div class="actions"><a class="btn" href="#/idea/${encodeURIComponent(p.id)}">💡 Bu kişiyle yeni hikâye fikri</a></div>`],
+    </div><div class="actions"><a class="btn" href="#/idea/${encodeURIComponent(p.id)}">💡 Bu kişiyle yeni video fikri</a></div>`],
     ['world', '🗺️', 'Dünyası', '', `<div class="rows">
       ${co ? `<div class="row"><span>🌍 Ülke</span><div><a href="#/c/${encodeURIComponent(p.country)}">${co.emoji || ''} ${esc(co.name)}</a></div></div>` : ''}
       ${lrow('🗂️', 'Kategoriler', bars(catN))}
       ${lrow('📍', 'Mekânlar', pls.map(m => `<a href="#/m/${encodeURIComponent(m.id)}">${m.icon || '📍'} ${esc(m.name)}</a>`).join(', '))}
     </div>`],
     rels.length && ['rels', '🕸️', 'İlişkileri', rels.length, `<div class="rel-list">${rels.map(([r, q]) => `<a class="rel" href="#/p/${encodeURIComponent(q.id)}">${avatar(q)}<div><b>${esc(q.name)}${q.age ? ', ' + q.age : ''}</b>
-      <small>${esc(r.types.join(' · ') || 'aynı hikâyede')}${r.shared ? ` · ${r.shared} ortak hikâye` : ''}</small></div></a>`).join('')}</div>`],
-    ['tl', '🕰️', 'Zaman çizelgesi', '', `<ol class="timeline">${tl}</ol>`],
-    ['stories', '📖', 'Hikâyeleri', list.length, grid(list)]
+      <small>${esc(r.types.join(' · ') || 'aynı videoda')}${r.shared ? ` · ${r.shared} ortak video` : ''}</small></div></a>`).join('')}</div>`],
+    ['tl', '🕰️', 'Zaman çizelgesi', '', `<ol class="timeline">${tl}</ol>`]
   ].filter(Boolean);
-  if (!S.some(x => x[0] === profTab)) profTab = S[0][0];
+  // dört sekme: Videolar · Hakkında · Fotoğraflar · İlişkiler
+  const sec1 = k => S.find(x => x[0] === k), about = ['sum', 'look', 'voice', 'likes', 'intro', 'ledger', 'world', 'tl'].map(sec1).filter(Boolean);
+  const S4 = [sec1('stories'), ['about', 'ℹ️', 'Hakkında', '', about.map(([, ic, lb, , h], i) => `<details class="ab"${i < 3 ? ' open' : ''}><summary>${ic} ${lb}</summary>${h}</details>`).join('')], sec1('photos'), sec1('rels')].filter(Boolean);
+  if (!S4.some(x => x[0] === profTab)) profTab = 'stories';
   view.innerHTML = `<article class="reader profile">
-    <div class="pf-hero" style="--h:${hue(p.name)}">
-      ${portraitOf(p, true) ? `<img src="${portraitOf(p, true)}" alt="${esc(p.name)} portresi">` : `<span class="pf-l">${esc(p.name[0])}</span>`}
-      <div class="pf-id">
-        <h1>${esc(p.name)}${p.age ? ', ' + p.age : ''}</h1>
-        <div class="pf-rel">${esc(p.rels[0] || '')}${co ? ` · ${co.emoji || '🌍'} ${esc(co.name)}` : ''}</div>
-        ${say ? `<q>${esc(say)}</q>` : ''}
-        ${traitChips(p)}
-      </div>
-    </div>
-    <div class="pf-prog"><span>📖 ${read}/${list.length} hikâye okundu</span><i><b style="width:${list.length ? Math.round(read / list.length * 100) : 0}%"></b></i></div>
+    <div class="ch-ban" style="--cc:hsl(${hue(p.name)} 45% 40%)"><div class="rl" id="chban"><div class="wt-bg">${stHtml(last, trPlan(p, last), 1)}</div></div><button class="btn primary" id="chplay">▶ Fragman</button></div>
+    <div class="ch-id">${avatar(p, ' big')}<div><h1>${esc(p.name)}${p.age ? ', ' + p.age : ''}</h1>
+        <div class="pf-rel">${esc(p.rels[0] || '')}${co ? ` · ${co.emoji || '🌍'} ${esc(co.name)}` : ''}</div><small class="meta">🎬 ${list.length} video${subs()[p.id] ? ` · 🔔 ${esc(subs()[p.id])}` : ''}</small></div>${subBtn(p.id)}</div>
+    ${say ? `<q class="ch-say">${esc(say)}</q>` : ''}${traitChips(p)}
+    <div class="pf-prog"><span>🎬 ${read}/${list.length} video izlendi</span><i><b style="width:${list.length ? Math.round(read / list.length * 100) : 0}%"></b></i></div>
     ${L.sonraki && read ? `<div class="pf-hook"><b>🪝 Seni bekliyor</b>${esc(L.sonraki)}</div>` : ''}
-    <div class="pf-cta">${next ? `<a class="btn primary" href="#/s/${encodeURIComponent(next.id)}">${pr[next.id] > 0 ? '▶ Devam et' : read ? '▶ Sıradaki hikâye' : '▶ Tanış'}<small>${esc(next.title)}</small></a>` : `<a class="btn primary" href="#/idea/${encodeURIComponent(p.id)}">💡 Hepsini okudun<small>Yeni hikâye fikri üret</small></a>`}</div>
-    <div class="ptabs" role="tablist">${S.map(([k, ic, lb, n]) => `<button class="ptab${k === profTab ? ' on' : ''}" data-pt="${k}" role="tab"><span class="pt-ic">${ic}</span><b>${lb}</b>${n ? `<small>${n}</small>` : ''}</button>`).join('')}</div>
+    <div class="pf-cta">${next ? `<a class="btn primary" href="#/s/${encodeURIComponent(next.id)}">${pr[next.id] > 0 ? '▶ Devam et' : read ? '▶ Sıradaki video' : '▶ Tanış'}<small>${esc(next.title)}</small></a>` : `<a class="btn primary" href="#/idea/${encodeURIComponent(p.id)}">💡 Hepsini izledin<small>Yeni video fikri üret</small></a>`}</div>
+    <div class="ptabs ch-tabs" role="tablist">${S4.map(([k, ic, lb, n]) => `<button class="ptab${k === profTab ? ' on' : ''}" data-pt="${k}" role="tab"><span class="pt-ic">${ic}</span><b>${lb}</b>${n ? `<small>${n}</small>` : ''}</button>`).join('')}</div>
     <section class="ppanel" id="ppanel"></section>
   </article>`;
   const show = k => {
     profTab = k;
-    const sec = S.find(x => x[0] === k);
+    const sec = S4.find(x => x[0] === k);
     view.querySelectorAll('.ptab').forEach(b => b.classList.toggle('on', b.dataset.pt === k));
     const pn = $('#ppanel');
     pn.innerHTML = `<h3 class="pp-h">${sec[1]} ${sec[2]}${sec[3] ? ` <small class="meta">${sec[3]}</small>` : ''}</h3>${sec[4]}`;
@@ -218,6 +217,10 @@ function profile(id) {  renderCats(false);
   };
   view.querySelector('.ptabs').onclick = e => { const b = e.target.closest('[data-pt]'); if (b) show(b.dataset.pt); };
   show(profTab);
+  let tr = null;
+  const ban = $('#chban'), still = () => { tr?.stop(); tr = null; ban.classList.remove('paused'); ban.innerHTML = `<div class="wt-bg">${stHtml(last, trPlan(p, last), 1)}</div>`; $('#chplay').hidden = false; };
+  $('#chplay').onclick = () => { $('#chplay').hidden = true; tr = reel(ban, trItems(p, last), { end: still }); };
+  ban.onclick = () => tr?.toggle();
   scrollTo(0, 0);
 }
 let profTab = '';
@@ -233,7 +236,7 @@ function countryView(id, cityId) {
   const women = people().filter(p => p.country === id);
   const col = c.colors || [];
   const cities = (c.cities || []).map(x => `<a class="city${city?.id === x.id ? ' on' : ''}" href="#/c/${encodeURIComponent(id)}${city?.id === x.id ? '' : '/' + encodeURIComponent(x.id)}">
-    <b>📍 ${esc(x.name)}</b><small>${inC.filter(s => s.city === x.id).length} hikâye</small><p>${esc(x.desc || '')}</p></a>`).join('');
+    <b>📍 ${esc(x.name)}</b><small>${inC.filter(s => s.city === x.id).length} video</small><p>${esc(x.desc || '')}</p></a>`).join('');
   const mats = Object.entries(c.materials || {}).map(([k, v]) => `<details class="mat"><summary>${MAT_LABEL[k] || esc(k)} <small class="meta">${v.length}</small></summary><div class="tags">${v.map(x => `<span class="tag trait">${esc(x)}</span>`).join('')}</div></details>`).join('');
   const byCat = DB.categories.map(k => [k, list.filter(s => s.category === k.id)]).filter(x => x[1].length);
   view.innerHTML = `<section class="land-hero" style="--f1:${esc(col[0] || '#555')};--f2:${esc(col[1] || '#999')};--f3:${esc(col[2] || '#333')}">
@@ -243,9 +246,9 @@ function countryView(id, cityId) {
   ${DB.places.some(m => m.country === id) ? `<h2 class="sec-title">📍 Mekânlar</h2><div class="cat-grid">${DB.places.filter(m => m.country === id).map(placeTile).join('')}</div>` : ''}
   ${mats ? `<h2 class="sec-title">🧺 Malzemeler</h2><div class="mats">${mats}</div>` : ''}
   ${women.length ? `<h2 class="sec-title">👩 ${esc(c.name)}lı kadınlar (${women.length})</h2><div class="shelf people-shelf">${women.map(personCard).join('')}</div>` : ''}
-  <h2 class="sec-title">📖 ${city ? esc(city.name) + "'de geçenler" : 'Hikâyeler'} <small class="meta">(${list.length})</small>${city ? ` <a class="btn" href="#/c/${encodeURIComponent(id)}">Tümü</a>` : ''}</h2>` +
+  <h2 class="sec-title">📖 ${city ? esc(city.name) + "'de geçenler" : 'Videolar'} <small class="meta">(${list.length})</small>${city ? ` <a class="btn" href="#/c/${encodeURIComponent(id)}">Tümü</a>` : ''}</h2>` +
     (byCat.length ? `<div class="catstrip sm">${byCat.map(([k, l]) => `<span class="chip cc-chip" style="--cc:${catColor(k.id)}">${k.icon} ${esc(k.name)} <small>${l.length}</small></span>`).join('')}</div>` + grid(list)
-      : emptyBox('📭', city ? 'Bu şehirde geçen hikâye henüz yok.' : 'Bu ülkede geçen hikâye henüz yok.'));
+      : emptyBox('📭', city ? 'Bu şehirde geçen video henüz yok.' : 'Bu ülkede geçen video henüz yok.'));
   scrollTo(0, 0);
 }
 
@@ -257,10 +260,10 @@ function placeView(id) {
   const list = sortList(allStories().filter(s => ids.has(s.id)), 'new');
   const co = countryOf(m.country), city = co && m.city ? (co.cities || []).find(x => x.id === m.city)?.name || m.city : '';
   const women = people().filter(p => p.stories.some(s => ids.has(s.id))).sort((a, b) => b.stories.length - a.stories.length);
-  view.innerHTML = `<section class="place-hero"><span>${m.icon || '📍'}</span><div><h1>${esc(m.name)}</h1>
+  view.innerHTML = `<section class="ex-hero" style="${bgStyle(placeKey(m))}"><div><h1>${m.icon || '📍'} ${esc(m.name)}</h1>
     ${co ? `<div class="meta"><a href="#/c/${encodeURIComponent(co.id)}${m.city ? '/' + encodeURIComponent(m.city) : ''}">${co.emoji || '🌍'} ${esc(co.name)}${city ? ' · ' + esc(city) : ''}</a></div>` : ''}
-    ${m.desc ? `<p>${esc(m.desc)}</p>` : ''}</div></section>
+    ${m.desc ? `<p>${esc(m.desc)}</p>` : ''}${playBtns(m.name, list.map(s => s.id))}</div></section>
     ${women.length ? `<h2 class="sec-title">👩 Burada görülenler (${women.length})</h2><div class="shelf people-shelf">${women.map(personCard).join('')}</div>` : ''}
-    <h2 class="sec-title">📖 Burada geçen ya da anılan hikâyeler <small class="meta">(${list.length})</small></h2>${grid(list, 'Bu mekânda henüz hikâye yok.', '📍')}`;
+    <h2 class="sec-title">🎬 Burada geçen ya da anılan videolar <small class="meta">(${list.length})</small></h2>${grid(list, 'Bu mekânda henüz video yok.', '📍')}`;
   scrollTo(0, 0);
 }

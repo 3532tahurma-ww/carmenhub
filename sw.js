@@ -5,10 +5,10 @@
  * data/text/<kategori>.json?v=<özet> içeriğe göre adlanır: bir kez iner, değişmedikçe önbellekten gelir.
  * Yeni sürüm yayınlarken VERSION'ı artır, eski önbellek silinir.
  */
-const VERSION = 'carmenhub-v140';
+const VERSION = 'carmenhub-v145';
 const CORE = [
   './', './index.html', './manifest.json', './css/style.css', './data/index.json',
-  './js/core.js', './js/data.js', './js/home.js', './js/reader.js', './js/people.js', './js/idea.js', './js/yol.js', './js/rec.js', './js/library.js', './js/main.js',
+  './js/core.js', './js/data.js', './js/home.js', './js/reader.js', './js/people.js', './js/scenes.js', './js/channel.js', './js/explore.js', './js/watch.js', './js/idea.js', './js/yol.js', './js/rec.js', './js/library.js', './js/main.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
 ];
 const IMG_CACHE = 'carmenhub-img';

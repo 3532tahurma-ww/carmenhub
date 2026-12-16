@@ -1,4 +1,4 @@
-﻿# CarmenHub: adds a batch of new stories (plus profile/place/glossary changes) to stories.json in one go,
+# CarmenHub: adds a batch of new stories (plus profile/place/glossary changes) to stories.json in one go,
 # then runs kalip-kontrol, build-data (data\), Carmen build-hub, bumps both sw.js versions and runs the smoke test.
 # Usage: powershell -ExecutionPolicy Bypass -File tools\add-stories.ps1 <batch-dir> [-DryRun] [-NoCheck] [-NoPublish]
 # <batch-dir> holds meta.json + one text file per story. Format: CLAUDE.md "Hikaye partisi ekleme".
@@ -160,6 +160,8 @@ if (-not $NoPublish) {
   if ($LASTEXITCODE) { throw 'build-data failed' }
   & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\tools\build-covers.ps1" ($ids -join ',')
   if ($LASTEXITCODE) { 'WARNING: build-covers failed, stories without a cover keep the pattern' }
+  & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\tools\build-covers.ps1" -Layers -Missing
+  if ($LASTEXITCODE) { 'WARNING: build-covers -Layers failed, new characters have no figure in the player (the cover is shown)' }
   & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\tools\build-data.ps1"
   if ($LASTEXITCODE) { throw 'build-data failed' }
   & powershell -NoProfile -ExecutionPolicy Bypass -File "$carmen\tools\build-hub.ps1" -Src $path

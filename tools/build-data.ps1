@@ -45,6 +45,13 @@ $d['portraits'] = $pics
 $covers = [System.Collections.Generic.Dictionary[string,object]]::new()
 foreach ($f in Get-ChildItem "$root\img\c\*.webp" -ErrorAction SilentlyContinue) { $covers[$f.BaseName] = ([BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($f.FullName))) -replace '-', '').Substring(0, 8).ToLower() }
 $d['covers'] = $covers
+# player stage (build-covers.ps1 -Layers): cutouts by profile id, backgrounds by place-d|n
+$figs = [System.Collections.Generic.Dictionary[string,object]]::new()
+foreach ($f in Get-ChildItem "$root\img\f\*-c.webp" -ErrorAction SilentlyContinue) { $figs[($f.BaseName -replace '-c$', '')] = ([BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($f.FullName))) -replace '-', '').Substring(0, 8).ToLower() }
+$d['figs'] = $figs
+$bgs = [System.Collections.Generic.Dictionary[string,object]]::new()
+foreach ($f in Get-ChildItem "$root\img\b\*.webp" -ErrorAction SilentlyContinue) { $bgs[$f.BaseName] = ([BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($f.FullName))) -replace '-', '').Substring(0, 8).ToLower() }
+$d['bgs'] = $bgs
 [IO.File]::WriteAllText("$root\data\index.json", (ConvertTo-Text $d), $enc)
 $sum = (Get-ChildItem "$root\data\text\*.json" | Measure-Object Length -Sum).Sum
 "data: index.json $([Math]::Round((Get-Item "$root\data\index.json").Length / 1KB)) KB, $($files.Count) text files $([Math]::Round($sum / 1KB)) KB"

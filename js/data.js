@@ -13,7 +13,7 @@ const countryOf = id => DB.countries.find(c => c.id === id);
 const flag = c => `<div class="flag">${(c.colors || []).map(x => `<i style="background:${esc(x)}"></i>`).join('')}</div>`;
 const placeOf = id => DB.places.find(m => m.id === id);
 const placesOf = s => DB.places.filter(m => (m.stories || []).includes(s.id));
-const placeTile = m => `<a class="cat-tile" href="#/m/${encodeURIComponent(m.id)}"><span>${m.icon || '📍'}</span><b>${esc(m.name)}</b><small>${(m.stories || []).filter(byId).length} hikâye</small></a>`;
+const placeTile = m => `<a class="ex-pl" href="#/m/${encodeURIComponent(m.id)}" style="${bgStyle(placeKey(m))}"><b>${m.icon || '📍'} ${esc(m.name)}</b><small>${(m.stories || []).filter(byId).length} video</small></a>`;
 const CAT_COLOR = {
   deephug: '#e07a5f', olay: '#8e7dbe', sohbet: '#4a90d9', romantik: '#9b59b6', parti: '#ff4fa3', surtme: '#ff5722',
   korunma: '#2ecc71', icerde: '#c0392b', onsevisme: '#e84393', masaj: '#16a085', yasak: '#3d9970', hamilelik: '#f39c9c',
@@ -46,7 +46,7 @@ function words(s) {
   if (!wc.has(s)) wc.set(s, fullText(s).split(/\s+/).filter(Boolean).length);
   return wc.get(s);
 }
-const mins = s => Math.max(1, Math.round(words(s) / 200));
+const mins = s => Math.max(1, Math.round(words(s) / 162)); // izleme süresi (watch.js WT_WORD + WT_BASE)
 function hayOf(s) {
   if (hay.has(s)) return hay.get(s);
   const h = [s.title, s.summary, s.series, ...(s.tags || []), ...(s.characters || []), fullText(s)].join(' ').toLocaleLowerCase('tr');
@@ -78,7 +78,7 @@ function whoOf(s) {
   const rel = head.includes(' · ') ? head.slice(head.indexOf(' · ') + 3).trim() : '';
   const sep = t.indexOf('\n\n— — —\n\n');
   const intro = head && sep > nl ? t.slice(nl + 1, sep).trim() : '';
-  const list = [...head.matchAll(/(\p{Lu}\p{Ll}+), (\d+)/gu)].map(m => ({ name: m[1], age: +m[2] }));
+  const list = [...head.matchAll(/(\p{Lu}\p{Ll}+(?: \p{Lu}\p{Ll}+)*), (\d+)/gu)].map(m => ({ name: m[1], age: +m[2] }));
   if (!list.length) (s.characters || []).forEach(n => list.push({ name: n, age: 0 }));
   return list.map(x => ({ ...x, rel, intro }));
 }
@@ -129,7 +129,7 @@ function relMap(E) {
   order.forEach((id, i) => { const a = i / n * 2 * Math.PI - Math.PI / 2; pos[id] = [C + R * Math.cos(a), C + R * Math.sin(a), a]; });
   const lines = E.map(e => {
     const [x1, y1] = pos[e.a], [x2, y2] = pos[e.b];
-    return `<path d="M${f(x1)} ${f(y1)} Q${C} ${C} ${f(x2)} ${f(y2)}"${e.types.length ? ' class="typed"' : ''} style="stroke-width:${Math.min(6, 1 + e.shared)}"><title>${esc(P[e.a].name)} – ${esc(P[e.b].name)}: ${esc([...e.types, e.shared ? e.shared + ' ortak hikâye' : ''].filter(Boolean).join(', '))}</title></path>`;
+    return `<path d="M${f(x1)} ${f(y1)} Q${C} ${C} ${f(x2)} ${f(y2)}"${e.types.length ? ' class="typed"' : ''} style="stroke-width:${Math.min(6, 1 + e.shared)}"><title>${esc(P[e.a].name)} – ${esc(P[e.b].name)}: ${esc([...e.types, e.shared ? e.shared + ' ortak video' : ''].filter(Boolean).join(', '))}</title></path>`;
   }).join('');
   const nodes = order.map(id => {
     const [x, y, a] = pos[id], p = P[id], r = 5 + Math.min(8, p.stories.length), right = Math.cos(a) >= -1e-9, deg = a * 180 / Math.PI + (right ? 0 : 180);

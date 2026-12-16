@@ -2,10 +2,10 @@
 // --- yönlendirme ---
 function route() {
   const h = location.hash.slice(1) || '/';
-  const nav = /^\/(favs|history|lists|l\/|quotes)/.test(h) ? 'favs' : h.startsWith('/cats') || h.startsWith('/c/') || h.startsWith('/m/') ? 'cats'
+  const nav = /^\/(favs|history|lists|l\/|quotes|moments|lib|later|subs)/.test(h) ? 'favs' : h.startsWith('/cats') || h.startsWith('/c/') || h.startsWith('/m/') || h.startsWith('/y/') ? 'cats'
     : /^\/(more|import|stats|idea|health|hooks)/.test(h) ? 'more' : h.startsWith('/yol') ? 'yol' : h.startsWith('/people') || h.startsWith('/p/') ? 'people' : 'home';
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
-  if (!h.startsWith('/s/')) { curMood = ''; document.documentElement.dataset.mood = ''; }
+  if (!/^\/[sr]\//.test(h)) { curMood = ''; document.documentElement.dataset.mood = ''; }
   const yb = $('[data-nav="yol"]');
   if (yb) { const c = yolGet().cur, pr = progress(); yb.dataset.n = c ? c.tasks.filter((t, i) => !yolDone(c, t, i, pr)).length || '' : ''; }
   $('#rprog i').style.width = '0';
@@ -13,7 +13,10 @@ function route() {
   rleft.classList.remove('show');
   qbtn.hidden = true;
   rhOff(); phClose();
-  if (h.startsWith('/s/')) story(decodeURIComponent(h.slice(3)));
+  if (wtRoute(h)) return;
+  document.body.classList.toggle('wide', /^\/($|s\/|cats|y\/|c\/|m\/|l\/|people|lib|later|subs|favs|history|moments|yol)/.test(h));
+  if (h.startsWith('/s/')) videoView(decodeURIComponent(h.slice(3)));
+  else if (h.startsWith('/r/')) story(decodeURIComponent(h.slice(3)));
   else if (h.startsWith('/p/')) profile(decodeURIComponent(h.slice(3)));
   else if (h.startsWith('/c/')) countryView(...h.slice(3).split('/').map(decodeURIComponent));
   else if (h.startsWith('/l/')) listDetail(decodeURIComponent(h.slice(3)));
@@ -25,11 +28,16 @@ function route() {
   else if (h.startsWith('/rec')) { recStep = 0; recView(h === '/rec/sonuc'); }
   else if (nav === 'people') peopleView();
   else if (h.startsWith('/favs')) favsView();
-  else if (nav === 'cats') catsView();
-  else if (h.startsWith('/history')) { listView(LS.get('history', []), '🕘 Okuma geçmişi', 'Henüz bir şey okumadın.', '🕘'); view.insertAdjacentHTML('afterbegin', libTabs('history')); }
+  else if (h.startsWith('/y/')) sceneView(decodeURIComponent(h.slice(3)));
+  else if (nav === 'cats') { catsView(); scrollTo(0, 0); }
+  else if (h.startsWith('/history')) { listView(LS.get('history', []), '🕘 İzleme geçmişi', 'Henüz bir şey izlemedin.', '🕘'); view.insertAdjacentHTML('afterbegin', libTabs('history')); }
   else if (h.startsWith('/import')) importView();
   else if (h.startsWith('/lists')) listsView();
   else if (h.startsWith('/quotes')) quotesView();
+  else if (h.startsWith('/moments')) momentsView();
+  else if (h.startsWith('/lib')) libView();
+  else if (h.startsWith('/later')) laterView();
+  else if (h.startsWith('/subs')) subsView();
   else if (h.startsWith('/stats')) statsView();
   else if (nav === 'more') moreView();
   else home();
@@ -58,7 +66,7 @@ const sceneMarks = () => {
 };
 addEventListener('resize', () => { scKey = ''; });
 addEventListener('scroll', () => {
-  const m = location.hash.match(/^#\/s\/(.+)/);
+  const m = location.hash.match(/^#\/r\/(.+)/);
   const y = scrollY;
   if (m && RS.focus && y > 120 && y > lastY + 6) document.body.classList.add('hide-bars');
   else if (!m || y < lastY - 6 || y <= 120) document.body.classList.remove('hide-bars');
@@ -98,6 +106,6 @@ addEventListener('hashchange', route);
 
 view.innerHTML = `<div class="sk-hero"></div><div class="grid">${'<div class="card sk"><div class="cover"></div><div class="body"><i></i><i></i><i></i></div></div>'.repeat(6)}</div>`;
 getJson('data/index.json')
-  .then(d => { DB = { categories: d.categories || [], profiles: d.profiles || [], stories: d.stories || [], countries: d.countries || [], places: d.places || [], glossary: d.glossary || {}, files: d.files || {}, portraits: d.portraits || {}, covers: d.covers || {} }; })
+  .then(d => { DB = { categories: d.categories || [], profiles: d.profiles || [], stories: d.stories || [], countries: d.countries || [], places: d.places || [], glossary: d.glossary || {}, files: d.files || {}, portraits: d.portraits || {}, covers: d.covers || {}, figs: d.figs || {}, bgs: d.bgs || {} }; })
   .catch(() => {})
   .finally(() => { invalidate(); thCheck(); route(); });

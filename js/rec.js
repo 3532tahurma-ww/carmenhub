@@ -1,8 +1,8 @@
 // CarmenHub - what should I read (quiz)
 // --- 🔮 ne okusam? soru sor, cevaplara göre öner ---
 const REC_LEN = { k: ['⚡ Kısa', '≤ 8 dk', m => m <= 8], o: ['☕ Orta', '8–20 dk', m => m > 8 && m <= 20], u: ['🌙 Uzun', '20 dk +', m => m > 20] };
-const REC_READ = { new: ['🆕 Hiç okumadıklarım'], half: ['📌 Yarım kalanlar'], again: ['❤️ Sevdiklerimi tekrar'], all: ['📚 Fark etmez'] };
-const REC_SER = { one: ['📄 Tek hikâye'], ser: ['📚 Seri olsun'], any: ['🤷 Fark etmez'] };
+const REC_READ = { new: ['🆕 Hiç izlemediklerim'], half: ['📌 Yarım kalanlar'], again: ['❤️ Sevdiklerimi tekrar'], all: ['📚 Fark etmez'] };
+const REC_SER = { one: ['📄 Tek video'], ser: ['📚 Seri olsun'], any: ['🤷 Fark etmez'] };
 let recStep = 0;
 function recView(showRes) {
   renderCats(false);
@@ -18,10 +18,10 @@ function recView(showRes) {
   const STEPS = [
     ['⏱️ Ne kadar vaktin var?', 'Birden çok seçebilirsin; boş bırakırsan fark etmez.', () => multi('len', Object.entries(REC_LEN).map(([v, [l, sub]]) => [v, l, sub]))],
     ['🗂️ Hangi türlerden olsun?', 'Seçersen yalnızca bu türlerden önerilir.', () => multi('cats', DB.categories.map(c => [c.id, c.icon + ' ' + esc(c.name), all.filter(s => s.category === c.id).length]).filter(x => x[2]))],
-    ['🏷️ Neler olsun?', 'Seçtiğin her etiket hikâyeyi öne çıkarır.', () => multi('want', tags.map(t => [t, '#' + esc(t), tc[t]]))],
-    ['🚫 Neler olmasın?', 'Bu etiketlerden biri olan hikâyeler hiç önerilmez.', () => multi('skip', tags.map(t => [t, '#' + esc(t), tc[t]]))],
-    ['👩 Kimi okumak istersin?', 'Seçtiğin kadınların hikâyeleri öne çıkar.', () => multi('who', ps.map(q => [q.id, esc(q.name) + (q.age ? ', ' + q.age : ''), q.stories.length]))],
-    ['📖 Nasıl bir okuma?', '', () => single('read', REC_READ) + '<h3 class="rec-sub">Seri</h3>' + single('ser', REC_SER)]
+    ['🏷️ Neler olsun?', 'Seçtiğin her etiket videoyu öne çıkarır.', () => multi('want', tags.map(t => [t, '#' + esc(t), tc[t]]))],
+    ['🚫 Neler olmasın?', 'Bu etiketlerden biri olan videolar hiç önerilmez.', () => multi('skip', tags.map(t => [t, '#' + esc(t), tc[t]]))],
+    ['👩 Kimi izlemek istersin?', 'Seçtiğin kadınların videoları öne çıkar.', () => multi('who', ps.map(q => [q.id, esc(q.name) + (q.age ? ', ' + q.age : ''), q.stories.length]))],
+    ['📖 Nasıl bir seyir?', '', () => single('read', REC_READ) + '<h3 class="rec-sub">Seri</h3>' + single('ser', REC_SER)]
   ];
   const taste = {};
   all.filter(s => (r[s.id] || 0) >= 4 || favs().includes(s.id)).forEach(s => (s.tags || []).forEach(t => taste[t] = (taste[t] || 0) + 1));
@@ -66,13 +66,13 @@ function recView(showRes) {
       view.innerHTML = `<h2 class="sec-title">🔮 Sana önerilenler <small class="meta">(${list.length} uygun)</small></h2>
         <div class="tags rec-sum">${summary()}</div>
         <div class="actions"><button class="btn" id="rec-edit">✏️ Cevapları değiştir</button><button class="btn" id="rec-more">🔀 Başka öneriler</button>${top.length ? '<button class="btn primary" id="rec-luck">🎲 Şansıma biri</button>' : ''}<button class="btn ghost" id="rec-reset">↺ Baştan</button></div>
-        ${good < 4 ? `<div class="hookbox rec-gap"><small>💡 Aradığın tam olarak yok</small><p>${good ? `Cevaplarına tam uyan yalnızca ${good} hikâye var.` : 'Cevaplarına tam uyan hikâye yok.'} Bu isteği yeni bir hikâyeye çevir.</p><div class="actions"><a class="btn primary" href="#/idea" id="rec-write">💡 Bunu yazdır</a></div></div>` : ''}
-        ${top.length ? `<div class="grid${LS.get('layout', 'grid') === 'list' ? ' list' : ''}">${cards}</div>` : emptyBox('🔍', 'Bu cevaplara uyan hikâye yok. Türleri ya da "Nasıl bir okuma?" seçimini gevşet.')}
-        ${good >= 4 ? '<div class="actions center"><a class="btn" href="#/idea" id="rec-write">💡 Bu isteği yeni hikâye olarak yazdır</a></div>' : ''}`;
+        ${good < 4 ? `<div class="hookbox rec-gap"><small>💡 Aradığın tam olarak yok</small><p>${good ? `Cevaplarına tam uyan yalnızca ${good} video var.` : 'Cevaplarına tam uyan video yok.'} Bu isteği yeni bir videoya çevir.</p><div class="actions"><a class="btn primary" href="#/idea" id="rec-write">💡 Bunu yazdır</a></div></div>` : ''}
+        ${top.length ? `<div class="grid${LS.get('layout', 'grid') === 'list' ? ' list' : ''}">${cards}</div>` : emptyBox('🔍', 'Bu cevaplara uyan video yok. Türleri ya da "Nasıl bir seyir?" seçimini gevşet.')}
+        ${good >= 4 ? '<div class="actions center"><a class="btn" href="#/idea" id="rec-write">💡 Bu isteği yeni video olarak yazdır</a></div>' : ''}`;
       $('#rec-write').onclick = () => {
         const wish = [A.want.length && A.want.map(t => '#' + t).join(' '), A.who.length && A.who.map(id => (people().find(q => q.id === id) || { name: id }).name).join(', ') + ' ile'].filter(Boolean).join(', ');
         LS.set('ideaPre', { rec: true, p1: A.who[0] || '', p2: A.who[1] || '', cat: A.cats[0] || '', len: A.len[0] || '', tags: A.want.join(', '),
-          hook: [wish && 'Okumak istediğim: ' + wish, A.cats.length > 1 && 'Türler: ' + A.cats.map(id => catOf(id).name).join(' / '), A.skip.length && 'Olmasın: ' + A.skip.map(t => '#' + t).join(' ')].filter(Boolean).join('. ') });
+          hook: [wish && 'İzlemek istediğim: ' + wish, A.cats.length > 1 && 'Türler: ' + A.cats.map(id => catOf(id).name).join(' / '), A.skip.length && 'Olmasın: ' + A.skip.map(t => '#' + t).join(' ')].filter(Boolean).join('. ') });
       };
       $('#rec-edit').onclick = () => { showRes = false; recStep = 0; draw(); };
       $('#rec-more').onclick = draw;
@@ -81,13 +81,13 @@ function recView(showRes) {
       return;
     }
     const [q, hint, body] = STEPS[recStep], last = recStep === STEPS.length - 1;
-    view.innerHTML = `<h2 class="sec-title">🔮 Ne okusam?</h2>
+    view.innerHTML = `<h2 class="sec-title">🔮 Ne izlesem?</h2>
       <div class="rec-dots">${STEPS.map((_, i) => `<i class="${i === recStep ? 'on' : i < recStep ? 'done' : ''}"></i>`).join('')}</div>
       <div class="panel rec-q"><h3>${q}</h3>${hint ? `<p class="meta">${hint}</p>` : ''}${body()}</div>
       <div class="actions">${recStep ? '<button class="btn" id="rec-back">← Geri</button>' : ''}
         ${last ? '' : '<button class="btn ghost" id="rec-skip">Atla</button>'}
         <button class="btn primary" id="rec-next">${last ? '🔮 Önerileri göster' : 'İleri →'}</button>
-        <small class="meta">${recStep + 1}/${STEPS.length} · şu an ${results().length} uygun hikâye</small></div>`;
+        <small class="meta">${recStep + 1}/${STEPS.length} · şu an ${results().length} uygun video</small></div>`;
     view.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
       const k = b.dataset.k, v = b.dataset.v, i = A[k].indexOf(v);
       i < 0 ? A[k].push(v) : A[k].splice(i, 1);
