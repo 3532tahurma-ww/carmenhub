@@ -19,7 +19,7 @@ function healthView() {
   all.forEach(s => {
     cnt[s.category] = (cnt[s.category] || 0) + 1;
     if (String(s.date || '') > (last[s.category] || '')) last[s.category] = String(s.date || '');
-    (s.tags || []).forEach(t => { const o = tags[t] ??= { n: 0, cats: new Set() }; o.n++; o.cats.add(s.category); });
+    (s.tags || []).forEach(t => { const o = tags[t] ??= { n: 0, cats: new Set(), hug: true }; o.n++; o.cats.add(s.category); o.hug &&= /^(carmen|deephug)-/.test(s.id); });
   });
   const ago = d => d ? Math.max(0, Math.round((now - Date.parse(d)) / 864e5)) + ' gün önce' : 'hiç';
   const hb = (label, n, max) => `<div class="hbar"><span>${label}</span><div><i style="width:${n / Math.max(1, max) * 100}%"></i></div><b>${n}</b></div>`;
@@ -44,7 +44,7 @@ function healthView() {
   const onceT = Object.keys(tags).filter(t => tags[t].n === 1).sort((a, b) => a.localeCompare(b, 'tr'));
   const dict = tagDict instanceof Set && tagDict.size ? tagDict : null;
   const unused = dict ? [...dict].filter(t => !tags[t]).sort((a, b) => a.localeCompare(b, 'tr')) : [];
-  const offDict = dict ? Object.keys(tags).filter(t => !dict.has(t) && ![...tags[t].cats].every(c => c === 'deephug')).sort((a, b) => tags[b].n - tags[a].n) : [];
+  const offDict = dict ? Object.keys(tags).filter(t => !dict.has(t) && !tags[t].hug).sort((a, b) => tags[b].n - tags[a].n) : [];
   const chips = (list, click) => list.length ? `<div class="tags">${list.map(t => `<span class="tag"${click ? ` data-tag="${esc(t)}"` : ''}>#${esc(t)}${tags[t] ? ` <small>${tags[t].n}</small>` : ''}</span>`).join('')}</div>` : '<p class="meta">Yok.</p>';
   view.innerHTML = `<div class="health"><h2 class="sec-title">🩺 Sağlık raporu</h2>
     <p class="meta">Neyi yazmalıyım? Az hikâyesi olan, uzun süredir dokunulmamış ya da yarım kalmış yerler.</p>

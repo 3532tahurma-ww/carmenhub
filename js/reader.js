@@ -97,7 +97,7 @@ function upNext(s, sim) {
   if (!x && sim.length) { x = sim[0]; why = 'Benzer bir hikâye'; }
   if (!x) return '';
   return `<a class="upnext" href="#/s/${encodeURIComponent(x.id)}" style="--cc:${catColor(x.category)}">
-    <div class="up-art">${coverSvg(x)}</div>
+    <div class="up-art">${coverArt(x)}</div>
     <div class="up-body"><small>▶ Sıradaki · ${esc(why)}</small><b>${esc(x.title)}</b>${x.summary ? `<span>${esc(x.summary)}</span>` : ''}</div></a>`;
 }
 

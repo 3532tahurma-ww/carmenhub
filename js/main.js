@@ -98,6 +98,6 @@ addEventListener('hashchange', route);
 
 view.innerHTML = `<div class="sk-hero"></div><div class="grid">${'<div class="card sk"><div class="cover"></div><div class="body"><i></i><i></i><i></i></div></div>'.repeat(6)}</div>`;
 getJson('data/index.json')
-  .then(d => { DB = { categories: d.categories || [], profiles: d.profiles || [], stories: d.stories || [], countries: d.countries || [], places: d.places || [], glossary: d.glossary || {}, files: d.files || {} }; })
+  .then(d => { DB = { categories: d.categories || [], profiles: d.profiles || [], stories: d.stories || [], countries: d.countries || [], places: d.places || [], glossary: d.glossary || {}, files: d.files || {}, portraits: d.portraits || {}, covers: d.covers || {} }; })
   .catch(() => {})
   .finally(() => { invalidate(); thCheck(); route(); });

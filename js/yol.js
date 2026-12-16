@@ -2,24 +2,47 @@
 // --- 🗺️ zevk okuması: karışık bölümler (devam / yeni tür / yeni yüz / tanıdık / sürpriz) ---
 const YOL_T = { devam: ['🪝', 'Devam'], tur: ['🆕', 'Yeni tür'], yuz: ['👩', 'Yeni yüz'], tanidik: ['💞', 'Tanıdık'], surpriz: ['🎲', 'Sürpriz'], cevap: ['📱', 'Cevap'], yeni: ['🆕', 'Yeni geldi'] };
 const YOL_LV = [[0, 'Okur'], [60, 'Meraklı'], [180, 'Müdavim'], [480, 'Tutkun'], [1000, 'Sırdaş'], [2000, 'Efsane']];
-const yolGet = () => ({ seed: 0, done: [], cur: null, acks: [], ...LS.get('yol', {}) });
+const YOL_MAX = 4; // bölüm başına görev; fazlası Y.queue ile sonraki bölümlere geçer
+const yolGet = () => ({ seed: 0, done: [], cur: null, queue: [], acks: [], ...LS.get('yol', {}) });
+// hikâyesi olan türler (boş kategori koleksiyonda sayılmaz)
+const yolCats = () => { const has = new Set(allStories().map(s => s.category)); return DB.categories.filter(c => has.has(c.id)); };
+// rozet sayımı: 4 görevlik düzenden önceki uzun bölümler 2 sayılır, kazanılmış rozet geri gitmez
+const yolCount = l => l.reduce((a, d) => a + (d.tasks.length > YOL_MAX ? 2 : 1), 0);
 const yolSet = Y => LS.set('yol', Y);
 function yolState(Y) {
   const chs = [...Y.done, ...(Y.cur ? [Y.cur] : [])], used = new Set(), met = new Set(), cats = new Set();
   chs.forEach(c => c.tasks.forEach(t => { used.add(t.id); (t.meet || []).forEach(x => met.add(x)); if (t.unlock) cats.add(t.unlock); }));
-  return { chs, used, met, cats };
+  const placed = new Set(used);
+  Y.queue.forEach(t => used.add(t.id));
+  return { chs, placed, used, met, cats };
 }
 const yolDone = (c, t, i, p = progress()) => isRead(p, t.id) || c.skip === i;
 const yolReady = (used, p) => {
   const known = id => used.has(id) || isRead(p, id);
   return s => (!s.follows || !byId(s.follows) || known(s.follows)) && seriesOf(s).filter(x => (x.part || 0) < (s.part || 0)).every(x => known(x.id));
 };
+// açık bölümdeki fazla görevleri sıraya alır; okunan ve atlanan görevler bölümde kalır
+function yolSplit(Y) {
+  const c = Y.cur;
+  if (!c || c.quizOk || c.tasks.length <= YOL_MAX) return 0;
+  const p = progress(), skip = c.tasks[c.skip], isDone = c.tasks.map((t, i) => yolDone(c, t, i, p));
+  let room = Math.max(0, YOL_MAX - isDone.filter(Boolean).length);
+  const keep = c.tasks.filter((t, i) => isDone[i] || room-- > 0), rest = c.tasks.filter(t => !keep.includes(t));
+  if (!rest.length) return 0;
+  c.tasks = keep;
+  if (skip) c.skip = keep.indexOf(skip);
+  Y.queue = [...rest.map(({ type, id }) => ({ type, id })), ...Y.queue];
+  const { title, nameKey, bonus } = c;
+  Object.assign(yolDress(c, Y), { title, nameKey, bonus });
+  return rest.length;
+}
 function yolMake(Y) {
-  const { used, met, cats } = yolState(Y), p = progress(), n = Y.done.length + 1;
+  const { placed: used, met, cats } = yolState(Y), p = progress(), n = Y.done.length + 1;
   const R = rng(Y.seed + n * 7919), pick = l => l[Math.floor(R() * l.length)];
   const known = id => used.has(id) || isRead(p, id);
   const ready = yolReady(used, p);
-  const pool = () => allStories().filter(s => !used.has(s.id) && ready(s));
+  const queue = Y.queue.filter(t => byId(t.id) && !isRead(p, t.id)), held = new Set(queue.map(t => t.id));
+  const pool = () => allStories().filter(s => !used.has(s.id) && !held.has(s.id) && ready(s));
   const newest = newestDate();
   const prefer = l => { const u = l.filter(s => !isRead(p, s.id)); if (!u.length) return l; const nw = u.filter(s => newest && s.date === newest); return nw.length ? nw : u; };
   const pidsOf = s => peopleOf(s).map(q => q.id);
@@ -33,20 +56,28 @@ function yolMake(Y) {
   };
   const prev = Y.done[Y.done.length - 1], dr = prev?.door, want = dr?.id && byId(dr.id);
   let lead = false;
-  if (want && !used.has(want.id) && ready(want)) { add(dr.k === 'hook' ? 'devam' : dr.k === 'reply' ? 'cevap' : 'yuz', want); lead = true; }
+  if (want && !used.has(want.id) && !held.has(want.id) && ready(want)) { add(dr.k === 'hook' ? 'devam' : dr.k === 'reply' ? 'cevap' : 'yuz', want); lead = true; }
+  const full = () => tasks.length >= YOL_MAX;
+  let queued = 0;
+  while (queue.length && !full()) { const t = queue.shift(); add(t.type, byId(t.id)); queued++; }
+  Y.queue = queue;
   const fol = pool().filter(s => s.follows && known(s.follows));
-  if (fol.length && dr?.k !== 'new' && !(lead && dr.k === 'hook')) add('devam', fol.find(s => s.follows === prev?.teaser?.from) || pick(prefer(fol)));
-  for (let k = n === 1 ? 2 : 1; k > 0; k--) {
+  if (!full() && fol.length && dr?.k !== 'new' && !(lead && dr.k === 'hook')) add('devam', fol.find(s => s.follows === prev?.teaser?.from) || pick(prefer(fol)));
+  for (let k = n === 1 ? 2 : 1; k > 0 && !full(); k--) {
     const locked = DB.categories.filter(c => !cats.has(c.id) && pool().some(s => s.category === c.id));
     if (locked.length) { const c = pick(locked); add('tur', pick(prefer(pool().filter(s => s.category === c.id)))); }
   }
   const open = s => cats.has(s.category) && catOk(s);
   const fresh = pool().filter(s => open(s) && pidsOf(s).some(x => !met.has(x)));
-  if (fresh.length) add('yuz', pick(prefer(fresh)));
-  for (let k = 0; k < 2; k++) { const l = pool().filter(s => open(s) && pidsOf(s).length && pidsOf(s).every(x => met.has(x))); if (l.length) add('tanidik', pick(prefer(l))); }
-  let l = pool().filter(open);
-  if (l.length) add('surpriz', pick(prefer(l)));
-  while (tasks.length < 6) {
+  if (!full() && fresh.length) add('yuz', pick(prefer(fresh)));
+  const surprise = () => { const l = pool().filter(open); if (!full() && l.length) add('surpriz', pick(prefer(l))); };
+  const first = n % 2 === 0; // son yer sırayla sürpriz ya da tanıdık
+  if (first) surprise();
+  const fam = pool().filter(s => open(s) && pidsOf(s).length && pidsOf(s).every(x => met.has(x)));
+  if (!full() && fam.length) add('tanidik', pick(prefer(fam)));
+  if (!first) surprise();
+  let l;
+  while (!full()) {
     l = pool().filter(open);
     if (!l.length) {
       const locked = DB.categories.filter(c => !cats.has(c.id) && pool().some(s => s.category === c.id));
@@ -61,8 +92,9 @@ function yolMake(Y) {
   if (!tasks.length) return null;
   const head = lead || tasks[0].type === 'devam' ? [tasks.shift()] : [];
   let best = tasks;
-  for (let k = 0; k < 30; k++) {
+  for (let k = 0; k < 30 && !queued; k++) { // sıradan gelenler öncül düzenini korur
     const t = [...tasks].sort(() => R() - 0.5), seq = [...head, ...t];
+    if (seq.some((x, i) => seq.slice(i + 1).some(y => y.id === byId(x.id).follows))) continue;
     best = t;
     if (seq.every((x, i) => !i || byId(x.id).category !== byId(seq[i - 1].id).category)) break;
   }
@@ -88,7 +120,26 @@ const YOL_NAMES = {
   tedavi: ['Şifa Saati', 'Reçete', 'Şefkatli Eller'], selale: ['Şelalenin Altında', 'Dışarıda Değil', 'Akıntı'],
   gazino: ['Masada Kural', 'Rulet Döner', 'Tavşan Kulakları'], rekabet: ['Kim Kazanır', 'Yarış Başladı', 'Silahını Seç'],
   ego: ['Beni Kimse Yoramadı', 'Meydan Okuma', 'Gurur Meselesi'], rolplay: ['Senaryo Hazır', 'Kostüm ve Kelepçe', 'Rolden Çıkma'],
-  kirmizi: ['Fenerin Işığı', 'Kırmızı Kapı', 'Ev Kuralları'], izleme: ['Arkasından', 'On Beş Adım', 'İzlenmek İstiyor'], boga: ['Köşedeki Koltuk', '{ad} ve Onun İzni', 'Gözü Üstümüzde']
+  kirmizi: ['Fenerin Işığı', 'Kırmızı Kapı', 'Ev Kuralları'], izleme: ['Arkasından', 'On Beş Adım', 'İzlenmek İstiyor'], boga: ['Köşedeki Koltuk', '{ad} ve Onun İzni', 'Gözü Üstümüzde'],
+  tayt: ['İkinci Deri', 'Dikiş Yeri', 'Esneme Payı'],
+  bacak: ['Uyluk Payı', 'Arada Kalan', '{ad} Bacaklarını Kapatıyor'],
+  dus: ['Sıcak Su Bitmeden', 'Buğulu Cam', 'Sudan Çıkınca'],
+  kasik: ['Yorganın Altı', 'Beş Dakika Daha', '{ad} ile Pazar Sabahı'],
+  ofis: ['Mesai Sonrası', 'Kapıyı Kilitle', 'Toplantı Uzadı'],
+  ders: ['Doğru Cevap', 'Bugünkü Konu', '{ad} Not Veriyor'],
+  dans: ['Adım Say', 'Son Figür', '{ad} Yönetiyor'],
+  kulup: ['Liste Dışı', 'Drop Gelmeden', 'After'],
+  ikili: ['İkisinin Arasında', 'Biri Sağdan', 'Önce Hangisi'],
+  tatil: ['Üç Gün, Üç Gece', 'Haritadaki Kalpler', 'Son Koy'],
+  rahibe: ['Çan Çalmadan', 'Ses Çıkarma', 'Cüppenin Astarı'],
+  karakol: ['Üst Araması', 'İfade Odası', 'Kefalet {ad}'],
+  mulakat: ['Sıradaki Aday', 'Zam Pazarlığı', 'Referans Kontrolü'],
+  islakoyun: ['Mola Yok', 'Akşama Kadar Tut', 'Bırak Gitsin'],
+  sut: ['İlk Damla', 'Süt Kadehi', '{ad} Dolu'],
+  mitoloji: ['Evvel Zaman İçinde', 'Kuyunun Dibi', 'Kıyıda Bekleyen'],
+  sukkubus: ['Madde Madde', 'İmza Yeri', 'Taksit Gecesi'],
+  olcu: ['Bir Beden Daha', 'Mezura Yetmedi', 'Son Prova'],
+  dikis: ['İlk Düğme', 'Dikiş Dikiş', '{ad} Sığmıyor']
 };
 const YOL_OPEN = ['Bu gece şehir senin.', 'Yeni bir bölüm, yeni kurallar.', 'Kapılar birer birer açılıyor.', 'Bu bölümde kimse acele etmiyor.',
   'Yolculuk hızlanıyor.', 'Bazı sözler tutulmak için verilir.', 'Tanıdık sesler, yeni kokular.', 'Bu sefer kuralı başkası koyuyor.', 'Hava ağır, gece uzun.'];
@@ -117,6 +168,7 @@ function yolDress(c, Y) {
     if (t.type === 'devam') { const pv = byId(s.follows), h = pv && hookOf(pv); lines.push(`🪝 ${h?.per ? h.per.name + ' ile yarım kalan söz' : 'Yarım kalan bir söz'}${h ? `: “${h.text}”` : ''} Sözü tut.`); }
     if (t.type === 'cevap') { const q = peopleOf(s)[0]; lines.push(`📱 ${q ? q.name : 'O'} fotoğrafına cevap bekliyor. Cevabın bu hikâye.`); }
     if (t.type === 'tur') { const k = catOf(t.unlock || s.category), d = (k.desc || '').split(/[:;.]/)[0].trim(); lines.push(`🆕 ${k.icon} ${k.name} kapısını arala${d ? ' — ' + d + '.' : '.'}`); }
+    if (t.type === 'yeni') lines.push(`🆕 Yeni geldi: ${s.title.replace(/ · .*$/, '')}.`);
     if (t.type === 'yuz') {
       const ws = (t.meet || []).map(id => pp.find(q => q.id === id)).filter(Boolean);
       if (ws.length) lines.push(`👩 ${ws.map(q => q.name + (q.rels[0] ? ` (${q.rels[0]})` : '')).join(', ')} ile tanış.`);
@@ -136,7 +188,7 @@ function yolTeaser(c, used) {
   const openH = st.find(s => hookOf(s) && !followersOf(s).length);
   return openH ? { from: openH.id, text: hookOf(openH).text, who: hookOf(openH).per?.name || '', none: true } : null;
 }
-const yolMins = Y => { const p = progress(); return [...yolState(Y).used].map(byId).filter(s => s && isRead(p, s.id)).reduce((a, s) => a + mins(s), 0); };
+const yolMins = Y => { const p = progress(); return [...yolState(Y).placed].map(byId).filter(s => s && isRead(p, s.id)).reduce((a, s) => a + mins(s), 0); };
 const yolLevel = m => { let i = 0; YOL_LV.forEach(([v], k) => { if (m >= v) i = k; }); return { name: YOL_LV[i][1], next: YOL_LV[i + 1] }; };
 function yolBadge(s) {
   const Y = yolGet(), c = Y.cur, i = c ? c.tasks.findIndex(t => t.id === s.id) : -1;
@@ -174,7 +226,7 @@ function yolQuiz(c, met) {
 }
 // bölüm sonu kapıları: 🪝 kancanın devamı · 🎲 tanışılmamış bir yüz · 🔑 (bölümde fotoğraf geldiyse) gönderenin yeni hikâyesi
 function yolDoors(Y, c) {
-  const st = yolState(Y), p = progress(), ready = yolReady(st.used, p), free = s => s && !st.used.has(s.id) && ready(s);
+  const st = yolState(Y), p = progress(), ready = yolReady(st.placed, p), free = s => s && !st.used.has(s.id) && ready(s);
   const R = rng(Y.seed + c.n * 313), D = {};
   const from = c.teaser && byId(c.teaser.from), fw = from && followersOf(from).find(free);
   if (fw) D.hook = { id: fw.id, q: hookOf(from)?.per || peopleOf(fw)[0] };
@@ -193,10 +245,11 @@ function yolView(msg) {
   const Y = yolGet();
   if (!Y.seed) { Y.seed = Math.floor(Math.random() * 1e9) + 1; Y.cur = yolMake(Y); yolSet(Y); }
   if (Y.cur && !Y.cur.mission) { yolDress(Y.cur, Y); yolSet(Y); }
-  // sonradan eklenen hikâyeler: açık bölüme 🆕 görevi olarak girer (okunmamış en çok 8; okunmamış öncülleri de birlikte gelir)
+  if (yolSplit(Y)) { yolSet(Y); msg = msg || `✂️ Bölümler kısaldı: kalan ${Y.queue.length} görev sonraki bölümlere geçti.`; }
+  // sonradan eklenen hikâyeler: 🆕 görevi olarak sıradaki bölümlere girer (okunmamış en çok 8; okunmamış öncülleri de birlikte gelir)
   if (Y.cur && !Y.cur.quizOk) {
     const seen = new Set(Y.seen || allStories().filter(s => !isNewS(s)).map(s => s.id));
-    const s0 = yolState(Y), rd = yolReady(s0.used, progress()), room = Math.max(0, 8 - Y.cur.tasks.filter(t => t.type === 'yeni' && !isRead(progress(), t.id)).length);
+    const s0 = yolState(Y), rd = yolReady(s0.placed, progress()), room = Math.max(0, 8 - [...Y.cur.tasks, ...Y.queue].filter(t => t.type === 'yeni' && !isRead(progress(), t.id)).length);
     const fresh = allStories().filter(s => !seen.has(s.id) && !s0.used.has(s.id)).reverse();
     const add = [], pr0 = progress(), pre = new Set();
     fresh.forEach(s => {
@@ -208,17 +261,12 @@ function yolView(msg) {
         if (!pv || chain.includes(pv) || s0.used.has(pv.id) || isRead(pr0, pv.id)) return;
         chain.unshift(pv);
       }
-      chain.forEach(x => { add.push(x); s0.used.add(x.id); if (x !== s) pre.add(x.id); });
+      chain.forEach(x => { add.push(x); s0.used.add(x.id); s0.placed.add(x.id); if (x !== s) pre.add(x.id); });
     });
     const nNew = add.filter(s => !pre.has(s.id)).length;
-    add.forEach(s => {
-      const meet = peopleOf(s).map(q => q.id).filter(x => !s0.met.has(x)), unlock = s0.cats.has(s.category) ? '' : s.category;
-      meet.forEach(x => s0.met.add(x)); if (unlock) s0.cats.add(unlock);
-      Y.cur.tasks.push({ type: pre.has(s.id) ? 'devam' : 'yeni', ...(pre.has(s.id) ? { inj: 1 } : {}), id: s.id, ...(meet.length ? { meet } : {}), ...(unlock ? { unlock } : {}) });
-    });
+    Y.queue = [...add.map(s => ({ type: pre.has(s.id) ? 'devam' : 'yeni', id: s.id })), ...Y.queue];
     if (add.length) {
-      Y.cur.mission.lines.push(`🆕 Yeni gelenler bölüme katıldı: ${add.filter(s => !pre.has(s.id)).map(s => s.title.replace(/ · .*$/, '')).join(', ')}.`);
-      msg = msg || `🆕 ${nNew} yeni hikâye bu bölüme eklendi${pre.size ? ' (önce okunması gereken ' + pre.size + ' hikâyeyle birlikte)' : ''}.`;
+      msg = msg || `🆕 ${nNew} yeni hikâye sıradaki bölüme eklendi${pre.size ? ' (önce okunması gereken ' + pre.size + ' hikâyeyle birlikte)' : ''}.`;
     }
     const wait = new Set(fresh.filter(s => !add.includes(s)).map(s => s.id));
     Y.seen = allStories().map(s => s.id).filter(id => !wait.has(id));
@@ -236,14 +284,16 @@ function yolView(msg) {
     <div class="yol-hero"><div class="yh-top"><div><small>Seviye</small><b>${lv.name}</b></div>${lv.next ? `<small class="meta">sıradaki: ${lv.next[1]}</small>` : '<small class="meta">👑 en üst seviye</small>'}</div>
       <div class="yh-bar"><i style="width:${pct}%"></i></div>
       <small class="meta">${m} dk okundu${lv.next ? ` · ${lv.next[1]} için ${lv.next[0] - m} dk kaldı` : ''}</small>
-      <div class="yh-chips"><span class="${S.state === 'done' ? 'ok' : S.state === 'risk' ? 'risk' : ''}">🔥 ${S.n} gece${S.state === 'done' ? ' ✓' : ''}</span>${S.free ? `<span>🌙 ${S.free} izin</span>` : ''}<span>🔑 ${keys}</span><span>🏅 ${medals}</span><span>👩 ${st.met.size}</span><span>🗂️ ${st.cats.size}/${DB.categories.length}</span></div></div>
+      <div class="yh-chips"><span class="${S.state === 'done' ? 'ok' : S.state === 'risk' ? 'risk' : ''}">🔥 ${S.n} gece${S.state === 'done' ? ' ✓' : ''}</span>${S.free ? `<span>🌙 ${S.free} izin</span>` : ''}<span>🔑 ${keys}</span><span>🏅 ${medals}</span><span>👩 ${st.met.size}</span><span>🗂️ ${st.cats.size}/${yolCats().length}</span></div></div>
     ${c ? `<div class="ptabs yol-tabs" role="tablist">${[['bolum', '🗺️', 'Bölüm', c.n], ['kol', '🎒', 'Koleksiyon', ''], ['gid', '📈', 'Gidişat', '']].map(([k, ic, lb, n]) => `<button class="ptab${k === tab ? ' on' : ''}" data-yt="${k}" role="tab"><span class="pt-ic">${ic}</span><b>${lb}</b>${n ? `<small>${n}</small>` : ''}</button>`).join('')}</div>` : ''}`;
   // 🎒 koleksiyon: gelen fotoğraflar + rozetler + albüm
   const got = [...new Set([...LS.get('history', []), ...allStories().map(s => s.id)])].map(byId).filter(s => s && isRead(p, s.id)).flatMap(s => storyPhotos(s).map(r => ({ p: r.p, x: r.x, s })));
   const frames = [...st.met].map(byPid).filter(q => q?.photos?.length).reduce((a, q) => { const al = albumOf(q, p); a[0] += al.filter(x => !x.lock).length; a[1] += al.length; return a; }, [0, 0]);
   const DN = Y.doorsN || {}, dTop = Object.entries(DN).sort((a, b) => b[1] - a[1])[0];
-  const BADGES = [['🔥', '7 gece', S.best >= 7], ['🌕', '30 gece', S.best >= 30], ['🏅', 'İlk madalya', medals >= 1], ['🎖️', '5 madalya', medals >= 5], ['📖', '5 bölüm', Y.done.length >= 5], ['📚', '15 bölüm', Y.done.length >= 15],
-    ['👩', '25 tanışma', st.met.size >= 25], ['💃', '60 tanışma', st.met.size >= 60], ['🗂️', 'Bütün türler', st.cats.size >= DB.categories.length], ['📸', 'İlk fotoğraf', got.length >= 1], ['📱', '5 fotoğraf', got.length >= 5],
+  const nCh = yolCount(Y.done), nMed = yolCount(Y.done.filter(d => d.medal));
+  const BADGES = [['🔥', '7 gece', S.best >= 7], ['🌕', '30 gece', S.best >= 30], ['🏅', 'İlk madalya', medals >= 1], ['🎖️', '10 madalya', nMed >= 10], ['👑', '25 madalya', nMed >= 25],
+    ['📖', '10 bölüm', nCh >= 10], ['📚', '25 bölüm', nCh >= 25], ['🏛️', '50 bölüm', nCh >= 50], ['🏁', '100 bölüm', nCh >= 100],
+    ['👩', '25 tanışma', st.met.size >= 25], ['💃', '60 tanışma', st.met.size >= 60], ['🗂️', 'Bütün türler', st.cats.size >= yolCats().length], ['📸', 'İlk fotoğraf', got.length >= 1], ['📱', '5 fotoğraf', got.length >= 5],
     ['🚪', 'Kapı karakteri', !!dTop && dTop[1] >= 3], ...YOL_LV.slice(1).map(([v, n]) => ['⭐', n, m >= v])];
   const kol = () => `<h2 class="sec-title">📱 Gelen fotoğraflar <small class="meta">${got.length}${frames[1] ? ` · albümlerde ${frames[0]}/${frames[1]} kare açık` : ''}</small></h2>
     ${got.length ? `<div class="yol-photos">${got.map((r, k) => `<div class="yp" data-ph="${k}">${phPanel(r.p, r.x, k, true)}<small>${esc(r.p.name)}</small></div>`).join('')}</div>` : '<p class="meta">Hikâyelerde sana gönderilen fotoğraflar burada birikir. 📱 işaretli görevleri oku.</p>'}
@@ -257,7 +307,7 @@ function yolView(msg) {
   const RL = LS.get('rlog', {}), DAY = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
   const nights = k => nightOf(Date.now() - k * 864e5), wk = [6, 5, 4, 3, 2, 1, 0].map(k => ({ k: nights(k), v: RL[nights(k)] || 0 }));
   const sumW = wk.reduce((a, d) => a + d.v, 0), sumP = [13, 12, 11, 10, 9, 8, 7].reduce((a, k) => a + (RL[nights(k)] || 0), 0), mx = Math.max(10, ...wk.map(d => d.v));
-  const yRead = [...st.used].filter(id => isRead(p, id)).length;
+  const yRead = [...st.placed].filter(id => isRead(p, id)).length;
   const gid = () => `<h2 class="sec-title">📈 Son 7 gece <small class="meta">bu hafta ${sumW} dk${sumP ? ` · geçen hafta ${sumP} dk ${sumW >= sumP ? '↑' : '↓'}` : ''}</small></h2>
     <div class="yol-week">${wk.map((d, i) => `<div class="yw${i === 6 ? ' now' : ''}"><small>${d.v || ''}</small><i style="height:${Math.round(d.v / mx * 100)}%"></i><b>${i === 6 ? 'Bu gece' : DAY[new Date(d.k + 'T12:00').getDay()]}</b></div>`).join('')}</div>
     <div class="yol-stats"><div><b>${yRead}</b><small>okunan hikâye</small></div><div><b>${Y.done.length}</b><small>biten bölüm</small></div><div><b>${S.best}</b><small>en iyi seri</small></div><div><b>${got.length}</b><small>gelen foto</small></div></div>
@@ -309,7 +359,7 @@ function yolView(msg) {
   const B = YOL_BONUS[c.bonus], bOk = B && B[2](c) && (c.bonus !== 'noskip' || allDone);
   const nx0 = tasks.find(({ t, i }) => !yolDone(c, t, i, p)), nxHid = nx0 && nx0.t.type === 'surpriz' && !Y.acks.includes('s:' + nx0.t.id);
   const seg = `<div class="yol-seg">${tasks.map(({ t, i, s }) => `<i class="${yolDone(c, t, i, p) ? 'ok' : nx0?.i === i ? 'now' : ''}" style="--cc:${catColor(s.category)}" title="${esc(YOL_T[t.type][1])}"></i>`).join('')}</div>`;
-  const nextBox = nx0 ? `<div class="yol-next" style="--cc:${catColor(nx0.s.category)}"><div class="cover">${nxHid ? '' : coverSvg(nx0.s)}</div>
+  const nextBox = nx0 ? `<div class="yol-next" style="--cc:${catColor(nx0.s.category)}"><div class="cover">${nxHid ? '' : coverArt(nx0.s)}</div>
       <div class="yn-txt"><small>▶ Sıradaki görev · ${YOL_T[nx0.t.type].join(' ')}</small><b>${nxHid ? '❓❓❓' : esc(nx0.s.title)}</b><span class="meta">⏱ ${mins(nx0.s)} dk${p[nx0.s.id] ? ` · %${Math.round(p[nx0.s.id] * 100)} okundu` : ''}${storyPhotos(nx0.s).length && !nxHid ? ' · 📱' : ''}</span></div>
       <button class="btn primary" data-jump="${nx0.i}">${p[nx0.s.id] ? '📖 Devam' : '📖 Oku'}</button></div>` : '';
   view.innerHTML = head + seg + nextBox + `<div class="yol-chap">
@@ -378,6 +428,6 @@ function yolAlbum(st) {
   return `<h2 class="sec-title">👩 Karakter albümü <small class="meta">${st.met.size}/${pp.length}</small></h2>
     <div class="yol-album">${pp.filter(q => st.met.has(q.id)).map(q => `<a class="ya" href="#/p/${encodeURIComponent(q.id)}">${avatar(q)}<b>${esc(q.name)}</b><small>${lvl(q)}</small></a>`).join('')}
       ${pp.length > st.met.size ? `<span class="ya sil"><span class="ava">?</span><b>+${pp.length - st.met.size}</b><small>🔒 tanışılmadı</small></span>` : ''}</div>
-    <h2 class="sec-title">🗂️ Tür koleksiyonu <small class="meta">${st.cats.size}/${DB.categories.length}</small></h2>
-    <div class="catstrip">${DB.categories.map(k => st.cats.has(k.id) ? `<span class="chip on cc" style="--cc:${catColor(k.id)}">${k.icon} ${esc(k.name)}</span>` : '<span class="chip yl">🔒 ???</span>').join('')}</div>`;
+    <h2 class="sec-title">🗂️ Tür koleksiyonu <small class="meta">${st.cats.size}/${yolCats().length}</small></h2>
+    <div class="catstrip">${yolCats().map(k => st.cats.has(k.id) ? `<span class="chip on cc" style="--cc:${catColor(k.id)}">${k.icon} ${esc(k.name)}</span>` : '<span class="chip yl">🔒 ???</span>').join('')}</div>`;
 }

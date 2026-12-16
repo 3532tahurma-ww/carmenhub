@@ -20,7 +20,8 @@ const CAT_COLOR = {
   hakimiyet: '#b8860b', fetis: '#6c5b7b', riskli: '#e67e22', gunluk: '#a0785a', saklambac: '#7f8c8d', eskort: '#d4af37',
   fantastik: '#5b3cc4', adim: '#27ae60', oyun: '#2980b9', kizlar: '#fd79a8', sikisma: '#a0522d', pembegaz: '#ff69b4',
   buyume: '#ff8c69', kondomkural: '#00b894', meisove: '#8e2442', tukenmez: '#6c5ce7', gosteri: '#f1c40f', genshin: '#48b0d5',
-  tedavi: '#1abc9c', selale: '#0984e3', gazino: '#b03a2e', rekabet: '#f9a825', ego: '#e74c3c', rolplay: '#1f3a93', kirmizi: '#d7263d', izleme: '#0e9aa7', boga: '#7b4a2a'
+  tedavi: '#1abc9c', selale: '#0984e3', gazino: '#b03a2e', rekabet: '#f9a825', ego: '#e74c3c', rolplay: '#1f3a93', kirmizi: '#d7263d', izleme: '#0e9aa7', boga: '#7b4a2a',
+  tayt: '#ff7043', bacak: '#f4511e', dus: '#3fa7d6', kasik: '#d98c6a', ofis: '#c77f1a', ders: '#7a6bc2', dans: '#d6489a', kulup: '#d63bd6', ikili: '#f78fb3', tatil: '#ff9f80', rahibe: '#8a6fa8', karakol: '#27509b', mulakat: '#4a6fa5', islakoyun: '#4f7cac', sut: '#f2b5a0', mitoloji: '#4a58c9', sukkubus: '#7a2ea8', olcu: '#e08a5a', dikis: '#ff7f7f'
 };
 const catColor = id => { const c = catOf(id); return c.color || CAT_COLOR[c.id] || `hsl(${hue(String(c.id))} 60% 50%)`; };
 const emptyBox = (icon, text) => `<div class="empty"><span class="empty-ic">${icon}</span>${text}</div>`;
@@ -138,7 +139,9 @@ function relMap(E) {
   return `<svg viewBox="-80 -80 1160 1160" role="img" aria-label="İlişki haritası">${lines}${nodes}</svg>`;
 }
 const hue = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
-const avatar = (p, cls = '') => `<span class="ava${cls}" style="--h:${hue(p.name)}">${esc(p.name[0])}</span>`;
+// çizim portre (img/p, tools/build-portraits.ps1); yoksa baş harf
+const portraitOf = (p, half) => DB.portraits?.[p.id] ? `img/p/${p.id}${half ? '-h' : ''}.webp?v=${DB.portraits[p.id]}` : '';
+const avatar = (p, cls = '') => `<span class="ava${cls}${portraitOf(p) ? ' pic' : ''}" style="--h:${hue(p.name)}">${portraitOf(p) ? `<img src="${portraitOf(p)}" alt="" loading="lazy">` : esc(p.name[0])}</span>`;
 const traitChips = p => p.traits?.length ? `<div class="tags">${p.traits.map(t => `<span class="tag trait">${esc(t)}</span>`).join('')}</div>` : '';
 function tagChips(s, max = 99) {
   const t = s.tags || [];

@@ -16,7 +16,7 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 | `onsevisme` | 💋 Ön sevişme | Foreplay, Licking, Eat, Oral & Tit Mix |
 | `masaj` | 💆 Masaj & Bakım | Massage, Massage Salon, Treatment, Sauna |
 | `yasak` | 🐍 Yasak ilişki | Affair, Affair Story, Bull |
-| `hamilelik` | 🤰 Hamilelik & Süt | Pregnancy, Lactation, Milky, Nurturing |
+| `hamilelik` | 🤰 Hamilelik | Pregnancy, bebek isteği |
 | `hakimiyet` | 👑 Hakimiyet | Femdom, BDSM, Kırbaç, Hand Spank |
 | `fetis` | 🖤 Fetiş | Fetish, Foot, Lingerie, Toys/Plug |
 | `riskli` | 🛗 Riskli mekan | Car, Elevator, Office, Cinema, Beach (yakalanma riski) |
@@ -42,7 +42,28 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 | `gazino` | 🎰 Gazino | Tavşan kostümlü garsonlar ve krupiyeler; rulet, slot, blackjack gibi kumarın kuralı sahnenin oyunu olur |
 | `izleme` | 🕶️ İzleme | Mesajla kurulan oyun: anlatıcı onu sokakta dikizleyeceğini yazar, kadın kabul edip mesafe/kapı/kelime kurallarını koyar; uzun yürüyüş, evde üst araması, kıyafet çıkmadan sevişme |
 | `boga` | 🐂 Boğa | Cuckold: kocası/sevgilisi biliyor, istiyor ve izliyor; anlatıcı "boğa". Gizli `yasak`tan farkı: saklanma yok |
-| `rolplay` | 🚓 Rol Oyunu | Önceden konuşulmuş senaryo: iki yetişkin kostümle rol yapar (polis, şüpheli, gardiyan, tutuklu…); herkes bunun oyun olduğunu bilir |
+| `rolplay` | 🎬 Rol Oyunu | Önceden konuşulmuş senaryo: iki yetişkin kostümle rol yapar (polis, şüpheli, gardiyan, tutuklu…); herkes bunun oyun olduğunu bilir |
+| `tayt` | 🩱 Tayt | Tayt üstünden ya da tayt arasında sürtünme; tayt sahnenin merkezinde |
+| `bacak` | 🦵 Bacak & Kalça Arası | Çıplak tende uyluk ya da kalça arası; sağma, sayma |
+| `dus` | 🚿 Duş & Su | Suyun sahnenin merkezinde olduğu hikâyeler: duş, küvet, buhar odası, havuz, gece denizi |
+| `kasik` | 🥄 Kaşık & Battaniye | Kaşık, battaniye, koltuk, sallanan sandalye; yavaş ve uykulu sarılma |
+| `ofis` | 🗂️ Ofis & Mesai | İş yerinde geçen, iş ilişkisinin oyunu kurduğu hikâyeler (sahte mülakat: `mulakat`) |
+| `ders` | 📚 Özel Ders | Yetişkin anlatıcının hocasıyla dersi (dil, müzik, sınav); dersin kuralı sahnenin oyunu |
+| `dans` | 💃 Dans | Dans dersi, stüdyo, gösteri; figürler pozisyona dönüşür |
+| `kulup` | 🎧 Kulüp | Gece kulübü ve çalışanları (DJ, dansçı, hostes, kapı görevlisi), kulüp partileri |
+| `ikili` | 👭 İkili | Tam olarak iki kadın, birlikte ya da sırayla; üç ve fazlası `kizlar` |
+| `tatil` | 🏖️ Kızlarla Tatil | Grup anlaşması tatilde: villa, tekne, karavan, kamp, dağ evi |
+| `rahibe` | 🔔 Sessizlik Yemini | Rahibe kostümü oyunu, "Sessizlik Yemini" serisi; `notlar/rahibe.md` geçerli |
+| `karakol` | 🚓 Karakol Oyunu | Rol oyunu: polis, şüpheli, gardiyan, tutuklu; `notlar/rolplay.md` geçerli |
+| `mulakat` | 📋 Mülakat Oyunu | Rol oyunu: mülakat, zam, denetim; `notlar/rolplay.md` geçerli |
+| `islakoyun` | 💦 Islak Oyun | `Islak oyun` etiketinin ana tema olduğu hikâyeler |
+| `sut` | 🥛 Süt | Laktasyonun ana tema olduğu hikâyeler (hamilelik ve bebek isteği: `hamilelik`) |
+| `mitoloji` | 🔱 Mitler | Deniz kızı, peri, Şahmeran gibi mitolojik kadınlar |
+| `sukkubus` | 📜 Sukkubus Sözleşmesi | Sukkubus sözleşmesi hikâyeleri (Lilit, Azra) |
+| `olcu` | 📏 Ölçü Defteri | Büyümenin terzi ve ölçüyle takip edildiği hikâyeler (Nevin, Saadet) |
+| `dikis` | 👗 Dar Gelen Kıyafet | Büyümede asıl oyunun patlayan ya da açılan kıyafet olduğu hikâyeler |
+
+**Bölme (2026-12-16):** Kalabalık kategoriler bölündü; hiçbirinde 12'den çok hikâye yok. Yeni hikâyede önce dar kategoriye bak (`tayt`, `bacak`, `olcu`…). Bir kategori 15'i geçerse yeniden böl. Taşınan hikâyelerin id'si değişmez (`hamilelik-nur-01` artık `sut` içinde).
 
 Kullanılmaz: Family Ties (akraba), Sleep (rıza belirsiz), Lesbian (birinci şahıs erkek anlatıcıya uymaz).
 Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket olur.

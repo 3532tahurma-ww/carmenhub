@@ -45,6 +45,8 @@ function coverSvg(s) {
   }
   return `<svg class="cv-art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
 }
+// çizim kapak (img/c, tools/build-covers.ps1); yoksa SVG desen
+const coverArt = s => DB.covers?.[s.id] ? `<img class="cv-art cv-img" src="img/c/${encodeURIComponent(s.id)}.webp?v=${DB.covers[s.id]}" alt="" loading="lazy" decoding="async">` : coverSvg(s);
 function coverText(s, c) {
   const ws = whoOf(s);
   const name = ws.length ? ws.map(w => w.name).join(' · ') : s.title.replace(/^\S+\s/, '');
@@ -60,7 +62,7 @@ function card(s, p, r) {
   const style = `--cc:${catColor(s.category)}${s.cover ? `;background-image:url('${esc(s.cover)}')` : ''}`;
   const co = countryOf(s.country);
   return `<a class="card" href="#/s/${encodeURIComponent(s.id)}">
-    <div class="cover" style="${style}">${s.cover ? '' : coverSvg(s) + coverText(s, c)}${pr >= 0.98 ? '<span class="badge" title="Okundu">✓</span>' : isNewS(s) ? '<span class="nbadge">🆕 yeni geldi</span>' : ''}</div>
+    <div class="cover" style="${style}">${s.cover ? '' : coverArt(s) + coverText(s, c)}${pr >= 0.98 ? '<span class="badge" title="Okundu">✓</span>' : isNewS(s) ? '<span class="nbadge">🆕 yeni geldi</span>' : ''}</div>
     ${pr && pr < 0.98 ? `<div class="bar"><i style="width:${Math.round(pr * 100)}%"></i></div>` : ''}
     <div class="body">
       <h3>${esc(s.title)}</h3>
@@ -261,7 +263,7 @@ function hero(s) {
   if (!s) return '';
   const c = catOf(s.category);
   return `<a class="hero" href="#/s/${encodeURIComponent(s.id)}" style="--cc:${catColor(s.category)}${s.cover ? `;background-image:url('${esc(s.cover)}')` : ''}">
-    ${s.cover ? '' : coverSvg(s)}
+    ${s.cover ? '' : coverArt(s)}
     <div class="hero-body"><small>⭐ Öne çıkan · ${c.icon} ${esc(c.name)} · ⏱️ ${mins(s)} dk</small>
       <h2>${esc(s.title)}</h2>${s.summary ? `<p>${esc(s.summary)}</p>` : ''}<span class="btn primary">📖 Oku</span></div></a>`;
 }
@@ -283,7 +285,7 @@ function homeShelves(p) {
     return { n, l, next: l.find(x => !isRead(p, x.id)) || l[0], done: l.filter(x => isRead(p, x.id)).length };
   });
   const scard = ({ n, l, next, done }) => `<a class="card scard" href="#/s/${encodeURIComponent(next.id)}">
-    <div class="cover" style="--cc:${catColor(next.category)}">${coverSvg(next)}<span class="cv-mono" aria-hidden="true">${esc(n[0])}</span>
+    <div class="cover" style="--cc:${catColor(next.category)}">${coverArt(next)}<span class="cv-mono" aria-hidden="true">${esc(n[0])}</span>
       <div class="cv-text"><b class="cv-name sm">${esc(n)}</b></div><span class="badge">${done}/${l.length}</span></div>
     <div class="body"><h3>${esc(n)}</h3><div class="meta">📚 ${l.length} bölüm · sıradaki ${l.indexOf(next) + 1}. bölüm</div></div></a>`;
   const lands = DB.countries.map(c => `<a class="land-banner" href="#/c/${encodeURIComponent(c.id)}" style="--f1:${esc(c.colors?.[0] || '#555')};--f2:${esc(c.colors?.[1] || '#999')};--f3:${esc(c.colors?.[2] || '#333')}">
