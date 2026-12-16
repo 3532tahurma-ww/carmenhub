@@ -1,0 +1,1 @@
+**Saklambaç iskeleti:** tanıtım + neden gizli → sevişme başlar → anahtar/zil/telefon → saklanma (her hikayede farklı yer) → gelenle kısa sevişme, saklanan duyar ya da görür → bahaneyle yollama → saklanan çıkar, kıskançlık + tahrikle daha yoğun ikinci tur → kapanışta küçük bir iz ya da risk.

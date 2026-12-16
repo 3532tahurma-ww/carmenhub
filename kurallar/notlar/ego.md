@@ -1,0 +1,1 @@
+**Ego notu:** Meydan okumayı ve sertliğin sınırını kadın kendisi koyar (mesaj, liste, fiş); durma kelimesi + el işareti açılışta. Ego adım adım kırılır: küçümseme → şaşkınlık → "lütfen" / teslim. Kadının kendi silahı (sıkma, saat, emir) bir kez boşa çıkarılır. Sonrasında bakım (su, krem, bilekleri ovmak) ve kadının neden istediği söylenir. Boşalma içine; hap/eczane satırı.

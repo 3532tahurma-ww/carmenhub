@@ -1,0 +1,1 @@
+**Kondom anlaşması notu:** Kural açılışta, herkesin onayıyla konuşulur (güvenli kelime dahil). Her kadının kendi sürtme tarzı vardır; boşalmalar kondomun içine olur ve kondomun dolması anlatılır. Kuralı bozacaksa onu koyan kadın kendisi, açıkça sorup esnetir.

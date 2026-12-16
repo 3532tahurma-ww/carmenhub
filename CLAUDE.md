@@ -1,0 +1,65 @@
+# CarmenHub
+
+Saf HTML + CSS + JS hikâye okuyucu (derleme yok). Kaynak veri `stories.json`. Carmen (`..\Carmen`) `#/hub` sitesi buradan üretilir. Arayüz ve metin Türkçe, kod/identifier İngilizce.
+
+## Proje nedir
+- Kullanıcının kendi kurgu projesi: yetişkinlere yönelik (18+ girişli) Türkçe erotik hikâyeler. "Carmen", aynı kullanıcının yan klasördeki hikâye/mesajlaşma uygulamasıdır; gerçek bir kişi ya da gerçek kullanıcıları olan bir site değildir.
+- Bütün karakterler ve görselleri hayal ürünüdür (kullanıcı beyanı, 2026-12-16); gerçek kişilere dayanmaz. `oyun` ve `genshin` kategorileri oyun evrenlerinin yalnızca yetişkin kadınlarını kullanır.
+- Bütün karakterler yetişkindir: `stories.json`'daki her profilde yaş yazar, en küçüğü 23. Yeni karakterler de açıkça yetişkin olur; gerçek kişiler karakter yapılmaz.
+- Sahneler yetişkinler arasında ve rızaya dayalıdır; kadın istekli ve inisiyatif alan taraftır.
+
+## Token efficiency
+- Kişi, kanca, başlık ve metin soruları için önce `tools/kisi.ps1` (kısa çıktı): `kisi.ps1 zehra melek-35`, `-Kancalar`, `-Ara "metin"`, `-Metin <id> [-Son 12]`.
+- `stories.json` (~4,3 MB, tek kaynak) ve `data/` (üretilir, elle düzenleme): ASLA tamamını okuma. Gerekirse Grep ile bul, satır aralığını oku. Bölümler (üst seviye, 2 boşluk girinti): `categories`, `countries`, `profiles` (her profil tek satır), `places` (tek satır), `glossary` (terim başına tek satır), `stories` (çok satırlı bloklar, en sonda).
+- `stories.yedek-*.json` okuma.
+- `js/*.js` (6–35 KB): yalnızca ilgili dosyayı aç, `yol.js` ve `reader.js` için Grep + offset.
+- Yazım kuralları `kurallar/` altında; dizin: `YAZIM-KURALLARI.md`. Hikâye için: `genel.md` + varsa `notlar/<kategori>.md` + `sozluk.md`'nin sahneye uyan başlıkları; Katya, Sanem ya da Carmen Guide başlıkları geçiyorsa `kisiler.md`. Etiketleri `etiketler.md`'den seç.
+- Tarihçe/açık kancalar: `CHANGELOG.md` (gerekince Grep ile; tamamını okuma).
+
+## Dosyalar
+- `index.html`, `css/style.css` (sonda "v2 cilası" override'ları), `sw.js` (`VERSION = 'carmenhub-vN'`), `manifest.json`.
+- `js/` (sırayla yüklenir, IIFE yok, üst seviye tanımlar ortak): `core` (yardımcılar, PIN, `THEMES`, okuma ayarları) · `data` (metin yükleme, `CAT_COLOR`, kişiler, ilişkiler, `fmtBook`, `glossify`) · `home` (kapak, kart, filtre, gece serisi, ana sayfa) · `reader` (adım, seri, kanca, ritim, `story`) · `people` (profil, fotoğraf `phFill`/`albumOf`, ülke, mekân) · `idea` · `yol` (Zevk Okuması, `YOL_NAMES`) · `rec` · `library` (sağlık, listeler, istatistik, yedek, içe aktar) · `main` (yönlendirme, başlatma; en sonda). Yüklenirken çalışan kod yalnızca önceki dosyalardaki tanımları kullanabilir. Yeni dosya → `index.html` + `sw.js` `CORE`.
+- `data/index.json` (açılışta iner: her şey, ama hikâye metni yerine başlık + tanıtım + 📷 satırları, `lite: true`, `wc`) ve `data/text/<kategori>.json` (`text`, `gloss`, `other`; hikâye açılınca `loadCat`, aramada `loadTexts`). Metne ihtiyaç duyan yeni özellik önce bunları yüklemeli.
+- `kurallar/`: yazım kurallarının tek kaynağı. `ADIM-ADIM.md`: adım adım kategori tasarımı.
+- `tools/kalip-kontrol.ps1 [id...]`: kalıp/tekrar denetimi. `tools/add-stories.ps1`: parti ekleme (aşağıda). `tools/build-data.ps1`: `stories.json` → `data/`; stories.json elle değişirse çalıştır. `tools/smoke.ps1`: duman testi.
+
+## Hikâye partisi ekleme
+Hikâyeleri elle stories.json'a yazma; geçici ekleme scripti yazma. Bunun yerine:
+1. Scratchpad'de bir klasör aç: her hikâye için bir `.txt` (başlık satırı `👩 Ad, yaş · ilişki`, beden paragrafı, `— — —`, sahne) + `meta.json`.
+2. `powershell -ExecutionPolicy Bypass -File tools\add-stories.ps1 <klasör> -DryRun` → hatalar/uyarılar; sonuç `<klasör>\stories.dryrun.json`.
+3. Aynı komut `-DryRun` olmadan: stories.json'a yazar, kalip-kontrol, build-data, `..\Carmen\tools\build-hub.ps1`, iki `sw.js` VERSION artışı, duman testi. `-NoCheck` / `-NoPublish` ile adımlar atlanır.
+Aynı klasörle tekrar çalıştırmak güvenli (`stories.before.json`'dan başlar; arada stories.json değiştiyse durur).
+
+`meta.json` (yalnızca `stories` zorunlu):
+```json
+{
+  "date": "2026-12-16",
+  "stories": [{ "id": "kat-ad-01", "cat": "kat", "title": "🎈 Başlık · Ad, 30", "chars": ["Ad"], "file": "a.txt",
+                "tags": ["..."], "summary": "≤120 karakter", "gloss": { "terim": { "k": "nesne", "d": "..." } },
+                "follows": "onceki-id veya null", "hook": "Açık kanca.",
+                "country": "edina", "city": "Leiden", "series": "Seri", "part": 2, "other": { "who": "", "title": "", "text": "" } }],
+  "profiles": [{ "id": "ad-30", "name": "Ad", "age": 30, "traits": [], "look": "", "voice": "", "likes": [], "rel": [], "ledger": {} }],
+  "update": { "ad-30": { "ledger": { "sonraki": "..." }, "rel": [{ "to": "x-25", "type": "arkadaş" }], "photos": [] } },
+  "places": [{ "id": "kose-eczanesi", "story": "kat-ad-01" }],
+  "newPlaces": [{ "id": "", "name": "", "icon": "", "desc": "", "stories": [] }],
+  "glossary": { "terim": { "k": "nesne", "d": "..." } }
+}
+```
+- `update`: `ledger` alan bazında birleşir (`null` alanı siler), `rel`/`photos` sona eklenir, diğer alanlar değiştirilir.
+- Bilinmeyen story alanları (`other` gibi) olduğu gibi `text`'ten önce yazılır.
+- Script denetler: id/başlık tekrarı, summary uzunluğu, kategori (`stories.json` + `CAT_COLOR`/`YOL_NAMES`), `follows`, karakterlerin profili, gloss terimlerinin sahnede geçmesi. Uyarı verir: hook yok, etiket sözlükte yok, başlık `· Ad, yaş` ile bitmiyor.
+
+## Yeni kategori
+`stories.json` `categories` (`desc` dahil) + `js/data.js` `CAT_COLOR` + `js/yol.js` `YOL_NAMES` (3 başlık) + Carmen `js/app/mag-station.js` `HUB_CATS` + `kurallar/kategoriler.md` satırı + gerekirse `kurallar/notlar/<id>.md`.
+
+## PowerShell 5.1 tuzakları
+- Dosyaları `[IO.File]::ReadAllText($f, (New-Object System.Text.UTF8Encoding($false)))` ile oku/yaz; `Get-Content`/`Set-Content` Türkçe'yi bozar.
+- Türkçe karakter içeren `.ps1` dosyaları UTF-8 **BOM'lu** kaydedilmeli.
+- JSON için `System.Web.Extensions` `JavaScriptSerializer` (`MaxJsonLength = [int]::MaxValue`); pipeline ya da `New-Object` çıktısını serileştirme (PSObject sarmalar → circular reference); döngüyle düz dizi kur, sözlük için `[Dictionary[string,object]]::new()`.
+- `$R`/`$r` aynı değişkendir; `$pid` otomatik değişkendir.
+
+## Doğrulama
+`tools/smoke.ps1` (~15 sn: açılış, bütün ekranlar, arama, örnek hikâyeler), `-All` (bütün hikâyeler, ~1 dk), `-Ids <id>`, `-Shot <png> -Page "#/yol"` (ekran görüntüsü, en dar 492 px). Uygulama `file://` ile açılmaz (fetch), sunucu gerekir; servis çalışanı localhost'ta devre dışıdır.
+
+## Kayıt
+Her parti/özellik sonrası `CHANGELOG.md`'ye tarih + sw sürümü + 1–3 satır (açık kancalar dahil).

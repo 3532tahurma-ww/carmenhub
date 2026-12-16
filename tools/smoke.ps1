@@ -1,0 +1,191 @@
+# CarmenHub - headless smoke test (throwaway Edge profile + local web server, real data is only read)
+#   1. boot   : JS errors while the app starts, story count equals stories.json
+#   2. pages  : every screen opens without errors, is not empty, shows no undefined / NaN / [object
+#   3. search : a word found only deep inside a story text must find that story
+#   4. reader : opens sample stories (-All: every story) and compares the text with stories.json
+#   5. files that failed to load
+# Usage: powershell -ExecutionPolicy Bypass -File tools\smoke.ps1 [-All | -Ids <id>] [-Shot <out.png> [-Page '#/yol']]
+# Exit code 0 = clean, 1 = something to look at, 2 = could not run. (ASCII only, for Windows PowerShell 5.1.)
+param([switch]$All, [string[]]$Ids, [string]$Shot, [string]$Page = '#/')
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$root = Split-Path $PSScriptRoot -Parent
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+$edge = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $edge) { 'Microsoft Edge not found.'; exit 2 }
+
+# --- local static server (fetch does not work on file://) ---
+$probe = New-Object Net.Sockets.TcpListener([Net.IPAddress]::Loopback, 0); $probe.Start(); $port = $probe.LocalEndpoint.Port; $probe.Stop()
+$listener = New-Object Net.HttpListener; $listener.Prefixes.Add("http://localhost:$port/"); $listener.Start()
+$srv = [PowerShell]::Create().AddScript({
+  param($listener, $root)
+  $mime = @{ '.html' = 'text/html; charset=utf-8'; '.js' = 'text/javascript; charset=utf-8'; '.css' = 'text/css; charset=utf-8'; '.json' = 'application/json; charset=utf-8'; '.png' = 'image/png'; '.md' = 'text/plain; charset=utf-8' }
+  while ($listener.IsListening) {
+    try { $c = $listener.GetContext() } catch { break }
+    try {
+      $rel = [Uri]::UnescapeDataString($c.Request.Url.AbsolutePath).TrimStart('/'); if (-not $rel) { $rel = 'index.html' }
+      $f = [IO.Path]::GetFullPath([IO.Path]::Combine($root, $rel))
+      if ($f.StartsWith($root + '\') -and [IO.File]::Exists($f)) {
+        $b = [IO.File]::ReadAllBytes($f); $c.Response.ContentType = $mime[[IO.Path]::GetExtension($f)]
+        $c.Response.ContentLength64 = $b.Length; $c.Response.OutputStream.Write($b, 0, $b.Length)
+      } else { $c.Response.StatusCode = 404 }
+    } catch { } finally { try { $c.Response.Close() } catch { } }
+  }
+}).AddArgument($listener).AddArgument($root)
+[void]$srv.BeginInvoke()
+
+$udd = Join-Path $env:TEMP ('chub-smoke-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
+New-Item -ItemType Directory -Path $udd | Out-Null
+$proc = Start-Process $edge -PassThru -ArgumentList @('--headless=new', '--remote-debugging-port=0', "--user-data-dir=`"$udd`"", '--window-size=492,900',
+  '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--mute-audio', 'about:blank')
+$ws = $null; $script:nextId = 0; $script:rx = $null; $script:buf = New-Object byte[] 1048576
+$script:errs = New-Object System.Collections.ArrayList; $script:net = @{}; $script:at = 'boot'
+
+function Get-DevToolsUrl {
+  $f = Join-Path $udd 'DevToolsActivePort'
+  for ($i = 0; $i -lt 100; $i++) { if (Test-Path $f) { $p = (Get-Content $f -TotalCount 1); if ($p) { break } }; Start-Sleep -Milliseconds 100 }
+  if (-not $p) { throw 'Edge did not open a DevTools port.' }
+  for ($i = 0; $i -lt 50; $i++) {
+    try { $t = Invoke-RestMethod "http://127.0.0.1:$p/json/list" -UseBasicParsing; $pg = @($t | Where-Object { $_.type -eq 'page' })[0]; if ($pg) { return $pg.webSocketDebuggerUrl } } catch { }
+    Start-Sleep -Milliseconds 100
+  }
+  throw 'No page target in Edge.'
+}
+function Read-Message([int]$ms) {
+  $sb = New-Object IO.MemoryStream
+  while ($true) {
+    if (-not $script:rx) { $script:rx = $ws.ReceiveAsync((New-Object ArraySegment[byte] -ArgumentList (, $script:buf)), [Threading.CancellationToken]::None) }
+    if (-not $script:rx.Wait($ms)) { return $null }
+    $r = $script:rx.Result; $script:rx = $null
+    $sb.Write($script:buf, 0, $r.Count)
+    if ($r.EndOfMessage) { break }
+  }
+  return ($utf8.GetString($sb.ToArray()) | ConvertFrom-Json)
+}
+function Add-Event($m) {
+  switch ($m.method) {
+    'Runtime.exceptionThrown' {
+      $d = $m.params.exceptionDetails
+      $t = if ($d.exception -and $d.exception.description) { ($d.exception.description -split "`n")[0] } else { $d.text }
+      if ($d.url) { $t += ' (' + ($d.url -split '/')[-1] + ':' + ($d.lineNumber + 1) + ')' }
+      [void]$script:errs.Add("$($script:at): $t")
+    }
+    'Log.entryAdded' { $e = $m.params.entry; if ($e.level -eq 'error' -and $e.source -eq 'network' -and $e.url -and $e.url -notmatch 'favicon') { $script:net[$e.url] = 1 } }
+  }
+}
+function Invoke-Cdp([string]$method, $params = @{}, [int]$timeoutMs = 60000) {
+  $id = ++$script:nextId
+  $bytes = $utf8.GetBytes((@{ id = $id; method = $method; params = $params } | ConvertTo-Json -Depth 10 -Compress))
+  $ws.SendAsync((New-Object ArraySegment[byte] -ArgumentList (, $bytes)), [Net.WebSockets.WebSocketMessageType]::Text, $true, [Threading.CancellationToken]::None).Wait()
+  $end = [DateTime]::Now.AddMilliseconds($timeoutMs)
+  while ([DateTime]::Now -lt $end) {
+    $m = Read-Message 500
+    if (-not $m) { continue }
+    if ($m.id -eq $id) { if ($m.error) { throw "$method : $($m.error.message)" }; return $m.result }
+    if ($m.method) { Add-Event $m }
+  }
+  throw "$method timed out"
+}
+function Invoke-Js([string]$expr, [int]$timeoutMs = 60000) {
+  $r = Invoke-Cdp 'Runtime.evaluate' @{ expression = $expr; returnByValue = $true; awaitPromise = $true } $timeoutMs
+  if ($r.exceptionDetails) { throw ('page JS: ' + $r.exceptionDetails.exception.description) }
+  return $r.result.value
+}
+
+# helpers inside the page: T = source data, go(hash, ready), bad(text)
+$helpers = @'
+window.SM = {
+  wait: ms => new Promise(r => setTimeout(r, ms)),
+  until: async (f, ms = 8000) => { const t = Date.now(); while (Date.now() - t < ms) { try { if (f()) return true; } catch (e) {} await SM.wait(20); } return false; },
+  bad: t => (t.match(/.{0,30}(undefined|\bNaN\b|\[object ).{0,30}/) || [''])[0],
+  flat: t => t.replace(/[^\p{L}]+/gu, ''),
+  async page(h) {
+    const v = document.querySelector('#view'); v.innerHTML = '';
+    if (location.hash === h) location.hash = '#/x'; await SM.wait(30);
+    v.innerHTML = ''; location.hash = h;
+    const ok = await SM.until(() => v.innerText.trim().length > 20);
+    await SM.wait(150);
+    return !ok ? 'empty page' : SM.bad(v.innerText) ? 'broken text: ' + SM.bad(v.innerText) : '';
+  },
+  async read(s) {
+    await SM.wait(60); // Chromium drops hash changes above about 200 per 10 s
+    const v = document.querySelector('#view'); v.innerHTML = ''; location.hash = '#/s/' + encodeURIComponent(s.id);
+    const want = SM.flat(s.text.split('\n\n').filter(x => !x.startsWith('\u{1F4F7}')).pop()).slice(-40);
+    const steps = /[\u{1F7E9}⬜]{2,}$/mu.test(s.text);
+    const ok = await SM.until(() => { const b = v.querySelector('#rbody'); return b && (steps ? b.textContent.length > 200 : SM.flat(b.textContent).includes(want)); });
+    if (!ok) { const b = v.querySelector('#rbody'); return 'text does not match stories.json; want ...' + want + ' got ...' + (b ? SM.flat(b.textContent).slice(-60) : 'no reader'); }
+    if (Object.keys(s.gloss || {}).length && !steps && !v.querySelector('#rbody .gl')) return 'no detail (gloss) links';
+    return SM.bad(v.innerText) ? 'broken text: ' + SM.bad(v.innerText) : '';
+  }
+};
+fetch('stories.json').then(r => r.json()).then(d => { SM.T = d; return d.stories.length; })
+'@
+
+$fail = 0; $t0 = Get-Date
+function Show-Result([string]$name, $bad, [string]$okText) {
+  $bad = @($bad | Where-Object { $_ })
+  if ($bad.Count) { $script:fail = 1; "  [FAIL] ${name}: $($bad.Count)"; $bad | Select-Object -First 12 | ForEach-Object { "      $_" } } else { "  [ OK ] ${name}: $okText" }
+}
+try {
+  $ws = New-Object Net.WebSockets.ClientWebSocket
+  $ws.ConnectAsync([Uri](Get-DevToolsUrl), [Threading.CancellationToken]::None).Wait()
+  [void](Invoke-Cdp 'Runtime.enable'); [void](Invoke-Cdp 'Log.enable'); [void](Invoke-Cdp 'Page.enable')
+  [void](Invoke-Cdp 'Page.addScriptToEvaluateOnNewDocument' @{ source = "try{localStorage.setItem('ch.adult','true')}catch(e){}" })
+  [void](Invoke-Cdp 'Page.navigate' @{ url = "http://localhost:$port/index.html$Page" })
+  Start-Sleep -Milliseconds 800
+  $n = Invoke-Js $helpers
+  $up = Invoke-Js "SM.until(()=>!document.querySelector('#view .sk-hero')&&document.querySelector('#view').innerText.trim().length>20,30000)"
+  $boot = @(); if (-not $up) { $boot += 'home page did not render in 30 s' }
+
+  if ($Shot) {
+    [void](Invoke-Js "(document.head.insertAdjacentHTML('beforeend','<style>*{animation:none!important;transition:none!important}</style>'),SM.wait(700))")
+    $png = (Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }).data
+    [IO.File]::WriteAllBytes($Shot, [Convert]::FromBase64String($png)); "  screenshot: $Shot"
+  } else {
+    $script:at = 'boot'
+    $ms = Invoke-Js "Math.round(performance.getEntriesByType('resource').filter(e=>/\.(json|js|css)/.test(e.name)&&!/\/stories\.json/.test(e.name)).reduce((a,e)=>a+e.encodedBodySize,0)/1024)"
+    Show-Result 'boot' ($boot + @($script:errs)) "$n stories in stories.json, $ms KB loaded at start"; $script:errs.Clear()
+
+    $pages = Invoke-Js @'
+[ '#/', '#/cats', '#/people', '#/yol', '#/favs', '#/history', '#/lists', '#/quotes', '#/stats', '#/more', '#/import', '#/health', '#/hooks', '#/rec', '#/idea',
+  ...SM.T.profiles.slice(0, 3).concat(SM.T.profiles.filter(p => p.photos).slice(0, 2), SM.T.profiles.slice(-2)).map(p => '#/p/' + p.id),
+  ...(SM.T.countries || []).map(c => '#/c/' + c.id), ...(SM.T.places || []).map(m => '#/m/' + m.id) ]
+'@
+    $bad = @(); foreach ($h in $pages) { $script:at = $h; $r = Invoke-Js "SM.page('$h')"; if ($r) { $bad += "${h}: $r" } }
+    Show-Result 'pages' ($bad + @($script:errs)) "$(@($pages).Count) screens"; $script:errs.Clear()
+
+    $script:at = 'search'
+    $r = Invoke-Js @'
+(async () => {
+  const all = SM.T.stories, s = all[Math.floor(all.length / 2)], body = s.text.split('\n\n').pop().trim();
+  const q = body.slice(0, 45).trim();
+  location.hash = '#/'; await SM.wait(300);
+  const i = document.querySelector('#search'); i.value = q; i.dispatchEvent(new Event('input', { bubbles: true }));
+  const ok = await SM.until(() => document.querySelector('#view a[href="#/s/' + s.id + '"]') && document.querySelectorAll('#view .card').length < 10, 15000);
+  i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); await SM.wait(400);
+  return ok ? '' : 'full text search did not find ' + s.id;
+})()
+'@
+    Show-Result 'search' (@($r) + @($script:errs)) 'full text'; $script:errs.Clear()
+
+    $ids = if ($Ids) { $Ids } elseif ($All) { Invoke-Js 'SM.T.stories.map(s => s.id)' } else { Invoke-Js @'
+[...new Set([SM.T.stories[0], SM.T.stories[SM.T.stories.length - 1], ...['other', 'series', 'hook', 'follows', 'country'].map(k => SM.T.stories.find(s => s[k])),
+  SM.T.stories.find(s => /^\u{1F4F7}/mu.test(s.text)), SM.T.stories.find(s => s.category === 'adim')].filter(Boolean).map(s => s.id))]
+'@ }
+    $bad = @(); foreach ($id in $ids) { if ($bad.Count -ge 8) { $bad += 'stopped after 8 failures'; break }; $script:at = $id; $r = Invoke-Js "SM.read(SM.T.stories.find(s => s.id === '$id'))"; if ($r) { $bad += "${id}: $r" } }
+    Show-Result 'reader' ($bad + @($script:errs)) "$(@($ids).Count) stories match stories.json"
+  }
+  Show-Result 'files' @($script:net.Keys) 'nothing missing'
+} catch { "  Smoke test could not run: $($_.Exception.Message) (at $($script:at))"; $fail = 2 }
+finally {
+  try { if ($ws -and $ws.State -eq 'Open') { [void](Invoke-Cdp 'Browser.close' @{} 3000) } } catch { }
+  try { if (-not $proc.HasExited) { $proc.WaitForExit(3000) | Out-Null; if (-not $proc.HasExited) { Stop-Process -Id $proc.Id -Force } } } catch { }
+  # leftovers of this throwaway profile only
+  $leaf = Split-Path $udd -Leaf
+  Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($leaf) } | ForEach-Object { try { Stop-Process -Id $_.ProcessId -Force -ErrorAction Stop } catch { } }
+  try { $listener.Stop(); $srv.Dispose() } catch { }
+  Start-Sleep -Milliseconds 500
+  try { Remove-Item -Recurse -Force $udd -ErrorAction Stop } catch { }
+}
+"  $([Math]::Round(((Get-Date) - $t0).TotalSeconds)) s"
+exit $fail

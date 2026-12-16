@@ -1,0 +1,1 @@
+**Meisove notu:** Türün kuralı ilandaki dille verilir. Şarap kızda sarhoşluk anlatıcıdadır; kadın ayık kalır, sarhoşken "hâlâ istiyor musun?" diye sorar, su verir. Sarhoşluk metnin diline yansır (parça parça anılar, kayan ritim).

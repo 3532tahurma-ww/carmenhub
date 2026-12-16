@@ -1,0 +1,1 @@
+**Eskort notu:** Kadının işi ve kuralları (süre, kondom, paket, fiyat) hikayenin dili ve ritmidir (Meslek metaforu); sahnede kural bir kez esner ya da bozulur, bunu kadın kendisi yapar. Her şey önceden konuşulmuş ve iki tarafın isteğiyle.

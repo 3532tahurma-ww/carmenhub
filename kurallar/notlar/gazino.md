@@ -1,0 +1,1 @@
+**Gazino notu:** Kostüm (kulak, saten body, ponpon kuyruk, file çorap, yaka/manşet) sahnede kalır ya da oyunun kuralıyla parça parça çıkar. Kadın kendi işinin diliyle konuşur (garson: "Ne alırdınız?", krupiye: "Kart?"). Para karşılığı değil: kural ya da şans yalnızca bahanedir, kadın kendi isteğini söyler. Marka adı kullanılmaz.

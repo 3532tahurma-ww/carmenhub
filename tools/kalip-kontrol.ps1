@@ -1,19 +1,17 @@
-﻿# CarmenHub: tekrar kontrolü. YAZIM-KURALLARI.md çeşitleme sözlüğündeki kalıpları ve çok kullanılan sıfatları sayar.
+﻿# CarmenHub: tekrar kontrolü. kurallar/sozluk.md çeşitleme sözlüğündeki kalıpları ve çok kullanılan sıfatları sayar.
 # Kullanım: powershell -ExecutionPolicy Bypass -File tools\kalip-kontrol.ps1 [id ...]   (id yoksa bütün hikayeler)
 # Ayrıca: sık kelime sınırı, son 2 hikayeyle alet tekrarı, son 10 hikayeyle ortak 4 kelimelik kalıp, eksik öğe ipuçları.
 param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Ids)
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $root = Split-Path $PSScriptRoot -Parent
 $enc = New-Object System.Text.UTF8Encoding($false)
-$md = [IO.File]::ReadAllText("$root\YAZIM-KURALLARI.md", $enc)
-$sec = $md.Substring($md.IndexOf('**Çeşitleme sözlüğü**'))
-$sec = $sec.Substring(0, $sec.IndexOf('**Kontrol:**'))
+$sec = [IO.File]::ReadAllText("$root\kurallar\sozluk.md", $enc)
 $phrases = [regex]::Matches($sec, '"([^"]{6,})"') | % { $_.Groups[1].Value.TrimEnd('.', ',', '!') } | ? { $_ -notmatch '…' } | Sort-Object -Unique
 $adjs = 'dolgun', 'yuvarlak', 'ağır', 'sıcak', 'ıslak', 'yumuşak', 'kaygan'
 $d = [IO.File]::ReadAllText("$root\stories.json", $enc) | ConvertFrom-Json
 $list = if ($Ids) { $d.stories | ? { $Ids -contains $_.id } } else { $d.stories }
 $texts = @($d.stories | ? { $_.text })
-# Tahrik teknikleri (YAZIM-KURALLARI.md): hikaye başına üst sınır, alet tekrarı, eksik öğeler
+# Tahrik teknikleri (kurallar/genel.md): hikaye başına üst sınır, alet tekrarı, eksik öğeler
 $limits = [ordered]@{ 'ağır' = 4; 'yavaş' = 4; 'fısıldıyor' = 4; 'sonra' = 6; 'sıcak' = 5; 'nefes' = 5 }
 $devices = [ordered]@{ kart = '(?<!\p{L})kart(?!\p{L})|(?<!\p{L})kartı|(?<!\p{L})kartta'; sayma = '(?<!\p{L})(sayıyor|sayacağım|saydım|sayarak)'; kural = '(?<!\p{L})kural'; 'not/çizelge' = 'çizelge|defter' }
 $checks = [ordered]@{ 'bakışma' = 'göz göze|gözüme|gözlerime|gözlerimi|gözlerimin|gözlerimden|gözümün|bana bak|bakışını|gözlerini benden|bana bakıyor|bana bakarak|gözleri yüzümde|gözleri gözlerimde'; 'kadının bedeni (klitoris/ıslaklık/meme ucu)' = 'klitoris|meme u[cç]|[ıi]slaklığ|[ıi]sland|[ıi]slanmış|sırılsıklam|vajinası[^.]{0,40}[ıi]sla|[ıi]çi[^.]{0,20}[ıi]slak|[ıi]slak dudak|uçları[^.]{0,30}sertleş'; 'tat' = 'tadı|tadın|tuzlu|tuzu|tatlı|ekşi|acımsı|(?<!\p{L})tat(?!il)|tadıyla' }

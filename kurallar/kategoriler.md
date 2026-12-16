@@ -1,0 +1,48 @@
+# Kategoriler
+
+## Kategoriler
+Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kategori değil etikettir. Yeni kategori eklenirse Carmen `js/app/mag-station.js` → `HUB_CATS`'e de ekle.
+
+| id | Kategori | Kapsam (Carmen karşılığı) |
+|---|---|---|
+| `deephug` | 🫂 Sarılma | Hug Sex/Rubbing/After, Squeeze, Arkadan Sarılma |
+| `surtme` | 🔥 Sürtme & Okşama | Outercourse, Limb Rubbing, Hair Wrap |
+| `olay` | 🎭 Sevişme | Forward, Backward, Deep Sex, Position Mix, Stroke Styles |
+| `romantik` | 💜 Romantik | Back Together, yavaş/duygusal sahneler |
+| `parti` | 🎉 Parti & Bar | Bar, Drinks, Rooftop, Belly Dance |
+| `sohbet` | 💬 Mesajlaşma | `messages` formatındaki hikayeler |
+| `korunma` | 🎾 Prezervatif | Protection |
+| `icerde` | 🫙 İçeride | Filled, Soft Inside, Clench Inside, Inside After |
+| `onsevisme` | 💋 Ön sevişme | Foreplay, Licking, Eat, Oral & Tit Mix |
+| `masaj` | 💆 Masaj & Bakım | Massage, Massage Salon, Treatment, Sauna |
+| `yasak` | 🐍 Yasak ilişki | Affair, Affair Story, Bull |
+| `hamilelik` | 🤰 Hamilelik & Süt | Pregnancy, Lactation, Milky, Nurturing |
+| `hakimiyet` | 👑 Hakimiyet | Femdom, BDSM, Kırbaç, Hand Spank |
+| `fetis` | 🖤 Fetiş | Fetish, Foot, Lingerie, Toys/Plug |
+| `riskli` | 🛗 Riskli mekan | Car, Elevator, Office, Cinema, Beach (yakalanma riski) |
+| `gunluk` | ☕ Gündelik | Daily Life, Kitchen, Shower, Laundry |
+| `saklambac` | 🚪 Saklambaç | Gizli ilişki + ansızın gelen sevgili/eş: biri saklanır, gelenle kısa sevişilip bahaneyle yollanır, saklananla daha yoğun devam edilir |
+| `eskort` | 💎 Eskort | Carmen.com ilan seansları: kısa/standart/uzun/gece seans, VIP, kondom şartı ya da kondomsuz fark, süre baskısı, süre uzatma, masaj salonu paketleri |
+| `fantastik` | 🌌 Fantastik | Doğaüstü / mitolojik kadınlar: dev (ölçek), deniz kızı & Ege perisi, cadı & iksir, Şahmeran, sukkubus sözleşmesi, slime kız |
+| `oyun` | 🎮 Oyun Dünyaları | Genshin dışındaki oyun evrenlerinden yetişkin karakterler; anlatıcı o dünyaya gelmiş bir yolcu |
+| `genshin` | 🌠 Genshin Impact | Teyvat'ın yetişkin kadınları (Yelan, Ningguang, Xianyun, Lisa, Beidou, Raiden Ei, Yae Miko…); başka bir kategorinin teması (pembe gaz, tükenmez, yarıda kesme) etiket olur. Eski `oyun-*` id'li Genshin hikayeleri de burada; id'leri değişmez |
+| `kizlar` | 👯 Kızlar Anlaşması | Birden çok kadın önceden kendi aralarında anlaşmış: kurallar, sıra ve güvenli kelime açıkça konuşulur, herkes biliyor ve istiyor; saklanma ya da aldatma yok. Her kadının kendi teklifi, kendi mekânı ve temposu var |
+| `sikisma` | 🧱 Alanda Sıkışma | Alan daralıyor (kaçış odası, arşiv, tünel, çadır); kıpırdayamadan sürtünme. Kadın başta çekingen, sonra o istiyor: kondom şartını o koyar, kaldıran ve "gir"/"içime" diyen de o. Anlatıcı onun sözü olmadan ilerlemez |
+| `pembegaz` | 🩷 Pembe Gaz | Pembe bir buhar arzuyu büyütür ama yaratmaz; bu kural metinde söylenir, iki taraf da sözle "istiyorum" der, çıkış/durma imkânı vardır. Bazen soyunmaya vakit yok; içeride biter |
+| `adim` | 🪜 Adım Adım | Kademeli izin: her adım bir boşalmayla açılır, açılan adım açık kalır (Klasik, Kondom, Ağız, Soyunma, İçeride, Uzun merdivenleri). Ayrıntı: `ADIM-ADIM.md` |
+| `buyume` | 🍑 Doldukça Büyüme | Kadının bedeni sahne boyunca dolgunlaşır (göğüs, kalça, balık etli): içine boşalışta, sürtünürken, ellerin altında, pembe gazla ya da dar alanda azınca. Kadın değişimi ister ve "bir tane daha" der. Pembe gaz / sıkışma / sürtme bu kategoride birleşebilir, diğeri etiket olur |
+| `kondomkural` | 🎈 Kondom Anlaşması | Kadınlar anlaşmış: kondom takılıysa hepsine sürtünmek/boşalmak serbest, çıkarınca herkes geri çekilir, takınca yeniden |
+| `meisove` | 🍷 Meisove | Meisove.com kızları: meyve türleri (bal, süt, limon…) ve şarap kız (göğsünü emen sarhoş olur, kendisi olmaz). Eski `fantastik-*` id'li Meisove hikayeleri de burada; id'leri değişmez |
+| `tukenmez` | ♾️ Tükenmez | Her boşalmadan sonra sert kalır; kadın sayar, her tur bir öncekinden yoğun, son tur sızar |
+| `gosteri` | 👀 Gösteri | Onay vermiş seyirci önünde (atölye, kulüp, sahne): yakalanma korkusu değil izlenme isteği |
+| `tedavi` | 🩺 Tedavi | Boşalma ihtiyacı bir rahatsızlık gibi ele alınır; mevcut karakterler istekle ve şefkatle rahatlatır (Carmen: Donör, Anaç). Masaj kategorisinden farkı: tema masaj değil, ihtiyacın giderilmesi |
+| `selale` | 🌊 Şelale | Grup anlaşması: sürtünmek herkese serbest ama anlatıcı dışarıda boşalamıyor, eşikte takılıyor; ancak içeri girince birikmiş her şey şelale gibi boşalıyor. Sonra sert kalır, başka bir kadına geçebilir |
+| `rekabet` | 🏆 Rekabet | Kadınlar birbirine karşı yarışır: her biri kendi özelliğiyle en büyük zevki yaşatmaya çalışır, kondomdaki döl ölçülür, kazanan son turu kondomsuz yapar |
+| `ego` | 🥊 Ego | Deneyimli, kendinden emin kadın "beni kimse yoramadı" diye meydan okur; sert alınmayı kendisi ister, egosu adım adım kırılır; her hikâyede içine boşalma |
+| `gazino` | 🎰 Gazino | Tavşan kostümlü garsonlar ve krupiyeler; rulet, slot, blackjack gibi kumarın kuralı sahnenin oyunu olur |
+| `izleme` | 🕶️ İzleme | Mesajla kurulan oyun: anlatıcı onu sokakta dikizleyeceğini yazar, kadın kabul edip mesafe/kapı/kelime kurallarını koyar; uzun yürüyüş, evde üst araması, kıyafet çıkmadan sevişme |
+| `boga` | 🐂 Boğa | Cuckold: kocası/sevgilisi biliyor, istiyor ve izliyor; anlatıcı "boğa". Gizli `yasak`tan farkı: saklanma yok |
+| `rolplay` | 🚓 Rol Oyunu | Önceden konuşulmuş senaryo: iki yetişkin kostümle rol yapar (polis, şüpheli, gardiyan, tutuklu…); herkes bunun oyun olduğunu bilir |
+
+Kullanılmaz: Family Ties (akraba), Sleep (rıza belirsiz), Lesbian (birinci şahıs erkek anlatıcıya uymaz).
+Bir hikaye birden çok kategoriye uyuyorsa ana temayı seç; diğerleri etiket olur.
