@@ -135,7 +135,7 @@ function momentsView() {
   renderCats(false);
   const M = moments();
   view.innerHTML = libTabs('moments') + `<h2 class="sec-title">🔖 Kaydettiğim anlar (${M.length})</h2>` +
-    (M.length ? `<div class="actions"><button class="btn primary" id="mplay">▶ Anlarımı oynat</button></div><div class="rl mom-rl" id="mreel" hidden></div><div class="moms">${M.map(momRow).join('')}</div>`
+    (M.length ? `<div class="actions"><button class="btn primary" id="mplay">▶ Anlarımı oynat</button>${voBtn()}</div><div class="rl mom-rl" id="mreel" hidden></div><div class="moms">${M.map(momRow).join('')}</div>`
       : emptyBox('🔖', 'Video oynarken 🔖 düğmesine dokun; sevdiğin an burada birikir.'));
   if ($('#mplay')) $('#mplay').onclick = () => momentsPlay($('#mreel'));
 }

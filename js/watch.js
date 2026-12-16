@@ -43,7 +43,7 @@ function wtFx(x, p) {
 function wtKinetic(el, c, root = wtBox, rate = W ? W.rate : 1) {
   const n = wtWords(c.raw), nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   while (w.nextNode()) nodes.push(w.currentNode);
-  const gap = Math.min(c.fx === 'slow' ? 0.3 : 0.16, c.d * 0.55 / n) / rate;
+  const gap = voOn() ? voSecs(c.raw) * 0.75 / n / rate : Math.min(c.fx === 'slow' ? 0.3 : 0.16, c.d * 0.55 / n) / rate;
   let i = 0;
   nodes.forEach(t => t.replaceWith(...t.textContent.split(/(\s+)/).filter(Boolean).map(x => {
     if (!x.trim()) return x;
@@ -146,7 +146,7 @@ function wtMiniWatch() {
 
 function wtOff() {
   if (!W) return;
-  wtSave(); cancelAnimationFrame(W.raf); wtAwake(false);
+  wtHush(); wtSave(); cancelAnimationFrame(W.raf); wtAwake(false);
   W = null; wtBox.hidden = true; wtBox.innerHTML = '';
 }
 async function wtAwake(on) {
@@ -186,7 +186,7 @@ function watch(s, nx, alt, from) {
     <div class="wt-fl" aria-hidden="true"></div>
     <div class="wt-ctl"><div class="wt-seek"><input type="range" min="0" max="${total.toFixed(1)}" step="0.1" aria-label="İlerleme">${marks.map(i => `<b style="left:${(T[i] / total * 100).toFixed(2)}%"></b>`).join('')}<span class="wt-ms"></span><div class="wt-tip" hidden></div></div>
       <div class="wt-row"><button class="wt-b" data-w="prev" title="Önceki sahne">⏮</button><button class="wt-b big" data-w="play" title="Oynat / duraklat"></button><button class="wt-b" data-w="next" title="Sonraki sahne">⏭</button>
-        <span class="wt-time"></span>${alt ? '' : '<button class="wt-b" data-w="moment" title="Bu anı kaydet">🔖</button>'}<button class="wt-b txt" data-w="rate" title="Hız"></button><button class="wt-b" data-w="full" title="Büyüt / küçült">⛶</button></div></div>
+        <span class="wt-time"></span>${alt ? '' : '<button class="wt-b" data-w="moment" title="Bu anı kaydet">🔖</button>'}${voBtn('wt-b')}<button class="wt-b txt" data-w="rate" title="Hız"></button><button class="wt-b" data-w="full" title="Büyüt / küçült">⛶</button></div></div>
     <div class="wt-mini"><button class="wt-b" data-w="play" title="Oynat / duraklat"></button><button class="wt-b" data-w="dock" title="Kapat">✕</button></div>
     <div class="wt-end" hidden></div>`;
   const r = wtQ('input'), sk = wtQ('.wt-seek');
@@ -199,12 +199,25 @@ function watch(s, nx, alt, from) {
   wtSeek(T[k]); wtPlay(true);
   W.raf = requestAnimationFrame(wtTick);
 }
+// ses: cümle okunurken süre cümlenin sonunda bekler, okuma bitince sonrakine geçer; ses alınamazsa süreyle akar
+function wtHush() {
+  if (!W) return;
+  const h = W.vo; W.vo = null; W.said = false; W.voK = -1; h?.stop();
+}
+function wtVoice(now) {
+  const w = W, c = w.cues[w.k], end = w.T[w.k] + c.d;
+  if (w.voK !== w.k && voOn() && now >= (w.voAt || 0)) {
+    w.voK = w.k; w.said = false;
+    const h = w.vo = voSay(voParts(c, w.s), w.rate, ok => { if (w.vo === h) { w.vo = null; w.said = ok; } });
+  }
+  if (w.said) { w.said = false; w.t = end; } else if (w.vo) w.t = Math.min(w.t, end - 0.02);
+}
 function wtTick(now) {
   if (!W) return;
   W.raf = requestAnimationFrame(wtTick);
   const dt = Math.min(0.25, Math.max(0, (now - W.last) / 1000));
   W.last = now;
-  if (!W.play || wtBlocked()) return;
+  if (!W.play || wtBlocked()) { if (W.vo) wtHush(); return; }
   if (W.ended) {
     if (W.cd == null || document.activeElement?.id === 'note') return;
     W.cd -= dt;
@@ -212,7 +225,7 @@ function wtTick(now) {
     if (W.cd <= 0) { W.cd = null; location.hash = '#/s/' + encodeURIComponent(W.next.id); }
     return;
   }
-  W.t += dt * W.rate;
+  W.t += dt * W.rate; wtVoice(now);
   if (W.t >= W.total) { wtFinish(); return; }
   let k = W.k;
   while (k < W.cues.length - 1 && W.T[k + 1] <= W.t) k++;
@@ -247,6 +260,7 @@ function wtShow(k) {
 }
 function wtSeek(t) {
   if (W.ended) { W.ended = false; W.cd = null; wtQ('.wt-end').hidden = true; wtBox.classList.remove('done'); }
+  wtHush(); W.voAt = performance.now() + 160; // çubuk sürüklenirken her cümleye başlamasın
   W.t = Math.min(W.total - 0.05, Math.max(0, t));
   let k = 0;
   while (k < W.cues.length - 1 && W.T[k + 1] <= W.t + 0.001) k++;
@@ -255,7 +269,7 @@ function wtSeek(t) {
 }
 function wtPlay(on) {
   if (!W) return;
-  W.play = on; W.auto = false; W.last = performance.now();
+  wtHush(); W.play = on; W.auto = false; W.last = performance.now();
   wtBox.classList.toggle('paused', !on);
   wtBox.querySelectorAll('[data-w="play"]').forEach(b => { b.textContent = on ? '⏸' : '▶'; });
   wtQ('[data-w="rate"]').textContent = String(W.rate).replace('.', ',') + '×';
@@ -297,7 +311,7 @@ function wtScene(d) {
 }
 function wtFinish() {
   const s = W.s, p = progress(), w = LS.get('wp', {});
-  W.ended = true; W.t = W.total; wtBar();
+  wtHush(); W.ended = true; W.t = W.total; wtBar();
   if (!W.alt) { delete w[s.id]; LS.set('wp', w); }
   if (!W.alt && !isRead(p, s.id)) { const before = { ...p }; p[s.id] = 1; LS.set('progress', p); onRead(s.id, before); }
   const nx = W.nx, auto = LS.get('autoNext', true), h = hookOf(s), e = wtQ('.wt-end');
@@ -346,7 +360,7 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape' && wtBig) { wtExpand(false); return; }
   if (!W || e.ctrlKey || e.metaKey || e.altKey) return;
   if ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button, a, summary')) return;
-  const a = { ' ': () => wtAct('play'), ArrowLeft: () => wtJump(-10), ArrowRight: () => wtJump(10), f: () => wtAct('full'), k: () => wtAct('moment') }[e.key];
+  const a = { ' ': () => wtAct('play'), ArrowLeft: () => wtJump(-10), ArrowRight: () => wtJump(10), f: () => wtAct('full'), k: () => wtAct('moment'), m: voToggle }[e.key];
   if (a) { e.preventDefault(); a(); }
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden && W) wtPlay(false); });
@@ -405,7 +419,7 @@ function shorts() {
     const p = progress();
     shList = allStories().filter(s => !s.messages).map(s => [Math.random() + (isRead(p, s.id) ? 1 : 0) + (less()[s.category] ? 2 : 0), s]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     shAt = 0; shTop = 0;
-    shBox.innerHTML = '<button class="wt-b sh-x" title="Kapat">✕</button><div class="wt-wait">🎞️ Hazırlanıyor…</div>';
+    shBox.innerHTML = '<button class="wt-b sh-x" title="Kapat">✕</button>' + voBtn('wt-b sh-v') + '<div class="wt-wait">🎞️ Hazırlanıyor…</div>';
     shMore();
   }
   shBox.scrollTop = shTop; shBox.focus({ preventScroll: true });

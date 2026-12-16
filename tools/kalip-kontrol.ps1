@@ -60,6 +60,10 @@ foreach ($s in $list) {
     foreach ($g in $stock) { $out += "  ortak kalıp : '$g' (son 10 hikayeden $($seen[$g]) tanesinde)" }
   }
   $tips = @($checks.Keys | ? { $t -notmatch $checks[$_] })
+  # Boşalma yayı (kurallar/genel.md): gevşeme ve son boşalmadan sonraki pay
+  if ($t -notmatch 'gevşe|çözül|omuzlarını (indir|bırak)|çeneni bırak|karnını bırak|sıkma(?!\p{L})') { $tips += 'gevşeme' }
+  $cum = [regex]::Matches($t, 'boşal(ıyor|dı)|fışkır')
+  if ($cum.Count) { $after = [int](100 * (1 - $cum[$cum.Count - 1].Index / $t.Length)); if ($after -lt 15) { $tips += "sonrası kısa (%$after, hedef 15)" } }
   $tot = ($adjs | % { "$_ $(([regex]::Matches($t, "(?<!\p{L})$_\p{L}*")).Count)" }) -join ', '
   if ($out.Count) { $warn += $out.Count; "$($s.id)  [$tot]"; $out }
   elseif ($Ids) { "$($s.id)  temiz  [$tot]" }

@@ -205,6 +205,19 @@ try {
   location.hash = '#/cats'; await SM.wait(200); document.querySelector('[data-ex="fx:rain"]').click(); if (!await SM.until(() => document.querySelectorAll('#ex-body .card').length > 3, 20000)) out.push('explore filter finds nothing');
   location.hash = '#/p/' + SM.T.profiles[0].id; await SM.until(() => document.querySelector('#chplay')); document.querySelector('#chplay').click(); if (!await SM.until(() => document.querySelector('#chban .ww'))) out.push('no trailer');
   location.hash = '#/moments'; await SM.until(() => document.querySelector('#mplay')); document.querySelector('#mplay').click(); if (!await SM.until(() => document.querySelector('#mreel .ww'))) out.push('moments do not play');
+  // read aloud with a fake voice: every sentence is spoken once, in order, and the player waits for it
+  const said = [], RS0 = [speechSynthesis, SpeechSynthesisUtterance]; let tmr = 0, q = [];
+  const run = () => { const u = q[0]; if (!u) return; u.onstart?.({}); tmr = setTimeout(() => { q.shift(); said.push(u.text); u.onend?.({}); run(); }, 40); };
+  const fake = { getVoices: () => [{ name: 'Test Ahmet', lang: 'tr-TR', localService: true }, { name: 'Test Emel', lang: 'tr-TR', localService: true }], speak(u) { if (u.text.trim()) { q.push(u); if (q.length === 1) run(); } }, cancel() { clearTimeout(tmr); q = []; }, get speaking() { return !!q.length; }, pending: false };
+  Object.defineProperty(window, 'speechSynthesis', { value: fake, configurable: true }); window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+  location.hash = '#/s/' + id; await SM.until(() => W && W.s.id === s.id); document.querySelector('#watch [data-vo]').click();
+  if (!voOn() || voVoice().name !== 'Test Emel') out.push('female voice not chosen');
+  wtSeek(0); wtPlay(true); said.length = 0; await SM.wait(2500); wtPlay(false); await SM.wait(100);
+  const exp = W.cues.slice(0, W.k + 1).flatMap(c => voParts(c, W.s).map(p => p.t));
+  if (said.length < 5 || said.some((t, i) => t !== exp[i])) out.push('read aloud out of step: ' + JSON.stringify([said.slice(0, 4), exp.slice(0, 4)]));
+  const n0 = said.length; await SM.wait(300); if (said.length !== n0 || q.length) out.push('voice goes on while paused');
+  wtPlay(true); await SM.wait(250); location.hash = '#/'; await SM.wait(150); if (q.length) out.push('voice goes on after leaving the video');
+  LS.set('vo', false); Object.defineProperty(window, 'speechSynthesis', { value: RS0[0], configurable: true }); window.SpeechSynthesisUtterance = RS0[1];
   location.hash = '#/kisalar'; if (!await SM.until(() => document.querySelectorAll('#shorts .sh').length >= 3)) out.push('shorts are empty'); if (!await SM.until(() => document.querySelector('#shorts .ww'))) out.push('shorts do not play');
   if (!box.hidden) out.push('player stays open over shorts');
   location.hash = '#/'; await SM.wait(200); if (document.body.classList.contains('watching')) out.push('overlay did not close');

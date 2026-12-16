@@ -1,4 +1,4 @@
-# CarmenHub: adds a batch of new stories (plus profile/place/glossary changes) to stories.json in one go,
+﻿# CarmenHub: adds a batch of new stories (plus profile/place/glossary changes) to stories.json in one go,
 # then runs kalip-kontrol, build-data (data\), Carmen build-hub, bumps both sw.js versions and runs the smoke test.
 # Usage: powershell -ExecutionPolicy Bypass -File tools\add-stories.ps1 <batch-dir> [-DryRun] [-NoCheck] [-NoPublish]
 # <batch-dir> holds meta.json + one text file per story. Format: CLAUDE.md "Hikaye partisi ekleme".

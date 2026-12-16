@@ -27,7 +27,7 @@ const AUTO = (() => {
   const HEAD_POSE = { cross: 'over', selfie: 'three', drink: 'hip', hair: 'hip', peace: 'smile', twirl: 'lean', heart: 'smile', wave: 'smile', phone: 'shy', selfiehigh: 'over', threehair: 'three' };
   const SCENE = [
     [/eczac|hemşire|doktor|fizyoterap|veteriner/, 'hospital'], [/gazino|krupiye|rulet|tavşan/, 'casino'], [/\bdj\b|kulüp|hostes|gece hayatı|dansöz|eskort/, 'club'], [/\bbar\b|barmen|meyhane|garson/, 'pub'],
-    [/polis|gardiyan/, 'police'], [/yelken|deniz|plaj|yüz(me|ücü)|dalış|sörf|tekne|ada\b/, 'beach'], [/antren|spor|yoga|pilates|fitness|hentbol|tırman/, 'gym'], [/masaj|masöz|sauna|hamam|spa\b/, 'spa'],
+    [/polis|gardiyan/, 'police'], [/yelken|deniz|plaj|yüz(me|ücü)|dalış|sörf|tekne|(?<!\p{L})ada(?!\p{L})/u, 'beach'], [/antren|spor|yoga|pilates|fitness|hentbol|tırman/, 'gym'], [/masaj|masöz|sauna|hamam|spa\b/, 'spa'],
     [/öğretmen|hocam|kütüphane|öğretim|akademi/, 'school'], [/fırın|pasta|aşçı|şef\b|mutfak|yemek/, 'kitchen'], [/barista|kafe|kahveci/, 'cafe'], [/bağ sahib|çiftlik|çiftçi|bahç|üzüm/, 'farm'],
     [/otel|resepsiyon/, 'hotel'], [/sinema|oyuncu|tiyatro|sahne/, 'cinema'], [/mağaza|terzi|butik|moda/, 'mall'], [/patron|müdür|ofis|sekreter|avukat|emlak|yönetici|iş arkadaş|lider|asistan|ik\b/, 'office']
   ];

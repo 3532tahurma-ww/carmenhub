@@ -209,6 +209,7 @@ function moreView() {
       ${item('#/health', '🩺', 'Sağlık raporu', 'Neyi yazmalıyım?')}
       ${item('#/import', '📥', 'İçe aktar', 'JSON ile video ekle')}
     </div>
+    <h2 class="sec-title">🔊 Seslendirme</h2><div class="panel" id="vo-box"></div>
     <h2 class="sec-title">Aa Yazı ayarları</h2><div id="rs-box"></div>
     <h2 class="sec-title">🔒 Gizlilik</h2>
     <div class="panel">
@@ -220,7 +221,7 @@ function moreView() {
     <h2 class="sec-title">💾 Yedek</h2>
     <div class="panel"><p class="meta">Favoriler, izleme ilerlemesi, puanlar, notlar, alıntılar, listeler, ayarlar ve içe aktarılan videolar tek dosyada. Telefonla bilgisayar arasında taşımak için.</p>
       <div class="actions"><button class="btn primary" id="bk-out">📤 Yedeği indir</button><label class="btn">📥 Yedeği geri yükle<input type="file" id="bk-in" accept=".json,application/json" hidden></label></div></div>`;
-  readerPanel($('#rs-box'));
+  readerPanel($('#rs-box')); voPanel($('#vo-box'));
   $('#pin-set').onclick = async () => {
     const a = prompt('Yeni PIN (4–8 rakam):');
     if (a === null) return;

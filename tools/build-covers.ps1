@@ -34,7 +34,7 @@ $page = @'
 const F = Stories.Fig, err = [], log = [], [from, to] = location.hash.slice(1).split('-').map(Number);
 F.setStyle('kyo');
 for (const g of Object.values(F.GARM)) if (g && (g.s === 'dress' || g.s === 'top' || g.k === 'jump')) delete g.c;
-const textOf = s => TXT[s.id]?.text || s.text || '', heads = t => t.split('\u{1F469} ').slice(1).map(b => b.match(/^([^,\n]+), (\d+)(?: · ([^\n]*))?\n([\s\S]*)/)).filter(Boolean);
+const textOf = s => TXT[s.id]?.text || s.text || '', heads = t => t.split('\u{1F469} ').slice(1).map(b => b.match(/^([^,\n]+), (\d+)(?: \u00B7 ([^\n]*))?\n([\s\S]*)/)).filter(Boolean);
 const info = {};
 for (const s of DB.stories) for (const m of heads(textOf(s))) {
   const x = info[m[1].trim() + m[2]] ??= { text: '', rels: [] }; if (m[3]) x.rels.push(m[3]); if (x.text.length < 2500) x.text += ' ' + m[4].split('\n\n')[0];

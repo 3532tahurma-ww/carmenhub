@@ -19,5 +19,11 @@
   "mey-31": { "traits": ["Eye Shape:Almond"], "expr": { "sm": 0.5 }, "hair": "#7a1230", "eye": "#c0204e", "colors": ["#6a1830", "#22212a"] },
   "beyza-29": { "traits": ["Skin Tone:Pale"], "skin": "#fff4ec", "colors": ["#3b3f7a", "#22212a"] },
   "sahmeran-35": { "eye": "#e0b020", "colors": ["#1f7a4d", "#22212a"], "outfit": { "elbise": "baladi" } },
-  "lilit-33": { "eye": "#c8302f" }
+  "lilit-33": { "eye": "#c8302f" },
+  "beste-27": { "traits": ["Weight:Curvy", "Waist:Average", "Face Shape:Diamond"] },
+  "hande-30": { "traits": ["Weight:Curvy", "Waist:Average", "Face Shape:Oval"] },
+  "hazan-28": { "traits": ["Hairstyle:Loose"] },
+  "tamara-30": { "traits": ["Skin Tone:Olive"] },
+  "mahru-29": { "traits": ["Skin Tone:Fair"] },
+  "nazli-26": { "traits": ["Skin Tone:Olive"] }
 }

@@ -1109,6 +1109,10 @@ body.wide main { max-width: 1280px; }
 @container (max-height: 400px) { .wt-cue .phm { width: 33cqh; margin: 0 auto; padding: 8px; } }
 .vpl .icon-btn, .mom .icon-btn { color: var(--muted); } .pf-cta { display: flex; flex-wrap: wrap; gap: 8px; } .pf-cta > * { flex: 1 1 200px; }
 
+/* read aloud */
+.sh-v { position: fixed; z-index: 3; right: max(14px, calc(50vw - 266px)); top: calc(12px + env(safe-area-inset-top)); } .sh .rl-seg { right: 68px; }
+.ch-vo { position: absolute; right: 16px; bottom: 16px; z-index: 2; }
+
 /* shelves and scrollbars on dark themes */
 html { scrollbar-color: #8887 transparent; } .shelf { scroll-padding: 0 14px; }
 @media (max-width: 600px) { .ch-id { flex-wrap: wrap; } .ch-id > div { flex: 1 1 calc(100% - 100px); } .ch-id > button { flex: 1; } }

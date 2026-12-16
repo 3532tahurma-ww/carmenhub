@@ -51,17 +51,24 @@ document.addEventListener('click', e => {
 
 // --- 🎬 küçük oynatıcı: öğeler { s, plan, key, c (cue), label }; bir sahnede cümle cümle akar ---
 function reel(box, items, o = {}) {
-  let i = -1, key = null, tm = 0, left = 0, t0 = 0, play = true;
+  let i = -1, key = null, tm = 0, left = 0, t0 = 0, play = true, vo = null;
   box.innerHTML = `<div class="wt-bg" aria-hidden="true"></div><div class="wt-shade"></div><div class="rl-seg">${items.map(() => '<i></i>').join('')}</div><div class="rl-lb"></div>
     <div class="wt-stage"><div class="wt-who" hidden></div><div class="wt-cue"></div></div><div class="wt-fl" aria-hidden="true">▶</div>`;
   const q = x => box.querySelector(x), bg = q('.wt-bg'), seg = [...box.querySelectorAll('.rl-seg i')];
   const wait = ms => { left = ms; t0 = Date.now(); clearTimeout(tm); tm = setTimeout(next, ms); };
+  // sesli: cümle okununca geçer, okunamazsa süreyle
+  const say = c => {
+    const h = vo = voOn() && !wtBlocked() ? voSay(voParts(c, items[i].s), 1, ok => { if (vo !== h) return; vo = null; if (play) ok ? next() : wait(left); }) : null;
+    if (h) clearTimeout(tm);
+  };
+  const hush = () => { const h = vo; vo = null; h?.stop(); };
   const next = () => {
     if (!box.isConnected) return;
     if (document.hidden || wtBlocked()) { wait(500); return; }
     if (i + 1 < items.length) show(i + 1); else if (o.loop) show(0); else o.end?.();
   };
   const show = k => {
+    hush();
     const it = items[i = k], c = it.c, el = document.createElement('div'), who = q('.wt-who');
     if (it.key !== key) { bg.innerHTML = stHtml(it.s, it.plan, k + 1); if (key !== null) { bg.classList.remove('cut'); void bg.offsetWidth; bg.classList.add('cut'); } key = it.key; }
     el.className = `wt-cue k-text${c.inner ? ' inner' : ''}${c.pk ? ' pk' : ''}`; el.innerHTML = c.html;
@@ -69,14 +76,14 @@ function reel(box, items, o = {}) {
     who.hidden = !c.who; who.innerHTML = c.who ? `<b>${esc(c.who.name)}</b>` : '';
     q('.rl-lb').innerHTML = it.label || '';
     seg.forEach((x, j) => { x.className = j < k ? 'ok' : ''; x.style.animation = j === k ? `rl-seg ${c.d * 1100}ms linear both` : ''; });
-    wait(c.d * 1100);
+    wait(c.d * 1100); say(c);
   };
   show(0);
   return {
-    stop() { clearTimeout(tm); },
+    stop() { play = false; clearTimeout(tm); hush(); },
     toggle() {
       play = !play; box.classList.toggle('paused', !play); q('.wt-fl').classList.toggle('on', !play);
-      if (play) wait(Math.max(300, left)); else { clearTimeout(tm); left -= Date.now() - t0; }
+      if (play) { wait(Math.max(300, left)); say(items[i].c); } else { clearTimeout(tm); left -= Date.now() - t0; hush(); }
     }
   };
 }

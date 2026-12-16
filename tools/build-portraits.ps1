@@ -30,7 +30,7 @@ for (const g of Object.values(F.GARM)) if (g && (g.s === 'dress' || g.s === 'top
 // intro paragraphs and relation from the story headers
 const info = {};
 for (const s of DB.stories) for (const b of String(s.text || '').split('\u{1F469} ').slice(1)) {
-  const m = b.match(/^([^,\n]+), (\d+)(?: · ([^\n]*))?\n([\s\S]*)/); if (!m) continue;
+  const m = b.match(/^([^,\n]+), (\d+)(?: \u00B7 ([^\n]*))?\n([\s\S]*)/); if (!m) continue;
   const x = info[m[1].trim() + m[2]] ??= { text: '', rels: [] }; if (m[3]) x.rels.push(m[3]); if (x.text.length < 2500) x.text += ' ' + m[4].split('\n\n')[0];
 }
 const list = DB.profiles.map((p, i) => [p, i]).filter(([p]) => (!WANT || WANT.includes(p.id)) && !SKIP.includes(p.id)).slice(from, to);
