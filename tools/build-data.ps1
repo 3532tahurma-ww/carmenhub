@@ -37,6 +37,14 @@ foreach ($c in $byCat.Keys) {
   $files[$c] = ([BitConverter]::ToString($sha.ComputeHash($enc.GetBytes($json))) -replace '-', '').Substring(0, 10).ToLower()
 }
 $d['files'] = $files
+# portraits drawn by tools\build-portraits.ps1: profile id -> short hash (cache key)
+$pics = [System.Collections.Generic.Dictionary[string,object]]::new()
+foreach ($f in Get-ChildItem "$root\img\p\*.webp" -ErrorAction SilentlyContinue) { if ($f.BaseName -notmatch '-h$') { $pics[$f.BaseName] = ([BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($f.FullName))) -replace '-', '').Substring(0, 8).ToLower() } }
+$d['portraits'] = $pics
+# story covers drawn by tools\build-covers.ps1: story id -> short hash
+$covers = [System.Collections.Generic.Dictionary[string,object]]::new()
+foreach ($f in Get-ChildItem "$root\img\c\*.webp" -ErrorAction SilentlyContinue) { $covers[$f.BaseName] = ([BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($f.FullName))) -replace '-', '').Substring(0, 8).ToLower() }
+$d['covers'] = $covers
 [IO.File]::WriteAllText("$root\data\index.json", (ConvertTo-Text $d), $enc)
 $sum = (Get-ChildItem "$root\data\text\*.json" | Measure-Object Length -Sum).Sum
 "data: index.json $([Math]::Round((Get-Item "$root\data\index.json").Length / 1KB)) KB, $($files.Count) text files $([Math]::Round($sum / 1KB)) KB"

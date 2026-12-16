@@ -158,6 +158,10 @@ if (-not $NoCheck) { & powershell -NoProfile -ExecutionPolicy Bypass -File "$roo
 if (-not $NoPublish) {
   & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\tools\build-data.ps1"
   if ($LASTEXITCODE) { throw 'build-data failed' }
+  & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\tools\build-covers.ps1" ($ids -join ',')
+  if ($LASTEXITCODE) { 'WARNING: build-covers failed, stories without a cover keep the pattern' }
+  & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\tools\build-data.ps1"
+  if ($LASTEXITCODE) { throw 'build-data failed' }
   & powershell -NoProfile -ExecutionPolicy Bypass -File "$carmen\tools\build-hub.ps1" -Src $path
   if ($LASTEXITCODE) { throw 'build-hub failed' }
   foreach ($f in "$root\sw.js", "$carmen\sw.js") {

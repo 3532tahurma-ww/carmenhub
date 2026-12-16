@@ -1,0 +1,75 @@
+// CarmenHub - picks the cover scene of a story from its Turkish text and draws it with Carmen's figure engine.
+// Used by tools/build-covers.ps1 after portrait-auto.js; covers.json (story id -> scene, night, pose, expr, outfit, colors) overrides it.
+// Covers are book-jacket style: standing, dressed figures (portrait-auto.js wardrobe), never a bed or bathroom scene.
+const COVER = (() => {
+  const low = s => String(s || '').toLocaleLowerCase('tr');
+  const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; h ^= h >>> 13; return Math.imul(h, 2654435761) >>> 0; };
+  const SCENE = {
+    elevator: /asansör/g,     hospital: /eczane|eczac|hastane|klinik|muayene|hemşire/g, casino: /gazino|rulet|krupiye|kumarhane|casino/g, club: /gece kulüb|kulüp|\bdj\b|dans pisti|pistte/g, pub: /\bbar(da|ın|a|dan)?\b|barmen|meyhane|parti|kadeh/g,
+    police: /karakol|polis|ifade odası/g, beach: /plaj|sahil|kumsal|deniz|tekne|yelken|iskele/g, gym: /spor salon|dojo|karate|antrenman|soyunma oda|fitness|yoga|minder/g, spa: /sauna|hamam|masaj|buğu/g,
+    school: /okul|üniversite|kütüphane|sınıf|mezuniyet|kampüs|dönem sonu/g, kitchen: /mutfak|tezg[aâ]h|menemen|fırın|ocak/g, cafe: /kafe|kahveci|barista/g, farm: /çiftlik|bağ ev|yayla|ahır/g,
+    hotel: /otel|resepsiyon|lobi/g, cinema: /sinema|tiyatro|sahne arkası/g, mall: /mağaza|butik|terzi|kabin|avm/g, office: /ofis|toplantı|yönetim kurulu|mesai/g, car: /araba|otopark|arka koltuk|direksiyon/g,
+    park: /\bpark(ta|ın|a)?\b|orman|bahçe/g, fair: /festival|lunapark|panayır/g, church: /düğün|kilise|nik[aâ]h/g, home: /salon(da|un)?\b|kanepe|koltuk|ev arkadaş|komşu|kapı(yı|da)/g
+  };
+  const POSE = ['hip', 'three', 'over', 'lean', 'smile', 'shy'];
+  // clothes that suit the place; elsewhere the portrait's own outfit stays
+  const WEAR = {
+    gym: [{ ust: 'tisort', alt: 'tayt' }, { ust: 'tisort', alt: 'esofman' }], kitchen: [{ ust: 'tisort', alt: 'kot' }, { elbise: 'triko' }, { ust: 'kazak', alt: 'kot' }],
+    home: [{ ust: 'kazak', alt: 'kot' }, { elbise: 'triko' }, { ust: 'hirka', alt: 'kot' }, { ust: 'bluz', alt: 'kot' }], office: [{ elbise: 'ofistakim' }, { ust: 'satengomlek', alt: 'kalem' }, { ust: 'blazer', alt: 'kumas' }],
+    school: [{ ust: 'hirka', alt: 'kot' }, { ust: 'gomlek', alt: 'kalem' }, { ust: 'blazer', alt: 'kumas' }], hospital: [{ ust: 'gomlek', alt: 'kumas' }, { ust: 'blazer', alt: 'kumas' }], farm: [{ ust: 'gomlek', alt: 'kot' }, { elbise: 'yazlik' }],
+    park: [{ elbise: 'yazlik' }, { ust: 'hirka', alt: 'kot' }], beach: [{ elbise: 'yazlik' }, { elbise: 'gomlekelbise' }, { ust: 'bluz', alt: 'midi' }], cafe: [{ elbise: 'triko' }, { ust: 'hirka', alt: 'kot' }], car: [{ ust: 'bluz', alt: 'kot' }, { ust: 'hirka', alt: 'kot' }]
+  };
+  const wear = (scene, id) => { const a = WEAR[scene]; return a ? a[hash(id + scene) % a.length] : null; };
+  const BG_TOP = { kitchen: .07 }; // where the visible band of the scene starts (default .26)
+  function backdrop(F, g, S, c) {
+    if (c.scene !== 'elevator') { F.scene(g, S, c.scene, c.night, null); return; }
+    const R = (x, y, w, h, f) => { g.fillStyle = f; g.fillRect(x * S / 100, y * S / 100, w * S / 100, h * S / 100); };
+    const m = g.createLinearGradient(0, 0, S, 0); ['#8d929c', '#c9ced6', '#9aa0ab', '#d5d9e0', '#878c97'].forEach((q, i) => m.addColorStop(i / 4, q));
+    R(0, 0, 100, 100, m); R(0, 26, 100, 5, '#3a3f4a'); R(24, 31, .8, 69, '#5a606c'); R(58, 31, .5, 69, '#4a505c'); R(92, 31, .8, 69, '#5a606c');
+    R(42, 27, 10, 3, '#14161c'); R(45, 27.7, 1.2, 1.6, '#ff7a3c'); R(47.4, 27.7, 1.2, 1.6, '#ff7a3c');
+    R(7, 42, 10, 26, '#6b717d'); for (let y = 0; y < 5; y++) for (let x = 0; x < 2; x++) { g.fillStyle = y === 1 && x ? '#ffc46b' : '#e8ebf0'; g.beginPath(); g.arc((10 + x * 4) * S / 100, (45 + y * 4.8) * S / 100, S * .012, 0, 7); g.fill(); }
+    R(0, 76, 100, 1.4, '#5a606c');
+  }
+  const count = (t, re) => (t.match(re) || []).length;
+
+  function pick(s, text, over) {
+    const head = low([s.title, (s.tags || []).join(' , '), s.summary].join(' , ')), body = low(text), seed = hash(s.id);
+    let scene = '', best = 2;
+    for (const [k, re] of Object.entries(SCENE)) {
+      const n = (count(head, re) * 8 + Math.min(12, count(body, re))) * (k === 'home' ? .6 : 1);
+      if (n > best) { best = n; scene = k; }
+    }
+    const opening = head + ' ' + body.slice(0, 2500);
+    const night = count(opening, /gece|akşam|karanlık|ay ışığı/g) > count(opening, /sabah|öğle|güneş|pazar günü/g);
+    return { scene, night, pose: POSE[seed % POSE.length], ...over };
+  }
+
+  // visible window in figure units (a figure is ~100 tall): 16:9, from just above the head to the waist
+  const VW = 94, VH = VW * 9 / 16, TOP = -111, SQ = 124;
+  const SLOTS = { 1: [[62, 1]], 2: [[77, .95], [49, 1]], 3: [[82, .91], [37, .91], [60, 1]] }; // drawn back to front: [x, scale]
+
+  // cast: [{ L, d }], the main character first; returns a W-wide 16:9 canvas
+  function draw(F, cast, c, color, W) {
+    const k = W / VW, S = Math.ceil(SQ * k), H = Math.round(W * 9 / 16), x0 = (S - W) / 2, y0 = S * .3;
+    const sq = document.createElement('canvas'), fl = document.createElement('canvas');
+    sq.width = sq.height = fl.width = fl.height = S;
+    const g = sq.getContext('2d'), fg = fl.getContext('2d'), n = Math.min(3, cast.length);
+    backdrop(F, g, S, c);
+    // the visible window gets the whole width of the scene, slightly out of focus; night and category colour go behind the figures
+    const bg = document.createElement('canvas'); bg.width = bg.height = W; backdrop(F, bg.getContext('2d'), W, c);
+    g.filter = `blur(${W / 640}px)`; g.drawImage(bg, x0, y0 - W * (BG_TOP[c.scene] ?? .26)); g.filter = 'none';
+    g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = c.night ? '#6f6a9e' : '#e6dde0'; g.fillRect(0, 0, S, S); g.restore();
+    const tint = g.createLinearGradient(x0, 0, x0 + W * .6, 0); tint.addColorStop(0, color + 'c0'); tint.addColorStop(1, color + '00'); g.fillStyle = tint; g.fillRect(0, 0, S, S);
+    cast.slice(0, n).reverse().forEach(({ L, d }, i) => {
+      const [x, z] = SLOTS[n][i], lead = i === n - 1;
+      const pose = lead ? c.pose : POSE[(POSE.indexOf(c.pose) + i + 1) % POSE.length], e = lead && c.expr || d.expr;
+      F.draw(fg, x0 + x * k, y0 - TOP * k * z - (1 - z) * 20 * k, 100 * k * z / L.h, { pose, t: 2, look: L, dir: x > 60 && n > 1 ? -1 : 1, expr: typeof e === 'object' ? F.exprOf(e) : e });
+    });
+    F.sceneLight(g, fl, S, c.scene, c.night);
+    const out = document.createElement('canvas'); out.width = W; out.height = H;
+    const o = out.getContext('2d'); o.drawImage(sq, x0, y0, W, H, 0, 0, W, H);
+    const foot = o.createLinearGradient(0, H * .5, 0, H); foot.addColorStop(0, 'rgba(15,8,20,0)'); foot.addColorStop(1, 'rgba(15,8,20,.62)'); o.fillStyle = foot; o.fillRect(0, 0, W, H);
+    return out;
+  }
+  return { pick, wear, draw };
+})();

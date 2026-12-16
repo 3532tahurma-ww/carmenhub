@@ -1,30 +1,46 @@
 {
   "categories": [
     { "id": "deephug", "name": "DeepHugging", "icon": "🫂", "desc": "Sımsıkı sarılarak sevişmek: göğüs göğüse, kollar kilitli, aramızda hiç aralık kalmadan." },
+    { "id": "kasik", "name": "Kaşık & Battaniye", "icon": "🥄", "desc": "Yorganın altında, arkadan sarılıp ağır ağır; çoğu zaman içinde uyuyakalarak." },
     { "id": "olay", "name": "Olaylar", "icon": "🎭", "desc": "Uygulamadaki olaylardan doğan sahneler; her biri gerçek bir olay zincirini takip eder." },
     { "id": "sohbet", "name": "Sohbetler", "icon": "💬", "desc": "Mesajlaşmayla başlayan, ekranda kızışıp gerçekte biten hikâyeler." },
     { "id": "romantik", "name": "Romantik", "icon": "💜", "desc": "Önce duygu, sonra beden: yavaş, sevgi dolu ve uzun sevişmeler." },
-    { "id": "parti", "name": "Parti", "icon": "🎉", "desc": "Ev partileri, kulüpler, kutlamalar; kalabalığın içinden kopan anlar." },
-    { "id": "surtme", "name": "Sürtme & Okşama", "icon": "🔥", "desc": "Kıyafet üstünden, tayt ve kumaş üzerinden sürtünme; içeri girmeden doruğa." },
+    { "id": "parti", "name": "Parti", "icon": "🎉", "desc": "Ev partileri, yılbaşı, mezuniyet, şişe çevirmece; kalabalığın içinden kopan anlar." },
+    { "id": "dans", "name": "Dans", "icon": "💃", "desc": "Bachata, tango, vals, pole, oryantal: pistte başlayan figür yatakta pozisyona dönüşüyor." },
+    { "id": "kulup", "name": "Kulüp", "icon": "🎧", "desc": "DJ kabini, VIP loca, arka sokak, çatı havuzu: gece kulübünün kadınları ve onların kuralları." },
+    { "id": "surtme", "name": "Sürtme & Okşama", "icon": "🔥", "desc": "Kıyafet üstünden sürtünme: pijama, keten, kazak, bornoz; içeri girmeden doruğa." },
+    { "id": "tayt", "name": "Tayt", "icon": "🩱", "desc": "Pilates, spor salonu, kanepe: aramızda yalnızca ince, esnek bir kumaş; bazen o da yırtılıyor." },
+    { "id": "bacak", "name": "Bacak & Kalça Arası", "icon": "🦵", "desc": "Uylukların ve kalçanın arasında; kural belli, içerisi ya yasak ya da en sona saklı." },
+    { "id": "dus", "name": "Duş & Su", "icon": "🚿", "desc": "Duş, küvet, sauna, havuz ve deniz: ıslak ten, buğulu cam, biten sıcak su." },
     { "id": "korunma", "name": "Prezervatif", "icon": "🎾", "desc": "Kondomun takıldığı, dolduğu, bazen bittiği ya da çıkarıldığı hikâyeler." },
     { "id": "icerde", "name": "İçeride", "icon": "🫙", "desc": "Her şeyin içeride bittiği; doldurma, taşma ve içeride tekrar." },
     { "id": "onsevisme", "name": "Ön sevişme", "icon": "💋", "desc": "Öpüşme, dokunma ve bekleme; asıl şeyden önceki uzun gerilim." },
     { "id": "masaj", "name": "Masaj & Bakım", "icon": "💆", "desc": "Yağ, krem, banyo ve bakım; eller yavaşça başka yerlere kayar." },
     { "id": "yasak", "name": "Yasak ilişki", "icon": "🐍", "desc": "Evli, sözlü ya da başkasının olan biriyle gizli ilişkiler ve aldatma." },
-    { "id": "hamilelik", "name": "Hamilelik & Süt", "icon": "🤰", "desc": "Hamile, emziren ya da bebek isteyen kadınlar; süt ve doldurma." },
+    { "id": "hamilelik", "name": "Hamilelik", "icon": "🤰", "desc": "Hamile ya da bebek isteyen kadınlar; takvim, dolgun aylar ve içeride biten geceler." },
+    { "id": "sut", "name": "Süt", "icon": "🥛", "desc": "Göğüsleri sütle dolu kadınlar: emzirmek, rahatlamak ve sarılırken akan damlalar." },
     { "id": "hakimiyet", "name": "Hakimiyet", "icon": "👑", "desc": "Kontrol onda: kurallar, izinler, yalvartma ve bekletme oyunları." },
     { "id": "fetis", "name": "Fetiş", "icon": "🖤", "desc": "Lateks, çorap, jartiyer, eldiven; belirli bir nesne ya da kumaş etrafında." },
+    { "id": "islakoyun", "name": "Islak Oyun", "icon": "💦", "desc": "Tutma ve bırakma oyunları: önceden konuşulmuş, küvette ya da duşta, utana utana." },
     { "id": "riskli", "name": "Riskli mekan", "icon": "🛗", "desc": "Asansör, otopark, mutfak, kiler; yakalanma ihtimalinin olduğu her yer." },
+    { "id": "ofis", "name": "Ofis & Mesai", "icon": "🗂️", "desc": "Kilitli toplantı odası, gece mesaisi, kalem etek; iş arkadaşları, müdürler ve patronlar." },
+    { "id": "ders", "name": "Özel Ders", "icon": "📚", "desc": "Dil, keman, sınav hazırlığı: yetişkinler arasında ders, her doğru cevabın bir karşılığı var." },
     { "id": "gunluk", "name": "Gündelik", "icon": "☕", "desc": "Sıradan bir günün içinden: sabah kahvesi, ofis, komşu, pazar sabahı." },
     { "id": "saklambac", "name": "Saklambaç", "icon": "🚪", "desc": "Dolapta, yatağın altında, perdenin arkasında; saklanarak ve sessizce." },
     { "id": "eskort", "name": "Eskort", "icon": "💎", "desc": "Saatli, paketli, kurallı buluşmalar; kural bir kez esner ve bunu o yapar." },
-    { "id": "fantastik", "name": "Fantastik", "icon": "🌌", "desc": "Doğaüstü kadınlar, büyüler ve mitler; tek bir kural ve her zaman rıza." },
+    { "id": "fantastik", "name": "Fantastik", "icon": "🌌", "desc": "İksirler, dev kadınlar, saydam bedenler; tek bir kural ve her zaman rıza." },
+    { "id": "mitoloji", "name": "Mitler", "icon": "🔱", "desc": "Deniz kızı, Ege perisi, Şahmeran ve muhafızı: eski masalların kadınları." },
+    { "id": "sukkubus", "name": "Sukkubus Sözleşmesi", "icon": "📜", "desc": "Maddeler tek tek okunur, güvenli kelime yazılır, imza atılır; sonrası gece yarısı." },
     { "id": "adim", "name": "Adım Adım", "icon": "🪜", "desc": "Kademeli izin: her boşalma yeni bir adımın kilidini açar, açılan açık kalır." },
     { "id": "oyun", "name": "Oyun Dünyaları", "icon": "🎮", "desc": "Oyun dünyalarından yetişkin karakterler; anlatıcı o dünyaya gelmiş bir yolcu." },
-    { "id": "kizlar", "name": "Kızlar Anlaşması", "icon": "👯", "desc": "Birden çok kadın kendi aralarında anlaşmış: kurallar, sıra, güvenli kelime; saklanma yok." },
+    { "id": "kizlar", "name": "Kızlar Anlaşması", "icon": "👯", "desc": "Üç ve daha çok kadın kendi aralarında anlaşmış: kurallar, sıra, güvenli kelime; saklanma yok." },
+    { "id": "ikili", "name": "İkili", "icon": "👭", "desc": "İki kadın, tek gece: ikisi de biliyor, ikisi de istiyor; sıra bazen karışıyor." },
+    { "id": "tatil", "name": "Kızlarla Tatil", "icon": "🏖️", "desc": "Koy, karavan, tekne, dağ evi: birkaç gün, birkaç kadın ve baştan konuşulmuş bir sıra." },
     { "id": "sikisma", "name": "Alanda Sıkışma", "icon": "🧱", "desc": "Alan daralıyor, kıpırdayacak yer yok; sürtündükçe azıyoruz ve sonunda o istiyor." },
     { "id": "pembegaz", "name": "Pembe Gaz", "icon": "🩷", "desc": "Pembe bir buhar var olan isteği büyütüyor; bazen soyunmaya bile vakit kalmıyor." },
-    { "id": "buyume", "name": "Doldukça Büyüme", "icon": "🍑", "desc": "Bedeni sahne boyunca dolgunlaşıyor: sürtünürken, ellerin altında, pembe gazla, dar yerde, içine her boşalışta; kıyafeti patlıyor, o daha çok döl istiyor." },
+    { "id": "buyume", "name": "Doldukça Büyüme", "icon": "🍑", "desc": "Büyülü bir nesne, merhem ya da gaz: içine her boşalışta bedeni biraz daha dolgunlaşıyor ve o daha çok döl istiyor." },
+    { "id": "olcu", "name": "Ölçü Defteri", "icon": "📏", "desc": "Terziler, mezura ve prova: her boşalmadan sonra yeniden ölçülen, deftere yazılan beden." },
+    { "id": "dikis", "name": "Dar Gelen Kıyafet", "icon": "👗", "desc": "Gömlek, korse, lateks, bikini: beden dolgunlaştıkça düğmeler fırlıyor, dikişler açılıyor." },
     { "id": "kondomkural", "name": "Kondom Anlaşması", "icon": "🎈", "desc": "Kadınlar anlaşmış: kondom takılıysa hepsine serbest, çıkarınca herkes uzaklaşıyor, takınca yeniden." },
     { "id": "meisove", "name": "Meisove", "icon": "🍷", "desc": "Meisove.com kızları: bal, süt, şarap… Jöle gibi tenleri, türüne göre tadı ve ilan kuralları var." },
     { "id": "tukenmez", "name": "Tükenmez", "icon": "♾️", "desc": "Her boşalmadan sonra sert kalıyorum; o sayıyor, her tur bir öncekinden yoğun." },
@@ -35,7 +51,10 @@
     { "id": "gazino", "name": "Gazino", "icon": "🎰", "desc": "Tavşan kostümlü garsonlar ve krupiyeler: rulet, slot, blackjack; kumarın kuralı sahnenin oyunu oluyor." },
     { "id": "rekabet", "name": "Rekabet", "icon": "🏆", "desc": "Kadınlar birbirine karşı yarışıyor: her biri kendi silahıyla en büyük zevki yaşatmaya çalışıyor, kondomdaki döl ölçülüyor; kazanan kondomsuz." },
     { "id": "ego", "name": "Ego", "icon": "🥊", "desc": "Deneyimli, kendinden emin kadınlar \"beni kimse yoramadı\" diye meydan okuyor; sert alınmayı kendileri istiyor, egoları kırıldıkça daha çok istiyorlar." },
-    { "id": "rolplay", "name": "Rol Oyunu", "icon": "🚓", "desc": "Önceden konuşulmuş senaryo: polis, şüpheli, gardiyan, tutuklu… Kostüm, oyuncak kelepçe ve güvenli kelime; herkes bunun oyun olduğunu biliyor ve kararı kadın veriyor." },
+    { "id": "rolplay", "name": "Rol Oyunu", "icon": "🎬", "desc": "Önceden konuşulmuş senaryo: hostes, doktor, terzi, model, saklambaç… Kostüm ve güvenli kelime; herkes bunun oyun olduğunu biliyor ve kararı kadın veriyor." },
+    { "id": "karakol", "name": "Karakol Oyunu", "icon": "🚓", "desc": "Önceden konuşulmuş polis, şüpheli ve gardiyan oyunları; oyuncak kelepçe ve güvenli kelime." },
+    { "id": "mulakat", "name": "Mülakat Oyunu", "icon": "📋", "desc": "Sahte iş görüşmesi, zam pazarlığı, denetim: roller belli, masanın iki tarafı da hevesli." },
+    { "id": "rahibe", "name": "Sessizlik Yemini", "icon": "🔔", "desc": "Kostümlü oyun: eski bir taş yapı, dikilmiş cüppeler, çan sesi ve ses çıkarmama kuralı." },
     { "id": "kirmizi", "name": "Kırmızı Işık", "icon": "🏮", "desc": "Kadınların kendi işlettiği renkli ışıklı ev: her köşede başka bir kadın, başka bir oyun. Kuralları onlar koyar, esneten de onlar; seçen hep kadın." },
     { "id": "izleme", "name": "İzleme", "icon": "🕶️", "desc": "Mesajla kurulan oyun: o yürür, sen arkasından izlersin. Mesafeyi, kapıyı ve kelimeyi o koyar; evde üst araması, kıyafet çıkmadan sevişme." },
     { "id": "boga", "name": "Boğa", "icon": "🐂", "desc": "Kocası ya da sevgilisi biliyor, istiyor ve izliyor: kuralları birlikte koymuşlar, son sözü kadın söyler. Saklanma yok; sonunda kadın ona döner." }
@@ -345,7 +364,7 @@
     "kırmızı fener": {"k":"nesne","in":["kirmizi"],"d":"Kapının üstünde asılı tek fener: evin açık olduğunun işareti. Kırmızı kâğıdın içinde tek bir mum yanar; ışığı eşiğe, gelenin yüzüne düşer. Söndüğünde ev kapalıdır, kapı çalınmaz."},
     "Kordon": {"k":"mekan","d":"İzmir\u0027in deniz kıyısındaki uzun, geniş kordon boyu: bir yanında palmiyeler ve çimenler, öbür yanında körfez. Akşamüstü güneş Karşıyaka\u0027nın arkasına iner, deniz bakır rengine döner. Yosun, tuz ve simit kokar; vapurlar kısa düdüklerle iskeleye yanaşır."},
     "Kuzguncuk": {"k":"mekan","d":"Boğaz\u0027ın Anadolu yakasında küçük bir mahalle: dar, yokuşlu sokaklar, renkli ahşap evler, cumbalı pencereler. Bakkalın önünde kasalarda meyve, duvarlarda kediler, her köşede bir asma ya da erik ağacı. Yağmurdan sonra ıslak taş ve ıhlamur kokar."},
-    "Kızlar Anlaşması": {"k":"nesne","in":["kizlar"],"d":"Sanem\u0027in yuvarlak el yazısıyla, mutfakta yazılmış bir kâğıt; kenarında hep bir kahve lekesi. Maddeler numaralı, en altta güvenlik kelimesi ve her kızın imzası. Katlanıp el değiştirir; okumadan imza atılmaz."},
+    "Kızlar Anlaşması": {"k":"nesne","in":["kizlar","ikili","tatil","kondomkural","rahibe"],"d":"Sanem\u0027in yuvarlak el yazısıyla, mutfakta yazılmış bir kâğıt; kenarında hep bir kahve lekesi. Maddeler numaralı, en altta güvenlik kelimesi ve her kızın imzası. Katlanıp el değiştirir; okumadan imza atılmaz."},
     "kronometre": {"k":"nesne","in":["kizlar-hayriye-01","surtme-nilsu-01","surtme-goksen-01","izleme-goksen-01","izleme-goksen-02","parti-goksen-01"],"d":"Gökşen\u0027in antrenör kronometresi: siyah, avuç içi büyüklüğünde, kalın bir ipe asılı, camı yıllardan çizik. Düğmesine basınca kuru bir tık sesi çıkar. Gökşen\u0027in boynunda, göğüslerinin arasında sallanır; dalgın anlarında başparmağı hep düğmesinin üstündedir."},
     "Süt kadehi": {"k":"nesne","d":"Edina\u0027nın ince saplı, lale biçimli kristal kadehi; kenarında altın bir çizgi. İçine yarı yarıya tatlı beyaz şarap, yarı yarıya taze süt konur: lait-vin. Kadeh birine uzatılması bir davettir; kabul eden kadehi dudaklarına götürmeden önce sahibinin gözüne bakar."},
     "lait-vin": {"k":"yemek","d":"Edina\u0027nın içkisi: tatlı beyaz şarap ve ılık süt, buz yok. Rengi fildişi, kokusu bal ile vanilya arası. Ev sahibesi bazen kendi sütünü katar; ilk yudum dilin üstünde kremamsı, sonra şarabın sıcaklığı boğaza iner."},
@@ -400,7 +419,7 @@
       "id": "carmen-son-nakarat",
       "gloss": {"eteğinin":{"k":"giyim","t":"Etek","c":"#3a2a4a","d":"Uçuşan, mor, kloş bir parti eteği. Dans ederken elin altında santim santim kalkıyor. Altında ince bir külot."},"yatak odası":{"k":"mekan","d":"Deniz\u0027in şaraptan uyuyakaldığı yatak odası; kapısı aralık. Salondan tek şarkı yükseliyor. Her nakaratta biri dönebilir."}},
       "title": "💃 Son Nakarat · Elif, 31",
-      "category": "deephug",
+      "category": "dans",
       "characters": [
         "Elif"
       ],
@@ -444,7 +463,7 @@
       "id": "carmen-islak-sarilma",
       "gloss": {"havluda":{"k":"nesne","t":"Plaj havlusu","d":"Kumun üstüne serilmiş çizgili, büyük plaj havlusu. Kuru kuru oturduğum yer, birazdan sırılsıklam. Güneşte sıcak."},"tişörtümü":{"k":"giyim","t":"Tişört","c":"#f4f1ea","d":"Benim beyaz tişörtüm; denizden çıkan soğuk tenle anında sırılsıklam oluyor. Tene yapışıp şeffaflaşıyor. Tuzlu."},"Duştayız":{"k":"mekan","t":"Plaj duşu","d":"Plajın arka tarafında tahta bölmeli açık duşlar; soğuk su, ayak altında kum. Bölme dar, sesler denize karışıyor. Tuz ve güneş kremi kokuyor."}},
       "title": "🌊 Islak Sarılma · Melis, 25",
-      "category": "deephug",
+      "category": "dus",
       "characters": [
         "Melis"
       ],
@@ -465,7 +484,7 @@
       "id": "carmen-battaniye",
       "gloss": {"battaniyenin":{"k":"nesne","t":"Battaniye","d":"Kalın, ekoseli yün battaniye; kalorifer bozuk, ikimiz altında. İçinde ten sıcağı, dışında buz. Yün hafifçe batıyor."},"Pijamanın":{"k":"giyim","t":"Pijama","c":"#7a9ab8","d":"Pamuklu, açık mavi, çizgili pijama. Battaniyenin altında düğmeleri tek tek açılıyor. Uyku sıcağı sinmiş."}},
       "title": "🛌 Battaniyenin Altında · Zeynep, 28",
-      "category": "deephug",
+      "category": "kasik",
       "characters": [
         "Zeynep"
       ],
@@ -489,7 +508,7 @@
       "id": "carmen-sallanan-sandalye",
       "gloss": {"sallanan sandalye":{"k":"nesne","d":"Verandadaki eski, ahşap sallanan sandalye; her gidişte hafif gıcırdıyor. Kucağıma yüz yüze oturulunca ritmi o belirliyor. Ahşap yılların cilasıyla pürüzsüz."},"elbisesini":{"k":"giyim","t":"Yazlık elbise","c":"#e9dcb7","d":"Komşunun ince, çiçekli, askılı yazlık elbisesi. Çiti atlarken eteği uçuşuyor, kucağa otururken sıyrılıyor. Pamuk hafif."}},
       "title": "🪑 Sallanan Sandalye · Aslı, 30",
-      "category": "deephug",
+      "category": "kasik",
       "characters": [
         "Aslı"
       ],
@@ -529,7 +548,7 @@
       "id": "carmen-kulotun-ustunden",
       "gloss": {"dantel külot":{"k":"giyim","c":"#e8b4c4","d":"Nil\u0027in ince, pembe dantel külotu; aramızdaki tek şey. Islandıkça tene yapışıp şeffaflaşıyor. Hiç çıkmıyor."},"tişört":{"k":"giyim","t":"Kardeşin tişörtü","c":"#7a8a99","d":"Kardeşimin bol, gri tişörtü; Nil kaçarken üstüne çekiyor. Uyluklarının yarısına iniyor. Koridorda son bir bakış."}},
       "title": "🔥 Külotun Üstünden · Nil, 24",
-      "category": "deephug",
+      "category": "surtme",
       "characters": [
         "Nil"
       ],
@@ -550,7 +569,7 @@
       "id": "carmen-iki-kollu",
       "gloss": {"Koridor":{"k":"mekan","t":"Karşı daire","d":"Koridorun karşısındaki daire; Defne ve Lara\u0027nın evi. Kapı açılır açılmaz iki kol birden. İçeride iki parfüm karışmış."}},
       "title": "👯 İki Kollu Sarılma · Defne, 26 ve Lara, 28",
-      "category": "deephug",
+      "category": "ikili",
       "characters": [
         "Defne",
         "Lara"
@@ -615,7 +634,7 @@
       "id": "carmen-masaj-masasi",
       "gloss": {"yağın bademli":{"k":"nesne","t":"Badem yağı","d":"Masaj salonunda ısıtıcıda bekleyen ılık badem yağı. Tene sürülünce parlıyor, kaygan. Tadı bile tatlı ve bademli."},"salon boş":{"k":"mekan","t":"Masaj salonu","d":"Günün son randevusundan sonra boş masaj salonu; ışıklar kısık, mum yanıyor, masa ortada. Dışarıdan ses gelmiyor. Okaliptüs ve yağ kokuyor."},"taytını":{"k":"giyim","t":"Tayt","c":"#1f1f24","d":"Ceren\u0027in siyah iş taytı; sıyrılınca kalçalar yağlı ışıkta parlıyor. Masaya çıkarken yere bırakılıyor. Kumaş ılık."}},
       "title": "💆 Masaj Masası · Ceren, 29",
-      "category": "olay",
+      "category": "masaj",
       "characters": [
         "Ceren"
       ],
@@ -696,7 +715,7 @@
       "id": "carmen-melissa-her-yanina",
       "gloss": {"asansör":{"k":"mekan","t":"Otel asansörü","d":"Düğün otelinin aynalı asansörü; yumuşak ışık, halı zemin. Melissa kapılar kapanır kapanmaz sarılıyor. Şampanya ve parfüm kokuyor."},"saten":{"k":"giyim","t":"Saten elbise","c":"#a7c4b5","d":"Melissa\u0027nın mint yeşili saten nedime elbisesi; fermuarı indirilince ayaklarına su gibi dökülüyor. Altında ipek gibi ten. Kumaş serin."}},
       "title": "🍯 Her Yanına · Melissa, 27",
-      "category": "surtme",
+      "category": "bacak",
       "characters": [
         "Melissa"
       ],
@@ -741,7 +760,7 @@
       "id": "carmen-uyluk-arasi",
       "gloss": {"taytının":{"k":"giyim","t":"Yoga taytı","c":"#4a3a5c","d":"Mürdüm renkli, yumuşak, yüksek belli yoga taytı. Kalçaya ikinci deri gibi oturuyor. Kumaş ılık ve kadifemsi."},"matın üst":{"k":"mekan","t":"Yoga stüdyosu","d":"Dersin sonunda ışıkları kısılmış yoga stüdyosu; matlar yan yana, ayna loş. Herkes çıkmış. Tütsü ve ter kokuyor."}},
       "title": "🧘 Uyluk Arası · Hande, 30",
-      "category": "surtme",
+      "category": "bacak",
       "characters": [
         "Hande"
       ],
@@ -762,7 +781,7 @@
       "id": "carmen-memelerin-arasinda",
       "gloss": {"Önlük":{"k":"giyim","c":"#5a3b2c","d":"Seda\u0027nın kahverengi, bele bağlanan iş önlüğü; cebinde makas ve tarak. Bağı çözülünce yere düşüyor. Şampuan kokulu."},"bluzunun":{"k":"giyim","t":"Bluz","c":"#f3e1e6","d":"İnce, açık pembe bir bluz; kocaman göğüslerin üstünde düğmeler gergin. Elle kavrayınca ılık. Altında sütyen dolu dolu."},"koltuktan":{"k":"mekan","t":"Kuaför koltuğu","d":"Salonun siyah deri, pompalı kuaför koltuğu; karşısında büyük ayna. Son müşteri, kepenk yarı inik. Sprey ve şampuan kokuyor."}},
       "title": "💋 Memelerin Arasında · Seda, 32",
-      "category": "surtme",
+      "category": "onsevisme",
       "characters": [
         "Seda"
       ],
@@ -825,7 +844,7 @@
       "id": "carmen-dus-perdesi",
       "gloss": {"perdenin":{"k":"nesne","t":"Duş perdesi","d":"Beyaz zemin üstüne mavi balıklı, plastik bir duş perdesi; halkaları çubukta şıngırdıyor. Arkasında buhar ve siluet. Aralanınca sıcak su yüze çarpıyor."},"fayans":{"k":"mekan","t":"Banyo","d":"Apartmanın küçük banyosu; beyaz fayanslar buharla terlemiş, ayna buğulu. Su kesik, ama depo dolu. Şampuan ve ıslak taş kokuyor."}},
       "title": "🚿 Duş Perdesi · Natasha, 27",
-      "category": "olay",
+      "category": "dus",
       "characters": [
         "Natasha"
       ],
@@ -851,7 +870,7 @@
       "id": "carmen-arka-koltuk",
       "gloss": {"torpido":{"k":"nesne","t":"Ön koltuk","d":"Tuğba\u0027nın yolculuk boyunca çıplak ayaklarını uzattığı torpido; topuklular altta. Silecekler gidip geliyor. Radyo kısık."},"elbise":{"k":"giyim","c":"#7b2d4a","d":"Tuğba\u0027nın düğün elbisesi: bordo, saten, dizin üstünde. Arka koltuğa geçerken kalçanın üstüne sıyrılıyor. Yağmur kokusu sinmiş."},"dar bir yol":{"k":"mekan","t":"Orman yolu","d":"Navigasyonun soktuğu dar, çamurlu orman yolu; yağmur bastırmış, farlar ağaçlara çarpıyor. Kenara çekilen araba karanlıkta yalnız. Camlar buğulanıyor."}},
       "title": "🚗 Arka Koltuk · Tuğba, 25",
-      "category": "deephug",
+      "category": "riskli",
       "characters": [
         "Tuğba"
       ],
@@ -874,7 +893,7 @@
       "id": "carmen-iki-komsu-bir-ayna",
       "gloss": {"boy boyu bir ayna":{"k":"nesne","d":"Natasha\u0027nın yatak odasında dolap kapağındaki boy aynası. Üç beden aynı anda görünüyor. Her bakışta biri seyrediyor."},"yatak odası":{"k":"mekan","d":"Karşı dairenin yatak odası: geniş yatak, buruşuk çarşaflar, abajurun sıcak ışığı. Natasha ve Katya\u0027nın kokusu karışmış. Çay bardakları komodinde."}},
       "title": "👯 İki Komşu, Bir Ayna · Katya, 25 ve Natasha, 27",
-      "category": "surtme",
+      "category": "ikili",
       "characters": [
         "Katya",
         "Natasha"
@@ -900,7 +919,7 @@
       "id": "carmen-gunes-kremi",
       "gloss": {"şezlong":{"k":"nesne","d":"Terastaki beyaz plastik şezlong, üstünde çizgili bir havlu. Yasemin yüzüstü uzanmış. Öğle sıcağında plastik ılık."},"bikini üst":{"k":"giyim","t":"Bikini üstü","c":"#1f6fa3","d":"Yasemin\u0027in koyu mavi bikini üstü; bağcığı çözük, sırt tamamen açık. Göğüslerin yanları şezlonga ezilmiş. Krem sürülsün diye."}},
       "title": "🧴 Güneş Kremi · Yasemin, 31",
-      "category": "surtme",
+      "category": "masaj",
       "characters": [
         "Yasemin"
       ],
@@ -923,7 +942,7 @@
       "id": "carmen-soyunma-kabini",
       "gloss": {"soyunma kabin":{"k":"mekan","t":"Soyunma kabini","d":"Plajın arkasında tahta soyunma kabinleri; dar, kapısı mandallı, tahtaların arasından ışık sızıyor. Ağırlıkla gıcırdıyor. Tuz, güneş kremi ve ıslak ahşap kokuyor."},"bikini alt":{"k":"giyim","t":"Bikini altı","c":"#e0553d","d":"Yaren\u0027in mercan rengi, ıslak bikini altı. Tuzlu suyla tene yapışmış, aşağı itilince kumlu. Plaj voleybolundan kalma."}},
       "title": "🏖️ Soyunma Kabini · Yaren, 24",
-      "category": "surtme",
+      "category": "riskli",
       "characters": [
         "Yaren"
       ],
@@ -948,7 +967,7 @@
       "id": "carmen-acil-durum-cekmecesi",
       "gloss": {"Siyah dantel":{"k":"giyim","c":"#111111","d":"Beyaz gömleğin arasından açığa çıkan siyah dantel sütyen. Göğüsler her nefeste içinde kabarıyor. Ofis beyazıyla keskin tezat."},"yedek çorap":{"k":"nesne","t":"Acil durum çekmecesi","d":"Masanın alt çekmecesi: ağrı kesici, şarj kablosu, katlanmış yedek çorap ve en arkada bir kutu prezervatif. Her ihtimale karşı. Gece dokuzda anlamı değişiyor."},"masasının":{"k":"mekan","t":"Boş kat","d":"Akşam dokuzda bomboş açık ofis; yalnızca bir masa lambası yanıyor. Monitörler uyku modunda, klima uğulduyor. Kahve ve toner kokuyor."}},
       "title": "🗂️ Acil Durum Çekmecesi · Sinem, 31",
-      "category": "olay",
+      "category": "ofis",
       "characters": [
         "Sinem"
       ],
@@ -973,7 +992,7 @@
       "id": "carmen-kilitli-toplanti-odasi",
       "gloss": {"temizlik arabası":{"k":"nesne","d":"Kapının dışında koridorda dolaşan temizlik arabası; tekerlekleri tıkırdıyor. Her yaklaştığında ikimiz de nefesimizi tutuyoruz. Akşam ofisinin tek sesi."},"ipek gömleğ":{"k":"giyim","t":"İpek gömlek","c":"#f1e9dd","d":"Krem rengi, ince ipek gömlek; altından sütyenin danteli belli oluyor. Düğmeler küçük, sedef. Göğsüme bastırılınca serin ve kaygan."},"Masanın":{"k":"mekan","t":"Toplantı masası","d":"Toplantı odasının uzun, cilalı ceviz masası; dosyalar bir kenara itilmiş. Kapı kilitli, perdeler yarı kapalı. Yüzeyi soğuk ve parlak."}},
       "title": "🔒 Kilitli Toplantı Odası · Irmak, 28",
-      "category": "deephug",
+      "category": "ofis",
       "characters": [
         "Irmak"
       ],
@@ -999,7 +1018,7 @@
       "id": "carmen-arsiv-odasi",
       "gloss": {"Arşiv odası":{"k":"mekan","d":"Bodrumda penceresiz bir oda: tavana kadar metal raflar, karton klasörler, tek bir vızıldayan floresan. Kapı ağır, kilitli. Toz ve eski kâğıt kokuyor."},"Siyah dantel":{"k":"giyim","c":"#111111","d":"Gömleğin altındaki siyah dantel sütyen. Floresanın beyaz ışığında tenin üstünde siyah bir ağ gibi. Dantelin üstünden uçlar sertleşiyor."},"dantelli band":{"k":"giyim","t":"Dantelli çorap bandı","c":"#2b2622","d":"Uyluğun ortasında biten, ten rengi çorabın geniş dantelli bandı. Üstünde çıplak, sıcak ten başlıyor. Kumaş ve ten sınırı."}},
       "title": "📁 Arşiv Odası · Ebru, 34",
-      "category": "surtme",
+      "category": "ofis",
       "characters": [
         "Ebru"
       ],
@@ -1097,7 +1116,7 @@
       "id": "carmen-katya-yeni-kelime",
       "gloss": {"açık mavi dantel":{"k":"giyim","c":"#a8c8e8","d":"Katya\u0027nın açık mavi dantel sütyeni. Göğüslerin arasındaki derin, beyaz çizgiyi çerçeveliyor. Yeni kelime kadar yeni."}},
       "title": "📖 Yeni Kelime · Katya, 25",
-      "category": "deephug",
+      "category": "ders",
       "characters": [
         "Katya"
       ],
@@ -1126,7 +1145,7 @@
       "id": "carmen-yagli-masaj",
       "gloss": {"masaj odası":{"k":"mekan","d":"Loş bir masaj odası: mumlar, alçak bir masa, ısıtıcıda bekleyen yağ. Işık sıcak ve titrek. Badem ve lavanta kokuyor."}},
       "title": "🧴 Yağlı Masaj · Leyla, 32",
-      "category": "surtme",
+      "category": "masaj",
       "characters": [
         "Leyla"
       ],
@@ -1150,7 +1169,7 @@
       "id": "carmen-yuzustu",
       "gloss": {"teslim gecesi":{"k":"nesne","t":"Teslim gecesi","d":"Mimarlık ofisinin teslim gecesi: maketler, çıktılar, soğumuş kahveler. Sabaha karşı bitiyor. Yorgunluk ve rahatlama birlikte."}},
       "title": "🛏️ Yüzüstü · Bade, 29",
-      "category": "surtme",
+      "category": "masaj",
       "characters": [
         "Bade"
       ],
@@ -1175,7 +1194,7 @@
       "id": "carmen-kumas-ustunden",
       "gloss": {"taytının":{"k":"giyim","t":"Tayt","c":"#2b2b2f","d":"İnce, ikinci deri gibi bir antrenman taytı. Şortun ince kumaşıyla arasında hiçbir şey kalmıyor. Islanınca koyulaşıyor."}},
       "title": "🩱 Kumaş Üstünden · Cansu, 26",
-      "category": "surtme",
+      "category": "tayt",
       "characters": [
         "Cansu"
       ],
@@ -1198,7 +1217,7 @@
       "id": "carmen-kalca-arasinda-uc-kez",
       "gloss": {"kanepe":{"k":"nesne","d":"Esra\u0027nın geniş, yumuşak kanepesi; film bahanesiyle yan yana. Her boşalmada kalçalar kanepeden kalkıyor. Kumaşı kadife."}},
       "title": "🍑 Kalça Arasında Üç Kez · Esra, 30",
-      "category": "surtme",
+      "category": "bacak",
       "characters": [
         "Esra"
       ],
@@ -1295,7 +1314,7 @@
       "id": "carmen-yan-oda",
       "gloss": {"deri ofis koltuğu":{"k":"nesne","d":"Gökçe\u0027nin masasının arkasında siyah deri ofis koltuğu. Beni oturtup kucağıma çıkıyor. Deri gıcırdıyor."},"siyah, parlak tayt":{"k":"giyim","c":"#0f0f12","d":"Gökçe\u0027nin eteğin altındaki siyah, parlak taytı. Kalçanın her yuvarlağını çiziyor. Kumaş kaygan, sıcak."}},
       "title": "🖊️ Yan Oda · Gökçe, 32",
-      "category": "surtme",
+      "category": "ofis",
       "characters": [
         "Gökçe"
       ],
@@ -1327,7 +1346,7 @@
       "id": "carmen-telefon",
       "gloss": {"Pelin\u0027in odası":{"k":"mekan","d":"En üst katta, kalın kapılı, buzlu camlı bir ofis. Kapı kilitlenince dışarıdan hiçbir şey görünmüyor. Telefon masada, ekranı aşağı."},"krem rengi dantel":{"k":"giyim","c":"#efe4d2","d":"Pelin\u0027in gömleğinin altındaki krem rengi dantel sütyen. Ağır göğüsleri zor taşıyor. Dantel tende yumuşak bir desen."}},
       "title": "📞 Telefon · Pelin, 36",
-      "category": "olay",
+      "category": "ofis",
       "characters": [
         "Pelin"
       ],
@@ -1355,7 +1374,7 @@
       "id": "carmen-ozel-ders",
       "gloss": {"pembe dantel":{"k":"giyim","t":"Pembe dantel sütyen","c":"#f2a6c0","d":"Gömleğin yakasından her eğilişte beliren pembe dantel. Düğmeler açılınca göğüsler içinde kabarıyor. Matematik sorularından daha dikkat dağıtıcı."}},
       "title": "📐 Özel Ders · Ece, 28",
-      "category": "olay",
+      "category": "ders",
       "characters": [
         "Ece"
       ],
@@ -1456,7 +1475,7 @@
       "id": "hakimiyet-hulya-01",
       "gloss": {"ofis koltuğu":{"k":"nesne","d":"Hülya Hanım\u0027ın siyah, yüksek sırtlı, tekerlekli koltuğu; masanın önüne çekiliyor. Yönetim kurulu sonrası taht. Deri sıcak."},"siyah, saten bir sutyen":{"k":"giyim","c":"#111111","d":"Hülya\u0027nın ceketin altındaki siyah saten sütyeni. Göğüsler içinden taşıyor, her nefeste kalkıyor. Saten ışıkta su gibi."}},
       "title": "👑 Yönetim Kurulu · Hülya, 45",
-      "category": "hakimiyet",
+      "category": "ofis",
       "characters": [
         "Hülya"
       ],
@@ -1565,7 +1584,7 @@
       "id": "olay-camille-01",
       "gloss": {"dizüstü çorap":{"k":"giyim","c":"#2a2a33","d":"Camille\u0027in koyu gri, diz üstüne kadar çıkan çorapları. Parkede kayarak masaya geliyor. Doğru cevaplarda ilk o çıkmıyor."}},
       "title": "🥐 Subjonctif · Camille, 28",
-      "category": "olay",
+      "category": "ders",
       "characters": [
         "Camille"
       ],
@@ -1590,7 +1609,7 @@
       "id": "icerde-claire-01",
       "gloss": {"ofis saati":{"k":"mekan","t":"Claire\u0027in ofisi","d":"Okulun koridor sonundaki küçük öğretmen ofisi: kitap rafları, dağınık kâğıtlar, bir pencere. Cuma son dersten sonra koridorlar boş. Kitap ve çay kokuyor."},"kalem etek":{"k":"giyim","c":"#2b2b30","d":"Claire\u0027in antrasit, dar kalem eteği. Rafa uzanınca kalçanın üstünde gerilip her kıvrımı çiziyor. İngiliz öğretmen ciddiyeti."}},
       "title": "📝 Ofis Saati · Claire, 34",
-      "category": "icerde",
+      "category": "ders",
       "characters": [
         "Claire"
       ],
@@ -1835,7 +1854,7 @@
       "id": "olay-begum-01",
       "gloss": {"ipek eşarp":{"k":"nesne","c":"#d97a9a","d":"Begüm\u0027ün gül pembesi, ince ipek eşarbı. Gözlere bağlanınca serin ve hafif. Nane sakızı ve parfüm kokuyor."},"siyah dantel iç çamaşırı":{"k":"giyim","c":"#111111","d":"Ezgi\u0027nin siyah, ince dantel sütyen ve külot takımı. Kıpkırmızı yanaklarla tezat. Doğum günü hediyesinin ambalajı gibi."}},
       "title": "🎂 Doğum Günü Hediyesi · Begüm, 27 ve Ezgi, 28",
-      "category": "olay",
+      "category": "ikili",
       "characters": [
         "Begüm",
         "Ezgi"
@@ -1989,7 +2008,7 @@
       "id": "icerde-ceyda-01",
       "gloss": {"banyonun kapısı":{"k":"mekan","t":"Banyo","d":"Ev arkadaşlarının ortak banyosu: beyaz fayans, buğulu ayna, raflarda iki kişinin şampuanları. Kapı tıklatılınca kilit açılıyor. Köpük ve sıcak buhar."}},
       "title": "🧼 Köpüklü Fayans · Ceyda, 26",
-      "category": "icerde",
+      "category": "dus",
       "characters": [
         "Ceyda"
       ],
@@ -2055,7 +2074,7 @@
       "id": "surtme-beril-01",
       "gloss": {"stüdyoda":{"k":"mekan","t":"Pilates stüdyosu","d":"Son dersten sonra boş pilates stüdyosu: reformer\u0027lar sıra sıra, büyük ayna, yerde matlar. Akşam ışığı yatay. Kauçuk ve okaliptüs kokuyor."}},
       "title": "🥛 Her Atıma Bir Sıkış · Beril, 29",
-      "category": "surtme",
+      "category": "bacak",
       "characters": [
         "Beril"
       ],
@@ -2116,7 +2135,7 @@
       "id": "surtme-su-01",
       "gloss": {"tez notları":{"k":"nesne","d":"Su\u0027nun odasında yere dağılmış tez notları: post-it\u0027li çıktılar, el yazısı kâğıtlar. Üstlerinde soğumuş çay bardakları. Gece uzun."},"kalorifer":{"k":"nesne","d":"Odadaki eski döküm kalorifer, tıkırdıyor. Odayı fazla ısıtıyor. Pencere buğulanmış."}},
       "title": "💧 Bu Kadar mı? · Su, 24",
-      "category": "surtme",
+      "category": "bacak",
       "characters": [
         "Su"
       ],
@@ -2136,7 +2155,7 @@
       "id": "fetis-eylul-01",
       "gloss": {"bir defter":{"k":"nesne","d":"Eylül\u0027ün kapıya getirdiği bahane: ders notları dolu, spiralli bir defter. İki saat önce açıldı, sonra unutuldu. Masada açık kalmış."}},
       "title": "🫂 Kaygan · Eylül, 27",
-      "category": "fetis",
+      "category": "islakoyun",
       "characters": [
         "Eylül"
       ],
@@ -2157,7 +2176,7 @@
       "id": "fetis-gulsen-01",
       "gloss": {"incir":{"k":"yemek","d":"Bahçedeki ağaçtan sabah toplanmış mor incirler; ballı, ikiye açınca içi kırmızı. Tabakta kocaman bir yığın. Parmaklarda yapışkan, tatlı bir iz."}},
       "title": "⏳ Bütün Gün · Gülşen, 36",
-      "category": "fetis",
+      "category": "islakoyun",
       "characters": [
         "Gülşen"
       ],
@@ -2178,7 +2197,7 @@
       "id": "fetis-ilayda-01",
       "gloss": {"pijamasıyla":{"k":"giyim","t":"Pijama","c":"#f4c6d3","d":"İlayda\u0027nın pembe, pamuklu, uzun kollu pijaması; üstünde küçük kalpler. Banyonun kapısında utana utana duruyor. Yumuşak ve sıcak."}},
       "title": "🚿 Utana Utana · İlayda, 27",
-      "category": "fetis",
+      "category": "islakoyun",
       "characters": [
         "İlayda"
       ],
@@ -2199,7 +2218,7 @@
       "id": "olay-lina-01",
       "gloss": {"keman kutusu":{"k":"nesne","d":"Lina\u0027nın siyah, sert, içi kadife kaplı keman kutusu. Konserden sonra hâlâ elinde. Kanepeye bırakılınca açılmadan bekliyor."}},
       "title": "😭 Sonuna Kadar · Lina, 28",
-      "category": "olay",
+      "category": "ders",
       "characters": [
         "Lina"
       ],
@@ -2241,7 +2260,7 @@
       "id": "icerde-ruya-01",
       "gloss": {"kalorifer":{"k":"nesne","d":"Yatak odasında eski, döküm bir kalorifer; tıkırdıyor ve odayı ılık tutuyor. Sessizlikte tek ses. Kenarında kuruyan çoraplar."},"yorgan":{"k":"nesne","d":"Kalın, kaz tüyü bir yorgan; ikimizin üstünde. Altında sıcak bir mağara. Rüya\u0027nın şampuanı kokuyor."}},
       "title": "🛌 Uyurken İçinde · Rüya, 30",
-      "category": "icerde",
+      "category": "kasik",
       "characters": [
         "Rüya"
       ],
@@ -2303,7 +2322,7 @@
       "id": "fetis-cemre-01",
       "gloss": {"squat rafı":{"k":"nesne","d":"Spor salonunun ağır, siyah çelik squat rafı; üstünde yüklenmiş bar. Önünde ayna. Salon kapanırken yalnızca o köşe aydınlık."},"açık gri kumaş":{"k":"giyim","t":"Gri tayt","c":"#b9bcc0","d":"Cemre\u0027nin yeni, açık gri, ince taytı. Squat\u0027ta kalçanın üstünde gerilip inceliyor; dikiş yeri zorlanıyor. Ter hemen koyulaşıyor."}},
       "title": "🩱 Dikiş Yeri · Cemre, 25",
-      "category": "fetis",
+      "category": "tayt",
       "characters": [
         "Cemre"
       ],
@@ -2386,7 +2405,7 @@
       "id": "fetis-lale-01",
       "gloss": {"küvet":{"k":"mekan","d":"Yarıya kadar dolu, köpüksüz bir küvet; ılık su ve portakal çiçeği yağı. Su yüzeyinde ince bir yağ parıltısı. Banyo buharla doluyor."},"portakal çiçeği yağı":{"k":"nesne","d":"Küçük, amber camlı bir şişede portakal çiçeği yağı; suya damlayınca yüzeyde yayılıyor. Tatlı, çiçeksi, hafif acı bir koku. Tene sürülünce ipek gibi kayıyor."}},
       "title": "🛁 Küvette · Lale, 29",
-      "category": "fetis",
+      "category": "islakoyun",
       "characters": [
         "Lale"
       ],
@@ -2407,7 +2426,7 @@
       "id": "fetis-mira-01",
       "gloss": {"stüdyoda":{"k":"mekan","t":"Fotoğraf stüdyosu","d":"Mira\u0027nın fotoğraf stüdyosu: beyaz fon, softbox ışıklar, kablolar, bir make-up masası. Set kurulurken bütün gün ayakta. Sıcak lamba ve pudra kokuyor."},"deri şort":{"k":"giyim","c":"#111111","d":"Mira\u0027nın siyah, yüksek belli deri şortu; altında file çorap. Gün boyu sıkı ve sıcak. Çıkarılınca tenine izi kalıyor."}},
       "title": "😣 Bütün Gün, İçine · Mira, 28",
-      "category": "fetis",
+      "category": "islakoyun",
       "characters": [
         "Mira"
       ],
@@ -2429,7 +2448,7 @@
       "id": "fetis-elcin-01",
       "gloss": {"arabadaki sakız":{"k":"nesne","t":"Naneli sakız","d":"Beş saatlik yolculukta çiğnenen naneli sakız; tadı dudaklarda kalmış. Mola verilmedi, iddia bu. Kapıda öpüşünce nane ve tatlı bir iz."}},
       "title": "⏳ Mola Yok · Elçin, 33",
-      "category": "fetis",
+      "category": "islakoyun",
       "characters": [
         "Elçin"
       ],
@@ -2450,7 +2469,7 @@
       "id": "icerde-katya-01",
       "gloss": {"on kart":{"k":"nesne","d":"Masada on el yazısı kart, her birinde Rusça bir sayı. Katya tek tek çeviriyor, ben tekrarlıyorum. Yanlış söyleyince ders değişiyor."}},
       "title": "🔢 Sayılar Dersi · Katya, 25",
-      "category": "icerde",
+      "category": "ders",
       "characters": [
         "Katya"
       ],
@@ -2471,7 +2490,7 @@
       "id": "olay-lina-02",
       "gloss": {"metronom":{"k":"nesne","d":"Piyanonun üstünde ahşap, piramit biçimli bir metronom; sarkacı tık tık sallanıyor. Tempo onunla belirleniyor. Durunca oda birden sessiz."},"piyano taburesi":{"k":"nesne","d":"Kadife kaplı, ayarlı, dar bir piyano taburesi. İki kişiyi ancak biri öbürünün kucağında taşıyor. Kıpırdandıkça hafifçe gıcırdıyor."}},
       "title": "🎻 Metronom · Lina, 28",
-      "category": "olay",
+      "category": "ders",
       "characters": [
         "Lina"
       ],
@@ -2511,7 +2530,7 @@
       "id": "surtme-sinem-01",
       "gloss": {"Sinem\u0027in odası":{"k":"mekan","d":"Müdür katında cam bölmeli bir oda: geniş masa, iki monitör, deri koltuk. Gece dokuzda kat boş. Kahve ve toner kokuyor."}},
       "title": "📊 Performans Primi · Sinem, 31",
-      "category": "surtme",
+      "category": "ofis",
       "characters": [
         "Sinem"
       ],
@@ -2532,7 +2551,7 @@
       "id": "surtme-beril-02",
       "gloss": {"ahırın kapısı":{"k":"mekan","t":"Ahır","d":"Taş çiftlik evinin yanında eski bir ahır; kapısı gıcırdıyor, içeride saman balyaları ve ineklerin ılık nefesi. Sabah beşte loş. Saman, süt ve hayvan sıcaklığı kokuyor."},"süt yağı":{"k":"nesne","d":"Beril\u0027in elinde ılık bir şişe süt yağı; inek memeleri için ama başka işe de yarıyor. Tene dökülünce kaygan ve kremamsı. Hafif tereyağı kokuyor."}},
       "title": "🐄 Çiftliğe Dönüş · Beril, 29",
-      "category": "surtme",
+      "category": "bacak",
       "characters": [
         "Beril"
       ],
@@ -2656,7 +2675,7 @@
       "id": "icerde-ruya-02",
       "gloss": {"şortun kenarı":{"k":"giyim","t":"Pijama şortu","c":"#d8c6e0","d":"Rüya\u0027nın lila, ince pamuk pijama şortu. Uykuda kalçaya kadar sıyrılmış. Ay ışığında kenarı beyaz bir çizgi."}},
       "title": "💤 Rüya mıydı? · Rüya, 30",
-      "category": "icerde",
+      "category": "kasik",
       "characters": [
         "Rüya"
       ],
@@ -2676,7 +2695,7 @@
       "id": "surtme-cansu-01",
       "gloss": {"tayt gergin":{"k":"giyim","t":"Yoga taytı","c":"#4a6a8a","d":"Cansu\u0027nun mavi-gri, ince yoga taytı. Aşağı bakan köpekte kalça havada, kumaş gergin. Isıyı ve her kıvrımı geçiriyor."}},
       "title": "🧘 Aşağı Bakan Köpek · Cansu, 26",
-      "category": "surtme",
+      "category": "tayt",
       "characters": [
         "Cansu"
       ],
@@ -2739,7 +2758,7 @@
       "id": "hakimiyet-gokce-01",
       "gloss": {"kalem etek":{"k":"giyim","c":"#2b2b30","d":"Gökçe\u0027nin antrasit, dar kalem eteği. Uyluklarının yarısına kadar sıvanıyor, sıkı bir boru gibi. Gözlükleriyle birlikte otoritenin parçası."}},
       "title": "👓 Gözlükler · Gökçe, 32",
-      "category": "hakimiyet",
+      "category": "ofis",
       "characters": [
         "Gökçe"
       ],
@@ -2824,7 +2843,7 @@
       "id": "olay-polina-01",
       "gloss": {"piyano":{"k":"nesne","d":"Bale stüdyosunun köşesinde eski, siyah bir dik piyano; tavanımdan sesi geliyordu. Tuşları sararmış. Polina\u0027nın provasının eşlikçisi."}},
       "title": "🩰 Tek Bacak · Polina, 31",
-      "category": "olay",
+      "category": "dans",
       "characters": [
         "Polina"
       ],
@@ -2844,7 +2863,7 @@
       "id": "parti-lucia-01",
       "gloss": {"stüdyoda":{"k":"mekan","t":"Flamenko stüdyosu","d":"Ahşap zeminli, aynalı bir flamenko stüdyosu; topuk vuruşları zeminde yankılanıyor. Köşede bir gitar. Reçine ve ter kokuyor."},"kırmızı bir külot":{"k":"giyim","c":"#c0142e","d":"Lucía\u0027nın flamenko elbisesinin altındaki kırmızı külot. Dönüşlerde fırfırların arasından görünüyor. Elbisenin rengini tamamlıyor."}},
       "title": "💃 Olé · Lucía, 27",
-      "category": "parti",
+      "category": "dans",
       "characters": [
         "Lucía"
       ],
@@ -2950,7 +2969,7 @@
       "id": "surtme-melodi-01",
       "gloss": {"duşakabin":{"k":"mekan","d":"Dar, cam kapılı bir duşakabin; buhar camı kaplamış. İkinci biri girince birden çok küçük oluyor. Sıcak su bitmeden yetişmek gerekiyor."}},
       "title": "🚿 Sıcak Su Bitmeden · Melodi, 26",
-      "category": "surtme",
+      "category": "dus",
       "characters": ["Melodi"],
       "tags": ["Ev arkadaşı", "Duş", "Köpük", "Arkadan sarılma", "Kalçaya sürtme", "Bacak arası", "Anal", "Taşma"],
       "summary": "Ev arkadaşım Melodi duşa giriyor; köpüklü uyluklarının arasında camı boyuyorum, sonra yalnızca arkadan istiyor.",
@@ -2961,7 +2980,7 @@
       "id": "deephug-sena-01",
       "gloss": {"tişört":{"k":"giyim","c":"#d9cfc6","d":"Sena\u0027nın uyku tişörtü: bol, eski, yumuşak pamuk. Pazar sabahı karnını ve kalçasını örtüyor. El altına kolayca giriyor."}},
       "title": "🥄 Sabah Kaşığı · Sena, 29",
-      "category": "deephug",
+      "category": "kasik",
       "characters": ["Sena"],
       "tags": ["Sevgilim", "Kaşık", "Arkadan sarılma", "Sıkı sarılma", "İçeride", "Hassasiyet", "Yumuşamadan devam", "Anal"],
       "summary": "Pazar sabahı kaşıkta sımsıkı sarılıyoruz; içinde boşalıyorum, \"çıkma\" diyor, hassasken arkadan ikinci tur.",
@@ -2972,7 +2991,7 @@
       "id": "surtme-gul-01",
       "gloss": {"kadehi":{"k":"nesne","t":"Şarap kadehi","d":"Gül\u0027ün ince saplı, kırmızı şarap izi kalmış kadehi; sehpaya bırakılıyor. Kural ondan sonra başlıyor. Kenarında ruj izi."}},
       "title": "⏳ Daha Değil · Gül, 34",
-      "category": "surtme",
+      "category": "bacak",
       "characters": ["Gül"],
       "tags": ["Komşu", "Engelleme", "Kenarda tutma", "Bacak arası", "Sürtme", "Misyoner sarılma", "Sıkı sarılma", "İçeride"],
       "summary": "Hakem komşum Gül her yaklaşmamda \"mola\" diyor; sıfırda uyluklarına akıyorum, sonra misyonerde beni bırakmıyor.",
@@ -2983,7 +3002,7 @@
       "id": "hamilelik-nur-01",
       "gloss": {"bluzunun önü":{"k":"giyim","t":"Bluz","c":"#f2ece1","d":"Nur\u0027un krem rengi, düğmeli pamuk bluzu. Göğüslerin üstünde süt lekesi korkusuyla sabah yoklanıyor. Düğmeler gerili."}},
       "title": "🍼 Dolu · Nur, 31",
-      "category": "hamilelik",
+      "category": "sut",
       "characters": ["Nur"],
       "tags": ["Eşim", "Süt", "Meme emme", "Anaç", "Misyoner sarılma", "Sıkı sarılma", "İçeride", "Taşma"],
       "summary": "Karım Nur'un göğüsleri sütle dolu; beni emzirip rahatlıyor, misyonerde sarılırken her vuruşta süt akıyor.",
@@ -3016,7 +3035,7 @@
       "id": "hakimiyet-isil-01",
       "gloss": {"cam masa":{"k":"nesne","d":"Işıl\u0027ın ajans ofisindeki kalın, şeffaf cam masa; üstünde dizüstü ve bir brif dosyası. Altından ayakları görünüyor. Kenarı soğuk ve keskin."},"jartiyer":{"k":"giyim","c":"#111111","d":"Işıl\u0027ın eteğinin altındaki ince siyah çoraplar ve dantel jartiyer. Etek yere kayınca yalnızca bunlar kalıyor. Askılar uyluklarda gergin."}},
       "title": "✅ Onaylandı · Işıl, 33",
-      "category": "hakimiyet",
+      "category": "ofis",
       "characters": ["Işıl"],
       "tags": ["Patronum", "Ofis", "Jartiyerli çorap", "Engelleme", "Kenarda tutma", "Arkadan sarılma", "Anal", "Hassasiyet"],
       "summary": "Patronum Işıl her yaklaşmamda \"revize\" diyor; dördüncüde \"onaylandı\", sonra hassasken arkadan, sarılarak.",
@@ -3027,7 +3046,7 @@
       "id": "hamilelik-gulay-01",
       "gloss": {"üç kanatlı ayna":{"k":"nesne","d":"Terzi dükkânının prova odasında üç kanatlı, ceviz çerçeveli bir ayna. Her açıdan aynı anda görünüyorsun. Gülay\u0027ın dizleri ve iğneleri de aynada."},"prova odası":{"k":"mekan","d":"Terzinin perdeli prova odası: ayna, bir tabure, askıda yarım ceketler. Dar ve sıcak. Kumaş, tebeşir ve buharlı ütü kokuyor."}},
       "title": "🥛 Aynada Süt · Gülay, 36",
-      "category": "hamilelik",
+      "category": "sut",
       "characters": ["Gülay"],
       "tags": ["Komşu", "Olgun", "Anaç", "Süt", "Ayna", "Kaşık", "Arkadan sarılma", "İçeride"],
       "summary": "Terzi komşum Gülay prova aynasında; göğsünü sıkınca süt fışkırıyor, sonra kaşıkta ikimiz birden akıyoruz.",
@@ -3071,7 +3090,7 @@
       "id": "fetis-yesim-01",
       "gloss": {"küçük depo":{"k":"mekan","d":"Barın arkasında küçük bir depo: üst üste kasalar, uğuldayan bir buz makinesi, yerde lastik paspas. Tek çıplak ampul. Bira ve ıslak karton kokuyor."},"siyah dantel sütyen":{"k":"giyim","c":"#111111","d":"Yeşim\u0027in siyah, dantel sütyeni; iki büyük göğüs danteli zorluyor. Ortası açık bırakılınca arası derin bir yuva. Tişört sıyrılınca bir anda ortaya çıkıyor."}},
       "title": "🫧 Göl · Yeşim, 31",
-      "category": "fetis",
+      "category": "islakoyun",
       "characters": ["Yeşim"],
       "tags": ["Islak oyun", "Tutma", "Meme arası", "Dantel sütyen", "Islak", "Yoğun döl"],
       "summary": "Barmen Yeşim kapanışta diz çöküyor; dört saattir tuttuğumu göğüslerinin arasına bırakıyorum, sonra kremayı.",
@@ -3082,7 +3101,7 @@
       "id": "fetis-oyku-01",
       "gloss": {"duş bölümü":{"k":"mekan","d":"Havuzun soyunma odasında sıra sıra açık duşlar; zemin ıslak fayans. Sıcak su buhar yapıyor. Klor ve şampuan kokuyor."}},
       "title": "🚿 Önce Su · Öykü, 27",
-      "category": "fetis",
+      "category": "islakoyun",
       "characters": ["Öykü"],
       "tags": ["Islak oyun", "Tutma", "Duş", "Kalça arası", "Bacak arası", "Arkadan sarılma", "Sürtme"],
       "summary": "Ders sonrası duşta Öykü kalçasını uzatıyor: önce su, sonra arkadan sarılıp sürterken sızan döl.",
@@ -3126,7 +3145,7 @@
       "id": "deephug-ines-01",
       "gloss": {"milonga":{"k":"mekan","d":"Loş bir tango salonu: kenarlarda masalar, ortada parke, köşede bandoneon çalan bir kayıt. Çiftler sessizce abrazo\u0027da. Şarap ve gül kokuyor."},"file çoraplar":{"k":"giyim","c":"#111111","d":"Inés\u0027in siyah, ince gözlü file çorapları; altında dantel. Tango adımlarında bacaklarda baklava desenleri parlıyor. Dokununca pürüzlü."}},
       "title": "🌹 Abrazo · Inés, 33",
-      "category": "deephug",
+      "category": "dans",
       "characters": ["Inés"],
       "tags": ["Arjantinli", "Dans", "Slow Dance Hug", "Standing Thigh Hug", "Misyoner sarılma", "Sıkı sarılma", "İçeride"],
       "summary": "Tango hocam Inés milongadan sonra abrazo'yu yatağa taşıyor: hiç kopmayan bir sarılma, içinde biten bir tango.",
@@ -3148,7 +3167,7 @@
       "id": "olay-tara-01",
       "gloss": {"krom direk":{"k":"nesne","d":"Stüdyonun ortasında tavana uzanan iki parlak krom direk. Tene değince önce soğuk, sonra ısınıyor. Mor ışıkta gümüş gibi parlıyorlar."},"mor ışık":{"k":"mekan","t":"Direk stüdyosu","d":"Kapanmış bir direk dansı stüdyosu: aynalar karanlık, yalnızca tavandaki mor ışık. Zeminde minderler. Magnezyum tozu ve ter kokuyor."}},
       "title": "🎪 Direk · Tara, 29",
-      "category": "olay",
+      "category": "dans",
       "characters": ["Tara"],
       "tags": ["Dans stüdyosu", "Dans", "Kucakta", "Üstte", "Öpüşme", "İçeride", "Üstüne boşalma"],
       "summary": "Pole hocam Tara kucağıma iniyor, direkte ters öpüşüyoruz; finalde içimden kalkıp karnına boşaltıyor.",
@@ -3159,7 +3178,7 @@
       "id": "parti-zumrut-01",
       "gloss": {"paralı kemer":{"k":"giyim","c":"#d4af37","d":"Zümrüt\u0027ün dansöz kemeri: kalçayı saran bir şerit, üstünde sıra sıra altın paralar. Her titreşimde şıngırdıyor. Teni terle parlıyor, paralar soğuk."},"nane çayı":{"k":"yemek","d":"İnce belli bardaklarda demli, şekerli nane çayı; tepside iki bardak. Buharı yüze vuruyor, tazelik veriyor. Zümrüt\u0027ün evindeki ilk ikram."}},
       "title": "🪙 Yedi Tül · Zümrüt, 32",
-      "category": "parti",
+      "category": "dans",
       "characters": ["Zümrüt"],
       "tags": ["Dans", "Kucakta", "Üstte", "İçeride", "Hassasiyet", "Yumuşamadan devam", "İkinci tur", "Taşma"],
       "summary": "Oryantal dansçı Zümrüt yedi tülü bana çözdürüyor; içimdeyken titreyerek beni davulun \"düm\"ünde sağıyor.",
@@ -3192,7 +3211,7 @@
       "id": "surtme-tulay-01",
       "gloss": {"spor salonu":{"k":"mekan","d":"Okulun boş spor salonu: yüksek tavan, parke, basketbol potaları, köşede katlanmış minderler. Sesler tavanda yankılanıyor. Cila ve eski ter kokuyor."}},
       "title": "🏐 Spor Salonu · Tülay, 34",
-      "category": "surtme",
+      "category": "tayt",
       "characters": ["Tülay"],
       "tags": ["İş arkadaşı", "Tayt arası", "Arkadan sarılma", "Sıkı sarılma", "Engelleme", "Hassasiyet", "Kaşık", "İçeride"],
       "summary": "Boş salonda Tülay'a arkadan sarılıp taytlı uyluklarında sürte sürte akıyorum; önce \"içime yok\", sonra izin.",
@@ -3214,7 +3233,7 @@
       "id": "deephug-claire-01",
       "gloss": {"bileklik":{"k":"nesne","d":"Claire\u0027in bileğinden çıkardığı ince gümüş bir bileklik; masaya ilk o konuyor. Ardından toka, sütyen, kazak, kot. Her parça bir İngilizce cümleyle."}},
       "title": "☕ Konuşma Dersi · Claire, 30",
-      "category": "deephug",
+      "category": "ders",
       "characters": ["Claire"],
       "tags": ["İngilizce hocam", "İngiliz", "Sarışın", "Evde ders", "Misyoner sarılma", "Sıkı sarılma", "İçeride"],
       "summary": "Her Türkçe kelimede Claire bir şey çıkarıyor; yatakta sımsıkı sarılıyken içine bırakmak için İngilizce izin istiyorum.",
@@ -3225,7 +3244,7 @@
       "id": "fetis-claire-01",
       "gloss": {"cam kabin":{"k":"mekan","t":"Duşakabin","d":"Claire\u0027in banyosunda cam duvarlı bir duşakabin; su açılmadan önce zemin kuru. İçeride iki kişi omuz omuza. Cam buğulanınca dışarısı kayboluyor."}},
       "title": "🚿 Phrasal Verbs · Claire, 30",
-      "category": "fetis",
+      "category": "islakoyun",
       "characters": ["Claire"],
       "tags": ["İngilizce hocam", "Islak oyun", "Tutma", "Duş", "Anal", "Arkadan sarılma", "Sıkı sarılma", "Taşma"],
       "summary": "Dört kupa çaydan sonra Claire beni duşa çağırıyor: \"hold on\", \"let go\", sonra arkadan sarılı anal ve \"fill me up\".",
@@ -3335,7 +3354,7 @@
       "id": "parti-mercan-01",
       "gloss": {"demir bariyer":{"k":"nesne","d":"DJ kabininin önündeki bel hizasında, soğuk, gri bir demir bariyer. Kalabalık sırtına baskı yapıyor. Üstünden Mercan avuca bir şey bırakıyor."},"platform çizmeler":{"k":"giyim","c":"#111111","d":"Mercan\u0027ın siyah, dize kadar, kalın platform tabanlı çizmeleri; üstünde file çoraplar. Boyunu bir karış uzatıyor. Kabin ışığında rugan parlıyor."}},
       "title": "🎧 Drop · Mercan, 28",
-      "category": "parti",
+      "category": "kulup",
       "characters": ["Mercan"],
       "tags": ["Parti", "DJ", "Titreşim", "Oral", "Arkadan", "Yakalanma riski", "Çekememe", "Ertesi gün hapı"],
       "summary": "DJ Mercan kumandayı bana veriyor: beş kademe, beşincisi drop'ta; set biterken arka sokakta, içinde.",
@@ -3346,7 +3365,7 @@
       "id": "parti-valeria-01",
       "gloss": {"kabin duvarı":{"k":"mekan","t":"Tuvalet kabini","d":"Kulübün kadınlar tuvaletinde dar bir kabin; ince bölme duvarlar, kapısı üçüncü kez yumruklanıyor. Bas müziği duvarlardan titriyor. Parfüm ve dezenfektan kokuyor."},"kafes çizme":{"k":"giyim","c":"#111111","d":"Valeria\u0027nın siyah, bacağı kafes gibi saran, platform topuklu çizmeleri. Topuk kalçaya gömülüyor. Kayışlar her hareketle gıcırdıyor."}},
       "title": "💃 Podyum · Valeria, 27",
-      "category": "parti",
+      "category": "kulup",
       "characters": ["Valeria"],
       "tags": ["Parti", "Dansçı", "Brezilyalı", "Dans", "Banyo", "Koala", "Yakalanma riski", "İçeride"],
       "summary": "Go-go dansçısı Valeria molasında beni tuvalet kabinine çekiyor; kapı üç kez yumruklanıyor, podyuma iz taşıyor.",
@@ -3357,7 +3376,7 @@
       "id": "parti-selenay-01",
       "gloss": {"maytap":{"k":"nesne","d":"Şampanya şişesine takılmış uzun bir maytap; kıvılcımlar çevreye saçılıyor. Işığı pulları yangın gibi parlatıyor. Barut ve şeker kokusu."},"kadife perde":{"k":"mekan","t":"VIP locası","d":"Balkon katında, kalın bordo kadife perdeyle kapanan bir loca: deri kanepeler, alçak masa, kovada şişe. Perde çekilince müzik boğuklaşıyor. Deri, şampanya ve parfüm kokuyor."}},
       "title": "🍾 Şişe Servisi · Selenay, 25",
-      "category": "parti",
+      "category": "kulup",
       "characters": ["Selenay"],
       "tags": ["Parti", "Hostes", "Jartiyerli çorap", "Prezervatifi doldurma", "Arkadan", "Misyoner", "İçeride", "Ertesi gün hapı"],
       "summary": "VIP hostesi Selenay perdeyi kapatıyor: göbeğinden şampanya, önce kutuyla, sonra \"servis benden\" deyip kutusuz.",
@@ -3368,7 +3387,7 @@
       "id": "parti-arzu-01",
       "gloss": {"bilardo masası":{"k":"nesne","d":"Barın arkasında yeşil çuhalı, maun kenarlı bir bilardo masası; üstünde yeşil camlı bir lamba. Kenarı kalça hizasında. Çuhanın üstünde tebeşir tozu."},"tül etek":{"k":"giyim","c":"#1a1a1a","d":"Arzu\u0027nun siyah, katlı, yırtmaçlı tül eteği. Her adımda yırtmaçtan bir bacak görünüyor. Altında stilettolar betonda sert."}},
       "title": "🎱 Kapanış Hesabı · Arzu, 37",
-      "category": "parti",
+      "category": "kulup",
       "characters": ["Arzu"],
       "tags": ["Parti", "Olgun", "Engelleme", "Kenarda tutma", "Üstte", "Yoğun döl", "İçeride", "Taşma"],
       "summary": "Hesabı ödeyemiyorum; kulübün sahibi Arzu bilardo masasında her topta durduruyor, sekizde tahsil ediyor.",
@@ -3379,7 +3398,7 @@
       "id": "parti-tijana-01",
       "gloss": {"deri pantolon":{"k":"giyim","c":"#111111","d":"Tijana\u0027nın siyah, dar, mat deri pantolonu; botlarla. Düğmesi açılınca ancak dizlere kadar sıyrılıyor. Deri ve yağmur kokuyor."}},
       "title": "🚪 Liste Dışı · Tijana, 30",
-      "category": "parti",
+      "category": "kulup",
       "characters": ["Tijana"],
       "tags": ["Parti", "Kapı görevlisi", "Sırp", "Koala", "Sıkı sarılma", "İçeride", "Taşma", "Telefonda"],
       "summary": "Kapıdaki Tijana beni listeye almıyor; arka sokakta telsize cevap verirken bacaklarıyla belime kilitleniyor.",
@@ -3390,7 +3409,7 @@
       "id": "parti-kiraz-01",
       "gloss": {"deri büstiyer":{"k":"giyim","c":"#141414","d":"Ilay\u0027ın siyah, önden kancalı deri büstiyeri. Göğüsleri yukarı toplayıp aralarında derin bir çizgi bırakıyor. Kancalar tek tek açılınca deri yavaşça ayrılıyor."}},
       "title": "🎂 Doğum Günü Kızı · Kiraz, 24 ve Ilay, 23",
-      "category": "parti",
+      "category": "kulup",
       "characters": ["Kiraz", "Ilay"],
       "tags": ["Parti", "İkili", "Banyo", "Prezervatifi doldurma", "Meme arası", "Oral", "Üstüne boşalma", "Yakalanma riski"],
       "summary": "Kiraz hediyesini seçiyor, shot kızı Ilay fişe yazıyor; kabinde sırayla, sonunda ikisine birden pasta.",
@@ -3401,7 +3420,7 @@
       "id": "parti-mercan-02",
       "gloss": {"çatı terası":{"k":"mekan","d":"Kulübün çatısı, after party sonrası: ters çevrilmiş tabureler, eğreti bir bar, yerde dağınık bardaklar. Gökyüzü pembeye dönüyor. Rüzgâr serin, şehir aşağıda uyanıyor."},"vinil şort":{"k":"giyim","c":"#141414","d":"Mercan\u0027ın siyah, parlak, yüksek belli vinil şortu. Işıkta ıslak gibi parlıyor. Tek bacaktan sıyrılıp öbüründe kalıyor."}},
       "title": "🌅 After Party · Mercan, 28",
-      "category": "parti",
+      "category": "kulup",
       "characters": ["Mercan"],
       "tags": ["Parti", "DJ", "Çatı terası", "Kucakta", "Kaşık", "Hassasiyet", "Yumuşamadan devam", "İkinci tur"],
       "summary": "Bir hafta sonra çatı terasında güneş doğarken: tabure, altmış BPM, sonra battaniyede uykulu bir ikinci.",
@@ -3434,7 +3453,7 @@
       "id": "fantastik-maren-01",
       "gloss": {"iskelenin ucu":{"k":"mekan","d":"Ahşap bir iskelenin ucu; ay ışığı suyun üstünde gümüş bir yol çiziyor. Tahtalar ıslak ve serin. Aşağıda su karanlık ve derin."},"geniş bir kuyruk":{"k":"nesne","t":"Deniz kızı kuyruğu","d":"Kalçadan aşağı zümrütle gümüş arası, iri pullu, geniş bir kuyruk. Her kıvrılışta suyun içinde güçlü bir itme. Pullar elin altında pürüzsüz, ters yöne sert."}},
       "title": "🫧 Tek Nefes · Maren, 29",
-      "category": "fantastik",
+      "category": "mitoloji",
       "characters": ["Maren"],
       "tags": ["Mitoloji", "Su altı", "Tatil komşusu", "Islak", "Tutma", "Kenarda tutma", "İçeride", "Öpüşme"],
       "summary": "Deniz kızı komşum beni gece suyun dibine çekiyor; nefesimi tutarsam boğulurum, bırakırsam boşalırım.",
@@ -3445,7 +3464,7 @@
       "id": "fantastik-maren-02",
       "gloss": {"kum saati":{"k":"nesne","d":"Pazardan alınmış, ahşap çerçeveli, beyaz kumlu bir kum saati. Maren onu masaya koyup çeviriyor. Bacakları kaç saat sürecek, o gösteriyor."}},
       "title": "🌕 Şafağa Kadar · Maren, 29",
-      "category": "fantastik",
+      "category": "mitoloji",
       "characters": ["Maren"],
       "tags": ["Mitoloji", "Doğaüstü", "Tatil komşusu", "İlk buluşma", "Kaşık", "Üstte", "İçeride", "Yavaş"],
       "summary": "Deniz kızının karada ilk gecesi: kum saati, yeni bacaklar ve her şeyi ilk kez hisseden bir beden.",
@@ -3456,7 +3475,7 @@
       "id": "fantastik-thalia-01",
       "gloss": {"kabuğu":{"k":"nesne","t":"Deniz kabuğu","d":"Pembe içli, sarmal, avuç büyüklüğünde bir deniz kabuğu. Kulağa tutunca Thalia\u0027nın sesi dalgaların arasından geliyor. Tuz ve güneş kokuyor."}},
       "title": "🐚 Deniz Kabuğu · Thalia, 30",
-      "category": "fantastik",
+      "category": "mitoloji",
       "characters": ["Thalia"],
       "tags": ["Mitoloji", "Yunan", "Plaj", "Üstte", "Kaşık", "Islak", "İçeride", "Taşma"],
       "summary": "Ayvalık kayalıklarında bir Ege perisi dalgaların ritmiyle seviyor ve bir istiridye gibi kapanıyor.",
@@ -3511,7 +3530,7 @@
       "id": "fantastik-sahmeran-01",
       "gloss": {"Tarsus":{"k":"mekan","d":"Tarsus\u0027un bal kokulu dağları: kayalık yamaçlar, yabani kekik, arı kovanları. Masalın adamı burada bir mağaranın ağzını bulmuş. Akşam güneşi kayaları kızıla boyuyor."},"kuyruğunun":{"k":"nesne","t":"Şahmeran\u0027ın kuyruğu","d":"Belinden aşağısı zümrüt ve altın pullu, uzun, kalın bir yılan kuyruğu. Bir taht gibi kıvrılmış; dokununca serin ve kaygan. Sarılınca yavaşça ama kesin sıkıyor."}},
       "title": "🏺 Evvel Zaman İçinde · Şahmeran, 35",
-      "category": "fantastik",
+      "category": "mitoloji",
       "characters": ["Şahmeran"],
       "tags": ["Mitoloji", "Doğaüstü", "Sıkı sarılma", "Kilitli kollar", "Yavaş", "İçeride", "Taşma"],
       "summary": "Tarsus'ta bal toplarken kuyuya düşüyorum; mağaranın kraliçesi beni bin yılın sarmalıyla sarıyor.",
@@ -3522,7 +3541,7 @@
       "id": "fantastik-sahmeran-02",
       "gloss": {"taşın soğuğu":{"k":"mekan","t":"Mağara taşı","d":"Şahmeran\u0027ın yeraltı odasında pürüzsüz, kara bir taş zemin. Sırta değince buz gibi, üstteki beden ise sıcak. Taşın içinden yeraltı suyunun sesi geliyor."}},
       "title": "💉 Bir Damla · Şahmeran, 35",
-      "category": "fantastik",
+      "category": "mitoloji",
       "characters": ["Şahmeran"],
       "tags": ["Mitoloji", "Doğaüstü", "Kenarda tutma", "Engelleme", "Üstte", "Yoğun döl", "İçeride", "Taşma"],
       "summary": "Kraliçe zehrini damla damla veriyor; her ısırıkta eşik biraz daha geriye çekiliyor.",
@@ -3533,7 +3552,7 @@
       "id": "fantastik-mahru-01",
       "gloss": {"mağara":{"k":"mekan","d":"Şahmeran ailesinin mağarası; Mahru\u0027nun odası yan kolunda: bir yatak, bir kılıç askısı, duvarda yanan bir kandil. Taş serin ve nemli. Balmumu ve toprak kokuyor."},"kandil":{"k":"nesne","d":"Duvardaki oyukta pirinç bir yağ kandili; alevi küçük ve kararlı. Işığı pulların üstünde yeşil ve altın kırılıyor. Zeytinyağı kokuyor."}},
       "title": "🐍 Deri Değiştirme · Mahru, 29",
-      "category": "fantastik",
+      "category": "mitoloji",
       "characters": ["Mahru"],
       "tags": ["Mitoloji", "Doğaüstü", "Hassasiyet", "Yumuşamadan devam", "Sürtme", "Arkadan sarılma", "Kaşık", "İçeride"],
       "summary": "Kraliçenin muhafızı deri değiştiriyor; yeni derisi öyle hassas ki her dokunuş bir doruk oluyor.",
@@ -3544,7 +3563,7 @@
       "id": "fantastik-lilit-01",
       "gloss": {"parşömen":{"k":"nesne","d":"Masaya serilen eski bir parşömen; maddeler kızıl mürekkeple, eğik harflerle. Kenarları yanık, mühür yeri boş. Okununca odadaki ışık bir ton kızarıyor."},"kalem eteğ":{"k":"giyim","t":"Kalem etek","c":"#1a0a10","d":"Lilit\u0027in siyah, dar, yırtmaçlı kalem eteği. Beline sıyrılınca altında yalnızca jartiyerler. Kumaş kaygan ve sıcak."}},
       "title": "📜 Madde 7 · Lilit, 33",
-      "category": "fantastik",
+      "category": "sukkubus",
       "characters": ["Lilit"],
       "tags": ["Sözleşme", "Doğaüstü", "Gözlüklü", "Kenarda tutma", "Yarıda kesme", "Güven konuşması", "Üstte", "Yoğun döl"],
       "summary": "Gece yarısı gelen sukkubus maddeleri tek tek okuyor; Madde 7, yarıda kesmeyi ve güvenli kelimeyi yazıyor.",
@@ -3555,7 +3574,7 @@
       "id": "fantastik-lilit-02",
       "gloss": {"parşömen":{"k":"nesne","d":"Lilit\u0027in kenarları yanık, kızıl mürekkepli sözleşmesi; masada paketin yanında. Lateks maddesi henüz imzalanmamış. Tarçın ve kükürt kokuyor."}},
       "title": "🎈 Aç Bırakma · Lilit, 33",
-      "category": "fantastik",
+      "category": "sukkubus",
       "characters": ["Lilit"],
       "tags": ["Sözleşme", "Doğaüstü", "Prezervatif", "Prezervatifi doldurma", "Güven konuşması", "Misyoner sarılma", "İçeride", "İkinci tur"],
       "summary": "Prezervatif takmakta ısrar edince sukkubus aç kalıyor; sonunda pazarlık başlıyor.",
@@ -3566,7 +3585,7 @@
       "id": "fantastik-azra-01",
       "gloss": {"parşömen":{"k":"nesne","d":"Lilit\u0027in sözleşmesine benzeyen ama Azra\u0027nın ilk kendi yazdığı bir parşömen; mürekkep yer yer dağılmış. Ters serilmiş, sonra düzeltilmiş. Stajyer sukkubusun acemiliği her satırda."},"hırkası":{"k":"giyim","t":"Hırka","c":"#b7a6c9","d":"Azra\u0027nın lila, kalın örgü, bol bir hırkası; insan kılığının en masum parçası. Çıkarınca ne yapacağını bilemeden duruyor. Yün sıcak."}},
       "title": "🎓 Staj · Azra, 29 ve Lilit, 33",
-      "category": "fantastik",
+      "category": "sukkubus",
       "characters": ["Azra", "Lilit"],
       "tags": ["Sözleşme", "Doğaüstü", "İkili", "Balık etli", "Gözlüklü", "Üstte", "Arkadan sarılma", "İçeride"],
       "summary": "Stajyer sukkubus ilk sözleşmesini yapıyor; Lilit kenardan not alıyor, sonra gösteriyor.",
@@ -3577,7 +3596,7 @@
       "id": "fantastik-azra-02",
       "gloss": {"yaz bahçesi":{"k":"mekan","d":"Azra\u0027nın kurduğu rüyada bir yaz bahçesi: biçilmiş çimen, meyve ağaçları, uzakta bir salıncak. Işık altın ve yumuşak. Kesik ot ve olgun şeftali kokuyor."},"pembe bir elbise":{"k":"giyim","c":"#f4b6c8","d":"Azra\u0027nın rüyadaki uçuşan, pembe, ince bir yazlık elbisesi. Altında hiçbir şey yok. Üstüme oturunca etek ikimizi bir çadır gibi örtüyor."}},
       "title": "🌙 Rüyada Taksit · Azra, 29",
-      "category": "fantastik",
+      "category": "sukkubus",
       "characters": ["Azra"],
       "tags": ["Sözleşme", "Rüya", "Doğaüstü", "Balık etli", "Kaşık", "Sıkı sarılma", "İçeride", "Taşma"],
       "summary": "Stajyer sukkubus beş gece rüyamda taksitini alıyor; altıncı gece kapıyı gerçekten çalıyor.",
@@ -3775,7 +3794,7 @@
       "id": "surtme-emily-01",
       "gloss": {"beyaz tahta":{"k":"mekan","t":"Toplantı odası","d":"Mesai sonrası toplantı odası: beyaz tahta, marker kokusu, soğumuş kahve, klimanın uğultusu. Masada dağınık çıktılar. Koridorda temizlik arabasının tekerleği."},"temizlik arabası":{"k":"nesne","d":"Koridorda gıcırdayan bir temizlik arabası; kovalar, paspas, çöp torbaları. Sesi yaklaştıkça herkes donuyor. Çamaşır suyu kokusu kapının altından giriyor."}},
       "title": "🗂️ Mesai Sonrası · Emily, 33",
-      "category": "surtme",
+      "category": "ofis",
       "characters": ["Emily"],
       "tags": ["Takım lideri", "İngiliz", "Ofis", "Toplantı odası", "Tayt", "Mini etek", "Kıyafetli sürtme", "Kalçaya sürtme"],
       "summary": "Onay Süreci 1: ekip liderim toplantı odasının storlarını indiriyor; kural tek, kıyafetler yerinde, içeri yok.",
@@ -3788,7 +3807,7 @@
       "id": "surtme-emily-02",
       "gloss": {"siyah tayt":{"k":"giyim","c":"#111111","d":"Emily\u0027nin eteğinin altındaki kalın, siyah, mat tayt. Bacaklar açılınca etek bele sıyrılıyor. Kumaş sürtünmeyi kaygan bir sıcaklığa çeviriyor."}},
       "title": "🛋️ Revizyon Talebi · Emily, 33",
-      "category": "surtme",
+      "category": "tayt",
       "characters": ["Emily"],
       "tags": ["Takım lideri", "Tayt", "Gömlek", "Dantel sütyen", "Kıyafetli sürtme", "Misyoner sarılma", "Öpüşme", "Sıkı sarılma"],
       "summary": "Onay Süreci 2: kanepede Emily'nin üstüne çıkıp tayt üstünden sürtüyorum; ilk yalvarışım kibarca reddediliyor.",
@@ -3801,7 +3820,7 @@
       "id": "deephug-emily-01",
       "gloss": {"dantelin alt kenarı":{"k":"giyim","t":"Dantel sütyen","c":"#f3ece2","d":"Emily\u0027nin uykuda bile çıkarmadığı fildişi dantel sütyen. Alt kenarı ağır göğsün altında gergin. El dantelin altına girince ten sıcak ve ağır."}},
       "title": "🫂 Kaşık · Emily, 33",
-      "category": "deephug",
+      "category": "kasik",
       "characters": ["Emily"],
       "tags": ["Takım lideri", "Kaşık", "Arkadan sarılma", "Sıkı sarılma", "Meme okşama", "Dantel sütyen", "Bacak arası"],
       "summary": "Onay Süreci 3: pazar sabahı kaşıkta, dantel sütyen, uyluk arası; ikinci yalvarışıma \"düşüneceğim\" diyor.",
@@ -3890,7 +3909,7 @@
       "id": "olay-freja-01",
       "gloss": {"krem dantel sütyen":{"k":"giyim","c":"#efe4d2","d":"Freja\u0027nın krem rengi, balenli, geniş dantel sütyeni; devasa göğüsleri zor taşıyor. Askıları omuzlara gömülmüş. Dantel desenleri tende gölge gibi."}},
       "title": "👯 Ortak Proje · Emily, 33 ve Freja, 31",
-      "category": "olay",
+      "category": "ikili",
       "characters": ["Emily", "Freja"],
       "tags": ["İkili", "İş arkadaşı", "Danimarkalı", "Hamile", "Süt", "Meme arası", "Üstte", "Kaşık"],
       "summary": "Ortak Proje 2: sekizinci ayındaki Emily, Freja'nın bluzunu benim için açıyor; ikisinin arasında iki tur.",
@@ -3978,7 +3997,7 @@
       "id": "surtme-yaren-01",
       "gloss": {"rüzgârlı":{"k":"nesne","t":"Rüzgârlık","d":"Kumsala çakılmış, çizgili bir plaj rüzgârlığı; arkası kalabalıktan bir perde. Rüzgârda kumaş pıtır pıtır dalgalanıyor. Arkasındaki küçük alan gölge ve gizli."}},
       "title": "🏖️ Kırmamak · Yaren, 24",
-      "category": "surtme",
+      "category": "onsevisme",
       "characters": ["Yaren"],
       "tags": ["Plaj", "Anaç", "Meme arası", "Yağ", "Üstüne boşalma", "Döl ile sürtme", "Yakalanma riski"],
       "summary": "Bütün gün onu istiyorum; Yaren \"burada içeri olmaz ama seni kırmam\" deyip üstüne boşalmama izin veriyor.",
@@ -4000,7 +4019,7 @@
       "id": "hamilelik-melike-01",
       "gloss": {"bungalov":{"k":"mekan","d":"Denize birkaç adım bir ahşap bungalov: beyaz perdeler, geniş yatak, verandada iki şezlong. Kapı aralık, perde rüzgârda içeri doluyor. Güneş kremi ve deniz kokuyor."},"pareo":{"k":"giyim","c":"#e8a07a","d":"Melike\u0027nin şeftali rengi, incecik pareo\u0027su; bikininin üstüne gevşekçe bağlanmış. Kumaşın altından beyaz bikini belli. Rüzgârda kolayca açılıyor."},"beyaz bikini":{"k":"giyim","c":"#fbfbf8","d":"Melike\u0027nin beyaz, bağcıklı bikinisi; arkadan bağ açılınca bırakıyor. Altındaki ten bembeyaz, çevresi bronz. İri, dolgun göğüsleri zor taşıyor."}},
       "title": "🧴 Yan Şezlong · Melike, 34",
-      "category": "hamilelik",
+      "category": "sut",
       "characters": ["Melike"],
       "tags": ["Tatil komşusu", "Balık etli", "Süt", "Meme emme", "Kaşık", "Kenarda tutma", "Misyoner sarılma", "İçeride"],
       "summary": "Yan şezlongdaki Melike'nin bikinisinde süt lekeleri; bungalovda göğsünden içerken üç kez bekletip içine bıraktırıyor.",
@@ -4022,7 +4041,7 @@
       "id": "surtme-kalina-01",
       "gloss": {"kırmızı şerit":{"k":"mekan","t":"Gece stüdyosu","d":"Perşembe dokuzda ışıkları kapalı dans stüdyosu; yalnızca aynanın üstündeki kırmızı LED şerit yanıyor. Aynada iki siluet kırmızıya boyanmış. Hava serin."},"siyah tayt":{"k":"giyim","c":"#0f0f12","d":"Kalina\u0027nın siyah, parlak, ıslak görünümlü dans taytı; üstünde kısa bir üst. Kumaş pantolonun üstünde kayıyor. Body wave\u0027de kalçanın dalgasını tam izliyor."}},
       "title": "🌊 Body Wave · Kalina, 27",
-      "category": "surtme",
+      "category": "dans",
       "characters": ["Kalina"],
       "tags": ["Bulgar", "Dans", "Tayt", "Kıyafetli sürtme", "Yarıda kesme", "Hassasiyet", "Misyoner sarılma", "İçeride"],
       "summary": "Bachata hocası Kalina'nın kuralı: müzik durursa dururum. İlki yarıda kalıyor, ikincisi taytında, üçüncüsü içinde.",
@@ -4033,7 +4052,7 @@
       "id": "deephug-elena-01",
       "gloss": {"stüdyoya":{"k":"mekan","t":"Dans stüdyosu","d":"Elena\u0027nın vals stüdyosu: parke, aynalı duvar, köşede bir pikap ve Strauss plakları. Üç ders boyunca aynı köşede. Reçine ve parfüm kokuyor."},"kadife etek":{"k":"giyim","c":"#2a0f1a","d":"Elena\u0027nın mürdüm, ağır kadife, uzun dans eteği. Her adımda uyluğu ile aramdaki kumaş hışırdıyor. Kadife sıcak ve yumuşak."}},
       "title": "🎻 Üç Zaman · Elena, 34",
-      "category": "deephug",
+      "category": "dans",
       "characters": ["Elena"],
       "tags": ["Avusturyalı", "Dans", "Slow Dance Hug", "Standing Thigh Hug", "Prezervatifi doldurma", "Yumuşamadan devam", "Arkadan sarılma", "Anal"],
       "summary": "Sağdıç olarak vals dersi alıyorum; Elena her \"drei\"de sıkıyor; önce kondomu, sonra anüsünü dolduruyorum.",
@@ -4055,7 +4074,7 @@
       "id": "hamilelik-leman-01",
       "gloss": {"soba":{"k":"nesne","d":"Yayla evinin köşesinde dökme demir bir odun sobası; üstünde çaydanlık. Çıtırdıyor, odayı kızgın bir sıcaklıkla dolduruyor. Dışarıda rüzgâr taşları yokluyor."},"yün çorap":{"k":"giyim","c":"#9b7b5a","d":"Leman\u0027ın el örgüsü, desenli, kalın yün çorapları. Ayakları arkamda kilitlenince yün pürüzlü ama sıcak. Koyun yünü ve duman kokuyor."}},
       "title": "🏔️ Kar Yolu · Leman, 41",
-      "category": "hamilelik",
+      "category": "sut",
       "characters": ["Leman"],
       "tags": ["Olgun", "Balık etli", "Süt", "Anaç", "Koala", "Misyoner sarılma", "Arkadan sarılma", "İçeride tekrar"],
       "summary": "Kar fırtınasında kapısına düşüyorum; dul Leman beni sütüyle ve bedeniyle ısıtıyor, sabaha kadar dört kez.",
@@ -4066,7 +4085,7 @@
       "id": "icerde-mujgan-01",
       "gloss": {"örgü elbise":{"k":"giyim","c":"#7a5c48","d":"Müjgan\u0027ın kahverengi, ince örgü, uzun kollu bir elbisesi; öğretmen sadeliği. Başından çıkarınca altında ten rengi sade iç çamaşırı. Yün yumuşak ve sıcak."}},
       "title": "📚 Sınav Haftası · Müjgan, 40",
-      "category": "icerde",
+      "category": "ders",
       "characters": ["Müjgan"],
       "tags": ["Gözlüklü", "Balık etli", "Anaç", "Masa", "Kucakta", "Arkadan sarılma", "Anal", "İçeride tekrar"],
       "summary": "Emekli öğretmen komşumun kuralı: her bitirdiğim ünite bir teneffüs, her teneffüs içine. Beş gün, beş sınav.",
@@ -4143,7 +4162,7 @@
       "id": "hamilelik-selvi-01",
       "gloss": {"otelin bahçesi":{"k":"mekan","d":"Kapadokya\u0027da bir otelin bahçesi; peribacalarına bakan bir bank, sabahları gökte balonlar. Her yıl aynı gün aynı bank. Kuru toprak ve gül kokuyor."},"emzirme sütyeni":{"k":"giyim","c":"#fbf6ef","d":"Selvi\u0027nin beyaz, kapakları kopçalı emzirme sütyeni. Göğüsler içinde gergin, kenarlardan taşıyor. Tişörtte iki koyu leke."}},
       "title": "📅 Her Yıl Aynı Gün · Selvi, 38",
-      "category": "hamilelik",
+      "category": "sut",
       "characters": ["Selvi"],
       "tags": ["Evli", "Süt", "Meme emme", "Meme arası", "Arkadan sarılma", "Kaşık", "İçeride", "Aldatma"],
       "summary": "Yedi yıldır yılda bir gece aynı otel odası; Selvi bu yıl dört aylık bebeğiyle, göğüsleri sütle dolu geliyor.",
@@ -4198,7 +4217,7 @@
       "id": "kizlar-sude-01",
       "gloss": {"üç çadır":{"k":"mekan","t":"Kamp","d":"Ege\u0027nin arka yüzünde yürüyerek inilen bir koyda üç çadır, bir ateş, bir soğutucu dolusu bira. Gece yıldızlar ve dalga sesi. Odun dumanı ve tuz kokuyor."},"kırmızı bikini":{"k":"giyim","c":"#c43a3a","d":"Sude\u0027nin tuzdan solmuş kırmızı bikinisi. Göğsüme bastırınca ince ve sert. Ateş ışığında koyu bir kırmızı."}},
       "title": "🏖️ Koy · Sude, 25, Bengü, 28 ve Melda, 27",
-      "category": "kizlar",
+      "category": "tatil",
       "characters": ["Sude", "Bengü", "Melda"],
       "tags": ["Plaj", "Su altı", "Güneş kremi", "Yüzüstü", "Duş", "Koala", "İçeride", "Çoklu boşalma"],
       "summary": "Kampta üç kız bir taşa sırayı yazıyor: Sude denizde, Bengü şezlongda yüzüstü, Melda duşakabinde; hepsi içine.",
@@ -4242,7 +4261,7 @@
       "id": "kizlar-lal-01",
       "gloss": {"dağ evi":{"k":"mekan","d":"Kartalkaya\u0027nın arka yamacında ahşap bir dağ evi; tipi çatıda uluyor, pencereler karla kaplı. İçeride sönmek üzere bir şömine, yerde minderler ve battaniyeler. Odun dumanı ve yün kokuyor."},"termal tayt":{"k":"giyim","c":"#2a2a2e","d":"Kayak altına giyilen siyah, ince, sıkı termal tayt. Kalçayı tamamen sarıyor, sıcaklığı içerde tutuyor. Battaniye altında kumaş tene yapışık."},"yün çorap":{"k":"giyim","c":"#b8a58a","d":"Kalın, el örgüsü, bej yün çoraplar. Ayaklar battaniyenin altında birbirine değiyor. Yünün pürüzü tene batıyor ama sıcak."}},
       "title": "🌨️ Tipi · Nisa, 27, Beren, 26 ve Lal, 28",
-      "category": "kizlar",
+      "category": "tatil",
       "characters": ["Nisa", "Beren", "Lal"],
       "tags": ["Battaniye", "Kalçaya sürtme", "Kaşık", "Üstte", "Misyoner sarılma", "Hassasiyet", "İçeride", "Çoklu boşalma"],
       "summary": "Dağ evinde elektrik kesik, −15 derece; üç kayak hocası kuralı koyuyor: ısı paylaşılır, herkes bir saat.",
@@ -4253,7 +4272,7 @@
       "id": "kizlar-gaye-01",
       "gloss": {"suluboya kutusu":{"k":"nesne","d":"Arya\u0027nın çizim masasında açık, metal bir suluboya kutusu; renkler kullanılmaktan oyulmuş. Yanında fırçalar ve bulanık su. Şarap etiketinin taslağı yanında."},"kot şort":{"k":"giyim","c":"#5d7fa8","d":"Gaye\u0027nin bağ işinde giydiği eski kot şort; üzüm suyu lekeli. Kendisi çözünce ayak bileklerine düşüyor. Kumaş güneşte ısınmış."}},
       "title": "🍇 Bağ Bozumu · Gaye, 31, Selcan, 33 ve Arya, 29",
-      "category": "kizlar",
+      "category": "tatil",
       "characters": ["Gaye", "Selcan", "Arya"],
       "tags": ["Koala", "Ayakta", "Prezervatifi doldurma", "Arkadan", "Misyoner sarılma", "Islak oyun", "İçeride", "Çoklu boşalma"],
       "summary": "Bozcaada'da bağın üç ortağı hasadın şansını paylaştırıyor: asma sırasında, mahzende, gece üzüm fıçısında.",
@@ -4275,7 +4294,7 @@
       "id": "kizlar-ada-01",
       "gloss": {"Türkiye haritası":{"k":"nesne","d":"Karavanın şoför koltuğunun arkasına asılı büyük bir Türkiye haritası; rota kırmızı kalemle çizilmiş. Durakların yanına kalpler çizilmiş. Köşeleri bantla tutturulmuş."},"kot şort":{"k":"giyim","c":"#6b8db5","d":"Ada\u0027nın kenarları püskül püskül kesilmiş açık mavi kot şortu. Kalçanın alt kıvrımı dışarıda. Tuz gölünün tozu kumaşa sinmiş."}},
       "title": "🚐 Karavan · Ada, 26, Mavi, 25 ve Kumsal, 27",
-      "category": "kizlar",
+      "category": "tatil",
       "characters": ["Ada", "Mavi", "Kumsal"],
       "tags": ["Koala", "Ayakta", "Misyoner sarılma", "Duş", "Süre baskısı", "Kaşık", "İçeride", "Çoklu boşalma"],
       "summary": "Üç kızın karavan turunda şoförüm; haritada üç kalp var: Tuz Gölü, Eğirdir ve Kaş, son gece hepsinin.",
@@ -4363,7 +4382,7 @@
       "id": "buyume-nevin-01",
       "gloss": {"mezura":{"k":"nesne","d":"Nevin\u0027in sarı, bez terzi mezurası; her ölçü onunla başlıyor. Göğsün üstünde kapanırken ucundaki metal soğuk değiyor. Rakamlar hep defterde."},"kumaş yığını":{"k":"mekan","d":"Atölyenin köşesinde top top kumaş: kadife, keten, ipek, astar. Üstüne uzanınca yumuşak ve kaygan, farklı dokular tene değiyor. Naftalin ve yeni kumaş kokuyor."}},
       "title": "🍑 Ölçü · Nevin, 31",
-      "category": "buyume",
+      "category": "olcu",
       "characters": ["Nevin"],
       "tags": ["Büyüme", "Doğaüstü", "Komşu", "Üstte", "Arkadan", "Misyoner sarılma", "İçeride", "Çoklu boşalma"],
       "summary": "Terzi Nevin'in pirinç yüksüğü: içine her boşalışımda bir beden büyüyor ve o bir beden daha istiyor.",
@@ -4473,7 +4492,7 @@
       "id": "hakimiyet-emily-01",
       "gloss": {"asansör":{"k":"mekan","d":"Ofis binasının aynalı asansörü; geçen ay kapılar kapanmadan hemen önce bir bakışın yaşandığı yer. Dar, sessiz, metal kokulu. Kat ışıkları ağır ağır yanıp sönüyor."},"topukluları":{"k":"giyim","t":"Topuklular","c":"#111111","d":"Emily\u0027nin siyah, ince, sivri burunlu topuklu ayakkabıları. Toplantı odasında sandalyelerin arasında dolaşırken her adım net. Ses arkadan yaklaştıkça sırt gerginleşiyor."}},
       "title": "🗂️ Performans Değerlendirmesi · Emily, 33",
-      "category": "hakimiyet",
+      "category": "ofis",
       "characters": ["Emily"],
       "tags": ["Takım lideri", "Toplantı odası", "Kırbaç", "Engelleme", "Kenarda tutma", "Masa", "İçeride", "Yoğun döl"],
       "summary": "Yıl sonu değerlendirmesi: Emily her KPI için kırbaçla sayıyor, eşikte durduruyor, onayı yalvarınca veriyor.",
@@ -4506,7 +4525,7 @@
       "id": "hakimiyet-lilit-01",
       "gloss": {"parşömen":{"k":"nesne","d":"Gerçek değil ama öyle görünen, kenarları yakılmış kalın bir kâğıt; maddeler mürekkeple, numaralı. Mutfak masasında bana doğru kaydırılıyor. En altta iki imza boşluğu."},"kırmızı ipek bir kurdele":{"k":"nesne","c":"#b3122e","d":"Uzun, kırmızı, ipek bir kurdele. Bileklere sarılıp yatağın başlığına bağlanıyor. Büyülü değil; \u0027fesih\u0027 deyince çözülüyor."}},
       "title": "⛓️ Madde 9 · Lilit, 33",
-      "category": "hakimiyet",
+      "category": "sukkubus",
       "characters": ["Lilit"],
       "tags": ["Sözleşme", "Doğaüstü", "Gözlüklü", "Bağlama", "Yüze oturma", "Engelleme", "Üstte", "Yoğun döl"],
       "summary": "Lilit dokuzuncu maddeyi getiriyor: her durdurulan doruk kaybolmuyor, birikiyor; sonunda hepsi tek seferde iade ediliyor.",
@@ -4572,7 +4591,7 @@
       "id": "surtme-sueda-01",
       "gloss": {"amfi":{"k":"mekan","d":"Basamaklı, ahşap sıralı büyük bir amfi; arka sıralar loş ve projeksiyonun gölgesinde. Ders bitince hızla boşalıyor. Tebeşir tozu ve eski ahşap kokuyor."},"kazağın dekoltesi":{"k":"giyim","t":"V yaka kazak","c":"#6b2a3a","d":"Sueda\u0027nın bordo, ince, derin V yakalı bir kazağı. Göğüslerin arasındaki derin çizgi tamamen görünüyor. Altında dantel değil, düz pamuk bir sütyen."}},
       "title": "📝 Arka Sıra · Sueda, 24",
-      "category": "surtme",
+      "category": "onsevisme",
       "characters": ["Sueda"],
       "tags": ["Sınıf arkadaşı", "Balık etli", "Meme okşama", "Meme arası", "Üstüne boşalma", "Yakalanma riski"],
       "summary": "İki yıldır arka sıradan bakışıyoruz; Sueda defterime yazıyor, boş amfide kollarıyla göğüslerini sıkıştırıyor.",
@@ -4671,7 +4690,7 @@
       "id": "olay-sanem-01",
       "gloss": {"barın tutamağı":{"k":"nesne","t":"Bale barı","d":"Dans stüdyosunun aynalı duvarına monte edilmiş ahşap bale barı; tutamağı yıllarca tutulmaktan parlamış. Bel hizasında. Eğilip tutunan kalçasını geriye verebiliyor."},"bordo dantel külot":{"k":"giyim","c":"#5e1424","d":"Sanem\u0027in dans eteğinin altındaki bordo, ince dantel külot. İki yanağın arasına gömülmüş. Aynanın ışığında beyaz tenin üstünde koyu bir çizgi."}},
       "title": "💃 Bachata Dersi · Sanem, 23",
-      "category": "olay",
+      "category": "dans",
       "characters": ["Sanem"],
       "tags": ["Dans", "Dans stüdyosu", "İlk buluşma", "Ayakta", "Arkadan", "Misyoner", "Üstte", "Prezervatifi doldurma"],
       "summary": "Dönemin son dersinden sonra boş stüdyoda Sanem'le figürler pozisyona dönüşüyor: hammerlock, dip, body roll.",
@@ -4715,7 +4734,7 @@
       "id": "deephug-sanem-01",
       "gloss": {"çorba kâse":{"k":"nesne","t":"Çorba kâsesi","d":"Sanem\u0027in kucağında boş, beyaz porselen bir kâse; az önce mercimek çorbası vardı. Kenarında bir limon kabuğu. Sanem kâseyi bırakmadan sorusunu soruyor."}},
       "title": "🫂 Sabaha Kadar · Sanem, 23",
-      "category": "deephug",
+      "category": "kasik",
       "characters": ["Sanem"],
       "tags": ["İlk buluşma", "Anaç", "Kilitli kollar", "Göğüs göğüse", "Arkadan sarılma", "Kaşık", "Battaniye", "Prezervatifi doldurma"],
       "summary": "Kurstan sonra Sanem'in evinde ilk gece: çorba, yorgan, battaniye ve sabaha kadar dört sarılma, dört uyanış.",
@@ -4748,7 +4767,7 @@
       "id": "deephug-sanem-02",
       "gloss": {"fayans":{"k":"mekan","t":"Duş","d":"Sanem\u0027in küçük banyosunda beyaz fayanslı bir duş köşesi; su yukarıdan sıcak ve bol akıyor. Buhar aynayı ve camları bembeyaz yapıyor. Fayans sırta önce soğuk, sonra ılık."},"body":{"k":"giyim","c":"#141414","d":"Dans dersinin siyah, kolsuz, likralı body\u0027si; terle tene yapışmış. Omuzlardan sıyrılınca kumaş kıvrılıp bele iniyor. Kurs boyunca terin kokusunu tutmuş."}},
       "title": "🚿 Buğu · Sanem, 23",
-      "category": "deephug",
+      "category": "dus",
       "characters": ["Sanem"],
       "tags": ["Sevgilim", "Duş", "Koala", "Arkadan sarılma", "Tutma", "Yoğun döl", "İçeride", "Taşma"],
       "summary": "Dans sonrası duşta Sanem'in kuralı: sıcak su bitene kadar dayan; zorlandığımı görünce kuralı kendisi gevşetiyor.",
@@ -4770,7 +4789,7 @@
       "id": "hamilelik-sanem-01",
       "gloss": {"emzirme sütyeni":{"k":"giyim","c":"#f1e1d6","d":"Sanem\u0027in yeni aldığı krem rengi, pamuklu, klipsli emzirme sütyeni. Kapak küçük bir klips sesiyle iniyor. Öbür kapağın içinde ilk damla beliriyor."}},
       "title": "🍼 İlk Damla · Sanem, 23",
-      "category": "hamilelik",
+      "category": "sut",
       "characters": ["Sanem"],
       "tags": ["Sevgilim", "Süt", "Anaç", "Meme emme", "Üstte", "Göğüs göğüse", "İçeride", "Yoğun döl"],
       "summary": "Hamile olmadan Sanem'in göğüslerinden süt geliyor; önce kucağında emziriyor, cuma emzirirken içine alıyor.",
@@ -4781,7 +4800,7 @@
       "id": "deephug-sanem-03",
       "gloss": {"küvet":{"k":"mekan","d":"Eski, ayaklı, emaye bir küvet; iki kişiyi ancak alıyor. Banyonun her yerinde mum: lavabonun kenarında, pencerenin önünde. Köpük kabarık, su sıcak, lavanta kokuyor."}},
       "title": "🛁 Küvet · Sanem, 23",
-      "category": "deephug",
+      "category": "dus",
       "characters": ["Sanem"],
       "tags": ["Sevgilim", "Banyo", "Kucakta", "Sıkı sarılma", "Duş", "Ayakta", "İçeride", "İkinci tur"],
       "summary": "Köpüklü küvette kucak kucağa, su soğuyana kadar; zorlandığımda Sanem belimi ovup çözüyor, duşta ikinci tur.",
@@ -4803,7 +4822,7 @@
       "id": "kizlar-sanem-01",
       "gloss": {"Sanem\u0027in evi":{"k":"mekan","d":"Sanem\u0027in küçük, sıcak evi: salonda kalın minderli bir kanepe, sehpada çay, duvarlarda dans fotoğrafları. Kapı açılınca içeriden kahkaha ve tarçın kokusu geliyor. Her şey biraz dağınık, biraz özenli."}},
       "title": "👯 Eşlik · Sanem, 23 ve Nilsu, 26",
-      "category": "kizlar",
+      "category": "ikili",
       "characters": ["Sanem", "Nilsu"],
       "tags": ["Sevgilim", "İkili", "Balık etli", "Sarışın", "Misyoner sarılma", "Arkadan sarılma", "Prezervatifi doldurma", "İçeride"],
       "summary": "Dansta sarışın Nilsu'ya uzun baktığımı gören Sanem onu da getiriyor: 'onu da arzuladığını gördüm, eşlik etsin istedim.'",
@@ -4825,7 +4844,7 @@
       "id": "kizlar-sanem-02",
       "gloss": {"taş ev":{"k":"mekan","d":"Gümüşlük\u0027te taş duvarlı, mavi panjurlu bir ev; bahçede küçük bir havuz, iki zeytin ağacı arasında bir hamak, teras. Akşamları gün batımı denize iniyor. İçerisi serin, kireç ve lavanta kokuyor."},"turuncu mayo":{"k":"giyim","c":"#f2792b","d":"Nilsu\u0027nun parlak turuncu, tek parça mayosu; süt beyazı tende alev gibi. Havuz kenarına fırlatılınca ıslak bir şaplak sesi. Islakken koyulaşıyor."}},
       "title": "🏖️ Tatil Evi · Sanem, 23, Nilsu, 26 ve Aras, 24",
-      "category": "kizlar",
+      "category": "tatil",
       "characters": ["Sanem", "Nilsu", "Aras"],
       "tags": ["Sevgilim", "Plaj", "Koala", "Kaşık", "Gözlüklü", "Sıkı sarılma", "Prezervatif", "İçeride"],
       "summary": "Bodrum'da üç gün: cuma Nilsu havuzda, cumartesi Aras hamakta, pazar üçü birden bana sarılıyor.",
@@ -4891,7 +4910,7 @@
       "id": "kizlar-sanem-03",
       "gloss": {"hardal rengi":{"k":"giyim","t":"Hardal kazak","c":"#c9971c","d":"Hardal sarısı, kalın örgü bir kazak; eczacı önlüğüyle aynı renk. Altında bej, geniş bir sütyen. Yün sıcak, çorba kokusu sinmiş."},"kâğıt torba":{"k":"nesne","d":"Eczanenin kahverengi kâğıt torbası; ağzı katlanmış, içinde reçete ve bir kutu. Mutfak masasına bırakılınca hışırdıyor. Sanem\u0027in yüzündeki gülümseme ondan."}},
       "title": "💊 Reçete · Sanem, 23 ve Zehra, 42",
-      "category": "kizlar",
+      "category": "ikili",
       "characters": ["Sanem", "Zehra"],
       "tags": ["Sevgilim", "Misyoner sarılma", "Arkadan sarılma", "Prezervatif", "Üstte", "Ertesi gün hapı", "İçeride", "Rahatla"],
       "summary": "Zehra'nın reçetesi: önce lastik, sonrası eczacının kararı; kuralı kendi kaldırıyor, son tur Sanem'in içinde.",
@@ -4902,7 +4921,7 @@
       "id": "kizlar-sanem-04",
       "gloss": {"olivye salatası":{"k":"yemek","d":"Katya\u0027nın Yılbaşı masasının yıldızı: patates, havuç, bezelye, turşu, haşlanmış yumurta ve bol mayonez. Kristal bir kâsede, üstü maydanozla süslü. Her Novy God\u0027da aynı tarif."},"Sovetskoye şampanskoye":{"k":"nesne","d":"Yeşil şişede, kırmızı etiketli Sovyet şampanyası; tatlı ve bol köpüklü. Gece yarısı patlatılıyor. Katya için bir aile geleneği."},"kadifenin":{"k":"giyim","t":"Kadife elbise","c":"#1f2a5c","d":"Katya\u0027nın gece mavisi, uzun kollu, kadife bir elbisesi; altında külotlu çorap. Fermuar inince omuzlardan düşüyor. Kadife sıcak ve ağır."}},
       "title": "🎄 Novy God · Sanem, 23 ve Katya, 25",
-      "category": "kizlar",
+      "category": "ikili",
       "characters": ["Sanem", "Katya"],
       "tags": ["Sevgilim", "Rusça hocam", "Duş", "Ayakta", "Sıkı sarılma", "Arkadan sarılma", "İçeride", "Rahatla"],
       "summary": "Yılbaşı gecesi Rusça kart oyunu; ceza duşta, lastiksiz: önce Katya fayansa, sonra Sanem, saatler on ikiyi çalarken.",
@@ -4946,7 +4965,7 @@
       "id": "surtme-sevinc-01",
       "gloss": {"saunanın kapısı":{"k":"mekan","t":"Otel saunası","d":"Otelin bodrum katında, ağır ahşap kapılı bir sauna; içeride kimse yok. İki kat ahşap sıra, köşede taşlı soba, kum saati. Havlular arada; buhar her şeyi buğuluyor."}},
       "title": "🧖 Buhar Odası · Sevinç, 30",
-      "category": "surtme",
+      "category": "dus",
       "characters": ["Sevinç"],
       "tags": ["İş arkadaşı", "İş gezisi", "Kıyafetli sürtme", "Kalça arası", "Sırta boşalma", "Yumuşamadan devam", "Anal", "Arkadan sarılma"],
       "summary": "Otel saunasında Sevinç sayıyor: havlu üstünden, sonra çıplak sırtına yedi; sertlik geçmiyor, dördü içine.",
@@ -4957,7 +4976,7 @@
       "id": "surtme-bengu-01",
       "gloss": {"çizelge":{"k":"nesne","d":"Banyo kapısına bantla yapıştırılmış bir kâğıt; Bengü\u0027nün el yazısıyla iki sütun: \u0027Bengü / Sen\u0027. Saatler hemşire titizliğiyle yazılmış. Bazı kutular sonradan karalanmış."},"eski hastane tişörtü":{"k":"giyim","c":"#7fa8c9","d":"Bengü\u0027nün hastaneden kalma, soluk mavi, yıkanmaktan incelmiş bir tişörtü. Sütyensiz göğüsleri üstünde ağır. Göğsünde silinmiş bir hastane logosu."}},
       "title": "🛁 Banyo Sırası · Bengü, 28",
-      "category": "surtme",
+      "category": "dus",
       "characters": ["Bengü"],
       "tags": ["Ev arkadaşı", "Duş", "Kıyafetli sürtme", "Bacak arası", "Kalça arası", "Ayakta", "İçeride", "Hassasiyet"],
       "summary": "Termosifon ikimize yetmez: tişörtle aynada, sabunla önden arkadan; içine boşalınca hassasım, Bengü bırakmıyor.",
@@ -4968,7 +4987,7 @@
       "id": "deephug-zeynep-01",
       "gloss": {"patlamış mısır":{"k":"yemek","d":"Sehpada büyük bir kâsede tereyağlı, tuzlu patlamış mısır. Yarısı yenmiş, yarısı battaniyenin arasına dökülmüş. Salonu tereyağı kokusu sarmış."},"pijamasının":{"k":"giyim","t":"Pijama","c":"#c7b3d6","d":"Zeynep\u0027in lila, pamuklu, uzun kollu pijama takımı. Kumaş yumuşak ve bol; arkadan sarılınca kalçada geriliyor. Altına kayan ellere sıcak bir karın."}},
       "title": "🛋️ Dizi Gecesi · Zeynep, 28",
-      "category": "deephug",
+      "category": "kasik",
       "characters": ["Zeynep"],
       "tags": ["Sevgilim", "Battaniye", "Kaşık", "Kıyafetli sürtme", "Bacak arası", "Üstte", "Sıkı sarılma", "İçeride"],
       "summary": "Üç bölüm, kaşık: pijamayla, sonra uyluklarının arasında; içine boşaldıktan sonra da damla damla akmaya devam.",
@@ -5012,7 +5031,7 @@
       "id": "kizlar-nilsu-01",
       "gloss": {"otelin saunası":{"k":"mekan","d":"Spa otelinin köşesinde, cam kapılı, ladin ahşabından bir sauna; iki kat sıra, ortada taşlı soba. Hava kuru ve kızgın, nefes alınca burun yanıyor. Reçine ve ter kokuyor."}},
       "title": "🌊 Sauna Üçlüsü · Nilsu, 26 ve Bengü, 28",
-      "category": "kizlar",
+      "category": "ikili",
       "characters": ["Nilsu", "Bengü"],
       "tags": ["Sevgilimin arkadaşı", "Bacak arası", "Kalça arası", "Prezervatifi doldurma", "Anal", "Sıkı sarılma", "Yumuşamadan devam", "Çoklu boşalma"],
       "summary": "Sanem'in izniyle saunada önde Nilsu, arkada Bengü; sertlik geçmiyor: Nilsu lastikle, Bengü içine, sonra damla damla.",
@@ -5023,7 +5042,7 @@
       "id": "surtme-saadet-01",
       "gloss": {"küvetin kenarı":{"k":"mekan","t":"Küvet","d":"Saadet\u0027in eski tip, büyük banyosunda ayaklı, emaye bir küvet; çiçekli duş perdesi. Kenarı geniş, üstüne oturulabiliyor. Sabun, kese ve sıcak su kokuyor."},"kese":{"k":"nesne","d":"Kaba, ipek bir hamam kesesi. Sırtta gidip geldikçe ten kızarıyor ve ısınıyor. Saadet\u0027in eli kesenin içinde güçlü ve ritmik."}},
       "title": "🛁 Su Kesintisi · Saadet, 46",
-      "category": "surtme",
+      "category": "dus",
       "characters": ["Saadet"],
       "tags": ["Alt kat komşusu", "Duş", "Bacak arası", "Arkadan sarılma", "Misyoner sarılma", "İçeride", "Hassasiyet", "Rahatla"],
       "summary": "Kesintide Saadet'in küveti: keseden sonra arkadan sarılma, yatakta içine; hassaslaşınca 'ağır ağır, canım'.",
@@ -5056,7 +5075,7 @@
       "id": "deephug-sanem-04",
       "gloss": {"cam kavanoz":{"k":"nesne","d":"Mutfak rafında, metal kapaklı bir cam kavanoz; kapağında anneannesinin el yazısıyla \u0027Ihlamur — Haziran, bahçe\u0027. İçinde kurumuş çiçekler, açınca bal gibi bir koku. Sanem ondan yalnızca özel gecelerde alıyor."},"hırkanın kolları":{"k":"giyim","t":"Hırka","c":"#cbb9a6","d":"Sanem\u0027in bol, bej, kalın örgü hırkası; kolları ellerini yutuyor. Yürürken önü açık, altında pijama görünüyor. Yün sıcak, ıhlamur kokusu sinmiş."}},
       "title": "🫖 Ihlamur · Sanem, 23",
-      "category": "deephug",
+      "category": "kasik",
       "characters": ["Sanem"],
       "tags": ["Sevgilim", "Pijama", "Mutfak", "Kıyafetli sürtme", "Meme okşama", "Kaşık", "İçeride", "Hassasiyet"],
       "summary": "Gece ıhlamur demlenirken pazen pijamanın üstünden sarılma; koltukta kaşık, içine; hassaslaşınca 'nefes al, kuzum'.",
@@ -5067,7 +5086,7 @@
       "id": "kizlar-nilsu-02",
       "gloss": {"pembe şort":{"k":"giyim","c":"#f4a7c3","d":"Nilsu\u0027nun pembe, saten kenarlı, kısacık pijama şortu. Her adımda kalçanın alt yarısı görünüp kayboluyor. Kumaş yumuşak ve kaygan."},"çizgili pijama":{"k":"giyim","c":"#9fb6d6","d":"Bengü\u0027nün mavi-beyaz çizgili, erkek kesimi bol pijaması. Paçalar topuklarda sürünüyor, ama yukarıda çizgiler kalçanın kıvrımında bükülüyor. Gömleğin üst düğmeleri açık."}},
       "title": "🧸 Pijama Gecesi · Nilsu, 26 ve Bengü, 28",
-      "category": "kizlar",
+      "category": "ikili",
       "characters": ["Nilsu", "Bengü"],
       "tags": ["Sevgilimin arkadaşı", "Pijama", "Kıyafetli sürtme", "Kalça arası", "Prezervatifi doldurma", "Misyoner sarılma", "İçeride", "Yumuşamadan devam"],
       "summary": "Sanem'in kural kâğıdı, gece suyu: iki pijamanın arasında sürtme; sertlik geçmiyor, Nilsu lastikle, Bengü içine.",
@@ -5386,7 +5405,7 @@
       "id": "hamilelik-olivia-01",
       "gloss": {"pansiyonun terası":{"k":"mekan","d":"Denize bakan küçük bir pansiyonun terası: begonviller, iki hasır sandalye, mumlu bir masa. Akşam serinliği tuz ve yasemin kokuyor. Aşağıdan dalga sesi geliyor."},"bikininin üst":{"k":"giyim","t":"Fiyonklu bikini","c":"#f6c1cf","d":"Pembe, boyundan fiyonkla bağlanan bir bikini üstü. Fiyonk çekilince ip boyundan kayıyor ve üçgenler göğüslerin üstünde bir an daha tutunuyor. Kumaş sütle koyulaşıyor."}},
       "title": "🎀 Tatlı Süt · Olivia, 26",
-      "category": "hamilelik",
+      "category": "sut",
       "characters": ["Olivia"],
       "tags": ["Tatil komşusu", "Plaj", "Süt", "Meme emme", "Öpüşme", "Misyoner", "Arkadan sarılma", "İçeride"],
       "summary": "Issız koyda Olivia tatlı sütünü emziriyor; öpüşerek misyoner, sonra kayaya dayanıp arkadan sarılarak bir tur daha.",
@@ -5408,7 +5427,7 @@
       "id": "kizlar-olivia-01",
       "gloss": {"yeşil kadife bir berjer":{"k":"nesne","d":"Emily\u0027nin salonunda, Boğaz\u0027a bakan pencerenin önünde, derin oturaklı, kulaklı, yeşil kadife bir berjer. Kadifesi avuç yönüne göre koyulaşıp açılıyor. İki kişi ancak biri öbürünün kucağında oturursa sığıyor."},"hırkası":{"k":"giyim","t":"Hırka","c":"#f3e6ea","d":"Olivia\u0027nın açık pembe, ince yün, inci düğmeli kısa hırkası. Düğmeler yukarıdan aşağı tek tek açılınca altındaki dantel görünüyor. Yumuşak, vanilya kokulu."},"pileli etek":{"k":"giyim","c":"#d8c3cf","d":"Lila-gri, ince pileli, diz üstü bir okul eteği. Kucağa oturunca pililer iki uyluğa birden yayılıyor. Hafif, her kıpırtıda hışırdıyor."}},
       "title": "☕ Çay Saati · Olivia, 26 ve Emily, 33",
-      "category": "kizlar",
+      "category": "ikili",
       "characters": ["Olivia", "Emily"],
       "tags": ["Takım lideri", "Tatil komşusu", "Süt", "Kucakta", "Arkadan sarılma", "Prezervatifi doldurma", "İçeride", "Güven konuşması"],
       "summary": "Emily'nin gündemi: Olivia sütünü çaya sağıp kucağımda içine alıyor, Emily masada kondomlu ve \"approved\" diyene kadar.",
@@ -5441,7 +5460,7 @@
       "id": "kizlar-sanem-06",
       "gloss": {"dans stüdyosu":{"k":"mekan","d":"Bir duvarı baştan sona ayna, karşı duvarı bale barı olan bir dans stüdyosu. Ders bitmiş, öğrenciler gitmiş; parke ışıkta parlıyor. Reçine, parfüm ve ter kokuyor."},"korsenin":{"k":"giyim","t":"Dantel korse","c":"#f4dfe6","d":"Olivia\u0027nın açık pembe, dantel kaplı, balenli korsesi; göğüsleri yukarı itip birbirine yaklaştırıyor. Dalga dalga süt dantelden sızıp avuçları ıslatıyor. Bağları arkada, fiyonkla."}},
       "title": "💃 Bachata ve Fiyonk · Sanem, 23 ve Olivia, 26",
-      "category": "kizlar",
+      "category": "ikili",
       "characters": ["Sanem", "Olivia"],
       "tags": ["Sevgilim", "Dans", "Dans stüdyosu", "Ayna", "Arkadan sarılma", "Prezervatifi doldurma", "Kucakta", "İçeride"],
       "summary": "Sanem Olivia'ya bachata öğretiyor; arkadan sarılarak dans içinde lastikli, sonra Sanem kucağımda lastiksiz gösteri.",
@@ -5474,7 +5493,7 @@
       "id": "romantik-sanem-03",
       "gloss": {"body":{"k":"giyim","c":"#141414","d":"Sanem\u0027in dans dersinde eteğin altına giydiği siyah, uzun kollu, dantel yakalı bir body. Belinden kalçasına kadar bedeni sıkıca sarıyor. Dantel kenarı göğüsten kolayca kayıyor."}},
       "title": "🪞 Sombra · Sanem, 23",
-      "category": "romantik",
+      "category": "dans",
       "characters": ["Sanem"],
       "tags": ["Sevgilim", "Dans", "Ayna", "Ayakta", "Arkadan sarılma", "Prezervatif", "Prezervatifi doldurma"],
       "summary": "Sensual kursunun ilk figürü sombra: aynanın önünde gölgesiyim; buzdolabında kart, kurs bitene kadar lastik.",
@@ -5487,7 +5506,7 @@
       "id": "deephug-sanem-05",
       "gloss": {"kapüşonlu":{"k":"giyim","c":"#9aa0a8","d":"Sanem\u0027in bol, gri, içi pamuklu bir kapüşonlusu; kolları ellerini örtüyor. Çıkarmıyor: altında yalnızca dantel var. Sarılınca kumaş ikimizin arasında yumuşak bir yastık."},"pudra pembesi dantel":{"k":"giyim","c":"#efc6cf","d":"İnce, pudra pembesi, çiçek desenli dantel bir sütyen takımı. Göğüsler yayıldıkça danteller altlarında kalıyor, bir askı omuzdan kayıyor. Dokununca pürüzlü ve hafif."}},
       "title": "🫂 Kafes · Sanem, 23",
-      "category": "deephug",
+      "category": "dans",
       "characters": ["Sanem"],
       "tags": ["Sevgilim", "Dans", "Kaşık", "Kilitli kollar", "Misyoner sarılma", "Prezervatifte zorlanma", "Yoğun döl", "Hassasiyet"],
       "summary": "Kafes figürü battaniyenin altında; lastikle takılınca Sanem kafesi kendisi kuruyor, bacaklarıyla kilitleyip sağıyor.",
@@ -5513,7 +5532,7 @@
       "id": "icerde-sanem-03",
       "gloss": {"gösteri salonu":{"k":"mekan","d":"Bir ilkokulun spor salonu: iki sıra plastik sandalye, sahne yok, parke var. Yüksek tavan requinto gitarını yankılıyor. Duvarlarda basketbol potaları ve çocuk resimleri."},"kırmızı saten":{"k":"giyim","t":"Kırmızı saten elbise","c":"#c0142e","d":"Sanem\u0027in bachata elbisesi: kırmızı saten, ince askılı, eteği dönüşlerde açılan asimetrik kesim. Sırt eğildiğinde göğüsler satenin içinde tavana dönüyor. Saten tene serin değiyor, çabucak ısınıyor."}},
       "title": "💃 Gösteri Gecesi · Sanem, 23",
-      "category": "icerde",
+      "category": "dans",
       "characters": ["Sanem"],
       "tags": ["Sevgilim", "Dans", "Koala", "Misyoner sarılma", "Göğüs göğüse", "İçeride", "Taşma", "Romantik"],
       "summary": "Gösteriden sonra 'bakarız' vakti: dört figür baştan, ilk kez lastiksiz, sonunda sarılarak içine.",
@@ -5526,7 +5545,7 @@
       "id": "surtme-yaren-02",
       "gloss": {"soyunma odası":{"k":"mekan","d":"Voleybol salonunun soyunma odası: metal dolaplar, uzun ahşap banklar, köşede duşlar. Maç bitince boşalıyor, yalnızca bir musluk damlıyor. Ter, merhem ve deodorant kokuyor."},"taytın dikişi":{"k":"giyim","t":"Siyah tayt","c":"#141414","d":"Yaren\u0027in şortunun altındaki siyah, uyluk ortasına kadar inen kompresyon taytı. Terden kalçaya yapışmış, ortasından geçen dikiş iki yanağı ayırıyor. Kumaş sıkı ve ince."}},
       "title": "🩳 Son Anda · Yaren, 24",
-      "category": "surtme",
+      "category": "tayt",
       "characters": ["Yaren"],
       "tags": ["Tayt", "Tayt arası", "Kıyafetli sürtme", "Kucakta", "Son anda çekme", "Döl ile sürtme", "Yakalanma riski"],
       "summary": "Salon maçından sonra soyunma odasında tayt arası; bir dakikalığına içeri, son anda çekip taytına boşalıyorum.",
@@ -5570,7 +5589,7 @@
       "id": "buyume-bade-01",
       "gloss": {"servis koridoru":{"k":"mekan","d":"Otelin 1920\u0027lerden kalma dar servis koridoru; garsonların odalara görünmeden geçtiği yer. İki duvar arası ancak bir kişi; tavanda tek tük çıplak ampuller. Eski ahşap, toz ve kola kokuyor."},"kalem etek":{"k":"giyim","c":"#2b2b30","d":"Bade\u0027nin resepsiyon üniformasının antrasit kalem eteği. Kalçasında zaten dardı; büyüdükçe koridorun iki duvarı arasında sıkışıp yırtmacı açılıyor. Kumaş gerildikçe parlaklaşıyor."}},
       "title": "🧱 Servis Koridoru · Bade, 29",
-      "category": "buyume",
+      "category": "dikis",
       "characters": ["Bade"],
       "tags": ["Büyüme", "Sıkışma", "İş arkadaşı", "Kalem etek", "Prezervatif", "Arkadan sarılma", "Sıkı sarılma", "Çoklu boşalma"],
       "summary": "Planda olmayan kırk beş santimlik koridorda kapı kapanıyor; Bade azdıkça büyüyor, koridor daralıyor.",
@@ -5581,7 +5600,7 @@
       "id": "buyume-nevin-02",
       "gloss": {"saten bir kalem elbise":{"k":"giyim","c":"#5e1424","d":"Koyu bordo, diz altı, uzun kollu, sırtında uzun gizli fermuarı olan saten bir kalem elbise. Göğüslerde gergin, belde dar, kalçada bir davul derisi gibi. Büyüme başlayınca yan dikiş boydan boya bir çatırtıyla ayrılıyor."},"defter":{"k":"nesne","t":"Ölçü defteri","d":"Kalın, kahverengi kapaklı, köşeleri yıpranmış bir ölçü defteri; her sayfada bir tarih ve kurşun kalemle rakamlar. Nevin\u0027in kendi ölçüleri ay ay yazılmış. Son sayfalarda rakamlar hızla büyüyor."}},
       "title": "🍑 Prova · Nevin, 31",
-      "category": "buyume",
+      "category": "olcu",
       "characters": ["Nevin"],
       "tags": ["Büyüme", "Doğaüstü", "Komşu", "Kalçaya sürtme", "Bacak arası", "Arkadan sarılma", "Çoklu boşalma"],
       "summary": "Ölçü Defteri 1: bir parmak eksik dikilmiş bordo saten; tene dökülen yarım beden, içeri bırakılan tam beden.",
@@ -5594,7 +5613,7 @@
       "id": "buyume-nevin-03",
       "gloss": {"pembe korse":{"k":"giyim","c":"#f2a6c0","d":"Pembe ipekten, balenli, ışıkta gümüşe çalan bir korse. Üst kenarı göğüsleri yukarı itiyor, belde ip bağları gerili. Nevin büyüdükçe bağlar birer birer açılıyor."},"pembe buhar":{"k":"nesne","d":"Atölyenin tavanında asılı duran, gül ve ılık ipek kokulu pembe bir buhar. Nefesle içeri girince arzuyu büyütüyor ama yaratmıyor. Işığı yumuşatıyor, her şeyi pembe bir sise sarıyor."}},
       "title": "🩷 Pembe Kumaş · Nevin, 31",
-      "category": "buyume",
+      "category": "olcu",
       "characters": ["Nevin"],
       "tags": ["Büyüme", "Pembe gaz", "Komşu", "Tutma", "Meme arası", "Kucakta", "Yoğun döl", "Çoklu boşalma"],
       "summary": "Ölçü Defteri 2: gül ipeğinin pembe buharı ve dar bir korse; Nevin tutmamı istiyor, çünkü bekletilen istek katlanır.",
@@ -5607,7 +5626,7 @@
       "id": "buyume-nevin-04",
       "gloss": {"kabin":{"k":"mekan","t":"Prova kabini","d":"Nevin\u0027in atölyesinde bir telefon kulübesi büyüklüğünde prova kabini; üç yanı ayna, önünde kadife bir perde. İçeride iki kişi kıpırdayamıyor. Ayna her açıdan ikimizi gösteriyor."},"askıdaki elbise":{"k":"giyim","c":"#3b2a4d","d":"Nevin\u0027in kendi bedenine diktiği koyu mürdüm, dar bir elbise; ölçüleri defterdeki son satır. Kumaşı ağır, astarlı, dikişleri sıkı. Büyüyen bedene bir beden küçük kalacağı belli."}},
       "title": "🧱 Kabin · Nevin, 31",
-      "category": "buyume",
+      "category": "olcu",
       "characters": ["Nevin"],
       "tags": ["Büyüme", "Sıkışma", "Soyunma kabini", "Prezervatif", "Arkadan sarılma", "Ayna", "Sıkı sarılma", "Çoklu boşalma"],
       "summary": "Ölçü Defteri 3: yeni dükkânın dar kabininde son prova; lastiği Nevin koyuyor, damarlarımı hissetmek için çıkarıyor.",
@@ -5692,7 +5711,7 @@
       "id": "buyume-elcin-01",
       "gloss": {"asansör":{"k":"mekan","d":"Plaza asansörü: üç duvarı ayna, zemini gri halı, kapısının üstünde kırmızı kat göstergesi. Yedinci katta takılı kaldığında havalandırmanın uğultusu kesiliyor, yalnızca acil ışık yanıyor. İki kişi için bile dar; nefesler aynayı buğuluyor."},"beyaz pamuk":{"k":"giyim","t":"Beyaz gömlek","c":"#fbfbf8","d":"Elçin\u0027in iş gömleği: ince beyaz pamuk, düğmeli, düz kesim. Göğüsleri büyüdükçe kumaş inceliyor, dantelin deseni içinden çıkıyor. Düğmeler arasındaki aralıklar birer birer açılıyor."}},
       "title": "🏢 Hedef Değişti · Elçin, 33",
-      "category": "buyume",
+      "category": "dikis",
       "characters": ["Elçin"],
       "tags": ["Büyüme", "İş arkadaşı", "İş gezisi", "Otel", "Gömlek", "Kalem etek", "Cam önü", "Arkadan sarılma"],
       "summary": "Ankara'da otel odası: öpüşürken gömleğin düğmeleri fırlıyor; Elçin sunum için kendini tutamıyor, rota değişiyor.",
@@ -5703,7 +5722,7 @@
       "id": "buyume-cemre-01",
       "gloss": {"ayna duvarı":{"k":"mekan","d":"Spor salonunun bir duvarı baştan sona ayna; önünde sıra sıra bank ve dambıl rafı. Işıklar tek tek söndükçe aynada yalnızca ön sıra ve iki beden kalıyor. Demir, kauçuk ve ter kokuyor."},"spor sütyeni":{"k":"giyim","c":"#2a2a30","d":"Cemre\u0027nin dar, likralı, kalın askılı spor sütyeni; ay başında dümdüz bir göğsü tutuyordu. Şimdi kenarları ete gömülüyor, likra gerildikçe parlıyor. Her nefeste biraz daha zorlanıyor."}},
       "title": "🏋️ Son Tekrar · Cemre, 25",
-      "category": "buyume",
+      "category": "dikis",
       "characters": ["Cemre"],
       "tags": ["Büyüme", "Tayt", "Tayt yırtma", "Ayna", "Kalça arası", "Misyoner sarılma", "Çoklu boşalma"],
       "summary": "Kapanmış salonda son squat seti: her tekrarda büyüyor, tayt dikişten açılıyor, Cemre son tekrarı içine istiyor.",
@@ -5714,7 +5733,7 @@
       "id": "buyume-bengu-01",
       "gloss": {"pijama gömleği":{"k":"giyim","c":"#b9cbe0","d":"Açık mavi çizgili, düğmeli, bol bir pamuk pijama gömleği. Göğüslerin üstünde düğmeler arasında aralıklar açılıyor, içinden beyaz atlet görünüyor. Yumuşak, yıkanmaktan incelmiş."},"pamuklu şort":{"k":"giyim","c":"#b9cbe0","d":"Pijamanın ince, lastik belli pamuklu şortu. Bengü\u0027nün çok geniş kalçasında gerili; kenarları uyluklara gömülüyor. Kumaş o kadar ince ki altındaki her kıvrım belli."},"battaniye":{"k":"nesne","d":"Kanepede duran kalın, yumuşak, polar bir battaniye. Altında iki kişi dar yerde sıkış sıkış yatıyor. Sıcaklığı hemen tutuyor, kenarları üstten kayıp düşüyor."}},
       "title": "🌙 Sadece Sarılmak · Bengü, 28",
-      "category": "buyume",
+      "category": "dikis",
       "characters": ["Bengü"],
       "tags": ["Büyüme", "Ev arkadaşı", "Pijama", "Battaniye", "Kaşık", "Yüzüstü", "Çoklu boşalma"],
       "summary": "Nöbet dönüşü battaniye altında 'sadece sarıl' diyor; pijaması düğme düğme açılıyor, Bengü kendini tutamıyor.",
@@ -5725,7 +5744,7 @@
       "id": "buyume-beste-01",
       "gloss": {"vestiyer odası":{"k":"mekan","d":"Kumarhanenin arkasında küçük bir oda: askılarda unutulmuş paltolar, bir boy aynası, bir kadife tabure. Kapı kapanınca salonun makine sesleri boğuklaşıyor. Naftalin, parfüm ve sigara kokuyor."},"korseli belin":{"k":"giyim","t":"Saten korse","c":"#141414","d":"Beste\u0027nin siyah saten, balenli garson korsesi; beli daraltıp göğüsleri yukarı itiyor. Saten avucun altında serin ve kaygan, balenler sert. Büyüdükçe kopçalar birer birer zorlanıyor."}},
       "title": "🐰 Vardiya Sonu · Beste, 27",
-      "category": "buyume",
+      "category": "dikis",
       "characters": ["Beste"],
       "tags": ["Büyüme", "Gazino", "Tavşan kostümü", "File çorap", "Kıyafetli sürtme", "Kucakta", "Çoklu boşalma"],
       "summary": "Gazino kapanınca vestiyerde: tavşan korsesi çıtır çıtır açılıyor, kulaklar yerinde, Beste son turu içine istiyor.",
@@ -5736,7 +5755,7 @@
       "id": "buyume-margaux-01",
       "gloss": {"saten":{"k":"giyim","t":"Saten gece elbisesi","c":"#7a1027","d":"Kiraz kırmızısı, ince askılı, bedene dökümlü bir saten gece elbisesi. Küçük göğüslerin üstünde gerilip ışığı başka türlü yansıtıyor. Margaux büyüdükçe yan dikişi koltuk altından kalçaya kadar sessizce yarılıyor."},"merdiven":{"k":"mekan","d":"Konağın mermer basamaklı, dökme demir korkuluklu dairesel merdiveni. Son misafirin ayak sesleri yukarıda kayboluyor. Basamaklar soğuk, korkuluk avuç içinde pürüzsüz."}},
       "title": "✨ Rond · Margaux, 33",
-      "category": "buyume",
+      "category": "dikis",
       "characters": ["Margaux"],
       "tags": ["Büyüme", "Fransız", "Meme arası", "Arkadan sarılma", "Kıyafetli sürtme", "Çoklu boşalma"],
       "summary": "Galata'da mahzende tadım sonrası: saten elbise dikişlerinden açılıyor, Margaux şişenin boynu gibi sıkıyor.",
@@ -5747,7 +5766,7 @@
       "id": "buyume-oksana-01",
       "gloss": {"lateks":{"k":"giyim","t":"Lateks tulum","c":"#0b0b0b","d":"Simsiyah, parlak, boyundan bileklere kadar tek parça bir lateks tulum. Tene ikinci bir deri gibi yapışıyor; avucun altında kaygan, soğuk ve sımsıkı. Gerildikçe ışık yüzeyinde beyaz çizgiler hâlinde kayıyor."},"fermuar":{"k":"nesne","d":"Sırt boyunca ensen kuyruk sokumuna kadar inen kalın, metal bir fermuar. Kapanırken ince, uzun bir vızıltı çıkarıyor. Beden büyüdükçe dişleri zorlanıyor."}},
       "title": "🖤 İkinci Ten · Oksana, 36",
-      "category": "buyume",
+      "category": "dikis",
       "characters": ["Oksana"],
       "tags": ["Büyüme", "Komşu", "Rus", "Lateks", "Yağ", "Üstte", "Misyoner sarılma", "Çoklu boşalma"],
       "summary": "Gece yarısı mesajı: lateks tulum büyüyen tenine yapışıyor, gıcırdıyor, sonunda yarılıyor; Oksana dölü bekliyor.",
@@ -5758,7 +5777,7 @@
       "id": "buyume-asya-01",
       "gloss": {"beyaz bikini":{"k":"giyim","c":"#fbfbf8","d":"İnce ipli, beyaz bir bikini. Karamel tenin üstünde parlıyor; altındaki beyaz izler bikininin kenarından taşıyor. Kalça büyüdükçe izler ile kumaş arasındaki sınır kayıyor."},"koy":{"k":"mekan","d":"İki kayanın arasında bir avuç kum ve turkuaz bir su; tekneyle gelinmeden varılamayan küçük bir koy. Kayalar güneşte kızgın, gölge yok. Suda teknenin gölgesi kıpırdıyor."}},
       "title": "👙 İzler · Asya, 30",
-      "category": "buyume",
+      "category": "dikis",
       "characters": ["Asya"],
       "tags": ["Büyüme", "Plaj", "Mayo", "Bronz izi", "Yağ", "Kaşık", "Islak", "Çoklu boşalma"],
       "summary": "Issız koyda bağcıklı beyaz bikini: büyüdükçe bronz izleri kayıyor, bağlar kopuyor, Asya dalgada içine istiyor.",
@@ -5769,7 +5788,7 @@
       "id": "hamilelik-sanem-03",
       "gloss": {"mor saten":{"k":"giyim","c":"#6b3d8f","d":"Sanem\u0027in fiyonklu mor saten bluzu; Edina\u0027nın rengi. Kumaş büyümüş göğüslerinde gerili, düğmeler arasında aralık açılıyor. Fiyonk çözülünce saten iki ucundan su gibi kayıyor."}},
       "title": "🍷 Süt Kadehi · Sanem, 23",
-      "category": "hamilelik",
+      "category": "sut",
       "characters": ["Sanem"],
       "tags": ["Edina", "Lait-vin", "Şarap", "Süt", "Meme emme", "Sevgilim", "Misyoner sarılma", "İçeride"],
       "summary": "Leiden'de ilk akşam: Sanem sütünü rosé'ye sağıp Süt kadehini uzatıyor; kabul edince emzirerek, içinde kalarak.",
@@ -5784,7 +5803,7 @@
       "id": "buyume-olivia-02",
       "gloss": {"inci düğme":{"k":"giyim","t":"İnci düğmeli elbise","c":"#f2dde4","d":"Toz pembe, dantel yakalı, önden küçük inci düğmelerle kapanan coquette bir elbise. Olivia\u0027nın göğüslerinde düğmeler zorlanıyor, aralıklar büyüyor. Etek beline kadar kabarık."},"lavantalı süt":{"k":"yemek","d":"Ilık süt, bir kaşık lavanta balı, üstüne serpilmiş kuru lavanta çiçekleri. Rengi kırık beyaz, hafif leylak. Tadı çiçeksi ve tatlı; ağızda kremamsı bir iz bırakır."}},
       "title": "🎀 Goûter · Olivia, 26",
-      "category": "buyume",
+      "category": "dikis",
       "characters": ["Olivia"],
       "tags": ["Edina", "Goûter", "Büyüme", "Coquette", "Süt", "Meme arası", "Arkadan sarılma", "Sıkışma"],
       "summary": "Port-Lune pastanesinde goûter: Olivia emzirdikçe olgunlaşıyor, düğmeler fırlıyor, un çuvallarında içine istiyor.",
@@ -5799,7 +5818,7 @@
       "id": "hakimiyet-katya-01",
       "gloss": {"Profesör Lefèvre\u0027in ofisi":{"k":"mekan","d":"Koyu meşe bir masa, arkasında deri bir koltuk, her duvarda kitaplar. Masanın üstünde düzgün dizilmiş sınav kâğıtları ve yeşil abajurlu bir lamba. Kitap, mürekkep ve kahve kokuyor."},"saten kurdele":{"k":"nesne","c":"#6a2c91","d":"Uzun, mor, parlak bir saten kurdele. Katya onu avucunda tartıp bileklere sarıyor. Yumuşak, kaygan, ama düğüm atılınca sıkı tutuyor."}},
       "title": "📚 Sözlü Sınav · Katya, 25",
-      "category": "hakimiyet",
+      "category": "ders",
       "characters": ["Katya"],
       "tags": ["Edina", "Akademi", "Rusça hocam", "Süt", "Bacak arası", "Bağlama", "Üstte", "İçeride"],
       "summary": "Profesörün ofisinde Fransızca sınavı: doğru cevaba bir yudum süt, yanlışa uyluk cezası; büyük ödül koltukta.",
@@ -5883,7 +5902,7 @@
       "id": "buyume-berenice-01",
       "gloss": {"pres evi":{"k":"mekan","d":"Bağın ortasında kalın taş duvarlı bir yapı; içeride meşeden dev bir şarap presi ve sıra sıra fıçılar. Duvarlar serin, havada ezilmiş üzüm ve ekşimiş şıra kokusu. Tek pencereden akşamın son ışığı giriyor."},"keten elbise":{"k":"giyim","c":"#d9c7a7","d":"Kum rengi, önden düğmeli, belinden kemerli keten bir bağ elbisesi. Bérénice\u0027in dolgun beli kemerin üstünde yumuşakça taşıyor. Gün boyu güneşte kalmış keten ten sıcaklığını tutuyor; büyüdükçe düğmeler gerilmeye başlıyor."}},
       "title": "🍇 Hasat · Bérénice, 44",
-      "category": "buyume",
+      "category": "dikis",
       "characters": ["Bérénice"],
       "tags": ["Edina", "Büyüme", "Lait-vin", "Olgun", "Süt", "Meme arası", "Arkadan sarılma", "Çoklu boşalma"],
       "summary": "Vauclaire'de bağ bozumu akşamı: Bérénice 'benim yaşımda' deyip kadehi uzatıyor, pres evinde olgunlaşıyor.",
@@ -5896,7 +5915,7 @@
       "id": "deephug-isaline-01",
       "gloss": {"mor mayo":{"k":"giyim","c":"#5b2a86","d":"Isaline\u0027in yüzme hocası mayosu: tek parça, koyu mor, sporcu sırtlı. Gece suyunda neredeyse siyah görünüyor. Islak kumaş göğüslerine ve karnına yapışıyor, sert uçları dışarıdan belli."},"Port-Lune eczanesi":{"k":"mekan","d":"Limana bakan küçük bir eczane; vitrininde yeşil bir haç ve eski ilaç şişeleri. Sabah sekizde açılıyor, eczacı herkesi adıyla tanıyor. İçerisi lavanta ve kâfur kokuyor."}},
       "title": "🌊 Gece Yüzüşü · Isaline, 26",
-      "category": "deephug",
+      "category": "dus",
       "characters": ["Isaline"],
       "tags": ["Edina", "Koala", "Kaşık", "Sıkı sarılma", "Şarap", "Plaj", "Mayo", "İçeride"],
       "summary": "Port-Lune'de gece şamandıra yarışı: Isaline bilerek yavaşlıyor, ödül denizde koala, kumda kaşık ve Sauternes.",
@@ -5909,7 +5928,7 @@
       "id": "rolplay-sebnem-01",
       "gloss": {"lacivert gömlek":{"k":"giyim","c":"#1f2d52","d":"Polis kostümünün gömleği: lacivert, kısa kollu, omzunda sahte bir arma. Şebnem\u0027in göğüslerinde düğmeler gerili, cepler yukarı kalkmış. Kumaş sert, kolalı gibi duruyor."},"plastik bir kelepçe":{"k":"nesne","d":"Kostüm mağazasından gümüş boyalı plastik bir kelepçe; anahtarı yok, yanındaki küçük düğmeye basınca açılıyor. Bilekte hafif, ama takılınca kimse kıpırdamıyor. Kemerde asılıyken her adımda tıkırdıyor."},"ceketin derisi":{"k":"giyim","t":"Deri ceket","c":"#1a1a1a","d":"Kısa, siyah, motorcu kesim bir deri ceket; fermuarları ve çıtçıtları metal. Dışarıdan gelmiş, derisi serin. Sarılınca gıcırdıyor ve Şebnem\u0027in parfümünü tutuyor."}},
       "title": "🚓 Üst Araması · Şebnem, 32",
-      "category": "rolplay",
+      "category": "karakol",
       "characters": [
         "Şebnem"
       ],
@@ -5935,7 +5954,7 @@
       "id": "rolplay-sule-01",
       "gloss": {"örme elbise":{"k":"giyim","c":"#7a1f2b","d":"Şarap rengi, ince örgü, dizin üstünde biten dar bir elbise. Şule\u0027nin kalçasında örgü açılıp ilmekler seyreliyor, altından ten gölgeleniyor. Dokununca yumuşak ve sıcak; parmaklar ilmeklere takılıyor."},"halının ortası":{"k":"mekan","t":"Salon halısı","d":"Özge\u0027nin salonunun ortasında kalın, el dokuması kırmızı bir halı; üstünde çıplak ayakla dans etmek kolay. Kenarında koltuklar ve alçak bir sehpa. Şarap kadehlerinin halkaları sehpada kurumuş."}},
       "title": "🚨 Baskın · Şule, 34, Özge, 33 ve Hale, 31",
-      "category": "rolplay",
+      "category": "karakol",
       "characters": [
         "Şule",
         "Özge",
@@ -5967,7 +5986,7 @@
       "id": "rolplay-katya-01",
       "gloss": {"rol stüdyosu":{"k":"mekan","d":"Kadıköy\u0027de bir bodrum katında saatlik kiralanan stüdyo; nezarethane gibi döşenmiş: parmaklıklar, ranza, lavabo, metal bir bardak. Kapının üstünde küçük pirinç bir tabela. Hava serin, boya ve beton kokuyor."},"tulumun kumaşı":{"k":"giyim","t":"Mahkûm tulumu","c":"#e46a1e","d":"Turuncu, kalın pamuktan, önden çıtçıtlı bir mahkûm tulumu. Katya\u0027nın göğüslerinde çıtçıtlar zorlanıyor; süt geldiğinde kumaşta koyu bir halka kalıyor. Belden bağlı kolları kalçasında düğümleniyor."},"ranza":{"k":"nesne","d":"Demir çerçeveli, tek kişilik, ince şilteli bir ranza. Kıpırdandıkça metal yaylar gıcırdıyor. Şiltenin üstünde gri, sert bir askeri battaniye var."}},
       "title": "🔐 Kefalet · Katya, 25",
-      "category": "rolplay",
+      "category": "karakol",
       "characters": [
         "Katya"
       ],
@@ -5994,7 +6013,7 @@
       "id": "rolplay-sebnem-02",
       "gloss": {"arka oda":{"k":"mekan","d":"Rol için kurulmuş sorgu odası: çıplak duvarlar, metal bir masa, iki sandalye ve tavandan sarkan tek bir ampul. Ampulün ışığı kapının altından sızıyor. Hava sıcak, toz ve kahve kokuyor."},"tişört":{"k":"giyim","c":"#f7f7f5","d":"Beyaz, dar, pamuklu bir tişört; Şebnem\u0027in iri göğüslerinin üstünde gerili. Altında sütyen olmadığı için uçlar kumaşı iki yerden kaldırıyor. Terledikçe kumaş incelip yapışıyor."}},
       "title": "🕵️ Şüpheli Sensin · Şebnem, 32",
-      "category": "rolplay",
+      "category": "karakol",
       "characters": [
         "Şebnem"
       ],
@@ -6019,7 +6038,7 @@
       "id": "rolplay-hale-01",
       "gloss": {"deri ofis koltuğu":{"k":"nesne","d":"Hale\u0027nin siyah, yüksek sırtlı, deri döner koltuğu; oturunca içine gömülür, hafifçe gıcırdar. Deri gün boyunca onun bedeninin sıcaklığını tutmuş. Teftiş boyunca o koltuk bana verilmiş bir ayrıcalık."}},
       "title": "🧾 Faiziyle · Hale, 31",
-      "category": "rolplay",
+      "category": "mulakat",
       "characters": [
         "Hale"
       ],
@@ -6288,7 +6307,7 @@
       "id": "rolplay-hale-02",
       "gloss": {"toplantı odası":{"k":"mekan","d":"Cam duvarlı, uzun bir toplantı odası; ortada cilalı ceviz bir masa, etrafında deri, yüksek sırtlı koltuklar. Hafta sonu klima kısılmış, oda yavaş yavaş ısınıyor. Cam duvardan karanlık koridor ve sönük ekranlar görünüyor."},"stiletto":{"k":"giyim","c":"#111111","d":"Şebnem\u0027in on santim, ince topuklu, sivri burunlu siyah rugan stilettoları. Bacağı uzatıp baldırı gerer, kalçayı geriye iter. Halıda boğuk, parkede keskin, metal gibi vururlar."}},
       "title": "📋 İşe Alım · Şebnem, 32, Hale, 31 ve Özge, 33",
-      "category": "rolplay",
+      "category": "mulakat",
       "characters": [
         "Şebnem",
         "Hale",
@@ -6322,7 +6341,7 @@
       "id": "rolplay-nilsu-01",
       "gloss": {"külotlu çorab":{"k":"giyim","t":"Külotlu çorap","c":"#d9b8a0","d":"Ten rengi, ince, hafif parlak bir külotlu çorap; Nilsu\u0027nun süt beyazı, kalın uyluklarını sıkıca sarıp hafifçe parlatır. Uylukların birbirine değdiği yerde yürürken ince bir hışırtı çıkarır. Belde lastiği dolgun karnına hafifçe gömülür."},"Sanem\u0027in mutfağı":{"k":"mekan","d":"Küçük, sıcak, her zaman bir şey pişen bir mutfak; pencerenin önünde fesleğen saksıları, buzdolabının kapağı mıknatıslarla dolu. Masada mutlaka bir tabak bir şey ve demlikte çay. Sanem herkesi önce oturtur, sonra dinler."}},
       "title": "📎 Staj Başvurusu · Nilsu, 26 ve Sanem, 23",
-      "category": "rolplay",
+      "category": "mulakat",
       "characters": [
         "Nilsu",
         "Sanem"
@@ -6345,7 +6364,7 @@
       "id": "rolplay-natasha-01",
       "gloss": {"bluz":{"k":"giyim","c":"#efe4d6","d":"Natasha\u0027nın mülakat bluzu: krem rengi saten, düğmeli, hafif bol kesim. Kocaman göğüslerinin üstünde düğmeler arasında küçük aralıklar açıyor, dantel sütyenin deseni kumaşın altından kabartma gibi belli oluyor. Satenin üstüne dokununca avuç kayıyor."},"yemek masası":{"k":"mekan","d":"Salonun ortasındaki uzun ahşap yemek masası, mülakat için ofis masasına çevrilmiş: bir yanda tek sandalye, öbür yanda Natasha\u0027nın sandalyesi, ortada telefonu ve bir dosya. Masanın kenarı tam göğüs hizasında. Üstünde hâlâ dünkü ekmeğin kırıntıları."}},
       "title": "☎️ Prova Mülakat · Natasha, 27",
-      "category": "rolplay",
+      "category": "mulakat",
       "characters": [
         "Natasha"
       ],
@@ -6367,7 +6386,7 @@
       "id": "rolplay-elena-01",
       "gloss": {"kadife etek":{"k":"giyim","c":"#2a0f1a","d":"Koyu mürdüm, ağır kadife, diz üstünde biten dar bir etek. Elena oturunca uyluklarında gerilip bir karış yukarı kayar, avuçla okşanınca tüyleri yön değiştirip renk tonu değişir. Kalkarken hafifçe hışırdar."},"korse":{"k":"giyim","c":"#141014","d":"Siyah saten, balenli, önden kancalı bir korse; beli incecik toplayıp göğüsleri yukarı ve dışarı itiyor. Üst kenarı danteli, her nefeste göğüslerin üstünde hafifçe kabarıp iniyor. Arkasından kurdeleyle bağlanıyor."},"Elena\u0027nın ofisi":{"k":"mekan","d":"Dans stüdyosunun arka odası: bir masa, deri döner koltuk, duvarda üç çerçeveli Viyana balosu afişi, köşede bir pikap. Aralık kapıdan karanlık salonun parkesi ve boş aynalar görünüyor. Reçine, parfüm ve eski plak kâğıdı kokuyor."}},
       "title": "💶 Zam Görüşmesi · Elena, 34",
-      "category": "rolplay",
+      "category": "mulakat",
       "characters": [
         "Elena"
       ],
@@ -6417,7 +6436,7 @@
       "gloss": {"soyunma kabinleri":{"k":"mekan","d":"Çatı havuzunun arkasında sıra sıra ahşap kabinler; panjurlu kapılarının aralıklarından mor ve turkuaz ışık şeritleri içeri düşer. İçeride bir bank, bir askı, bir ayna. Bas müziği ahşabın içinden titreşerek gelir; kimse içeriyi görmez."},"kırmızı bikini":{"k":"giyim","c":"#d1202f","d":"Sude\u0027nin sporcu kesim, parlak kırmızı bikinisi; üstü geniş askılı, altı yüksek bacaklı. Islakken koyulaşıp kaslı tenine yapışır. Havuz ışığında kırmızı neredeyse mora çalar."}},
       "hook": "Yarın sabah yedide boş havuzda bir boy yarış; kazanırsam kabin yine benim.",
       "title": "🌇 Çatı Havuzu · Mercan, 28, Valeria, 27, Selenay, 25 ve Sude, 25",
-      "category": "parti",
+      "category": "kulup",
       "characters": [
         "Mercan",
         "Valeria",
@@ -6468,7 +6487,7 @@
       "gloss": {"havuz evi":{"k":"mekan","d":"Havuzun kenarında beyaz badanalı küçük bir oda: bir duş, bir bank, çivilerde asılı havlular ve mayolar, tavanda dönen eski bir pervane. Panjurlardan içeri ince ışık çizgileri düşer. İçerisi serin; dışarıdaki ağustos böceklerinin sesi kapı kapanınca kısılır."},"fileli mayo":{"k":"giyim","c":"#f4f2ee","d":"Beyaz, tek parça, belden yukarısı ve yanları ince fileli bir mayo. Filenin aralıklarından bronz ten kareler hâlinde görünür. Islanınca ağırlaşıp kalçanın yuvarlağına yapışır."}},
       "hook": "Yarın sabah yedide tekne; rüzgâr iyiyse halatı bırakırız.",
       "title": "🏡 Bodrum Villası · Sanem, 23, Nilsu, 26, Bengü, 28, Aras, 24 ve Lidya, 27",
-      "category": "kizlar",
+      "category": "tatil",
       "characters": [
         "Sanem",
         "Nilsu",
@@ -6724,7 +6743,7 @@
       "follows": "izleme-lidya-01",
       "hook": "Haftaya villada rövanş: bu sefer içeri iki kişi.",
       "title": "⛵ Tekne Partisi · Bengü, 28, Nilsu, 26, Aras, 24, Sanem, 23 ve Lidya, 27",
-      "category": "kizlar",
+      "category": "tatil",
       "characters": [
         "Bengü",
         "Nilsu",
@@ -6752,7 +6771,7 @@
       "follows": "izleme-valeria-01",
       "hook": "Gelecek cuma yağ partisi; içeri de serbest.",
       "title": "🫧 Köpük Partisi · Mercan, 28, Selenay, 25 ve Valeria, 27",
-      "category": "parti",
+      "category": "kulup",
       "characters": [
         "Mercan",
         "Selenay",
@@ -6878,7 +6897,7 @@
       "gloss": {"mıknatıslı bir limon":{"k":"nesne","d":"Buzdolabının kapağında, plastik, parlak sarı bir limon mıknatısı; Sanem\u0027in Bodrum pazarından aldığı. Kâğıdı tek başına tutmaya güç yetiriyor ama köşeleri rüzgârda kıpırdıyor. Altındaki kâğıt villanın günlük kanunudur."},"kavun":{"k":"yemek","d":"Kırkağaç kavunu; Sanem buzdolabından soğuk çıkarıp kalın dilimler hâlinde kesiyor. Etli, sarı, çok tatlı; suyu bileğe kadar akar. Sanem dilimi uzatırken çekirdeklerini çoktan ayıklamıştır."},"siyah bikini":{"k":"giyim","c":"#111111","d":"Aras\u0027ın mat siyah bikinisi; sade, ince askılı, gösterişsiz. Kalın çerçeveli gözlüğüyle birlikte bir kütüphanede kitap okuyormuş gibi durur. Hamakta sırtüstü yatarken üçgenler göğüslerin yanına kayar."},"hamak":{"k":"nesne","d":"İki zeytin ağacının arasına gerilmiş, kalın pamuk ipten örülmüş beyaz bir hamak. Ağırlık altında derin bir yay çizer, içindekileri birbirine doğru kaydırır. Her sallanış ağaçların dallarını hafifçe hışırdatır."},"begonvil":{"k":"mekan","d":"Villanın terasında, kirişlerin üstünden sarkan mor-pembe begonviller. Altında uzun bir ahşap masa, üstünde mumlar. Akşam serinliğinde yapraklar masaya, tabakların içine düşer."}},
       "follows": "kizlar-lidya-02",
       "title": "🏡 Villa Rövanşı · Nilsu, 26, Aras, 24, Lidya, 27 ve Sanem, 23",
-      "category": "kizlar",
+      "category": "tatil",
       "characters": [
         "Nilsu",
         "Aras",
@@ -6903,7 +6922,7 @@
       "gloss": {"siyah kaftan":{"k":"giyim","c":"#17120f","d":"Yere kadar inen, geniş yenli, siyah ipek bir kaftan; yakası ve kol kenarları ince altın sırmayla işli. Bol ama ağır; Feride\u0027nin dolgun göğüslerinin ve geniş kalçasının üstüne yumuşak dalgalar hâlinde düşer. Yürüdüğünde kumaş hışırdar, altın işlemeler ışığı yakalar."},"mercimek çorbası":{"k":"yemek","d":"Kırmızı mercimek, tereyağında kızdırılmış pul biber, bol limon, bir tutam kimyon. Feride bunu kulübün mutfağında kendi eliyle yapar ve VIP locasında kâseyle dağıtır. Koyu, sıcak, insanı içten ısıtan bir çorba."},"sırtsız pullu elbise":{"k":"giyim","c":"#c9b7e8","d":"Lavanta rengi, mini, baştan sona küçük pullarla kaplı bir elbise; sırtı kuyruk sokumuna kadar açık. Selenay her kıpırdadığında pullar ışığı binlerce noktaya böler. Yağ değdikçe pullar birbirine yapışıp daha da parlak görünür."},"VIP locası":{"k":"mekan","d":"Pistin arkasında, kalın bordo kadife perdeyle ayrılmış alçak tavanlı bir köşe. İçeride derin kadife koltuklar, pirinç bir sehpa, yumuşak bir lamba. Perde kapanınca müzik bir oda ötedeymiş gibi boğuklaşır."},"yağ şişesi":{"k":"nesne","d":"Pompalı, şeffaf, bir litrelik şişe; içinde altın rengi, hafif hindistancevizi kokulu vücut yağı. Tene döküldüğünde ılıktır, kayar, her şeye yayılır. Pistin zemini de aynı yağla kaplı; ayaklar adım atar atmaz kayar."}},
       "follows": "parti-valeria-02",
       "title": "🫒 Yağ Partisi · Valeria, 27, Mercan, 28, Selenay, 25 ve Feride, 45",
-      "category": "parti",
+      "category": "kulup",
       "characters": [
         "Valeria",
         "Mercan",
@@ -6955,7 +6974,7 @@
       "gloss": {"kırmızı tanga bikini":{"k":"giyim","c":"#d1202f","d":"Parlak kırmızı, ipli bir bikini; altı tanga kesim, Sude\u0027nin küçük sıkı kalçasını tamamen açıkta bırakır. Suyun altında kırmızı koyulaşıp bordoya döner. İpleri kalçasının iki yanında fiyonkla bağlı."},"lacivert mayo":{"k":"giyim","c":"#1b2a4a","d":"Gökşen\u0027in antrenör mayosu: tek parça, lacivert, sporcu sırtlı. Kalın kumaş geniş omuzlarını ve kalkık kaslı kalçasını sıkıca sarar. Boynunda kronometre ipinin izi."},"havuzun derin ucu":{"k":"mekan","d":"Kulübün yarı olimpik havuzunun derin ucu: üç metre, dipte siyah kulvar çizgilerinin bittiği yer. Su yukarıdakinden bir derece serin, ışık mavi ve titrek. Aşağıda kulaklar uğuldar, yukarıdaki her ses boğuk bir uzaklığa çekilir."},"beyaz bir havlu":{"k":"nesne","d":"Nilsu\u0027nun kucağında bekleyen, bir insan boyunda, kalın, havlı beyaz bornoz havlusu. Termosun yanında güneşte ısınmış. Sarıldığında bütün bedeni kavrar; deterjan ve Nilsu\u0027nun parfümü kokar."},"termos":{"k":"nesne","d":"Nilsu\u0027nun çiçek desenli eski termosu; içinde ıhlamur, bal katılmış. Kapağı bardak olur, ilk yudum dili yakar. Nilsu ancak biri sudan çıkınca açar."}},
       "follows": "surtme-sude-01",
       "title": "🌊 Statik Dalış · Sude, 25, Gökşen, 33 ve Nilsu, 26",
-      "category": "surtme",
+      "category": "dus",
       "characters": [
         "Sude",
         "Gökşen",
@@ -6979,7 +6998,7 @@
       "id": "rolplay-saadet-02",
       "gloss": {"astar":{"k":"giyim","c":"#bfe3f0","d":"Buz mavisi ipek; cüppenin kalın yününün içine iğnelerle tutturulmuş, kenarları henüz teyelli. Tene ilk değdiğinde serin, birkaç saniyede ısınır ve yapışır. Kıpırdandıkça yünün altında hışırdar.","s":"Bu sahnede: iğneleri çıkarırken elim astarla teninin arasında."},"Saadet\u0027in salonu":{"k":"mekan","d":"Alt kattaki küçük salon: dantel örtülü bir sedir, köşede rahmetli kocasından kalma dikiş makinesi, duvara dayalı boy aynası. Lambanın sarı ışığı aynada ikiye katlanır. Ütü buharı, sabun ve gül suyu kokar.","s":"Bu sahnede: prova aynanın önünde, makine masasının yanında."},"dikiş makinesi":{"k":"nesne","d":"Eski, pedallı, siyah emaye bir makine; üstündeki yaldızlı harfler yarı silinmiş. Makarası gevşek, masa sarsıldıkça kendi kendine döner. Saadet mezurayı hep onun üstüne bırakır.","s":"Bu sahnede: makara kimse dokunmadan bir tur dönüyor."},"boy aynası":{"k":"nesne","d":"Ceviz çerçeveli, yere kadar inen bir ayna; sırrı köşelerinden kararmış. Önündekini baştan ayağa, arkasındakini omzunun üstünden gösterir. Saadet bütün provalarını onun önünde yapar.","s":"Bu sahnede: arkadan sarılırken yüzünü aynadan izliyorum."}},
       "title": "🧵 Astar · Saadet, 46",
-      "category": "rolplay",
+      "category": "rahibe",
       "characters": [
         "Saadet"
       ],
@@ -7057,7 +7076,7 @@
       "id": "buyume-berenice-02",
       "gloss": {"demir kapak":{"k":"mekan","d":"Avlunun köşesinde, taş zemine gömülü paslı bir demir kapak; açılınca on dört taş basamak aşağı iner. Basamakların ortası aşınmış, duvarlar nemli. Aşağıdan mantar ve şarap kokusu yükselir.","s":"Bu sahnede: Bérénice basamakların dibinde mumla bekliyor."},"kopça":{"k":"giyim","c":"#1f2a44","d":"Cüppenin önünü boğazdan göbeğe kapatan on iki küçük metal kopça, yünün içine gizlenmiş. Dar dikildiği için her nefeste gerilip gıcırdar. Açılınca her biri başka bir ses çıkarır.","s":"Bu sahnede: göğüsler büyüdükçe tek tek gidiyor."},"beyaz dantel kombinezon":{"k":"giyim","c":"#ffffff","d":"İnce askılı, diz üstüne inen beyaz dantel kombinezon; göğüs altında ve kalçada küçük mor fiyonklar, Edina\u0027nın renkleri. Kumaş tene yapışır, gerildikçe şeffaflaşır.","s":"Bu sahnede: cüppe yırtılınca fiyonklar tek tek çözülüyor."},"tebeşir yazıları":{"k":"nesne","d":"Her fıçının kapağında Bérénice\u0027in yuvarlak el yazısıyla bağın adı ve yıl. Bazıları nemden silinmiş. Parmakla dokununca beyaz toz bırakır.","s":"Bu sahnede: tutmak için yılları sayıyorum."}},
       "title": "🍷 Mahzen · Bérénice, 44",
-      "category": "buyume",
+      "category": "rahibe",
       "characters": [
         "Bérénice"
       ],
@@ -7083,7 +7102,7 @@
       "id": "kizlar-rozalia-01",
       "gloss": {"çanın dili":{"k":"nesne","d":"Küçük kulenin tek çanı; tunç gövdesi yeşile çalmış. Dilini Rozalia kalın bir keçeyle sarmış: çekilince ses değil, taşa yayılan derin bir titreşim. İpi kulenin dibindeki sahanlığa iner.","s":"Bu sahnede: her çekiliş bir sıra, kilise baştan aşağı ürperiyor."},"hazırlık odası":{"k":"mekan","d":"Nefin yanında, alçak bir kapının ardında dar bir oda; duvarlarda eski askı çivileri. Saadet bir divan, yün battaniye ve küçük bir ocak getirmiş. Ihlamur ve gül suyu kokar.","s":"Bu sahnede: son sıra burada, kararı Saadet veriyor."},"yün battaniye":{"k":"nesne","d":"Kalın, ekru renkli, kenarları püsküllü bir yün battaniye; Saadet\u0027in çeyizinden. Tene ilk anda batar, ardından ısıtır. Divanın üstüne iki kat serilmiş.","s":"Bu sahnede: döl kalçasının altından ona süzülüyor."},"beyaz kolalı yaka":{"k":"giyim","c":"#ffffff","d":"Cüppelerin boynundaki kolalı beyaz yaka: sert, parlak, çenenin altına kadar çıkar. Arkadan tek düğmeyle kapanır. Çözülünce boyun ve köprücük kemikleri bir anda açıkta kalır.","s":"Bu sahnede: Saadet onu çözmüş, bekliyor."}},
       "title": "🔔 Çan Saati · Rozalia, 30, Şule, 34 ve Saadet, 46",
-      "category": "kizlar",
+      "category": "rahibe",
       "characters": [
         "Rozalia",
         "Şule",
@@ -7135,7 +7154,7 @@
       "id": "kizlar-sanem-09",
       "gloss": {"pembe kloş mini etek":{"k":"giyim","c":"#f4a6c0","d":"Açık pembe, ince pamuklu, belden geniş açılan kısa bir kloş etek. Ucu uylukların en kalın yerinde biter; oturunca kendiliğinden yukarı toplanır. Kıpırdadıkça hafifçe hışırdar, altındaki beyaz külotu saklamaya ancak yeter.","s":"Bu sahnede: kucağımda her gidişte biraz daha yukarı sıyrılıyor."},"fileli crop":{"k":"giyim","c":"#1a1a1a","d":"Siyah, iri ilmekli file bir kısa üst; göbeğin üstünde biter. İlmeklerin arasından bronz ten ve kaburgaların çizgisi görünür. Dans ederken tene yapışmaz, terle birlikte parlar.","s":"Bu sahnede: belini tutunca parmaklarım ilmeklerin arasından tenine değiyor."},"kot eteğ":{"k":"giyim","t":"Kot etek","c":"#3b5b8c","d":"Koyu mavi, kalın kot kumaştan dar bir mini etek; arka cepleri ve önde pirinç bir düğmesi var. Geniş kalçada gerilir, dikişleri yana doğru çekilir. Kot esnemediği için sıyrılınca belde kalın bir rulo olur.","s":"Bu sahnede: Bengü kendi eliyle beline kadar sıyırıyor."},"yüksek bel tayt":{"k":"giyim","c":"#111111","d":"Siyah, mat, kalın dokulu yüksek bel bir dans taytı; göbeği örter, kalçayı yukarı toplar. Bacak arasında dikişsiz, ince bir kumaş katı var. Islandığı yerde mat siyah parlak bir lekeye döner.","s":"Bu sahnede: kese tam bacak arasındaki ince kumaşın üstünde ezilip dönüyor."},"cam bir kâse":{"k":"nesne","d":"Sanem\u0027in mutfağından şeffaf, kalın dipli küçük bir cam kâse; normalde zeytin konur. Dibi hafif yeşilimsi, kenarı yuvarlak. Lambanın altında içindekini büyüterek gösterir.","s":"Bu sahnede: düğümlü kese dibinde, hâlâ ılık."}},
       "title": "🎈 Tek Lastik · Sanem, 23, Nilsu, 26, Valentina, 32 ve Bengü, 28",
-      "category": "kizlar",
+      "category": "kondomkural",
       "characters": [
         "Sanem",
         "Nilsu",
@@ -7191,7 +7210,7 @@
       "id": "kizlar-valentina-01",
       "gloss": {"ruj":{"k":"nesne","t":"Kırmızı ruj","c":"#c8102e","d":"Nilsu\u0027nun çantasından çıkan koyu kırmızı, mat bir ruj; kapağı altın renkli. Aynaya sürülünce kalın, yağlı bir çizgi bırakır, kolay silinmez. Bu gecenin sayacı o.","s":"Bu sahnede: her boşalmada aynaya bir çizgi; beşte bir demet."},"steteskob":{"k":"nesne","t":"Steteskop","d":"Bengü\u0027nün nöbetten çıkarken boynunda unuttuğu gri hortumlu bir steteskop. Göğüs başlığı soğuk metal, kulaklıkları beyaz plastik. Hemşireliğin en tanıdık sesi ondan geçer.","s":"Bu sahnede: Bengü kendi kalçasına bastırıp kesenin çalkalanışını dinliyor."},"parke":{"k":"mekan","d":"Valentina\u0027nın stüdyosunda baştan sona açık renk, cilalı meşe parke. Dans ayakkabısının altında hafifçe kayar, yalınayak basınca serindir. Hoparlörün basını tabanlara kadar iletir.","s":"Bu sahnede: reggaetonun basıyla titrerken sırtüstü üstüne yatırılıyorum."}},
       "title": "🎈 Rövanş Stüdyosu · Valentina, 32, Sanem, 23, Nilsu, 26 ve Bengü, 28",
-      "category": "kizlar",
+      "category": "kondomkural",
       "characters": [
         "Valentina",
         "Sanem",
@@ -7271,7 +7290,7 @@
       "id": "kizlar-rozalia-02",
       "gloss": {"kara tahta":{"k":"nesne","d":"İki ayaklı, ahşap çerçeveli eski bir okul kara tahtası; Rozalia restorasyon notlarını yazmak için kiliseye getirmiş. Tebeşir tozu kenarlarında birikmiş. Yazılanlar uzaktan, vitray ışığında bile okunur.","s":"Bu sahnede: dört kural, ardından en alta yeni bir satır."},"taş havuz":{"k":"mekan","d":"Kilisenin girişinde, restorasyondan kalma, kenarları aşınmış oval bir taş havuz. Ne için yapıldığı artık belli değil; Rozalia içine su doldurmuş. Bir çakıl düşünce halkalar duvarlara kadar yansır.","s":"Bu sahnede: ses çıkaran kadın çakılını buraya atıyor ve kenarına oturup izliyor."},"başrahibe cüppesi":{"k":"giyim","c":"#111111","d":"Saadet\u0027in diktiği siyah, kalın yünlü, boğazdan ayak bileğine inen bir cüppe; önden otuz üç küçük düğme, beyaz kolalı yaka. Göğüste dar kesilmiş, düğmelerin arası gerilir. Yalnızca kostüm; üstünde hiçbir dinî işaret yok.","s":"Bu sahnede: Rozalia düğmeleri tek tek, boğazdan otuz üçüncüye kadar çözüyor."}},
       "title": "⛪ Başrahibe · Rozalia, 30, Şule, 34, Saadet, 46 ve Bérénice, 44",
-      "category": "kizlar",
+      "category": "rahibe",
       "characters": [
         "Rozalia",
         "Şule",
@@ -7324,7 +7343,7 @@
       "id": "romantik-sueda-01",
       "gloss": {"post-it":{"k":"nesne","d":"Sarı, kare, yapışkan not kâğıdı; Sueda çantasında hep bir deste taşır. Kurşun kalemle küçük, eğik harflerle yazar. Konuşamadığı her şey bir post-it\u0027e sığar.","s":"Bu sahnede: beş tane; sonuncusunu omzuma bastırarak yazıyor."},"palto":{"k":"giyim","t":"Uzun siyah palto","c":"#1b1b1b","d":"Ayak bileğine kadar inen, kalın yünlü, tek sıra düğmeli siyah bir palto. Boğaza kadar iliklenince altında ne olduğu hiç belli olmaz. Düğmeleri büyük, kemik rengi.","s":"Bu sahnede: düğmeleri tek tek açıyor; altında yalnızca beyaz pamuklu bir külot."}},
       "title": "📱 On Kare · Sueda, 24",
-      "category": "romantik",
+      "category": "sohbet",
       "characters": [
         "Sueda"
       ],
@@ -7348,7 +7367,7 @@
       "id": "buyume-saadet-01",
       "gloss": {"mezura":{"k":"nesne","t":"Sarı mezura","c":"#f2c230","d":"Saadet\u0027in boynundan hiç çıkmayan, sarı, bez kaplı, yüz elli santimlik bir terzi mezurası. Ucunda küçük pirinç bir tırnak var. Tenin üstünde serin ve yumuşaktır.","s":"Bu sahnede: her ölçüde biraz daha zor buluşuyor; sonunda kollarım yetmiyor."},"manken":{"k":"nesne","d":"Dikiş odasında, ahşap ayaklı, kumaş kaplı bir terzi mankeni; omuzları ayarlanabilir. Üstünde iğnelenmiş, yarım bir gri cüppe duruyor. Hafif bir dokunuşta sallanır.","s":"Bu sahnede: Saadet ellerini omuzlarına koyup eğiliyor; sonunda cüppeyle birlikte devriliyor."},"dikiş makinesi":{"k":"nesne","d":"Pencerenin önünde, siyah gövdeli, altın yazılı eski bir pedallı dikiş makinesi; üstünde küçük bir lamba. Odanın tek ışığı ondan gelir. Yanında Saadet\u0027in ölçü defteri durur.","s":"Bu sahnede: defter üstünde açık, her ölçüde bir satır."}},
       "title": "📏 Mezura · Saadet, 46",
-      "category": "buyume",
+      "category": "olcu",
       "characters": [
         "Saadet"
       ],
@@ -7422,7 +7441,7 @@
       "id": "rolplay-katya-03",
       "gloss": {"üniforma gömleği":{"k":"giyim","c":"#22304f","d":"Stüdyonun kostüm askısından lacivert bir gardiyan gömleği; omuzlarında apolet, cebinde sahte bir yaka numarası. Omuzda bol, göğüste dar. Düğmeleri plastik ve ipliği eski."},"turuncu tulum":{"k":"giyim","c":"#e8772e","d":"Önden boydan fermuarlı, kalın pamuklu tutuklu tulumu. Geçen sefer Katya\u0027nın üstündeydi; erkek omzunda dikişleri gerilir. Deterjan ve hafifçe bergamot kokar."},"kum saati":{"k":"nesne","d":"Ahşap çerçeveli, avuç içi kadar, tam bir dakikalık. Katya\u0027nın sınıfındaki sözlü sınavlardan. Kumu açık mavidir, akarken ince bir hışırtı çıkarır."},"ranza":{"k":"mekan","d":"Hücrenin duvarına dayalı, siyah demirden, tek kişilik yatak. Üstünde gri bir battaniye. Yayları eskidir, en küçük hareketi haber verir."}},
       "title": "⏳ Sen Tutuklusun · Katya, 25",
-      "category": "rolplay",
+      "category": "karakol",
       "characters": [
         "Katya"
       ],
@@ -7446,7 +7465,7 @@
       "id": "buyume-saadet-02",
       "gloss": {"petrol yeşili":{"k":"giyim","c":"#1f5a5a","d":"Saadet\u0027in kendi diktiği, yandan fermuarlı, diz altı elbisenin rengi. Mat krep kumaş; dikiş paylarını geniş bırakmış. Yine de göğüste ve kalçada boşluğu yok."},"önlüğünü":{"k":"giyim","c":"#3f63b0","d":"Bérénice\u0027in bağda taktığı mavi keten önlük. Cebinde bağ makası izi, eteğinde eski şarap lekeleri. Arkadan tek fiyonkla bağlanır.","t":"Mavi önlük"},"dikiş odası":{"k":"mekan","d":"Saadet\u0027in evinin en küçük odası. Pencere önünde pedallı makine, köşede manken, duvar boyunca kumaş topları; tavandan zincirli sarı bir lamba sarkar. Ütü buharı ve gül suyu kokar."},"hasat defteri":{"k":"nesne","d":"Bez ciltli, uzun, çizgili bir muhasebe defteri. Sol sütunda parsel adları, sağda kilolar. Son sayfadaki üç rakamın karşısında parsel adı yazmaz."}},
       "title": "📐 İki Mezura · Saadet, 46 ve Bérénice, 44",
-      "category": "buyume",
+      "category": "olcu",
       "characters": [
         "Saadet",
         "Bérénice"

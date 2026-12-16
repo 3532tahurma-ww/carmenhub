@@ -89,6 +89,9 @@ main { max-width: 900px; margin: 0 auto; padding: 4px 14px 20px; }
 .ava { --h: 20; flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
   font-weight: 800; font-size: 19px; color: #fff; background: linear-gradient(135deg, hsl(var(--h) 70% 55%), hsl(calc(var(--h) + 40) 70% 35%)); }
 .ava.big { width: 76px; height: 76px; font-size: 34px; }
+.ava.pic { overflow: hidden; } .ava.pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card.person .ava.pic { width: 72px; height: 72px; border-radius: 16px; }
+.pport { flex: none; width: 148px; height: 190px; object-fit: cover; border-radius: 18px; box-shadow: 0 6px 22px rgba(0,0,0,.35); }
 .card.person { flex-direction: row; align-items: flex-start; gap: 10px; padding: 12px 0 0 12px; }
 .card.person .body { padding: 0 12px 12px 0; }
 .tag.trait { background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--text); }
@@ -225,7 +228,7 @@ body.blurred > *:not(.gate) { filter: blur(18px); }
 .card:active { transform: scale(.98); }
 .grid.list { grid-template-columns: 1fr; gap: 8px; }
 .grid.list .card { flex-direction: row; }
-.grid.list .cover { width: 104px; flex: none; aspect-ratio: auto; align-self: stretch; }
+.grid.list .cover { width: 160px; flex: none; align-self: flex-start; }
 .grid.list .cv-text { left: 8px; right: 8px; }
 .grid.list .cv-name { font-size: 15px; white-space: normal; }
 .grid.list .cv-text small, .grid.list .cv-foot, .grid.list .bar { display: none; }
@@ -326,7 +329,7 @@ body { -webkit-font-smoothing: antialiased; }
 
 /* kartlar: sade kapak + monogram, altta yalnızca başlık ve süre */
 .card { border-radius: var(--r); border-color: transparent; background: var(--card); box-shadow: 0 1px 2px #0000000f, 0 6px 18px -12px #0000004d; }
-.card .cover { aspect-ratio: 16/10; }
+.card .cover { aspect-ratio: 16/9; }
 .cv-mono { position: absolute; right: -6px; bottom: -28px; font: italic 700 120px/1 var(--serif); color: #fff; opacity: .12; pointer-events: none; }
 .cv-text { top: auto; bottom: 12px; transform: none; }
 .cv-name { font: italic 600 26px/1.1 var(--serif); }
@@ -339,8 +342,8 @@ body { -webkit-font-smoothing: antialiased; }
 .bar { height: 3px; }
 
 /* raflar: kitap oranında dar kartlar */
-.shelf { grid-auto-columns: 152px; gap: 12px; }
-.shelf .card .cover { aspect-ratio: 2/3; }
+.shelf { grid-auto-columns: 260px; gap: 12px; }
+.shelf .card .cover { aspect-ratio: 16/9; }
 .shelf .cv-name { font-size: 21px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 .shelf .cv-name.md { font-size: 18px; } .shelf .cv-name.sm { font-size: 15px; }
 .shelf .card .body { padding: 8px 10px 10px; }
@@ -818,3 +821,59 @@ html[data-cards=mektup] .card:not(.person) h3 { font-family: var(--serif); font-
 .yth.lk i { filter: blur(3px) grayscale(.6); opacity: .6; }
 .yth.on { border-color: var(--c); box-shadow: 0 0 0 2px var(--c); }
 .rs .btn.lk { opacity: .5; }
+
+/* Kişiler: portre galerisi */
+.pgal-f { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; margin: 10px 0 2px; scrollbar-width: none; }
+.pgal-f::-webkit-scrollbar { display: none; }
+.pgal-f .chip { flex: none; white-space: nowrap; cursor: pointer; }
+.pgal { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); }
+.pcard { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; color: #fff; text-decoration: none; content-visibility: auto;
+  background: linear-gradient(150deg, hsl(var(--h) 45% 38%), hsl(calc(var(--h) + 40) 50% 18%)); box-shadow: 0 4px 16px rgba(0,0,0,.28); }
+.pcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.pcard:hover img { transform: scale(1.04); } .pcard:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
+.pc-l { position: absolute; inset: 0 0 22%; display: grid; place-items: center; font: italic 700 64px Georgia, serif; opacity: .85; }
+.pc-n { position: absolute; top: 8px; right: 8px; padding: 3px 8px; border-radius: 99px; font-size: 12px; background: rgba(15,8,12,.62); }
+.pc-b { position: absolute; inset: auto 0 0; display: grid; gap: 1px; padding: 34px 12px 11px; background: linear-gradient(transparent, rgba(12,6,10,.88) 46%); }
+.pc-b b { font-size: 16px; } .pc-b small, .pc-b i { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
+.pc-b small { opacity: .82; } .pc-b i { font-family: Georgia, serif; opacity: .95; }
+@media (prefers-reduced-motion: reduce) { .pcard img { transition: none; } }
+
+/* profil v2: portre kapağı, özet, görünüş grupları */
+.pf-hero { position: relative; overflow: hidden; border-radius: 20px; aspect-ratio: 1 / 1; max-height: 460px; width: 100%; background: linear-gradient(150deg, hsl(var(--h) 45% 34%), hsl(calc(var(--h) + 40) 50% 16%)); }
+.pf-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.pf-l { position: absolute; inset: 0 0 30%; display: grid; place-items: center; font: italic 8rem var(--serif); color: #ffffff55; }
+.pf-id { position: absolute; inset: auto 0 0; padding: 90px 18px 16px; color: #fff; background: linear-gradient(transparent, #000000b8 55%, #000000d9); }
+.reader .pf-id h1 { margin: 0; color: #fff; text-shadow: 0 2px 10px #0009; }
+.pf-rel { font-size: .88rem; color: #ffffffd0; }
+.pf-id q { display: block; margin: 6px 0 2px; font-family: var(--serif); font-style: italic; quotes: "“" "”"; }
+.pf-id .tag { background: #ffffff26; color: #fff; border-color: transparent; }
+.pf-prog { display: flex; align-items: center; gap: 12px; margin: 14px 2px 0; font-size: .82rem; color: var(--muted); }
+.pf-prog i, .pf-bars i { flex: 1; height: 6px; border-radius: 6px; overflow: hidden; background: color-mix(in srgb, var(--c) 16%, transparent); }
+.pf-prog i b, .pf-bars i b { display: block; height: 100%; border-radius: 6px; background: var(--c); }
+.pf-hook { margin-top: 12px; padding: 11px 14px; border-radius: 14px; line-height: 1.5; background: color-mix(in srgb, var(--c) 12%, var(--card)); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+.pf-hook b { display: block; font-size: .8rem; color: var(--c); }
+.pf-cta { margin-top: 12px; }
+.pf-cta .btn { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; box-sizing: border-box; padding: 11px 14px; }
+.pf-cta small { font-weight: 400; opacity: .85; }
+.pf-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pf-tile { padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--c) 7%, transparent); line-height: 1.4; font-size: .92rem; overflow-wrap: anywhere; }
+.pf-tile small { display: block; margin-bottom: 3px; color: var(--muted); }
+.pf-sw { display: inline-block; width: 13px; height: 13px; margin-right: 7px; border-radius: 50%; vertical-align: -1px; box-shadow: 0 0 0 1px var(--line), inset 0 0 0 1px #fff4; }
+.pf-circle { display: flex; gap: 12px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
+.pf-circle::-webkit-scrollbar { display: none; }
+.pf-circle a { flex: 0 0 78px; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; color: var(--text); text-decoration: none; font-size: .82rem; }
+.pf-circle .ava { width: 60px; height: 60px; margin: 0; }
+.pf-circle small { color: var(--muted); font-size: .72rem; line-height: 1.25; }
+.pf-bars { display: grid; gap: 8px; font-size: .86rem; }
+.pf-bars > div { display: flex; align-items: center; gap: 10px; }
+.pf-bars span { flex: 0 0 42%; }
+.pf-bars small { min-width: 1.4em; text-align: right; color: var(--muted); }
+.pf-look { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.pf-look > div { padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--c) 7%, transparent); }
+.pf-look h4 { margin: 0 0 6px; font-size: .9rem; color: var(--c); }
+.pf-look ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; line-height: 1.45; }
+
+/* story covers (img/c): figure stands at 2/3 of the width */
+.cv-img { object-fit: cover; object-position: 76% 30%; }
+.cv-img ~ .cv-mono { display: none; }
+.cv-img ~ .cv-text .cv-name { text-shadow: 0 1px 6px #000c; }
