@@ -47,6 +47,12 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Oyun:** Genshin, Bağlama, Kumar
 
+**Animasyon:** Animasyon, One Piece, Şeytan meyvesi, Kulis
+
+**Mansion Days:** Mansion Days, Yayın
+
+**LoL:** LoL, K/DA, Ruhani Çiçek, Pool Party, Battle Bunny, Coven, Elderwood, Battle Queen
+
 **Ülkeler:** Edina, Coquette, Akademi, Lait-vin, Goûter, Kütüphane, Mahzen, Kadeh turu
 
 **Yeni kategoriler:** Büyüme, Güzelleşme, Kondom anlaşması, Şarap, Sarhoşluk, Tükenmez, Gösteri, Seyirci, Tedavi

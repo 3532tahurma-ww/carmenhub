@@ -63,6 +63,9 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 | `olcu` | 📏 Ölçü Defteri | Büyümenin terzi ve ölçüyle takip edildiği hikâyeler (Nevin, Saadet) |
 | `anlasma` | 🤝 Anlaşma | Sevişmeden önce, giyinikken madde madde pazarlık (öpüşme, göğüs, süt, kondom, posta, fantezi, kırmızı çizgi); sahne anlaşmanın uygulanması. `notlar/anlasma.md` geçerli |
 | `dikis` | 👗 Dar Gelen Kıyafet | Büyümede asıl oyunun patlayan ya da açılan kıyafet olduğu hikâyeler |
+| `animasyon` | 🎨 Animasyon | Çizgi film ve animeden kaynağında açıkça yetişkin kadınlar (Jessica Rabbit, Nico Robin, Boa Hancock…); `notlar/animasyon.md` geçerli |
+| `lol` | 🦊 League of Legends | Runeterra'nın yetişkin kadınları, skin hattına göre seri (K/DA, Ruhani Çiçek, Pool Party…); `notlar/lol.md` geçerli |
+| `mansion` | 🏰 Mansion Days | Oyundaki malikânenin yetişkin kadınları (Raven, Debbie…): hepsi balık etli, kocaman göğüslü ve kalçalı; kısa hikâyeler. `notlar/mansion.md` geçerli |
 
 **Bölme (2026-12-16):** Kalabalık kategoriler bölündü; hiçbirinde 12'den çok hikâye yok. Yeni hikâyede önce dar kategoriye bak (`tayt`, `bacak`, `olcu`…). Bir kategori 15'i geçerse yeniden böl. Taşınan hikâyelerin id'si değişmez (`hamilelik-nur-01` artık `sut` içinde).
 
