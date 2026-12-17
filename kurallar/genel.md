@@ -110,7 +110,21 @@
 - **Ağır / yavaş yerine:** sarkan, dolu dolu, avuç taşıran, salınan, dalgalanan; ağır ağır yerine milim milim, damla damla, ağızdan ağıza, nefes nefese değil nefesi kesilerek, vakit tanıyarak, acele etmeden, bekleterek.
 
 ## Boşalma tasvirleri
-- **Eşik (her boşalmada zorunlu):** Boşalmadan hemen önce, ayrı birkaç cümleyle: döl kökten yükselip aletin ucuna kadar geliyor, orada zar zor tutuluyor; anlatıcı nefesini, kasıklarını, kalçasını sıkıyor, ucunda bekleyen basıncı ve zonklamayı hissediyor; bir an daha, bir itiş daha. Tutuşun kopma anı (ya da Yarıda kesme'de kesilme) bunun hemen ardından gelir. Kelimeler sözlükteki **Eşikte tutma** başlığından.
+
+### Boşalma yayı (2026-12-16; kaynak: `KALITELI-BOSALMA.md`)
+Boşalmayı güçlü kılan miktar değil; birikme, kesilmeyen uyarı ve ardından gelen gevşemedir. Hikâyenin **ana** boşalması bu yayı izler; her hikâyede başka bir evre öne çıkar.
+1. **Birikme:** en hassas yere doğrudan gidilmez; hız ve baskı değişir.
+2. **Plato:** ana boşalmadan önce 1–2 kez eşiğe yaklaşılıp geri inilir. Durmayı kadın fark edip yönetir; her dönüş bir öncekinden yoğundur.
+3. **Dönüşü olmayan an:** eşikten ayrı, kısa: hareket durur ama boşalma artık gelecektir.
+4. **Bırakma:** anlatıcı önce sıkar, kadın onu sözle ya da dokunarak gevşetir (çene, omuz, karın, kasık); boşalma tutuş kırıldığı için değil, bıraktığı için gelir.
+5. **Azalan atımlar:** ilk iki üç fışkırma en güçlüsü, ardından araları açılır ve zayıflar. Kadın uyarıyı birden kesmez; ritmi yumuşatır, haşfenin hassaslaştığını fark edip baskıyı azaltır.
+6. **Çözülme:** kaslar sırayla bırakır; sarılma, kısa konuşma, uyku hali. Son boşalmadan sonrası metnin en az %15'i.
+- Yarım kalan boşalma (az gelmiş, hâlâ sert) hikâye motoru olabilir: kadın zorlamaz, ara verir; tam boşalma finale kalır.
+- Rehber dili (oran, tıbbi terim, öğüt) metne girmez; bilgi kadının sözünden ve dokunuşundan anlaşılır.
+- İstisna: `tukenmez`, `selale`, `buyume`, uzun tutma ve Yarıda kesme kendi kurallarını korur; gerçekçi miktar ve dinlenme süresi oralarda aranmaz.
+
+### Ayrıntılar
+- **Eşik (her boşalmada zorunlu):** Boşalmadan hemen önce, ayrı birkaç cümleyle: döl kökten yükselip aletin ucuna kadar geliyor, orada zar zor tutuluyor; anlatıcı nefesini, kasıklarını, kalçasını sıkıyor, ucunda bekleyen basıncı ve zonklamayı hissediyor; bir an daha, bir itiş daha. Ardından bırakma (ana boşalmada gevşeyerek, öbürlerinde tutuşun kopmasıyla; Yarıda kesme'de kesilme) gelir. Kelimeler sözlükteki **Eşikte tutma** başlığından.
 - **İçine (vajinal) boşalma:** Her atımda içinin dolduğu anlatılır; sıcaklığın yayılması, içinin ıslanıp kayganlaşması, dolgunluk hissi. Ardından taşma: ya damla damla (dudaklarından süzülüp uyluğunun iç yüzüne inen ince bir çizgi) ya da çıkınca birden gelen bir akış. Hangisi olduğu açıkça yazılır.
 - **Anal boşalma:** Aynı şekilde bağırsağının dolması (derinde sıcaklık, dolgunluk, kadının bunu hissedip söylemesi) ve çıkınca taşması: damla damla ya da birden akarak.
 - **Hamilelik isteği varsa:** Boşalmanın ardından spermin rahim ağzından içeri ilerleyişi ve yumurtaya girişi kısa, şiirsel bir paragrafla anlatılır.

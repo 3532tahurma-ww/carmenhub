@@ -56,7 +56,7 @@
 - Sahnenin ortasına konmaz: anlatıcı o sırada telefona bakmaz.
 - Karedeki kıyafet ya da mekân sahneyle uyuşmuyorsa kare sahneden önceye ya da sonraya konur.
 - `📷` satırı kelime sınırlarına ve kalıp kontrolüne sayılmaz ama altyazısı başka hikâyelerdeki altyazıları tekrar etmez.
-- Fotoğraf gönderen kadının hikâyesi Zevk Okuması'nda bölüm sonunda "🔑 Ona cevap yaz" kapısını açar: okurun cevabı o kadının bir sonraki hikâyesidir.
+- Fotoğraf gönderen kadının hikâyesi Zevk Seyirleri'nda bölüm sonunda "🔑 Ona cevap yaz" kapısını açar: okurun cevabı o kadının bir sonraki hikâyesidir.
 - Örnekler: `izleme-rozalia-01` (davet), `boga-melek-01`, `sikisma-sule-01`, `rolplay-saadet-02`, `buyume-berenice-02`, `deephug-sanem-02` (hatıra, profil karesi).
 
 ### `hook` / `follows` (Kancalar)

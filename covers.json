@@ -3,5 +3,7 @@
   "masaj-selma-02": { "scene": "spa", "night": true },
   "ego-tugce-01": { "scene": "gym", "night": true },
   "dans-elena-01": { "scene": "home", "night": true },
-  "icerde-hayriye-01": { "scene": "kitchen", "night": true }
+  "icerde-hayriye-01": { "scene": "kitchen", "night": true },
+  "anlasma-nur-01": { "scene": "home", "night": true },
+  "anlasma-elena-01": { "scene": "home", "night": true }
 }

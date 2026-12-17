@@ -139,7 +139,8 @@ const YOL_NAMES = {
   mitoloji: ['Evvel Zaman İçinde', 'Kuyunun Dibi', 'Kıyıda Bekleyen'],
   sukkubus: ['Madde Madde', 'İmza Yeri', 'Taksit Gecesi'],
   olcu: ['Bir Beden Daha', 'Mezura Yetmedi', 'Son Prova'],
-  dikis: ['İlk Düğme', 'Dikiş Dikiş', '{ad} Sığmıyor']
+  dikis: ['İlk Düğme', 'Dikiş Dikiş', '{ad} Sığmıyor'],
+  anlasma: ['Önce Masaya Otur', 'Karşı Teklif', '{ad} Şartlarını Söylüyor']
 };
 const YOL_OPEN = ['Bu gece şehir senin.', 'Yeni bir bölüm, yeni kurallar.', 'Kapılar birer birer açılıyor.', 'Bu bölümde kimse acele etmiyor.',
   'Yolculuk hızlanıyor.', 'Bazı sözler tutulmak için verilir.', 'Tanıdık sesler, yeni kokular.', 'Bu sefer kuralı başkası koyuyor.', 'Hava ağır, gece uzun.'];
