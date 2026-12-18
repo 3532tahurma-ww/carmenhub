@@ -52,7 +52,7 @@ const AUTO = (() => {
     const eyeTxt = clauses(look).concat(clauses(more)).filter(c => /göz/.test(c) && !/gözlük|gözbebek/.test(c)).join(' , ');
     const eye = first(eyeTxt, EYE, pick(['Brown', 'Hazel', 'Brown', 'Black'], 9));
     const skinTxt = clauses(look).filter(c => /\bten\b|ten[iı]|esmer|solgun|bronz|karamel/.test(c)).join(' , ') || clauses(more).filter(c => /\bten\b|teni|esmer|bronz/.test(c)).join(' , ');
-    const skin = first(skinTxt, [[/kar beyaz|süt beyaz|bembeyaz|solgun|sedef/, 'Pale'], [/koyu bronz|bakır ten|karamel|koyu bal|güneşten koyu/, 'Tan'], [/bronz|buğday|zeytin|esmer|bal rengi/, 'Olive'], [/pembe|açık|beyaz/, 'Pale']], hair[0] === 'Platinum' || hair[0] === 'Ginger' ? 'Pale' : pick(['Fair', 'Fair', 'Olive'], 11));
+    const skin = first(skinTxt, [[/abanoz|koyu kahve|siyahi/, 'Dark'], [/kahverengi ten/, 'Brown'], [/kar beyaz|süt beyaz|bembeyaz|solgun|sedef/, 'Pale'], [/koyu bronz|bakır ten|karamel|koyu bal|güneşten koyu/, 'Tan'], [/bronz|buğday|zeytin|esmer|bal rengi/, 'Olive'], [/pembe|açık|beyaz/, 'Pale']], hair[0] === 'Platinum' || hair[0] === 'Ginger' ? 'Pale' : pick(['Fair', 'Fair', 'Olive'], 11));
     const b = look + ' ' + more.slice(0, 900);
     const plump = /balık etli|tombul|iri kemikli|devasa|katman|dolgun (ve yumuşak|yumuşak|beden)|etli ve sıcak/.test(look) || (!look.includes('ince') && /balık etli|tombul/.test(more));
     const slim = /minyon|cılız|narin|ince uzun|uzun ince|^ince|; ince|, ince,/.test(look), fit = /kaslı|atletik|sporcu|yüzücü|kas /.test(look);

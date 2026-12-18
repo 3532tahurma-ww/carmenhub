@@ -19,7 +19,7 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Giyim:** Dantel sütyen, Mini etek, Kalem etek, Gömlek, Tayt, Tayt yırtma, Çorap, Külotlu çorap, Jartiyerli çorap, Payetli elbise, Kadife elbise, Pijama, Bol kıyafet
 
-**Görünüş:** Sarışın, Balık etli, Olgun, Rus, Ukraynalı, Fransız, Alman, İtalyan, İspanyol, İngiliz, İskoç, İsveçli, İrlandalı, Kolombiyalı, Arjantinli, Portekizli, Yunan, Kızıl, Gözlüklü, Danimarkalı, Bulgar, Avusturyalı, Azeri, Rumen, Macar, Letonyalı, Rum
+**Görünüş:** Sarışın, Balık etli, Olgun, Rus, Ukraynalı, Fransız, Alman, İtalyan, İspanyol, İngiliz, İskoç, İsveçli, İrlandalı, Kolombiyalı, Arjantinli, Portekizli, Yunan, Kızıl, Gözlüklü, Danimarkalı, Bulgar, Avusturyalı, Azeri, Rumen, Macar, Letonyalı, Rum, Siyahi, Kıvırcık, Nijeryalı, Senegalli, Kenyalı
 
 **Şelale & Parti oyunları:** Şelale, Hamam, Şişe çevirmece, Rekabet
 
