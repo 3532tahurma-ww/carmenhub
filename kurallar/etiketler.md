@@ -47,7 +47,7 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Oyun:** Genshin, Bağlama, Kumar
 
-**Animasyon:** Animasyon, One Piece, Şeytan meyvesi, Kulis
+**Animasyon:** Animasyon, One Piece, Şeytan meyvesi, Kulis, Cowboy Bebop, Lupin III, Naruto, Bleach, Spy x Family, Batman, Soygun, Sera
 
 **Mansion Days:** Mansion Days, Yayın
 

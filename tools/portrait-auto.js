@@ -7,7 +7,7 @@ const AUTO = (() => {
   const first = (t, rules, def) => { for (const [re, v] of rules) if (re.test(t)) return v; return def; };
 
   const HAIR = [
-    [/turkuaz/, ['Dyed', '#3fb9c0']], [/pembe-mor/, ['Dyed', '#d76bd0']], [/pembe/, ['Dyed', '#f3a3bd']],
+    [/turkuaz/, ['Dyed', '#3fb9c0']], [/lavanta/, ['Dyed', '#b9a3e6']], [/pembe-mor/, ['Dyed', '#d76bd0']], [/pembe/, ['Dyed', '#f3a3bd']],
     [/platin|beyaza yakın|beyaz sarı/, ['Platinum', '#f1ead8']], [/gümüşe çalan sarı/, ['Platinum', '#dcd3bf']], [/kül rengi|kır saç|gri saç/, ['Platinum', '#b4b2b8']],
     [/kül sarısı/, ['Blonde', '#d8c08e']], [/bal köpüğü|bal sarısı|bal rengi/, ['Blonde', '#e2ad52']], [/koyu sarı/, ['Blonde', '#cfa04a']],
     [/kınalı/, ['Ginger', '#a8401f']], [/kızıl kahve|kızıl kumral/, ['Red', '#8f4228']], [/koyu (bakır )?kızıl|kızıla çalan/, ['Red', '#9c3222']], [/bakır/, ['Ginger', '#c8622c']], [/kızıl/, ['Ginger', '#d2502a']],
@@ -36,9 +36,9 @@ const AUTO = (() => {
   return (p, i, extra) => {
     const look = low(p.look), more = low(extra), seed = hash(p.id), pick = (a, k) => a[(seed >>> k) % a.length];
     const clauses = s => s.split(/[;,.(]/), age = +p.age || 30;
-    const isHair = c => /saç|topuz|örgü|bukle|kuyruğ|atkuy|sarışın|dalgalar/.test(c) && !/kulak(lar)?ı? *$/.test(c);
+    const isHair = c => /saç|topuz|örgü|bukle|kuyruğ|atkuy|sarışın|dalgalar/.test(c) && !/zincir|kulak(lar)?ı? *$/.test(c);
     let hc = clauses(look).filter(isHair).join(' , ');
-    const hairOf = s => first(s, HAIR, null);
+    const hairOf = s => first(s.replace(/uçları \S+/g, ''), HAIR, null); // dyed tips are not the hair colour
     const hm = clauses(more).filter(isHair).join(' , ');
     const hair = hairOf(hc) || hairOf(hm) || pick(HAIR_PICK, 3);
     if (!hc) hc = hm;

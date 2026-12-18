@@ -158,6 +158,8 @@ if (-not $NoCheck) { & powershell -NoProfile -ExecutionPolicy Bypass -File "$roo
 if (-not $NoPublish) {
   & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\tools\build-data.ps1"
   if ($LASTEXITCODE) { throw 'build-data failed' }
+  & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\tools\build-portraits.ps1" -Missing
+  if ($LASTEXITCODE) { 'WARNING: build-portraits failed, new characters have no profile picture' }
   & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\tools\build-covers.ps1" ($ids -join ',')
   if ($LASTEXITCODE) { 'WARNING: build-covers failed, stories without a cover keep the pattern' }
   & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\tools\build-covers.ps1" -Layers -Missing
