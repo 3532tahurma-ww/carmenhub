@@ -52,6 +52,9 @@ Aynı klasörle tekrar çalıştırmak güvenli (`stories.before.json`'dan başl
 ## Yeni kategori
 `stories.json` `categories` (`desc` dahil) + `js/data.js` `CAT_COLOR` + `js/yol.js` `YOL_NAMES` (3 başlık) + Carmen `js/app/mag-station.js` `HUB_CATS` + `kurallar/kategoriler.md` satırı + gerekirse `kurallar/notlar/<id>.md`.
 
+## Temalar
+Kategorileri aşan temalar: `stories.json` `themes` (`id`, `name`, `icon`, `color`, `tags`, `desc`); bir hikâye `tags`'ten birini taşıyorsa temadadır (`inTheme`, `themesOf`, `js/data.js`). Sayfa `#/t/<id>` (`themeView`), Keşfet ve ana sayfada bölüm. Yeni tema: yalnızca `themes`'e satır + `build-data`; yeni etiketse `kurallar/etiketler.md`. `Yalvarma` kuralı: kadın baştan beri istekli, yalvartmak onun oyunu ("Güzel iste"), güvenli kelime var; izin yılgınlıktan değil istekten gelir.
+
 ## PowerShell 5.1 tuzakları
 - Dosyaları `[IO.File]::ReadAllText($f, (New-Object System.Text.UTF8Encoding($false)))` ile oku/yaz; `Get-Content`/`Set-Content` Türkçe'yi bozar.
 - Türkçe karakter içeren `.ps1` dosyaları UTF-8 **BOM'lu** kaydedilmeli.

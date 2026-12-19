@@ -5,7 +5,7 @@
  * data/text/<kategori>.json?v=<özet> içeriğe göre adlanır: bir kez iner, değişmedikçe önbellekten gelir.
  * Yeni sürüm yayınlarken VERSION'ı artır, eski önbellek silinir.
  */
-const VERSION = 'carmenhub-v158';
+const VERSION = 'carmenhub-v168';
 const CORE = [
   './', './index.html', './manifest.json', './css/style.css', './data/index.json',
   './js/core.js', './js/data.js', './js/home.js', './js/reader.js', './js/people.js', './js/scenes.js', './js/channel.js', './js/voice.js', './js/explore.js', './js/watch.js', './js/idea.js', './js/yol.js', './js/rec.js', './js/library.js', './js/main.js',

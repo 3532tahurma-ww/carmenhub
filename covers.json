@@ -9,5 +9,18 @@
   "deephug-amara-01": { "scene": "club", "night": true },
   "ikili-amara-01": { "scene": "club", "night": true },
   "surtme-zuri-01": { "scene": "home", "night": true },
-  "dans-dalila-01": { "scene": "gym", "night": true }
+  "dans-dalila-01": { "scene": "gym", "night": true },
+  "sert-mualla-01": { "scene": "home", "night": true },
+  "sert-perihan-01": { "scene": "kitchen", "night": true },
+  "sert-berrak-01": { "scene": "gym", "night": true },
+  "surtme-gulfem-01": { "scene": "kitchen", "night": true },
+  "ofis-belgin-01": { "scene": "office", "night": true },
+  "dus-sermin-01": { "scene": "home", "night": false },
+  "onsevisme-gulfem-01": { "scene": "home", "night": false },
+  "sut-gulfem-01": { "scene": "home", "night": true },
+  "sert-gulfem-01": { "scene": "home", "night": false },
+  "surtme-sueda-02": { "scene": "school", "night": true },
+  "onsevisme-sueda-01": { "scene": "home", "night": true },
+  "sut-sueda-01": { "scene": "home", "night": true },
+  "sert-sueda-01": { "scene": "home", "night": true }
 }

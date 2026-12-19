@@ -9,6 +9,16 @@ const setImported = v => { LS.set('imported', v); invalidate(); };
 const allStories = () => allC ??= [...imported(), ...DB.stories];
 const byId = id => allStories().find(s => s.id === id);
 const catOf = id => DB.categories.find(c => c.id === id) || { id, name: id, icon: '📖' };
+// cross-category themes (stories.json themes): a story belongs to a theme when it has one of its tags
+const inTheme = (s, t) => (s.tags || []).some(x => t.tags.includes(x));
+const themesOf = s => DB.themes.filter(t => inTheme(s, t));
+// theme mastery: watched videos of a theme -> bronze / silver / gold
+const THEME_LV = [[3, '🥉', 'Bronz'], [10, '🥈', 'Gümüş'], [25, '🥇', 'Altın']];
+const themeRank = (t, p = progress()) => {
+  const l = allStories().filter(s => inTheme(s, t)), n = l.filter(s => isRead(p, s.id)).length, k = THEME_LV.filter(([v]) => n >= v).length, next = THEME_LV[k], from = k ? THEME_LV[k - 1][0] : 0;
+  return { n, all: l.length, k, medal: THEME_LV[k - 1], next, pct: next ? Math.round((n - from) / (next[0] - from) * 100) : 100,
+    text: `${n}/${l.length} izlendi` + (!next ? ' · en üst ustalık' : next[0] > l.length ? ` · ${next[1]} için yeni videolar gerek` : ` · ${next[1]} ${next[2]} için ${next[0] - n} video`) };
+};
 const countryOf = id => DB.countries.find(c => c.id === id);
 const flag = c => `<div class="flag">${(c.colors || []).map(x => `<i style="background:${esc(x)}"></i>`).join('')}</div>`;
 const placeOf = id => DB.places.find(m => m.id === id);
@@ -19,7 +29,7 @@ const CAT_COLOR = {
   korunma: '#2ecc71', icerde: '#c0392b', onsevisme: '#e84393', masaj: '#16a085', yasak: '#3d9970', hamilelik: '#f39c9c',
   hakimiyet: '#b8860b', fetis: '#6c5b7b', riskli: '#e67e22', gunluk: '#a0785a', saklambac: '#7f8c8d', eskort: '#d4af37',
   fantastik: '#5b3cc4', adim: '#27ae60', oyun: '#2980b9', kizlar: '#fd79a8', sikisma: '#a0522d', pembegaz: '#ff69b4',
-  buyume: '#ff8c69', kondomkural: '#00b894', meisove: '#8e2442', tukenmez: '#6c5ce7', gosteri: '#f1c40f', genshin: '#48b0d5', animasyon: '#e8475f', lol: '#c8aa6e', mansion: '#8e5a9b',
+  buyume: '#ff8c69', kondomkural: '#00b894', meisove: '#8e2442', tukenmez: '#6c5ce7', gosteri: '#f1c40f', genshin: '#48b0d5', animasyon: '#e8475f', lol: '#c8aa6e', mansion: '#8e5a9b', sert: '#d7263d',
   tedavi: '#1abc9c', selale: '#0984e3', gazino: '#b03a2e', rekabet: '#f9a825', ego: '#e74c3c', rolplay: '#1f3a93', kirmizi: '#d7263d', izleme: '#0e9aa7', boga: '#7b4a2a',
   tayt: '#ff7043', bacak: '#f4511e', dus: '#3fa7d6', kasik: '#d98c6a', ofis: '#c77f1a', ders: '#7a6bc2', dans: '#d6489a', kulup: '#d63bd6', ikili: '#f78fb3', tatil: '#ff9f80', rahibe: '#8a6fa8', karakol: '#27509b', mulakat: '#4a6fa5', islakoyun: '#4f7cac', sut: '#f2b5a0', mitoloji: '#4a58c9', sukkubus: '#7a2ea8', olcu: '#e08a5a', dikis: '#ff7f7f', anlasma: '#2a9d8f'
 };

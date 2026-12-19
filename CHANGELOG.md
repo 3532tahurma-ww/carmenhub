@@ -64,3 +64,21 @@ Eski oturum notlarından taşındı (2026-12-16). Yazım kuralları için `YAZIM
 2026-12-18 (sw v157, Carmen v1468) `animasyon` 8 yeni hikâye: jessica-02, hancock-02 (devam), faye-01, fujiko-01, tsunade-01, rangiku-01, yor-01, ivy-01 (6 yeni profil). Açık kancalar: Jessica'yla cumartesi düeti, Hancock'un taşlaşan gemisi, Faye'nin bozulacak soğutucusu, Fujiko'nun sahte elması (gece iki, vazo), Tsunade'yle yarın akşamki masa, Rangiku'nun arşiv yazısı, Yor'un perşembe dersi, Ivy'nin bahar tomurcuğu. Profil resimleri: `add-stories.ps1` portreyi hiç çizmiyordu (son 13 karakter resimsizdi), artık `build-portraits -Missing` çalıştırıyor; `portrait-auto.js` 'uçları pembe' ve 'zincir örgü' gibi ifadeleri saç sanmıyor. 284 profilin hepsi denetlendi; 13 eksik + Mercan düzeltildi, figür ve kapakları yeniden çizildi.
 
 2026-12-18 (sw v158, Carmen v1469) ilk siyahi karakterler (kıvırcık, balık etli; beyazın koyu tende görünmesi ana motif): deephug-amara-01, masaj-awa-01, surtme-zuri-01, dans-dalila-01, ikili-amara-01 (Amara + Awa). Yeni mekân Mavi Sürgü; etiketler Siyahi, Kıvırcık, Nijeryalı, Senegalli, Kenyalı. `portrait-auto.js` koyu tenleri tanıyor (abanoz / koyu kahve → Dark, kahverengi ten → Brown). Açık kancalar: Awa çarşamba üst katta, Zuri'nin son pozu ve iddianın hakemliği, Dalila'yla pazartesi karnaval provası.
+
+2026-12-19 (sw v159, Carmen v1470) yeni kategori ❤️‍🔥 `sert` (kurallar/notlar/sert.md): tukenmez'in tersi, kadın anlatıcıyı tamamen boşaltıp yumuşatır. 4 hikâye, 4 yeni profil: sert-mualla-01, sert-perihan-01, sert-cavidan-01, sert-berrak-01. Açık kancalar: Mualla'nın Mersin dönüşü, Perihan'ın sabah kontrolü, Cavidan'ın cuma seansı, Berrak'la final maçı.
+
+2026-12-19 (sw v160, Carmen v1471) 🎭 Temalar: kategorileri aşan etiket grupları (`stories.json` `themes`, sayfa `#/t/<id>`, Keşfet + ana sayfa + video başlığı); 10 tema. Yeni etiket `Yalvarma` ve seri "Taşana Kadar" (Gülfem, 37, alt kat komşusu pastacı): surtme-gulfem-01, onsevisme-gulfem-01, sut-gulfem-01, sert-gulfem-01. Açık kanca: süt yeniden iniyor, 'Aç mısın?'
+
+2026-12-19 (sw v161) alt çubuk üç düğme: Ana sayfa, Keşfet, Seyir. Kişiler Keşfet'in başında, Kitaplık ☰ Daha fazla'nın başında.
+
+2026-12-19 (sw v162, Carmen v1472) renk temalarının arayüzdeki adı "Görünüm" oldu (🎭 Temalar ile karışmasın; kodda `THEMES` aynı). `Yalvarma` temasına iki tek bölümlük: ofis-belgin-01 (redaktör, kelime Nokta), dus-sermin-01 (tesisatçı, kelime Ana vana). Açık kancalar: Belgin'in perşembe "ikinci baskı"sı, Şermin'in takılmayan contası (cuma).
+
+2026-12-19 (sw v163) Seyir: bölüm başına en çok 2 yeni video, aynı kadından 1 (`YOL_NEW`); kalan yerler sırayla yeni tür + tanıdık / devam + sürpriz. Yeniler sonraki bölüme geçerken de alınır (`yolIntake`). `YOL_PLAN` artınca açık bölüm ve sıra bir kez yeniden kurulur (`yolReplan`), biten bölümler kalır. Duman testine `journey` eklendi.
+
+2026-12-19 (sw v164) görünümlerin hepsi baştan açık: `TH_REQ`, `thCheck`, `thIsOpen` ve kilit düğmeleri kaldırıldı. Yeni görünüme açılma şartı konmaz.
+
+2026-12-19 (sw v165) altı yeni görünüm: Süt & Vanilya, Kor, Buğulu Cam, Müsvedde, Gazino, Tam Siyah (`THEMES` + `TH_OWN` + `css/style.css` `html[data-theme=…]`). Üstteki düğme artık seçim penceresi açar (`lookSheet`). Duman testine `looks` (uygulama, kontrast) ve `-Looks` (çoklu ekran görüntüsü) eklendi.
+
+2026-12-19 (sw v166) Seyir 🎭 Tema Kapısı: bölüm sonunda dördüncü kapı; seçilince dört video da o temadan (`yolThemeNext`, `yolThemeDoor`, bölüm adları `YOL_THEME`, bölümde `theme`). Tema ustalığı 3/10/25 izlenen videoda 🥉🥈🥇 (`THEME_LV`, `themeRank`): Koleksiyon, tema sayfası, Keşfet karoları, video bitince bildirim, iki rozet. Yeni temaya `YOL_THEME` satırı eklenir (yoksa ad + bölüm no). `smoke.ps1 -JsFile`: ekran görüntüsünden önce sayfada çalışan betik.
+
+2026-12-19 (sw v168) "Pembe Kâğıt" serisi (Sueda, 4 bölüm, `Yalvarma`): surtme-sueda-02, onsevisme-sueda-01, sut-sueda-01, sert-sueda-01; kelime Silgi. Sueda yazarak yalvartıyor, finalde kendisi konuşuyor; süt, 1931 defterinden ve yalnızca bir gecelik. anlasma-sueda-01 kancası kapandı. Açık kanca: defterdeki beşinci satır, "Sıra bende." (kimin eli?). Not: `Sınıf arkadaşı` etiketi kapağı ve oynatıcıyı okula, "minder" spor salonuna çeker.

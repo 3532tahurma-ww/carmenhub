@@ -138,19 +138,6 @@ function streakHit() {
   LS.set('streak', S);
   return `🔥 ${S.n}. gece` + (msg.length ? ' · ' + msg.join(' · ') : '');
 }
-// 🎨 açılabilir temalar: koşul bir kez sağlanınca kalıcı (LS thOpen)
-const TH_REQ = {
-  gece: () => streak().best >= 7,
-  kirmizi: p => allStories().filter(s => s.category === 'kirmizi' && isRead(p, s.id)).length >= 3,
-  edina: p => allStories().filter(s => s.country === 'edina' && isRead(p, s.id)).length >= 3,
-  saten: () => yolGet().done.some(d => d.medal),
-  telefon: p => allStories().filter(s => isRead(p, s.id)).reduce((a, s) => a + storyPhotos(s).length, 0) >= 5
-};
-function thCheck(p = progress()) {
-  const was = LS.get('thOpen', []), now = Object.keys(TH_REQ).filter(k => was.includes(k) || TH_REQ[k](p));
-  if (now.length !== was.length) LS.set('thOpen', now);
-  return now.filter(k => !was.includes(k));
-}
 const moodOf = s => s.category === 'kirmizi' ? 'kirmizi' : DB.places.some(q => q.id === 'kilise' && (q.stories || []).includes(s.id)) ? 'kilise'
   : s.country === 'edina' ? 'edina' : (s.tags || []).some(t => /^(Havuz|Plaj|Tekne|Mayo)$/.test(t)) ? 'ege' : '';
 function onRead(id, before) {
@@ -163,7 +150,7 @@ function onRead(id, before) {
   LS.set('rlog', Object.fromEntries(Object.entries(L).sort().slice(-60)));
   const g = streakHit();
   if (g) msgs.unshift(g);
-  thCheck(after).forEach(k => msgs.push(`🎨 Yeni tema açıldı: ${THEMES[k][0]} ${THEMES[k][1]}`));
+  themesOf(s).forEach(t => { const r = themeRank(t, after); if (r.k > themeRank(t, before).k) msgs.push(`${r.medal[1]} ${t.name}: ${r.medal[2]} ustalık`); });
   if (msgs.length) toast(msgs.join(' · '));
 }
 const lastSeen = LS.get('seenDay', '');
@@ -275,6 +262,7 @@ function homeShelves(p) {
   const disc = pool.map(s => [Math.random(), s]).sort((a, b) => a[0] - b[0]).slice(0, 10).map(x => x[1]);
   const row = (title, list, extra = '') => list.length ? `<h2 class="sec-title">${title}${extra}</h2><div class="shelf">${list.map(s => card(s, p, r)).join('')}</div>` : '';
   const cats = DB.categories.map(c => [c, byNew.filter(s => s.category === c.id)]).filter(x => x[1].length);
+  const themes = DB.themes.map(t => [t, all.filter(s => inTheme(s, t)).length]).filter(x => x[1]);
   const series = [...new Set(byNew.filter(s => s.series).map(s => s.series))].map(n => {
     const l = all.filter(x => x.series === n).sort((a, b) => (a.part || 0) - (b.part || 0));
     return { n, l, next: l.find(x => !isRead(p, x.id)) || l[0], done: l.filter(x => isRead(p, x.id)).length };
@@ -295,6 +283,7 @@ function homeShelves(p) {
     (series.length ? `<h2 class="sec-title">📚 Seriler</h2><div class="shelf">${series.map(scard).join('')}</div>` : '') +
     (lands ? `<h2 class="sec-title">🌍 Ülkeler</h2><div class="lands">${lands}</div>` : '') +
     row('🎲 Keşfet', disc, ' <button class="btn" id="shuffle">🔀 Karıştır</button>') +
+    (themes.length ? `<h2 class="sec-title">🎭 Temalar</h2><div class="catstrip">${themes.map(([t, n]) => `<a class="chip cc-chip" href="#/t/${encodeURIComponent(t.id)}" style="--cc:${esc(t.color)}">${t.icon} ${esc(t.name)} <small>${n}</small></a>`).join('')}</div>` : '') +
     `<h2 class="sec-title">🗂️ Kategoriler</h2><div class="catstrip">${cats.map(([c, l]) => `<button class="chip cc-chip" data-go-cat="${esc(c.id)}" style="--cc:${catColor(c.id)}">${c.icon} ${esc(c.name)} <small>${l.length}</small></button>`).join('')}</div>` +
     `<div class="actions center"><button class="btn primary" id="show-all">🎬 Tüm videoları listele (${all.length})</button></div>`;
 }

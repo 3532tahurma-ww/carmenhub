@@ -4,9 +4,9 @@
 #   3. search : a word found only deep inside a story text must find that story
 #   4. reader : opens sample stories (-All: every story) and compares the text with stories.json
 #   5. files that failed to load
-# Usage: powershell -ExecutionPolicy Bypass -File tools\smoke.ps1 [-All | -Ids <id>] [-Shot <out.png> [-Page '#/yol']]
+# Usage: powershell -ExecutionPolicy Bypass -File tools\smoke.ps1 [-All | -Ids <id>] [-Shot <out.png> [-Page '#/yol'] [-Looks kor,picker]]  (-Looks: one <out>-<look>.png per look, 'picker' = the look sheet)
 # Exit code 0 = clean, 1 = something to look at, 2 = could not run. (ASCII only, for Windows PowerShell 5.1.)
-param([switch]$All, [string[]]$Ids, [string]$Shot, [string]$Page = '#/')
+param([switch]$All, [string[]]$Ids, [string]$Shot, [string]$Page = '#/', [string]$Looks, [string]$JsFile)
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $root = Split-Path $PSScriptRoot -Parent
@@ -139,8 +139,13 @@ try {
 
   if ($Shot) {
     [void](Invoke-Js "(document.head.insertAdjacentHTML('beforeend','<style>*{animation:none!important;transition:none!important}</style>'),SM.wait(700))")
-    $png = (Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }).data
-    [IO.File]::WriteAllBytes($Shot, [Convert]::FromBase64String($png)); "  screenshot: $Shot"
+    if ($JsFile) { [void](Invoke-Js ([IO.File]::ReadAllText($JsFile, $utf8))) } # page script that prepares the screen
+    foreach ($k in @(if ($Looks) { $Looks -split ',' } else { '' })) {
+      $out = $Shot
+      if ($k) { $out = $Shot -replace '\.png$', "-$k.png"; [void](Invoke-Js $(if ($k -eq 'picker') { "(document.querySelector('#theme').click(),SM.wait(300))" } else { "(applyTheme('$k'),SM.wait(150))" })) }
+      $png = (Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png' }).data
+      [IO.File]::WriteAllBytes($out, [Convert]::FromBase64String($png)); "  screenshot: $out"
+    }
   } else {
     $script:at = 'boot'
     $ms = Invoke-Js "Math.round(performance.getEntriesByType('resource').filter(e=>/\.(json|js|css)/.test(e.name)&&!/\/stories\.json/.test(e.name)).reduce((a,e)=>a+e.encodedBodySize,0)/1024)"
@@ -149,10 +154,84 @@ try {
     $pages = Invoke-Js @'
 [ '#/', '#/cats', '#/people', '#/yol', '#/favs', '#/history', '#/lists', '#/quotes', '#/moments', '#/lib', '#/later', '#/subs', '#/y/kitchen', '#/stats', '#/more', '#/import', '#/health', '#/hooks', '#/rec', '#/idea',
   ...SM.T.profiles.slice(0, 3).concat(SM.T.profiles.filter(p => p.photos).slice(0, 2), SM.T.profiles.slice(-2)).map(p => '#/p/' + p.id),
-  ...(SM.T.countries || []).map(c => '#/c/' + c.id), ...(SM.T.places || []).map(m => '#/m/' + m.id) ]
+  ...(SM.T.countries || []).map(c => '#/c/' + c.id), ...(SM.T.themes || []).map(t => '#/t/' + t.id), ...(SM.T.places || []).map(m => '#/m/' + m.id) ]
 '@
     $bad = @(); foreach ($h in $pages) { $script:at = $h; $r = Invoke-Js "SM.page('$h')"; if ($r) { $bad += "${h}: $r" } }
     Show-Result 'pages' ($bad + @($script:errs)) "$(@($pages).Count) screens"; $script:errs.Clear()
+
+    $script:at = 'looks'
+    $r = Invoke-Js @'
+(async () => {
+  const bad = [], was = LS.get('theme', 'dark'), ks = Object.keys(THEMES), de = document.documentElement;
+  const lum = h => { const c = h.trim().replace('#', ''), f = c.length === 3 ? [...c].map(x => x + x).join('') : c, v = [0, 2, 4].map(i => parseInt(f.slice(i, i + 2), 16) / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  document.querySelector('#theme').click();
+  const tiles = () => [...document.querySelectorAll('.look-card [data-look]')];
+  if (tiles().length !== ks.length) bad.push('picker shows ' + tiles().length + ' of ' + ks.length);
+  for (const k of ks) {
+    tiles().find(x => x.dataset.look === k)?.click();
+    if (de.dataset.theme !== k) { bad.push(k + ' is not applied'); continue; }
+    if (tiles().filter(x => x.classList.contains('on')).map(x => x.dataset.look).join() !== k) bad.push(k + ' is not marked');
+    const g = n => getComputedStyle(de).getPropertyValue(n), n = ratio(g('--text'), g('--card'));
+    if (n < 4.5) bad.push(k + ': text contrast ' + n.toFixed(1));
+  }
+  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+  if (!await SM.until(() => !document.querySelector('.look-card'), 2000)) bad.push('picker does not close');
+  LS.set('theme', was); applyTheme(was);
+  return { bad, info: ks.length + ' looks, picker' };
+})()
+'@
+    Show-Result 'looks' (@($r.bad) + @($script:errs)) $r.info; $script:errs.Clear()
+
+    $script:at = 'journey'
+    $r = Invoke-Js @'
+(() => {
+  const bad = [], keep = LS.get('yol', null), all = allStories(), pid = s => peopleOf(s).map(q => q.id), news = new Set(all.filter(isNewS).map(s => s.id));
+  const check = (c, Y, tag) => {
+    const l = c.tasks.map(t => byId(t.id)), nw = l.filter(s => news.has(s.id)), at = id => l.findIndex(s => s.id === id), before = new Set(Y.done.flatMap(d => d.tasks.map(t => t.id)));
+    if (l.length !== YOL_MAX) bad.push(tag + ': ' + l.length + ' tasks');
+    if (nw.length > YOL_NEW) bad.push(tag + ': ' + nw.length + ' new videos');
+    const w = nw.flatMap(pid); if (new Set(w).size !== w.length) bad.push(tag + ': same woman twice');
+    l.forEach((s, i) => {
+      if (s.follows && byId(s.follows) && !before.has(s.follows) && !isRead(progress(), s.follows) && !(at(s.follows) >= 0 && at(s.follows) < i)) bad.push(tag + ': ' + s.id + ' before ' + s.follows);
+      if (before.has(s.id)) bad.push(tag + ': repeated ' + s.id);
+    });
+  };
+  let most = 0;
+  for (const seed of [1, 77, 4242]) {
+    const Y = { seed, done: [], cur: null, queue: [], acks: [] }, left = () => { const u = yolState(Y).placed; return [...news].filter(id => !u.has(id)).length; };
+    yolIntake(Y); Y.cur = yolMake(Y);
+    let k = 1;
+    for (; k <= 15; k++) { check(Y.cur, Y, 'seed ' + seed + ' ch ' + k); if (!left()) break; Y.done.push(Y.cur); Y.cur = null; yolIntake(Y); Y.cur = yolMake(Y); }
+    if (news.size <= 15 && left()) bad.push('seed ' + seed + ': ' + left() + ' new videos never placed');
+    most = Math.max(most, Math.min(k, 15));
+  }
+  // old layout: chapter 2 full of new videos, one of them skipped -> rebuilt; finished chapter and skip stay
+  const O = { seed: 5, done: [], cur: null, queue: [], acks: [], seen: all.map(s => s.id) };
+  O.done.push(yolMake(O)); const d0 = JSON.stringify(O.done), used = new Set(O.done[0].tasks.map(t => t.id));
+  const n4 = [...news].filter(id => !byId(id).follows && !used.has(id)).slice(0, 4);
+  O.cur = { n: 2, tasks: n4.map(id => ({ type: 'yeni', id })), skip: 1 };
+  yolReplan(O);
+  if (n4.length > 1) { check(O.cur, O, 'replan'); if (O.cur.tasks[O.cur.skip]?.id !== n4[1]) bad.push('replan lost the skipped task'); }
+  if (JSON.stringify(O.done) !== d0) bad.push('replan changed finished chapters');
+  // theme door: every theme that is offered fills the whole chapter, in series order
+  let fit = 0;
+  for (const t of DB.themes) {
+    const Y = { seed: 9, done: [], cur: null, queue: [], acks: [] };
+    yolIntake(Y); Y.cur = yolMake(Y); if (!yolThemeFits(t, Y)) continue;
+    fit++; Y.cur.door = { k: 'theme', id: t.id }; Y.done.push(Y.cur); Y.cur = null; yolIntake(Y); const c = yolMake(Y), before = new Set(Y.done[0].tasks.map(z => z.id)), l = c.tasks.map(z => byId(z.id));
+    if (c.theme !== t.id || l.length !== YOL_MAX || l.some(s => !inTheme(s, t))) bad.push('theme chapter ' + t.id + ' is mixed');
+    l.forEach((s, i) => { if (s.follows && byId(s.follows) && !before.has(s.follows) && !isRead(progress(), s.follows) && !l.slice(0, i).some(q => q.id === s.follows)) bad.push('theme ' + t.id + ': ' + s.id + ' too early'); });
+    if (Y.queue.some(q => l.some(s => s.id === q.id))) bad.push('theme ' + t.id + ': video is still queued');
+  }
+  if (DB.themes.length && !fit) bad.push('no theme can fill a chapter');
+  const big = DB.themes.map(t => [t, all.filter(s => inTheme(s, t))]).find(v => v[1].length >= 25);
+  if (big) for (const [n, k] of [[2, 0], [3, 1], [10, 2], [25, 3]]) if (themeRank(big[0], Object.fromEntries(big[1].slice(0, n).map(s => [s.id, 1]))).k !== k) bad.push('mastery is wrong at ' + n);
+  if (keep) LS.set('yol', keep);
+  return { bad, info: news.size + ' new videos spread over ' + most + ' chapters, ' + fit + ' theme doors' };
+})()
+'@
+    Show-Result 'journey' (@($r.bad) + @($script:errs)) $r.info; $script:errs.Clear()
 
     $script:at = 'search'
     $r = Invoke-Js @'

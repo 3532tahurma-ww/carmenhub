@@ -57,6 +57,10 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Yeni kategoriler:** Büyüme, Güzelleşme, Kondom anlaşması, Şarap, Sarhoşluk, Tükenmez, Gösteri, Seyirci, Tedavi
 
+**Yalvarma:** Yalvarma
+
+**Sert:** Sert, İz bırakma, Boğazına kadar, Karnı şişme, Yumuşatma
+
 **İzleme:** Takip, Yürüyüş, Sıyırma, Ter
 
 **Boğa:** Kocası izliyor

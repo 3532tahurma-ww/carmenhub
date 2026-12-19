@@ -124,8 +124,14 @@ function catsView() {
       const l = sortList(all.filter(s => s.category === c.id), 'new'), s = l.find(x => !isRead(p, x.id)) || l[0];
       return s ? `<a class="ex-cat" href="#/" data-pick="${esc(c.id)}" data-pv="${esc(s.id)}" style="--cc:${catColor(c.id)}"><div class="cover">${coverArt(s)}</div><span><b>${c.icon} ${esc(c.name)}</b><small>${l.length} video${L[c.id] ? ' · 🙈' : ''}</small></span></a>` : '';
     }).join('');
+    const themes = DB.themes.map(t => {
+      const r = themeRank(t, p), l = sortList(all.filter(s => inTheme(s, t)), 'new'), s = l.find(x => !isRead(p, x.id)) || l[0];
+      return s ? `<a class="ex-cat" href="#/t/${encodeURIComponent(t.id)}" data-pv="${esc(s.id)}" style="--cc:${esc(t.color)}"><div class="cover">${coverArt(s)}</div><span><b>${t.icon} ${esc(t.name)}</b><small>${r.medal ? r.medal[1] + ' ' : ''}${r.n ? `${r.n}/${l.length} izlendi` : `${l.length} video`}</small></span></a>` : '';
+    }).join('');
     const lands = DB.countries.map(c => `<a class="cat-tile land" href="#/c/${encodeURIComponent(c.id)}" style="--cc:${esc((c.colors || [])[0] || 'var(--c)')}">${flag(c)}<b>${c.emoji || '🌍'} ${esc(c.name)}</b><small>${all.filter(s => s.country === c.id).length} video</small></a>`).join('');
-    body = `<h2 class="sec-title">🎬 Nerede geçsin?</h2><div class="shelf ex-places">${places.map(([k, lb, n]) => `<a class="ex-pl" href="#/y/${k}" style="${bgStyle(k)}"><b>${lb}</b>${n > 0 ? `<small>${n} video</small>` : ''}</a>`).join('')}</div>
+    body = `<a class="menu-item rec-cta" href="#/people"><span>👩</span><b>Kişiler</b><small>${people().length} karakter, kanallar ve ilişki haritası →</small></a>
+      <h2 class="sec-title">🎬 Nerede geçsin?</h2><div class="shelf ex-places">${places.map(([k, lb, n]) => `<a class="ex-pl" href="#/y/${k}" style="${bgStyle(k)}"><b>${lb}</b>${n > 0 ? `<small>${n} video</small>` : ''}</a>`).join('')}</div>
+      ${themes ? `<h2 class="sec-title">🎭 Temalar</h2><div class="ex-cats">${themes}</div>` : ''}
       <h2 class="sec-title">🗂️ Kategoriler <a class="btn" href="#/" data-pick="all">Tümü (${all.length})</a></h2><div class="ex-cats">${tiles}</div>
       ${DB.places.length ? `<h2 class="sec-title">📍 Bilinen mekânlar</h2><div class="ex-cats sm">${DB.places.map(placeTile).join('')}</div>` : ''}
       ${lands ? `<h2 class="sec-title">🌍 Ülkeler</h2><div class="cat-grid">${lands}</div>` : ''}`;
@@ -135,6 +141,25 @@ function catsView() {
   view.querySelector('.ex-bar').onclick = e => { const b = e.target.closest('[data-ex]'); if (b) set(...b.dataset.ex.split(':')); };
   $('#ex-place').onchange = e => { delete exF.place; set('place', e.target.value); };
   view.querySelectorAll('[data-pick]').forEach(a => a.onclick = () => { cat = a.dataset.pick; showAll = true; });
+}
+// kategorileri aşan tema sayfası: #/t/<tema>
+function themeView(id) {
+  renderCats(false);
+  const t = DB.themes.find(x => x.id === id);
+  if (!t) { view.innerHTML = emptyBox('🎭', 'Tema bulunamadı.'); return; }
+  const l = sortList(allStories().filter(s => inTheme(s, t)), 'new'), rank = themeRank(t);
+  const byCat = DB.categories.map(c => [c, l.filter(s => s.category === c.id)]).filter(x => x[1].length).sort((a, b) => b[1].length - a[1].length);
+  const draw = c => {
+    const at = view.querySelector('.catstrip.one')?.scrollLeft || 0, m = c ? l.filter(s => s.category === c) : l;
+    view.innerHTML = `<h2 class="sec-title"><span class="cdot" style="--cc:${esc(t.color)}"></span>${t.icon} ${esc(t.name)} <small class="meta">(${m.length})</small></h2>
+      ${playBtns(t.name, m.slice(0, 100).map(s => s.id))}${t.desc ? `<p class="cat-desc">${esc(t.desc)}</p>` : ''}
+      <div class="tm-line"><span>${rank.medal ? `${rank.medal[1]} ${rank.medal[2]}` : '🎭 Tema ustalığı'}</span><div class="yh-bar"><i style="width:${rank.pct}%"></i></div><small class="meta">${rank.text}</small></div>
+      ${byCat.length > 1 ? `<div class="catstrip one">${byCat.map(([k, x]) => `<button class="chip cc-chip${k.id === c ? ' on' : ''}" data-tc="${esc(k.id)}" aria-pressed="${k.id === c}" style="--cc:${catColor(k.id)}">${k.icon} ${esc(k.name)} <small>${x.length}</small></button>`).join('')}</div>` : ''}${grid(m, 'Bu temada henüz video yok.', '🎭')}`;
+    const strip = view.querySelector('.catstrip.one'); if (strip) strip.scrollLeft = at;
+    view.querySelectorAll('[data-tc]').forEach(b => b.onclick = () => draw(b.dataset.tc === c ? '' : b.dataset.tc));
+  };
+  draw('');
+  scrollTo(0, 0);
 }
 // bir yerde geçen bütün sahneler: #/y/<yer>
 function sceneView(k) {

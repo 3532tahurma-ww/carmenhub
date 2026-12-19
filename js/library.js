@@ -201,6 +201,7 @@ function moreView() {
   const item = (href, ic, name, sub) => `<a class="menu-item" href="${href}"><span>${ic}</span><b>${name}</b><small>${sub}</small></a>`;
   view.innerHTML = `<h2 class="sec-title">☰ Daha fazla</h2>
     <div class="menu">
+      ${item('#/lib', '📚', 'Kitaplık', 'Devam et, favoriler, listeler, geçmiş')}
       ${item('#/yol', '🗺️', 'Zevk Seyirleri', 'Bölüm bölüm görevler, karakter albümü')}
       ${item('#/rec', '🔮', 'Ne izlesem?', 'Birkaç soru, sana uygun öneriler')}
       ${item('#/stats', '📊', 'İstatistikler', 'İzleme özetin')}
