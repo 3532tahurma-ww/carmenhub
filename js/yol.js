@@ -195,6 +195,7 @@ const YOL_NAMES = {
   animasyon: ['Çizgi Film Gecesi', 'Böyle Çizilmiş', 'Kareden Kareye'],
   lol: ['Sihirdar Vadisi', 'Yeni Skin', 'Runeterra Gecesi'],
   mansion: ['Malikânede Bir Gün', 'Koridorun Sonu', 'Kapı Aralık'],
+  dizi: ['Yeni Bölüm', 'Sezon Arası', 'Jenerikten Sonra'],
   sert: ['Son Damlaya Kadar', 'İz Bırakan Gece', '{ad} Kazanır'],
   tedavi: ['Şifa Saati', 'Reçete', 'Şefkatli Eller'], selale: ['Şelalenin Altında', 'Dışarıda Değil', 'Akıntı'],
   gazino: ['Masada Kural', 'Rulet Döner', 'Tavşan Kulakları'], rekabet: ['Kim Kazanır', 'Yarış Başladı', 'Silahını Seç'],

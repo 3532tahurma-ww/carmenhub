@@ -22,5 +22,13 @@
   "surtme-sueda-02": { "scene": "school", "night": true },
   "onsevisme-sueda-01": { "scene": "home", "night": true },
   "sut-sueda-01": { "scene": "home", "night": true },
-  "sert-sueda-01": { "scene": "home", "night": true }
+  "sert-sueda-01": { "scene": "home", "night": true },
+  "oyun-dimitrescu-01": { "scene": "pub", "night": true },
+  "oyun-ada-01": { "scene": "home", "night": true },
+  "oyun-lara-01": { "scene": "park", "night": true },
+  "animasyon-selina-01": { "scene": "home", "night": true },
+  "oyun-kafka-01": { "scene": "mall", "night": true },
+  "oyun-ivy-01": { "scene": "home", "night": true },
+  "oyun-morrigan-01": { "scene": "home", "night": true },
+  "dizi-lagertha-01": { "scene": "home", "night": true }
 }

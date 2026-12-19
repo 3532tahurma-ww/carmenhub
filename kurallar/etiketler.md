@@ -45,11 +45,13 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Adım adım:** Adım adım
 
-**Oyun:** Genshin, Bağlama, Kumar
+**Oyun:** Genshin, Bağlama, Kumar, Resident Evil, Tomb Raider, Street Fighter, Honkai: Star Rail, Soulcalibur, Darkstalkers
 
-**Animasyon:** Animasyon, One Piece, Şeytan meyvesi, Kulis, Cowboy Bebop, Lupin III, Naruto, Bleach, Spy x Family, Batman, Soygun, Sera
+**Animasyon:** Animasyon, One Piece, Şeytan meyvesi, Kulis, Cowboy Bebop, Lupin III, Naruto, Bleach, Spy x Family, Batman, Castlevania, Evangelion, Soygun, Sera
 
 **Mansion Days:** Mansion Days, Yayın
+
+**Dizi:** Dizi, Vikings
 
 **LoL:** LoL, K/DA, Ruhani Çiçek, Pool Party, Battle Bunny, Coven, Elderwood, Battle Queen
 

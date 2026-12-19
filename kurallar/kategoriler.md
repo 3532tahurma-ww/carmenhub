@@ -66,6 +66,7 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 | `animasyon` | 🎨 Animasyon | Çizgi film ve animeden kaynağında açıkça yetişkin kadınlar (Jessica Rabbit, Nico Robin, Boa Hancock…); `notlar/animasyon.md` geçerli |
 | `lol` | 🦊 League of Legends | Runeterra'nın yetişkin kadınları, skin hattına göre seri (K/DA, Ruhani Çiçek, Pool Party…); `notlar/lol.md` geçerli |
 | `mansion` | 🏰 Mansion Days | Oyundaki malikânenin yetişkin kadınları (Raven, Debbie…): hepsi balık etli, kocaman göğüslü ve kalçalı; kısa hikâyeler. `notlar/mansion.md` geçerli |
+| `dizi` | 📺 Dizi | Dizi dünyalarının kaynağında açıkça yetişkin kadınları, oyuncudan değil kitap/çizgi roman/sagadan (Lagertha…); `notlar/dizi.md` geçerli |
 | `sert` | ❤️‍🔥 Sert | Balık etli, iddialı kadın dopdolu anlatıcıyı tamamen boşaltıp yumuşatır; boğazına kadar alma, izler, her pozisyon, iki delik, şişen karın, küçülen taşaklar (`tukenmez`in tersi). `notlar/sert.md` geçerli |
 
 **Bölme (2026-12-16):** Kalabalık kategoriler bölündü; hiçbirinde 12'den çok hikâye yok. Yeni hikâyede önce dar kategoriye bak (`tayt`, `bacak`, `olcu`…). Bir kategori 15'i geçerse yeniden böl. Taşınan hikâyelerin id'si değişmez (`hamilelik-nur-01` artık `sut` içinde).
