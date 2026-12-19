@@ -223,6 +223,7 @@ const YOL_NAMES = {
   anlasma: ['Önce Masaya Otur', 'Karşı Teklif', '{ad} Şartlarını Söylüyor']
 };
 const YOL_THEME = {
+  bekliyor: ['Sen İşine Bak', 'Hadi Bitir Canım', 'Umurumda Değil'],
   yalvarma: ['Güzel İste', 'Bir Daha Söyle', 'Evet Diyene Kadar'], sut: ['Son Damla Süt', 'Doyana Kadar', 'Ilık ve Tatlı'], iz: ['Yarın Da Görünsün', 'Mor Harita', 'Diş İzi'],
   yumusamadan: ['Bir Tur Daha', 'İnmiyor', 'Sabaha Kadar'], kenarda: ['Daha Değil', 'Bir Nefes Kala', 'Kıyıda Bekle'], ayna: ['Karşıdaki İki Kişi', 'Camda Biz', 'Gözlerini Kaçırma'],
   anac: ['Gel Kucağıma', 'Hepsini Bana Bırak', 'Saçını Okşarken'], yakalanma: ['Ses Çıkarma', 'İnce Duvar', 'Ayak Sesleri'], islak: ['Sırılsıklam', 'Havlu Nerede', 'Damlaya Damlaya'], balik: ['Kucak Dolusu', 'Avuç Taşıran', 'Yumuşak Yer']

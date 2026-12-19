@@ -75,13 +75,17 @@ const COVER = (() => {
   }
   function cutouts(F, { L, d }, id) {
     const k = 10, W = 54 * k, H = 62 * k, pose = POSE[hash(id) % POSE.length], out = {};
-    for (const [x, e] of Object.entries({ c: d.expr, g: 'laugh', s: 'surprised', y: 'shy' })) {
+    for (const [x, e] of Object.entries({ c: d.expr, b: { ...F.exprOf(d.expr), lid: 1 }, g: 'laugh', s: 'surprised', y: 'shy' })) {
       const fl = document.createElement('canvas'), sh = document.createElement('canvas'), cv = document.createElement('canvas'); fl.width = sh.width = cv.width = W; fl.height = sh.height = cv.height = H;
       F.draw(fl.getContext('2d'), W / 2, -TOP * k, 100 * k / L.h, { pose, t: 2, look: L, dir: -1, expr: typeof e === 'object' ? F.exprOf(e) : e });
       const s = sh.getContext('2d'), g = cv.getContext('2d'); s.drawImage(fl, 0, 0); s.globalCompositeOperation = 'source-in'; s.fillStyle = '#4a2236'; s.fillRect(0, 0, W, H);
       g.globalAlpha = .75; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g.drawImage(sh, Math.cos(a) * 1.8, Math.sin(a) * 1.8); } g.globalAlpha = 1; g.drawImage(fl, 0, 0);
       out[x] = cv;
     }
+    // blink: only the pixels that differ from the calm face (a small overlay)
+    const a = out.c.getContext('2d').getImageData(0, 0, W, H).data, bg = out.b.getContext('2d'), m = bg.getImageData(0, 0, W, H);
+    for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - m.data[i]) + Math.abs(a[i + 1] - m.data[i + 1]) + Math.abs(a[i + 2] - m.data[i + 2]) < 8) m.data[i + 3] = 0;
+    bg.putImageData(m, 0, 0);
     return out;
   }
   return { pick, wear, draw, place, cutouts };

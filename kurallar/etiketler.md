@@ -61,6 +61,8 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Yalvarma:** Yalvarma
 
+**Umursamaz:** Umursamaz. Sevişirken başka bir işle uğraşır (telefon, oje, bulmaca). Oyunu baştan kadın kurar ve ister, durdurma kelimesi vardır; bedeni onu ele verir, sonunda maske düşer. Ekranda yalnızca başkalarının videoları olur, kayıt alınmaz; telefondaki kişi sahneyi duymaz.
+
 **Sert:** Sert, İz bırakma, Boğazına kadar, Karnı şişme, Yumuşatma
 
 **İzleme:** Takip, Yürüyüş, Sıyırma, Ter

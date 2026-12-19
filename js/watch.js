@@ -86,7 +86,7 @@ function wtBuild(s, alt) {
   const pk = Object.values(g).slice(-8).filter(l => l.length >= 3 && l.reduce((a, x) => a + wtWords(x.raw), 0) / l.length <= 6).flat();
   pk.forEach(x => { x.d *= 0.75; x.pk = true; });
   if (pk.length) { const last = pk[pk.length - 1]; cues.splice(cues.indexOf(last) + 1, 0, { k: 'breath', d: 1.4, sc: last.sc, para: last.para, html: '' }); }
-  cues.plan = scPlan(s, cues);
+  cues.plan = scPlan(s, cues); cues.chaps = scChaps(cues, cues.plan);
   return cues;
 }
 
@@ -176,8 +176,8 @@ function watch(s, nx, alt, from) {
   const mo = from != null && moments().find(m => m.id === s.id && m.k === from);
   let k = alt ? 0 : from == null ? wtStart(s, cues) : mo ? cues.findIndex(c => c.raw === mo.raw) : from;
   k = Math.min(cues.length - 1, k < 0 ? from : k);
-  const marks = cues.map((c, i) => i && c.sc !== cues[i - 1].sc ? i : 0).filter(Boolean);
-  W = { s, nx, alt, cues, T, total, marks, k: -1, t: T[k], rate: LS.get('wtRate', 1), play: false, ended: false, last: performance.now() };
+  const marks = cues.chaps.slice(1).map(c => c.k);
+  W = { s, nx, alt, cues, T, total, marks, k: -1, ch: -1, t: T[k], rate: LS.get('wtRate', 1), play: false, ended: false, last: performance.now() };
   wtBox.style.setProperty('--cc', catColor(s.category));
   wtBox.innerHTML = `<div class="wt-bg" aria-hidden="true"></div>
     <div class="wt-shade"></div>
@@ -185,10 +185,12 @@ function watch(s, nx, alt, from) {
     <div class="wt-stage"><div class="wt-who" hidden></div><div class="wt-cue"></div></div>
     <div class="wt-fl" aria-hidden="true"></div>
     <div class="wt-ctl"><div class="wt-seek"><input type="range" min="0" max="${total.toFixed(1)}" step="0.1" aria-label="İlerleme">${marks.map(i => `<b style="left:${(T[i] / total * 100).toFixed(2)}%"></b>`).join('')}<span class="wt-ms"></span><div class="wt-tip" hidden></div></div>
-      <div class="wt-row"><button class="wt-b" data-w="prev" title="Önceki sahne">⏮</button><button class="wt-b big" data-w="play" title="Oynat / duraklat"></button><button class="wt-b" data-w="next" title="Sonraki sahne">⏭</button>
-        <span class="wt-time"></span>${alt ? '' : '<button class="wt-b" data-w="moment" title="Bu anı kaydet">🔖</button>'}${voBtn('wt-b')}<button class="wt-b txt" data-w="rate" title="Hız"></button><button class="wt-b" data-w="full" title="Büyüt / küçült">⛶</button></div></div>
+      <div class="wt-row"><button class="wt-b" data-w="prev" title="Önceki bölüm">⏮</button><button class="wt-b big" data-w="play" title="Oynat / duraklat"></button><button class="wt-b" data-w="next" title="Sonraki bölüm">⏭</button>
+        <span class="wt-time"></span>${cues.chaps.length > 1 ? '<button class="wt-b txt wt-chb" data-w="chaps" title="Bölümler (b)"></button>' : ''}${alt ? '' : '<button class="wt-b" data-w="moment" title="Bu anı kaydet">🔖</button>'}${voBtn('wt-b')}<button class="wt-b txt" data-w="rate" title="Hız"></button><button class="wt-b" data-w="full" title="Büyüt / küçült">⛶</button></div></div>
     <div class="wt-mini"><button class="wt-b" data-w="play" title="Oynat / duraklat"></button><button class="wt-b" data-w="dock" title="Kapat">✕</button></div>
+    <div class="wt-chs" hidden><div class="vhead"><b>Bölümler</b><button class="wt-b" data-w="chaps" title="Kapat">✕</button></div>${wtChaps()}</div>
     <div class="wt-end" hidden></div>`;
+  const vc = $('#vchaps'); if (vc) { vc.hidden = cues.chaps.length < 2; vc.innerHTML = wtChaps(); }
   const r = wtQ('input'), sk = wtQ('.wt-seek');
   r.oninput = () => { wtSeek(+r.value); wtTip(W.t / W.total); }; r.onchange = () => { r.blur(); wtTip(null); };
   sk.onpointermove = e => { if (e.pointerType === 'mouse') { const b = sk.getBoundingClientRect(); wtTip((e.clientX - b.left) / b.width); } };
@@ -199,6 +201,23 @@ function watch(s, nx, alt, from) {
   wtSeek(T[k]); wtPlay(true);
   W.raf = requestAnimationFrame(wtTick);
 }
+// --- bölümler: oynatıcıdaki liste ve videonun altındaki şerit ---
+const wtChaps = () => W.cues.chaps.map((c, i) => `<button class="wt-ch" data-ch="${i}"><small>${wtClock(c.t / W.rate)}</small><b>${c.icon} ${c.name}</b>${c.sub ? `<span>${c.sub}</span>` : ''}</button>`).join('');
+const wtChapAt = k => W.cues.chaps.reduce((a, c, i) => c.k <= k ? i : a, 0);
+function wtChapMark(k) {
+  const i = wtChapAt(k), l = W.cues.chaps, b = wtQ('.wt-chb');
+  if (i === W.ch) return;
+  W.ch = i;
+  wtQ('.wt-sc').innerHTML = `${l.length > 1 ? `Bölüm ${i + 1}/${l.length} · ` : ''}${l[i].name}`;
+  if (b) b.innerHTML = `<span>${l[i].name}</span> ☰`;
+  document.querySelectorAll('#watch [data-ch], #vchaps [data-ch]').forEach(x => x.classList.toggle('on', +x.dataset.ch === i));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ch]');
+  if (!b || !W) return;
+  wtSeek(W.cues.chaps[+b.dataset.ch].t); wtPlay(true);
+  if (b.closest('#watch')) wtQ('.wt-chs').hidden = true; else scrollTo({ top: 0, behavior: 'smooth' });
+});
 // ses: cümle okunurken süre cümlenin sonunda bekler, okuma bitince sonrakine geçer; ses alınamazsa süreyle akar
 function wtHush() {
   if (!W) return;
@@ -235,12 +254,15 @@ function wtTick(now) {
 function wtBar() {
   const r = wtQ('input'), left = wtClock((W.total - W.t) / W.rate);
   r.value = W.t; r.style.setProperty('--p', (W.t / W.total * 100) + '%');
+  // yer ya da zaman değişecekse sahne sonunda kararır (sesli okumada cümle bitmeden kararmaz)
+  const nx = W.cues[W.k + 1];
+  wtQ('.wt-bg').classList.toggle('out', !!nx && nx.sc !== W.cues[W.k].sc && W.cues.plan[nx.sc].cut === 'hard' && !W.vo && (W.T[W.k + 1] - W.t) / W.rate < 0.5);
   if (W.left !== left) { W.left = left; wtQ('.wt-time').innerHTML = `<span>${wtClock(W.t / W.rate)} · </span>−${left}`; }
 }
 function wtShow(k) {
   const c = W.cues[k], pv = W.cues[W.k], old = wtQ('.wt-cue'), el = document.createElement('div');
   W.k = k;
-  el.className = `wt-cue k-${c.k}${c.inner ? ' inner' : ''}${c.pk ? ' pk' : ''}`;
+  el.className = `wt-cue k-${c.k}${c.inner ? ' inner' : ''}${c.pk ? ' pk' : ''}${c.card ? ' plc' : ''}`;
   if (c.k === 'photo') {
     el.innerHTML = `<div class="phm" data-raw="${esc(c.raw)}"></div>`;
     phFill(el, W.s); el.querySelector('.ph')?.classList.add('seen');
@@ -248,11 +270,11 @@ function wtShow(k) {
   else { el.innerHTML = c.html; if (c.k === 'text') wtKinetic(el, c); }
   old.replaceWith(el);
   if (!pv || pv.sc !== c.sc) {
-    const bg = wtQ('.wt-bg'), pl = W.cues.plan[c.sc], n = W.cues.plan.length;
+    const bg = wtQ('.wt-bg'), pl = W.cues.plan[c.sc];
     bg.innerHTML = stHtml(W.s, pl, c.sc);
-    bg.classList.remove('cut'); void bg.offsetWidth; bg.classList.add('cut');
-    wtQ('.wt-sc').textContent = `${n > 1 ? `Sahne ${c.sc + 1}/${n} · ` : ''}${pl.label}`;
+    bg.classList.remove('cut', 'soft', 'out'); void bg.offsetWidth; bg.classList.add(pl.cut === 'soft' ? 'soft' : 'cut');
   }
+  wtChapMark(k);
   stCue(wtQ('.wt-bg'), c, k);
   const w = wtQ('.wt-who'), id = c.who?.id || '';
   if (w.dataset.id !== id) { w.dataset.id = id; w.hidden = !id; w.innerHTML = id ? `${[...wtBox.querySelectorAll('.st-p')].some(e => e.dataset.p === id) ? '' : avatar(c.who)}<b>${esc(c.who.name)}</b>` : ''; }
@@ -297,7 +319,7 @@ function wtTip(f) {
   while (k < W.cues.length - 1 && W.T[k + 1] <= t) k++;
   const c = W.cues[k], pl = W.cues.plan[c.sc];
   el.hidden = false; el.style.left = `clamp(105px, ${(f * 100).toFixed(1)}%, calc(100% - 105px))`;
-  el.innerHTML = `<b>${pl.label}${pl.night ? ' · 🌙' : ''}</b> <small>${wtClock(t / W.rate)}</small>${c.k === 'text' ? `<span>${c.html}</span>` : c.k === 'photo' ? '<span>📱 Fotoğraf</span>' : ''}`;
+  el.innerHTML = `<b>${W.cues.chaps[wtChapAt(k)].name}${pl.night ? ' · 🌙' : ''}</b> <small>${wtClock(t / W.rate)}</small>${c.k === 'text' ? `<span>${c.html}</span>` : c.k === 'photo' ? '<span>📱 Fotoğraf</span>' : ''}`;
 }
 function wtMarks() {
   const el = wtQ('.wt-ms');
@@ -332,10 +354,11 @@ function wtAct(a) {
   if (!W) return;
   if (a === 'play') { if (W.ended) wtSeek(0); wtPlay(!W.play); }
   else if (a === 'moment') momentSave();
+  else if (a === 'chaps') { const l = wtQ('.wt-chs'); l.hidden = !l.hidden || !wtQ('.wt-chb'); if (!l.hidden) { const o = l.querySelector('.on'); if (o) l.scrollTop = o.offsetTop - 60; } }
   else if (a === 'dock') { wtPlay(false); wtBox.classList.remove('mini'); }
   else if (a === 'prev') wtScene(-1);
   else if (a === 'next') wtScene(1);
-  else if (a === 'rate') { W.rate = WT_RATES[(WT_RATES.indexOf(W.rate) + 1) % WT_RATES.length]; LS.set('wtRate', W.rate); wtPlay(W.play); wtBar(); }
+  else if (a === 'rate') { W.rate = WT_RATES[(WT_RATES.indexOf(W.rate) + 1) % WT_RATES.length]; LS.set('wtRate', W.rate); wtPlay(W.play); wtBar(); document.querySelectorAll('#watch [data-ch] small, #vchaps [data-ch] small').forEach((x, i) => { x.textContent = wtClock(W.cues.chaps[i % W.cues.chaps.length].t / W.rate); }); }
   else if (a === 'full') wtExpand(!wtBig);
   else if (a === 'go') location.hash = '#/s/' + encodeURIComponent(W.next.id);
   else if (a === 'stay') { W.cd = null; wtQ('.wt-cdl').textContent = 'Sıradaki durduruldu'; wtQ('[data-w="stay"]').remove(); }
@@ -346,7 +369,7 @@ wtBox.onclick = e => {
   const b = e.target.closest('[data-w]');
   if (b) { b.blur(); wtAct(b.dataset.w); return; }
   if (wtBox.classList.contains('mini')) { scrollTo({ top: 0, behavior: 'smooth' }); return; }
-  if (!W || W.ended || e.target.closest('.wt-ctl, .wt-top, .ph')) return;
+  if (!W || W.ended || e.target.closest('.wt-ctl, .wt-top, .wt-chs, .ph')) return;
   const bx = wtBox.getBoundingClientRect(), x = (e.clientX - bx.left) / bx.width, side = x < 0.35 ? -1 : x > 0.65 ? 1 : 0, now = Date.now();
   if (side && now - wtTap < 320) {
     if (!W.multi) { W.multi = true; wtPlay(!W.play); }
@@ -357,10 +380,11 @@ wtBox.onclick = e => {
 wtBox.onpointermove = e => { if (W && e.pointerType === 'mouse') wtWake(); };
 addEventListener('keydown', e => {
   if (wtBox.hidden || wtBlocked() || document.querySelector('.gl-sheet') || (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.type !== 'range')) return;
+  if (e.key === 'Escape' && W && !wtQ('.wt-chs').hidden) { wtAct('chaps'); return; }
   if (e.key === 'Escape' && wtBig) { wtExpand(false); return; }
   if (!W || e.ctrlKey || e.metaKey || e.altKey) return;
   if ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button, a, summary')) return;
-  const a = { ' ': () => wtAct('play'), ArrowLeft: () => wtJump(-10), ArrowRight: () => wtJump(10), f: () => wtAct('full'), k: () => wtAct('moment'), m: voToggle }[e.key];
+  const a = { ' ': () => wtAct('play'), ArrowLeft: () => wtJump(-10), ArrowRight: () => wtJump(10), f: () => wtAct('full'), k: () => wtAct('moment'), b: () => wtAct('chaps'), m: voToggle }[e.key];
   if (a) { e.preventDefault(); a(); }
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden && W) wtPlay(false); });
@@ -467,6 +491,7 @@ function videoView(h) {
       <h1>${esc(s.title)}</h1>
       ${kickerHtml(s)}
       <div class="meta">▶ ${mins(s)} dk${s.date ? ' · ' + esc(s.date) : ''}${read ? ' · ✓ izlendi' : ''}</div>
+      <div id="vchaps" class="vchaps" hidden></div>
       <div class="r-actions">
         <button class="ibtn" id="fav" title="Favori">${favs().includes(s.id) ? '🧡' : '🤍'}</button>
         <button class="ibtn" id="addlist" title="Listeye ekle">📚</button>

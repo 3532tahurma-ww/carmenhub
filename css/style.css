@@ -933,7 +933,7 @@ body.watching #toast { z-index: 46; bottom: auto; top: calc(70px + env(safe-area
 #watch, #shorts { --text: #f5eff1; --muted: #b9adb2; --card: #1a1517; --line: #ffffff2e; position: fixed; inset: 0; z-index: 45; overflow: hidden; background: #070506; color: var(--text); user-select: none; -webkit-user-select: none; }
 #watch .btn:not(.primary), #shorts .btn:not(.primary) { background: #ffffff1f; color: #fff; border-color: transparent; }
 .wt-bg { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(160deg, color-mix(in srgb, var(--cc) 45%, #000), #070506 75%); }
-.wt-bg.cut { animation: wt-cut 1.5s ease; }
+.wt-bg.cut { animation: wt-cut 1.5s ease; } .wt-bg.soft { animation: wt-soft .7s ease; } .wt-bg.out { animation: none; opacity: 0; transition: opacity .45s ease; } @keyframes wt-soft { from { opacity: .35; } }
 .wt-blur { position: absolute; inset: -40px; filter: blur(26px) brightness(.5); }
 .wt-kb { position: absolute; inset: 0; animation: wt-kb0 40s ease-in-out infinite alternate; }
 .wt-kb[data-m="1"] { animation-name: wt-kb1; } .wt-kb[data-m="2"] { animation-name: wt-kb2; } .wt-kb[data-m="3"] { animation-name: wt-kb3; }
@@ -1031,16 +1031,22 @@ body.watching #toast { z-index: 46; bottom: auto; top: calc(70px + env(safe-area
 @container (max-height: 520px) { .wt-stage, #watch.idle .wt-stage { top: 56px; bottom: 92px; gap: 6px; } .wt-who .ava { width: 34px; height: 34px; font-size: 15px; } .wt-cue.k-title { gap: 4px; } .wt-cue.k-title span { font-size: 14px; } }
 
 /* layered stage (js/scenes.js) */
-.st-cam { position: absolute; inset: 0; transition: transform 5s cubic-bezier(.3, .1, .3, 1); }
+.st-cam { position: absolute; inset: 0; transition: transform 4.5s cubic-bezier(.12, .8, .25, 1), transform-origin 1.6s cubic-bezier(.12, .8, .25, 1); }
 .st-b { position: absolute; inset: -3%; background-size: cover; background-position: center; filter: brightness(.68); }
 .st-tint { position: absolute; inset: 0; background: linear-gradient(100deg, color-mix(in srgb, var(--cc) 50%, transparent), transparent 60%); }
 .st-cast { position: absolute; inset: 0; }
 .st-p { position: absolute; bottom: 0; left: 79%; height: 92%; aspect-ratio: 54/62; transform: translateX(-50%); transition: filter .6s; filter: brightness(.86); }
-.st-p img { width: 100%; height: 100%; display: block; transform-origin: 50% 100%; animation: st-breathe 4.6s ease-in-out infinite alternate; }
+.st-h { position: relative; width: 100%; height: 100%; transform-origin: 50% 100%; animation: st-breathe 4.6s ease-in-out infinite alternate; }
+.st-p img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.st-p.talk .st-h { animation: st-breathe 4.6s ease-in-out infinite alternate, st-talk 1.7s ease-in-out infinite; }
+@keyframes st-talk { 0%, 100% { translate: 0 0; rotate: 0deg; } 25% { translate: 0 -.5%; rotate: -.5deg; } 55% { translate: 0 .2%; rotate: .4deg; } 75% { translate: 0 -.3%; rotate: 0deg; } }
+.st-f.in { animation: st-face .35s ease; } @keyframes st-face { from { opacity: 0; } }
+.st-bl { opacity: 0; animation: st-blink var(--b, 4.5s) linear var(--bd, 0s) infinite; } .st-p:not([data-x="c"]) .st-bl { display: none !important; }
+@keyframes st-blink { 0%, 95.4% { opacity: 0; } 96%, 98.6% { opacity: 1; } 99.2%, 100% { opacity: 0; } }
 .st-p.on { filter: none; z-index: 2; } .st-p.off { filter: brightness(.5); }
 .n2 .st-p { height: 86%; } .n2 .p0 { left: 78%; } .n2 .p1 { left: 22%; }
 .n3 .st-p { height: 80%; } .n3 .p0 { left: 84%; } .n3 .p1 { left: 16%; } .n3 .p2 { left: 50%; height: 72%; }
-.p1 img { animation-delay: -2s; } .p2 img { animation-delay: -3.4s; }
+.p1 .st-h { animation-delay: -2s; } .p2 .st-h { animation-delay: -3.4s; }
 @keyframes st-breathe { from { transform: none; } to { transform: scale(1.012, 1.02) rotate(.4deg); } }
 .st-fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .st-fx i { position: absolute; left: var(--x); top: var(--y); border-radius: 50%; }
@@ -1056,9 +1062,20 @@ body.watching #toast { z-index: 46; bottom: auto; top: calc(70px + env(safe-area
 @keyframes sf-rain { to { -webkit-mask-position: 0 92px; mask-position: 0 92px; } }
 .sf-candle { background: radial-gradient(circle at 20% 85%, #ffb04a88, transparent 45%), radial-gradient(circle at 90% 75%, #ff8c3a55, transparent 40%); animation: sf-candle 1.7s ease-in-out infinite alternate; }
 @keyframes sf-candle { 0% { opacity: .7; } 30% { opacity: 1; } 55% { opacity: .78; } 80% { opacity: .95; } 100% { opacity: .62; } }
-#watch.paused .st-fx, #watch.paused .st-fx i, #watch.paused .st-p img { animation-play-state: paused; }
+#watch.paused .st-fx, #watch.paused .st-fx i, #watch.paused .st-h, #watch.paused .st-bl { animation-play-state: paused; }
 @container (max-aspect-ratio: 4/5) { .st-p { height: auto; width: 88%; left: 60%; } .n2 .st-p { height: auto; width: 68%; } .n3 .st-p { height: auto; width: 56%; } .n3 .p2 { width: 50%; } .st-cast { bottom: 16%; } }
-@media (prefers-reduced-motion: reduce) { .st-cam { transition: none; } .st-fx, .st-fx i, .st-p img { animation: none !important; } .sf-snow i { top: var(--y); } }
+@media (prefers-reduced-motion: reduce) { .st-cam { transition: none; } .st-fx, .st-fx i, .st-h, .st-p img { animation: none !important; } #watch .wt-bg { animation: none; transition: none; } .sf-snow i { top: var(--y); } }
+
+/* place / time card, chapters */
+.wt-cue.plc { display: grid; gap: 6px; color: #fff; font: italic 600 clamp(24px, 7cqw, 50px)/1.15 var(--serif); animation: wt-card 2.2s ease both; } .wt-cue.plc small { font: 500 14px/1.3 system-ui, sans-serif; opacity: .8; }
+@keyframes wt-card { 0% { opacity: 0; letter-spacing: .06em; } 25%, 80% { opacity: 1; } 100% { opacity: 0; letter-spacing: 0; } }
+#watch.paused .wt-cue.plc { animation: none; } @media (prefers-reduced-motion: reduce) { .wt-cue.plc { animation: none; } }
+.wt-chb { max-width: 190px; overflow: hidden; display: flex; align-items: center; gap: 6px; } .wt-chb span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.4; }
+.wt-chs { position: absolute; z-index: 4; top: 0; right: 0; bottom: 0; width: min(340px, 100%); overflow: auto; padding: calc(12px + env(safe-area-inset-top)) 12px 12px; background: #0c090be8; }
+.wt-ch { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 2px 8px; width: 100%; padding: 9px 10px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.wt-ch small { color: var(--c); font-variant-numeric: tabular-nums; line-height: 1.5; } .wt-ch b { line-height: 1.35; } .wt-ch span { grid-column: 2; font-size: 12px; opacity: .7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .wt-ch.on { background: color-mix(in srgb, var(--c) 24%, transparent); } .wt-ch:focus-visible { outline: 2px solid var(--c); outline-offset: -2px; }
+.vchaps { display: flex; gap: 8px; margin: 0 0 14px; overflow-x: auto; scrollbar-width: thin; } .vchaps[hidden] { display: none; } .vchaps .wt-ch { flex: 0 0 210px; align-content: start; background: var(--card); } .vchaps .wt-ch.on { background: color-mix(in srgb, var(--c) 24%, var(--card)); } .vchaps .wt-ch b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#watch.inline.mini .wt-chs { display: none; } @container (max-width: 560px) { .wt-chb { max-width: 46px; } .wt-chb span { display: none; } }
 
 /* seek tip, moments, mini player */
 .wt-seek .mm { background: #ffc93c; height: 12px; top: 7px; }
@@ -1088,7 +1105,7 @@ a[href^="#/s/"] { -webkit-touch-callout: none; }
 .rl { --text: #f5eff1; --muted: #b9adb2; position: relative; container-type: size; overflow: hidden; background: #070506; color: var(--text); user-select: none; -webkit-user-select: none; }
 .rl .wt-shade { background: radial-gradient(ellipse at center, #0009, #0003 75%), linear-gradient(#0008, transparent 25%, transparent 60%, #000c); }
 .rl .wt-stage { top: 26px; bottom: 20px; padding: 0 16px; } .rl .btn:not(.primary) { background: #ffffff1f; color: #fff; border-color: transparent; }
-.rl.paused .st-p img, .rl.paused .st-fx i, .rl.paused .rl-seg i { animation-play-state: paused !important; }
+.rl.paused .st-h, .rl.paused .st-bl, .rl.paused .st-fx i, .rl.paused .rl-seg i { animation-play-state: paused !important; }
 .rl-seg { position: absolute; z-index: 2; top: 8px; left: 10px; right: 10px; display: flex; gap: 4px; } .rl-seg i { flex: 1; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #fff 50%, #ffffff4d 50%) 100% 0 / 200% 100%; } .rl-seg i.ok { background-position: 0 0; }
 @keyframes rl-seg { from { background-position: 100% 0; } to { background-position: 0 0; } }
 .rl-lb { position: absolute; z-index: 2; left: 12px; bottom: 10px; font-size: 13px; } .rl-lb a { color: #fff; }

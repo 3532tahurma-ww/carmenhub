@@ -1,4 +1,11 @@
 {
+  "fetis-pelin-01": { "scene": "home", "night": true },
+  "romantik-suna-01": { "scene": "home", "night": true },
+  "romantik-suna-02": { "scene": "home", "night": true },
+  "romantik-suna-03": { "scene": "kitchen", "night": false },
+  "romantik-suna-04": { "scene": "home", "night": true },
+  "romantik-suna-05": { "scene": "home", "night": true },
+  "romantik-suna-06": { "scene": "home", "night": true },
   "tedavi-dilara-01": { "scene": "gym", "night": true },
   "masaj-selma-02": { "scene": "spa", "night": true },
   "ego-tugce-01": { "scene": "gym", "night": true },

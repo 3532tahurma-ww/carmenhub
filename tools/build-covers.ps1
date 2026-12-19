@@ -1,7 +1,7 @@
 # CarmenHub - draws story covers with Carmen's anime figure engine (..\Carmen\js\figure.js, 'kyo' style)
 # Characters look as in their portraits (portrait-auto.js + portraits.json); cover-auto.js picks the scene, covers.json (story id -> scene, night, pose, expr) overrides it (also outfit, colors).
 # Output: img\c\<story id>.webp (960x540). Run tools\build-data.ps1 before.
-# -Layers: the player's stage instead of covers: img\b\<place>-d|n.webp (1280x720) and img\f\<profile id>-c|g|s|y.webp (transparent, calm / laughing / surprised / shy); -Ids are profile ids then.
+# -Layers: the player's stage instead of covers: img\b\<place>-d|n.webp (1280x720) and img\f\<profile id>-c|g|s|y|b.webp (transparent, calm / laughing / surprised / shy / blink overlay); -Ids are profile ids then.
 # Usage: powershell -ExecutionPolicy Bypass -File tools\build-covers.ps1 [-Layers] [-Ids a,b | -Missing]   (ASCII only, for Windows PowerShell 5.1.)
 param([string[]]$Ids, [switch]$Missing, [switch]$Layers)
 $ErrorActionPreference = 'Stop'
@@ -20,13 +20,14 @@ $dir = if ($Layers) { "$root\img\f" } else { "$root\img\c" }; foreach ($x in 'c'
 $work = Join-Path $env:TEMP ('chub-covers-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
 [void](New-Item -ItemType Directory $work)
 [IO.File]::WriteAllText("$work\figure.js", $src.Replace($exp, 'return { scene, sceneLight, draw, look, poseOf,'), $utf8)
-$have = @(Get-ChildItem "$dir\*.webp" | Where-Object { -not $Layers -or $_.BaseName -match '-y$' } | ForEach-Object { if ($Layers) { $_.BaseName -replace '-y$', '' } else { $_.BaseName } })
+$have = @(Get-ChildItem "$dir\*.webp" | Where-Object { -not $Layers -or $_.BaseName -match '-b$' } | ForEach-Object { if ($Layers) { $_.BaseName -replace '-b$', '' } else { $_.BaseName } })
 $want = if ($Ids) { '["' + ((($Ids -join ',') -split ',') -join '","') + '"]' } else { 'null' }
 $skip = if ($Missing -and $have.Count) { '["' + ($have -join '","') + '"]' } else { '[]' }
 $over = if (Test-Path "$root\covers.json") { [IO.File]::ReadAllText("$root\covers.json", $utf8) } else { '{}' }
 $texts = (Get-ChildItem "$root\data\text\*.json" | ForEach-Object { [IO.File]::ReadAllText($_.FullName, $utf8) }) -join ','
 $colors = [regex]::Match([IO.File]::ReadAllText("$root\js\data.js", $utf8), 'const CAT_COLOR = \{[\s\S]*?\};').Value
 [IO.File]::WriteAllText("$work\data.js", "const DB = $([IO.File]::ReadAllText("$root\data\index.json", $utf8));`nconst POVER = $([IO.File]::ReadAllText("$root\portraits.json", $utf8)), COVER_OVER = $over;`nconst TXT = Object.assign({}, $texts);`nconst WANT = $want, SKIP = $skip, LAYERS = $(if ($Layers) { 'true' } else { 'false' });`n$colors", $utf8)
+Copy-Item "$root\js\scenes.js", "$PSScriptRoot\portrait-auto.js", "$PSScriptRoot\cover-auto.js" $work # a long run is not affected by edits
 $page = @'
 <!doctype html><meta charset="utf-8"><body>
 <script>var Stories = {};</script><script src="figure.js"></script><script src="data.js"></script><script src="__PLACES__"></script><script src="__AUTO__"></script><script src="__COVER__"></script>
@@ -74,7 +75,7 @@ else for (const s of list) {
 document.body.insertAdjacentHTML('beforeend', '<pre id=' + 'err>' + err.join('\n') + '</pre><pre id=' + 'log>' + log.join('\n') + '</pre><p id=' + 'n>' + list.length + '</p>');
 </script>
 '@
-[IO.File]::WriteAllText("$work\p.html", $page.Replace('__PLACES__', ([Uri]"$root\js\scenes.js").AbsoluteUri).Replace('__AUTO__', ([Uri]"$PSScriptRoot\portrait-auto.js").AbsoluteUri).Replace('__COVER__', ([Uri]"$PSScriptRoot\cover-auto.js").AbsoluteUri), $utf8)
+[IO.File]::WriteAllText("$work\p.html", $page.Replace('__PLACES__', 'scenes.js').Replace('__AUTO__', 'portrait-auto.js').Replace('__COVER__', 'cover-auto.js'), $utf8)
 $code = 0; $total = 0; $step = if ($Layers) { 12 } else { 30 }
 try {
   for ($a = 0; ; $a += $step) {
@@ -84,7 +85,7 @@ try {
     $n = [regex]::Match($dom, '<p id="n">(\d+)</p>')
     if (-not $n.Success) { "  [FAIL] page script stopped (batch $a)"; $code = 1; break }
     $m = [regex]::Matches($dom, 'data-f="([^"]+)" src="data:image/webp;base64,([^"]+)"')
-    foreach ($x in $m) { [IO.File]::WriteAllBytes("$root\img\$($x.Groups[1].Value.Replace('/', '\')).webp", [Convert]::FromBase64String($x.Groups[2].Value)) }
+    foreach ($x in $m) { $f = "$root\img\$($x.Groups[1].Value.Replace('/', '\')).webp"; if ($Missing -and (Test-Path $f)) { continue }; [IO.File]::WriteAllBytes($f, [Convert]::FromBase64String($x.Groups[2].Value)) } # -Missing never replaces a file
     $total += $m.Count
     $e = [regex]::Match($dom, '<pre id="err">([\s\S]*?)</pre>').Groups[1].Value.Trim(); if ($e) { "  [FAIL] $e"; $code = 1 }
     if ($Ids) { [regex]::Match($dom, '<pre id="log">([\s\S]*?)</pre>').Groups[1].Value }

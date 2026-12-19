@@ -258,6 +258,7 @@ try {
     if (t !== src) out.push(s.id + ': subtitles differ from the story text');
     if (c.some(x => !c.plan[x.sc] || !SC_PLACES[c.plan[x.sc].place])) out.push(s.id + ': scene without a place');
     const nf = c.plan.flatMap(x => x.cast).find(q => !figUrl(q.id)); if (nf) out.push(s.id + ': no figure for ' + nf.id + ' (build-covers.ps1 -Layers -Missing)');
+    if (!c.chaps.length || c.chaps[0].k || c.chaps.some((x, i) => !x.name || SM.bad(x.name + x.sub) || i && x.t <= c.chaps[i - 1].t)) out.push(s.id + ': bad chapters');
     if (c.some(x => !(x.d > 0) || SM.bad(x.html || ''))) out.push(s.id + ': bad subtitle');
   });
   const s = SM.T.stories.find(x => x.follows), id = encodeURIComponent(s.id);
@@ -269,6 +270,8 @@ try {
   if (!document.querySelector('#watch .st-p img')) out.push('no layered stage');
   const sb = document.querySelector('.vch [data-sub]'); sb.click(); if (!subs()[sb.dataset.sub]) out.push('subscribe does not work');
   const qa = document.querySelector('#vlist [data-qadd]'); qa.click(); if (!W.nx || W.nx.x.id !== qa.dataset.qadd) out.push('queue does not come next'); qa.click();
+  if (!document.querySelector('#watch .st-bl')) out.push('no blink overlay (build-covers.ps1 -Layers -Missing)');
+  const cb = [...document.querySelectorAll('#watch .wt-ch')]; if (cb.length < 2) out.push('no chapters'); else { const i = cb.length - 1; cb[i].click(); if (W.k !== W.cues.chaps[i].k || !document.querySelector('#vchaps .wt-ch.on') || W.ch !== i) out.push('chapter does not open'); }
   wtSeek(W.total / 3); momentSave(); if (moments().length !== 1) out.push('moment not saved'); wtSeek(0);
   const t0 = W.t; await SM.wait(600); if (!(W.t > t0)) out.push('player does not advance');
   wtSeek(W.total / 2); const k = W.k; location.hash = '#/'; await SM.wait(300);
