@@ -7,4 +7,5 @@
 - **Sonrası:** Makine bakım yapar: su, serin jel, battaniye.
 - **İsimler:** Bilimkurgu adları (Nyx, Xenara…). Rakam kullanılmaz, uygulama "Vega-7" biçimini tanımaz; iki kelimelik ad olur (Vega Orion).
 - **Seri "Çelik Eller":** Aynı kod elden ele geçer: ORFE (Nyx) → Hergele (Roxa) → ödünç kasa ve numune 17 (Xenara) → Halka-7 (Vega).
+- **Alt seri "Tam Yük" (çoklu penis):** 6–12 penis, hepsi ayrı hortumlu; ağız, vajina, anüs, meme arası, eller aynı anda, kalanlar tende sürtünüp bekler. Anüsteki başka yere girmez. Ağzı dolu olan konuşamaz: durdurma kelimesinin yanında hep bir el işareti olur (topu bırakmak, halkayı çekmek). Her penisin nerede olduğu izlenebilmeli; finalde üstüne yağan döl, ardından yıkama ve bakım.
 - Her hikâyede başka bir oyun: puan, meydan okuma, rapor, ağırlıksızlık.

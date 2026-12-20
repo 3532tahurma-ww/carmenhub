@@ -67,7 +67,7 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Programlar:** Podcast, ChoiseOne, Doğru mu Cesaret mi (her biri kendi temasını açar)
 
-**Bilimkurgu:** Makine, Mekanik kollar, Kadın anlatıcı, Yerçekimsiz
+**Bilimkurgu:** Makine, Mekanik kollar, Kadın anlatıcı, Yerçekimsiz, Çoklu penis, Üstüne yağmur, Tam dolu
 
 **İzleme:** Takip, Yürüyüş, Sıyırma, Ter
 

@@ -1,4 +1,7 @@
 {
+  "bilimkurgu-lyra-01": { "scene": "cinema", "night": true },
+  "bilimkurgu-andromeda-01": { "scene": "beach", "night": true },
+  "bilimkurgu-nyx-02": { "scene": "elevator", "night": true },
   "bilimkurgu-nyx-01": { "scene": "hospital", "night": true },
   "bilimkurgu-roxa-01": { "scene": "club", "night": true },
   "bilimkurgu-xenara-01": { "scene": "hospital", "night": true },
