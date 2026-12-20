@@ -67,6 +67,8 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Programlar:** Podcast, ChoiseOne, Doğru mu Cesaret mi (her biri kendi temasını açar)
 
+**Bilimkurgu:** Makine, Mekanik kollar, Kadın anlatıcı, Yerçekimsiz
+
 **İzleme:** Takip, Yürüyüş, Sıyırma, Ter
 
 **Boğa:** Kocası izliyor

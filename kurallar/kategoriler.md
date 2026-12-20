@@ -69,6 +69,7 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 | `dizi` | 📺 Dizi | Dizi dünyalarının kaynağında açıkça yetişkin kadınları, oyuncudan değil kitap/çizgi roman/sagadan (Lagertha…); `notlar/dizi.md` geçerli |
 | `sert` | ❤️‍🔥 Sert | Balık etli, iddialı kadın dopdolu anlatıcıyı tamamen boşaltıp yumuşatır; boğazına kadar alma, izler, her pozisyon, iki delik, şişen karın, küçülen taşaklar (`tukenmez`in tersi). `notlar/sert.md` geçerli |
 | `program` | 🎬 Programlar | Yayın formatları, her biri dizi + tema: 🎙️ Podcast "Yastık Payı", 🏆 ChoiseOne, 🔥 Doğru mu, Cesaret mi; `notlar/program.md` geçerli |
+| `bilimkurgu` | 🦾 Bilimkurgu | Anlatıcı kadın; partneri kendi yönettiği makine (mekanik kollar, büyüyüp küçülen penis, sentetik döl). `notlar/bilimkurgu.md` geçerli |
 
 **Bölme (2026-12-16):** Kalabalık kategoriler bölündü; hiçbirinde 12'den çok hikâye yok. Yeni hikâyede önce dar kategoriye bak (`tayt`, `bacak`, `olcu`…). Bir kategori 15'i geçerse yeniden böl. Taşınan hikâyelerin id'si değişmez (`hamilelik-nur-01` artık `sut` içinde).
 
