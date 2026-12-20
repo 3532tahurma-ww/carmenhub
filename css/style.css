@@ -1110,7 +1110,14 @@ a[href^="#/s/"] { -webkit-touch-callout: none; }
 @keyframes rl-seg { from { background-position: 100% 0; } to { background-position: 0 0; } }
 .rl-lb { position: absolute; z-index: 2; left: 12px; bottom: 10px; font-size: 13px; } .rl-lb a { color: #fff; }
 .mom-rl { aspect-ratio: 16/9; max-height: 70vh; width: 100%; margin: 10px 0 16px; border-radius: 14px; cursor: pointer; }
-.sh > .rl { position: absolute; inset: 0; cursor: pointer; } .sh .rl .wt-stage { top: 70px; bottom: 170px; } .sh .rl-seg { left: 68px; right: 16px; top: calc(30px + env(safe-area-inset-top)); } .sh-foot { z-index: 2; } .sh-foot .ibtn { border: 0; background: #ffffff1f; color: #fff; }
+.sh > .rl { position: absolute; inset: 0; cursor: pointer; } .sh .rl .wt-stage { top: 70px; bottom: calc(210px + env(safe-area-inset-bottom)); } .sh .rl-seg { left: 68px; right: 16px; top: calc(30px + env(safe-area-inset-top)); } .sh-foot { z-index: 2; right: 76px; }
+.sh { touch-action: manipulation; }
+.sh-side { position: absolute; z-index: 2; right: 14px; bottom: calc(24px + env(safe-area-inset-bottom)); display: grid; gap: 12px; }
+#shorts .sh-side > button { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #ffffff1f; color: #fff; font-size: 20px; display: grid; place-items: center; }
+.sh-who { display: flex; flex-wrap: wrap; gap: 6px 14px; } .sh-who a { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; } .sh-who .ava { width: 36px; height: 36px; font-size: 15px; }
+.sh-hrt { position: absolute; z-index: 3; font-size: 84px; line-height: 1; translate: -50% -50%; pointer-events: none; animation: sh-hrt .8s ease both; }
+@keyframes sh-hrt { 0% { opacity: 0; transform: scale(.4); } 25% { opacity: 1; transform: scale(1.15); } 60% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: translateY(-40px); } }
+@media (prefers-reduced-motion: reduce) { .sh-hrt { animation: none; } }
 
 /* channel */
 .ch-ban { position: relative; margin: -22px -18px 0; } .ch-ban .rl { aspect-ratio: 16/9; max-height: 420px; width: 100%; border-radius: 18px 18px 0 0; cursor: pointer; } .ch-ban > .btn { position: absolute; left: 16px; bottom: 16px; z-index: 2; }

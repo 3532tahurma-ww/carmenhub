@@ -333,8 +333,7 @@ function homeShelves(p) {
   const lands = DB.countries.map(c => `<a class="land-banner" href="#/c/${encodeURIComponent(c.id)}" style="--f1:${esc(c.colors?.[0] || '#555')};--f2:${esc(c.colors?.[1] || '#999')};--f3:${esc(c.colors?.[2] || '#333')}">
     ${flag(c)}<b>${c.emoji || '🌍'} ${esc(c.name)}</b><small>${c.capital ? 'Başkent ' + esc(c.capital) + ' · ' : ''}${all.filter(s => s.country === c.id).length} video →</small></a>`).join('');
   const recAsk = `<a class="menu-item rec-cta" href="${LS.get('rec', null) ? '#/rec/sonuc' : '#/rec'}"><span>🔮</span><b>Ne izlesem?</b><small>${LS.get('rec', null) ? 'Önerilerine bak →' : 'Birkaç soru, sana uygun öneriler →'}</small></a>`;
-  const shortsAsk = `<a class="menu-item rec-cta" href="#/kisalar"><span>🎞️</span><b>Kısalar</b><small>Kaydır, beğendiğini izle →</small></a>`;
-  return nightCards(p) + hero(featPool[Math.floor(Math.random() * featPool.length)]) + `<div class="ctas">${yolCard()}${recAsk}${shortsAsk}</div>` +
+  return nightCards(p) + hero(featPool[Math.floor(Math.random() * featPool.length)]) + `<div class="ctas">${yolCard()}${recAsk}</div>` +
     (wl.length + cont.length ? `<h2 class="sec-title">▶ İzlemeye devam et</h2><div class="shelf">${[...wl, ...cont.map(s => [s, p[s.id]])].map(([s, q]) => card(s, p, r, q)).join('')}</div>` : '') +
     nwHome(p) +
     row('🔔 Aboneliklerin', subFeed(p).slice(0, 12)) +

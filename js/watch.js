@@ -392,15 +392,70 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && W) 
 // --- 🎞️ kısalar: dikey kaydırmalı, her hikâyeden birkaç cümle ---
 const shBox = document.createElement('div');
 shBox.id = 'shorts'; shBox.hidden = true; shBox.tabIndex = -1; document.body.append(shBox);
-let shList = [], shAt = 0, shTop = 0, shBusy = false;
+let shRest = [], shPast = [], shTop = 0, shBusy = false, shTap = 0, shTapT;
 const shSeen = new IntersectionObserver(es => es.forEach(e => {
   const el = e.target;
-  if (e.isIntersecting && !el._r) el._r = reel(el.querySelector('.rl'), el._q, { loop: true });
-  else if (!e.isIntersecting && el._r) { el._r.stop(); el._r = null; el.querySelector('.rl').classList.remove('paused'); }
+  if (e.isIntersecting && !el._r) {
+    el._at = Date.now(); el._k = -1; el._full = false; shSaw(el._s.id);
+    el._r = reel(el.querySelector('.rl'), el._q, { loop: true, on: k => {
+      if (k < el._k) el._full = true; // başa sardı
+      el._k = k; el.querySelector('[data-shgo]').href = `#/s/${encodeURIComponent(el._s.id)}~${el._q[k].at}`;
+    } });
+  } else if (!e.isIntersecting && el._r) {
+    el._r.stop(); el._r = null; el.querySelector('.rl').classList.remove('paused');
+    if (el._full) shLearn(el._s, 1); else if (!shBox.hidden && Date.now() - el._at < SH_SKIP) shLearn(el._s, -0.6);
+  }
 }), { root: shBox, threshold: 0.6 });
+// --- sana göre akış: LS sh { seen: { id: zaman }, c / p / t: { tür / kişi / etiket: puan } } ---
+// sonuna kadar izlenen ve açılan kısa artı, hemen kaydırılan eksi; favori, puan, geçmiş ve abonelik her seferinde üstüne eklenir
+const SH_SKIP = 4000, SH_REST = 7 * 864e5;
+const shMem = () => ({ seen: {}, c: {}, p: {}, t: {}, ...LS.get('sh', {}) });
+function shAdd(g, s, who, n) {
+  const up = (o, k) => { o[k] = (o[k] || 0) + n; };
+  up(g.c, s.category); who.forEach(q => up(g.p, q.id)); (s.tags || []).forEach(t => up(g.t, t));
+}
+function shLearn(s, n) {
+  const m = shMem();
+  shAdd(m, s, peopleOf(s), n);
+  ['c', 'p', 't'].forEach(g => Object.entries(m[g]).forEach(([k, v]) => { // eski izler yavaşça silinir
+    v = Math.round(Math.max(-6, Math.min(6, v * 0.97)) * 100) / 100;
+    if (Math.abs(v) < 0.05) delete m[g][k]; else m[g][k] = v;
+  }));
+  LS.set('sh', m);
+}
+function shSaw(id) {
+  const m = shMem(), now = Date.now();
+  Object.keys(m.seen).forEach(k => { if (now - m.seen[k] > SH_REST) delete m.seen[k]; });
+  m.seen[id] = now; LS.set('sh', m);
+}
+// kalan kısalar, en uygunu başta; izlenmiş, yeni görülmüş ve "daha az" türler (low) en sonda
+function shRank() {
+  const p = progress(), r = ratings(), L = less(), m = shMem(), now = Date.now(), who = new Map();
+  people().forEach(q => q.stories.forEach(s => { if (!who.has(s.id)) who.set(s.id, []); who.get(s.id).push(q); }));
+  const of = s => who.get(s.id) || [], like = (ids, n) => ids.map(byId).filter(Boolean).forEach(s => shAdd(m, s, of(s), n));
+  like(favs(), 1); like(later(), 0.5); like(LS.get('history', []).slice(0, 12).filter(id => p[id] >= 0.3), 0.7);
+  like(Object.keys(r).filter(k => r[k] >= 4), 1); like(Object.keys(r).filter(k => r[k] > 0 && r[k] <= 2), -1);
+  Object.keys(subs()).forEach(id => { m.p[id] = (m.p[id] || 0) + 3; });
+  const top = g => Math.max(3, ...Object.values(m[g]).map(Math.abs)), C = top('c'), P = top('p'), T = top('t');
+  const fav = new Set(Object.entries(m.c).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]));
+  return shRest.map(s => {
+    const w = of(s), tg = s.tags || [];
+    return { s, who: w.map(q => q.id), far: !fav.has(s.category), low: isRead(p, s.id) || !!L[s.category] || now - (m.seen[s.id] || 0) < SH_REST,
+      v: 1.2 * (m.c[s.category] || 0) / C + 1.5 * Math.max(-1, Math.min(1, w.reduce((a, q) => a + (m.p[q.id] || 0), 0) / P))
+        + 1.5 * tg.reduce((a, t) => a + (m.t[t] || 0), 0) / T / Math.sqrt(tg.length || 1) + (isNewS(s) ? 0.3 : 0) + Math.random() * 1.2 };
+  }).sort((a, b) => a.low - b.low || b.v - a.v);
+}
+// aynı tür / aynı kadın arka arkaya gelmez; her beşincisi alışılmış türlerin dışından
+function shNext(l) {
+  const last = shPast.slice(-2).map(x => x.s.category), met = new Set(shPast.slice(-4).flatMap(x => x.who));
+  const ok = x => x.low === l[0].low && !last.includes(x.s.category) && !x.who.some(id => met.has(id));
+  const x = (shPast.length % 5 === 4 && l.find(y => y.far && ok(y))) || l.find(ok) || l[0];
+  l.splice(l.indexOf(x), 1); shRest.splice(shRest.indexOf(x.s), 1); shPast.push(x);
+  return x;
+}
 // "daha az göster": sıradaki aynı tür kısalar çıkar, bir sonrakine geçilir
 function shSkip(c) {
-  shList = [...shList.slice(0, shAt), ...shList.slice(shAt).filter(s => s.category !== c)];
+  shRest = shRest.filter(s => s.category !== c);
   const all = [...shBox.querySelectorAll('.sh')], cur = Math.round(shBox.scrollTop / shBox.clientHeight);
   all.forEach((x, i) => { if (i > cur && x.dataset.c === c) { x._r?.stop(); x.remove(); } });
   if (shBox.querySelectorAll('.sh').length < cur + 3) shMore();
@@ -413,23 +468,29 @@ function shPick(s) {
   const i = st.length ? st[Math.floor(Math.random() * st.length)] : a, out = [];
   for (let j = i, n = 0; j < t.length && out.length < 8 && (out.length < 2 || n < 70); j++) { out.push(t[j]); n += wtWords(t[j].raw); }
   out.plan = out.length ? all.plan[out[0].sc] : null;
+  out.at = out.map(c => all.indexOf(c)); // videodaki yeri: "Buradan izle"
   return out;
 }
 async function shMore() {
   if (shBusy) return;
   shBusy = true;
   let fail = false;
-  for (let n = 0; n < 4 && shAt < shList.length; n++) {
-    const s = shList[shAt++], id = encodeURIComponent(s.id);
+  const l = shRank();
+  for (let n = 0; n < 4; n++) {
+    while (l.length && !shRest.includes(l[0].s)) l.shift(); // yüklenirken "daha az" denmiş olabilir
+    if (!l.length) break;
+    const { s } = shNext(l), id = encodeURIComponent(s.id);
     if (s.lite) await loadCat(s.category).catch(() => {});
     if (s.lite) { fail = true; continue; }
     const q = shPick(s);
     if (!q.length) continue;
     const el = document.createElement('section');
-    el.className = 'sh'; el.dataset.c = s.category; el._q = q.map(c => ({ s, plan: q.plan, key: 'x', c })); el.style.setProperty('--cc', catColor(s.category));
+    el.className = 'sh'; el.dataset.c = s.category; el._s = s; el._q = q.map((c, i) => ({ s, plan: q.plan, key: 'x', c, at: q.at[i] })); el.style.setProperty('--cc', catColor(s.category));
     el.innerHTML = `<div class="rl"><div class="wt-bg" aria-hidden="true">${stHtml(s, q.plan, 1)}</div><div class="wt-shade"></div></div>
-      <div class="sh-foot"><small>${catOf(s.category).icon} ${esc(catOf(s.category).name)} · ▶ ${mins(s)} dk</small><b>${esc(s.title)}</b>
-        <div class="wt-acts"><a class="btn primary" href="#/s/${id}">▶ Tamamını izle</a><button class="btn" data-shfav="${esc(s.id)}" title="Favori">${favs().includes(s.id) ? '🧡' : '🤍'}</button>${laterBtn(s.id)}${lessBtn(s.category, true)}</div></div>`;
+      <div class="sh-side"><button class="btn" data-shfav="${esc(s.id)}" title="Favori (çift dokun)">${favs().includes(s.id) ? '🧡' : '🤍'}</button>${laterBtn(s.id)}${lessBtn(s.category, true)}</div>
+      <div class="sh-foot"><div class="sh-who">${peopleOf(s).slice(0, 3).map(w => `<a href="#/p/${encodeURIComponent(w.id)}" title="Kanalına git">${avatar(w)}<b>${esc(w.name)}</b></a>`).join('')}</div>
+        <small>${catOf(s.category).icon} ${esc(catOf(s.category).name)} · ▶ ${mins(s)} dk</small><b>${esc(s.title)}</b>
+        <div class="wt-acts"><a class="btn primary" data-shgo href="#/s/${id}~${q.at[0]}" title="Kısanın kaldığı andan devam et">▶ Buradan izle</a><a class="btn" data-shgo0 href="#/s/${id}~0" title="Videoyu baştan izle">↺ Baştan</a></div></div>`;
     shBox.append(el); shSeen.observe(el);
   }
   shBusy = false;
@@ -440,9 +501,7 @@ async function shMore() {
 function shorts() {
   shBox.hidden = false;
   if (!shBox.querySelector('.sh')) {
-    const p = progress();
-    shList = allStories().filter(s => !s.messages).map(s => [Math.random() + (isRead(p, s.id) ? 1 : 0) + (less()[s.category] ? 2 : 0), s]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-    shAt = 0; shTop = 0;
+    shRest = allStories().filter(s => !s.messages); shPast = []; shTop = 0;
     shBox.innerHTML = '<button class="wt-b sh-x" title="Kapat">✕</button>' + voBtn('wt-b sh-v') + '<div class="wt-wait">🎞️ Hazırlanıyor…</div>';
     shMore();
   }
@@ -455,12 +514,24 @@ shBox.addEventListener('scroll', () => {
 }, { passive: true });
 shBox.onclick = e => {
   if (e.target.closest('.sh-x')) { shClose(); return; }
-  const b = e.target.closest('[data-shfav]');
-  if (!b) { if (!e.target.closest('.sh-foot')) e.target.closest('.sh')?._r?.toggle(); return; }
+  const b = e.target.closest('[data-shfav]'), el = e.target.closest('.sh');
+  if (b) { shFav(b); return; }
+  if (el && e.target.closest('[data-shgo], [data-shgo0]')) { shLearn(el._s, 1.5); return; }
+  if (!el || e.target.closest('.sh-foot, .sh-side')) return;
+  // tek dokunuş: duraklat; çift dokunuş: favori (çıkarmaz)
+  const now = Date.now(), two = now - shTap < 300;
+  shTap = now; clearTimeout(shTapT);
+  if (!two) { shTapT = setTimeout(() => el._r?.toggle(), 300); return; }
+  const f = el.querySelector('[data-shfav]'), bx = el.getBoundingClientRect(), h = document.createElement('span');
+  if (!favs().includes(el._s.id)) shFav(f);
+  h.className = 'sh-hrt'; h.textContent = '🧡'; h.style.left = e.clientX - bx.left + 'px'; h.style.top = e.clientY - bx.top + 'px';
+  el.append(h); setTimeout(() => h.remove(), 800);
+};
+function shFav(b) {
   const f = favs(), i = f.indexOf(b.dataset.shfav);
   i < 0 ? f.push(b.dataset.shfav) : f.splice(i, 1);
   LS.set('favs', f); b.textContent = i < 0 ? '🧡' : '🤍';
-};
+}
 addEventListener('keydown', e => {
   if (shBox.hidden || wtBlocked()) return;
   if (e.key === 'Escape') shClose();

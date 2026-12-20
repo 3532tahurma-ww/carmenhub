@@ -324,6 +324,16 @@ try {
   LS.set('vo', false); Object.defineProperty(window, 'speechSynthesis', { value: RS0[0], configurable: true }); window.SpeechSynthesisUtterance = RS0[1];
   location.hash = '#/kisalar'; if (!await SM.until(() => document.querySelectorAll('#shorts .sh').length >= 3)) out.push('shorts are empty'); if (!await SM.until(() => document.querySelector('#shorts .ww'))) out.push('shorts do not play');
   if (!box.hidden) out.push('player stays open over shorts');
+  const shs = [...document.querySelectorAll('#shorts .sh')], s0 = shs[0];
+  if (shs.some((x, i) => i && x.dataset.c === shs[i - 1].dataset.c)) out.push('same category twice in a row in shorts');
+  if (!s0.querySelector('.sh-who a[href^="#/p/"]')) out.push('no channel link in shorts');
+  LS.set('favs', favs().filter(x => x !== s0._s.id)); s0.querySelector('.rl').click(); s0.querySelector('.rl').click(); if (!favs().includes(s0._s.id)) out.push('double tap does not favourite');
+  if (!shMem().seen[s0._s.id]) out.push('short not remembered as seen');
+  shBox.scrollTop = shBox.clientHeight; if (!await SM.until(() => shMem().c[s0.dataset.c] < 0, 3000)) out.push('quick skip not learned');
+  const s1 = shs[1]; if (!await SM.until(() => s1._r && s1._k >= 1, 12000)) out.push('second short does not advance');
+  const go = s1.querySelector('[data-shgo]'), gk = +go.hash.split('~')[1], raw = s1._q[s1._k].c.raw; go.click();
+  if (!await SM.until(() => W && W.s === s1._s) || W.k !== gk || W.cues[gk].raw !== raw) out.push('video does not continue from the short');
+  location.hash = '#/kisalar'; await SM.wait(200);
   location.hash = '#/'; await SM.wait(200); if (document.body.classList.contains('watching')) out.push('overlay did not close');
   return out;
 })()

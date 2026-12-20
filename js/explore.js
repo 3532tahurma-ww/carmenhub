@@ -76,7 +76,7 @@ function reel(box, items, o = {}) {
     who.hidden = !c.who; who.innerHTML = c.who ? `<b>${esc(c.who.name)}</b>` : '';
     q('.rl-lb').innerHTML = it.label || '';
     seg.forEach((x, j) => { x.className = j < k ? 'ok' : ''; x.style.animation = j === k ? `rl-seg ${c.d * 1100}ms linear both` : ''; });
-    wait(c.d * 1100); say(c);
+    wait(c.d * 1100); say(c); o.on?.(k);
   };
   show(0);
   return {
