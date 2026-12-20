@@ -65,6 +65,8 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Sert:** Sert, İz bırakma, Boğazına kadar, Karnı şişme, Yumuşatma
 
+**Programlar:** Podcast, ChoiseOne, Doğru mu Cesaret mi (her biri kendi temasını açar)
+
 **İzleme:** Takip, Yürüyüş, Sıyırma, Ter
 
 **Boğa:** Kocası izliyor

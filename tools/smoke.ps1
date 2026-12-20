@@ -152,12 +152,34 @@ try {
     Show-Result 'boot' ($boot + @($script:errs)) "$n stories in stories.json, $ms KB loaded at start"; $script:errs.Clear()
 
     $pages = Invoke-Js @'
-[ '#/', '#/cats', '#/people', '#/yol', '#/favs', '#/history', '#/lists', '#/quotes', '#/moments', '#/lib', '#/later', '#/subs', '#/y/kitchen', '#/stats', '#/more', '#/import', '#/health', '#/hooks', '#/rec', '#/idea',
+[ '#/', '#/yeni', '#/cats', '#/people', '#/yol', '#/favs', '#/history', '#/lists', '#/quotes', '#/moments', '#/lib', '#/later', '#/subs', '#/y/kitchen', '#/stats', '#/more', '#/import', '#/health', '#/hooks', '#/rec', '#/idea',
   ...SM.T.profiles.slice(0, 3).concat(SM.T.profiles.filter(p => p.photos).slice(0, 2), SM.T.profiles.slice(-2)).map(p => '#/p/' + p.id),
   ...(SM.T.countries || []).map(c => '#/c/' + c.id), ...(SM.T.themes || []).map(t => '#/t/' + t.id), ...(SM.T.places || []).map(m => '#/m/' + m.id) ]
 '@
     $bad = @(); foreach ($h in $pages) { $script:at = $h; $r = Invoke-Js "SM.page('$h')"; if ($r) { $bad += "${h}: $r" } }
     Show-Result 'pages' ($bad + @($script:errs)) "$(@($pages).Count) screens"; $script:errs.Clear()
+
+    $script:at = 'fresh'
+    $r = Invoke-Js @'
+(async () => {
+  const bad = [], was = LS.get('nw', null), go = async h => { location.hash = h; await SM.wait(150); }, n = () => document.querySelectorAll('#view .card').length;
+  const all = allStories(), D = nwData(progress());
+  if (!D.list.length || D.list.some((s, i) => i && s.date > D.list[i - 1].date)) bad.push('list is empty or not sorted');
+  for (const k of Object.keys(NW_KINDS)) {
+    nwKind = k; await go('#/people'); await go('#/yeni'); if (n() !== D.of[k].length) bad.push('#/yeni ' + k + ': ' + n() + ' cards, expected ' + D.of[k].length);
+  }
+  nwKind = 'all'; await go('#/');
+  const want = Math.min(12, D.list.length - 1), shown = () => document.querySelectorAll('#view .nw .shelf .card').length;
+  if (shown() !== want) bad.push('home shows ' + shown() + ' of ' + want);
+  for (const k of Object.keys(NW_KINDS)) { const b = document.querySelector('#view .nw [data-nw="' + k + '"]'); if (!b) continue; b.click(); if (document.querySelector('#view .nw .chip.on')?.dataset.nw !== k || SM.bad(document.querySelector('#view .nw').innerText)) bad.push('home filter ' + k); }
+  // a new night: only the video that was unknown last night counts as new
+  const last = D.list[0].id; LS.set('nw', { day: '2000-01-01', base: [], ids: all.map(s => s.id).filter(x => x !== last) }); nwFreshC = null;
+  const f = [...nwFresh()]; if (f.length !== 1 || f[0] !== last) bad.push('new since last visit: ' + f.length);
+  nwFreshC = null; nwKind = 'all'; LS.set('nw', was); await go('#/');
+  return { bad, info: D.list.length + ' videos, ' + D.of.face.length + ' with new faces, ' + D.of.next.length + ' sequels' };
+})()
+'@
+    Show-Result 'fresh' (@($r.bad) + @($script:errs)) $r.info; $script:errs.Clear()
 
     $script:at = 'looks'
     $r = Invoke-Js @'

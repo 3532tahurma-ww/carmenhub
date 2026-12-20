@@ -197,6 +197,7 @@ const YOL_NAMES = {
   mansion: ['Malikânede Bir Gün', 'Koridorun Sonu', 'Kapı Aralık'],
   dizi: ['Yeni Bölüm', 'Sezon Arası', 'Jenerikten Sonra'],
   sert: ['Son Damlaya Kadar', 'İz Bırakan Gece', '{ad} Kazanır'],
+  program: ['Yayındayız', 'Mikrofon Kapanınca', 'Son Tur {ad} İçin'],
   tedavi: ['Şifa Saati', 'Reçete', 'Şefkatli Eller'], selale: ['Şelalenin Altında', 'Dışarıda Değil', 'Akıntı'],
   gazino: ['Masada Kural', 'Rulet Döner', 'Tavşan Kulakları'], rekabet: ['Kim Kazanır', 'Yarış Başladı', 'Silahını Seç'],
   ego: ['Beni Kimse Yoramadı', 'Meydan Okuma', 'Gurur Meselesi'], rolplay: ['Senaryo Hazır', 'Kostüm ve Kelepçe', 'Rolden Çıkma'],

@@ -1,4 +1,8 @@
 {
+  "program-pelin-01": { "scene": "home", "night": true },
+  "program-yonca-01": { "scene": "cinema", "night": true },
+  "program-pelda-01": { "scene": "cinema", "night": true },
+  "program-ferda-01": { "scene": "home", "night": true },
   "fetis-pelin-01": { "scene": "home", "night": true },
   "romantik-suna-01": { "scene": "home", "night": true },
   "romantik-suna-02": { "scene": "home", "night": true },

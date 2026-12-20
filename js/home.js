@@ -56,7 +56,7 @@ function coverText(s, c) {
     <div class="cv-text"><b class="cv-name${size}" style="color:${col}">${esc(name)}</b></div>`;
 }
 
-function card(s, p, r, w) { // w: yeniden izlenen videonun çubuğu
+function card(s, p, r, w, why) { // w: yeniden izlenen videonun çubuğu; why: kartın neden burada olduğu
   const c = catOf(s.category);
   const pr = w ?? (p[s.id] || 0);
   const style = `--cc:${catColor(s.category)}${s.cover ? `;background-image:url('${esc(s.cover)}')` : ''}`;
@@ -64,7 +64,7 @@ function card(s, p, r, w) { // w: yeniden izlenen videonun çubuğu
   return `<a class="card" href="#/s/${encodeURIComponent(s.id)}">
     <div class="cover" style="${style}"><span class="wdur">▶ ${mins(s)} dk</span>${s.cover ? '' : coverArt(s) + coverText(s, c)}${pr >= 0.98 ? '<span class="badge" title="İzlendi">✓</span>' : isNewS(s) ? '<span class="nbadge">🆕 yeni geldi</span>' : ''}</div>
     ${pr && pr < 0.98 ? `<div class="bar"><i style="width:${Math.round(pr * 100)}%"></i></div>` : ''}
-    <div class="body">
+    <div class="body">${why ? `<small class="nw-why">${esc(why)}</small>` : ''}
       <h3>${esc(s.title)}</h3>
       <div class="meta">${c.icon} ${esc(c.name)}${r[s.id] ? ' · ★ ' + r[s.id] : ''}${co ? ' · ' + (co.emoji || '🌍') + ' ' + esc(co.name) : ''}</div>
       ${s.series ? `<div class="meta ser">📚 ${esc(s.series)}${s.part ? ' · ' + esc(s.part) + '. bölüm' : ''}</div>` : ''}
@@ -248,6 +248,68 @@ function forYou(p, n = 10) {
     .map(s => [((s.tags || []).reduce((a, t) => a + (w['#' + t] || 0), 0) + (s.characters || []).reduce((a, c) => a + (w['@' + c] || 0), 0) + (w[s.category] || 0)) * (0.8 + Math.random() * 0.4) * (less()[s.category] ? 0.2 : 1), s])
     .filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, n).map(x => x[1]);
 }
+// --- 🆕 yeni eklenenler: ana sayfa bölümü + #/yeni ---
+// LS nw { day, base, ids }: base = önceki gecenin bilinen videoları; base'de olmayan, son ziyaretten beri gelmiştir
+const NW_DAYS = 7;
+const NW_KINDS = { all: '✨ Hepsi', unseen: '👁️ İzlenmemiş', face: '👋 Yeni yüzler', next: '🪝 Devam bölümleri' };
+let nwKind = 'all', nwFreshC = null;
+function nwFresh() {
+  if (nwFreshC) return nwFreshC;
+  const all = allStories(), day = nightOf(), w = LS.get('nw', null), base = !w ? null : w.day === day ? w.base : w.ids;
+  if (all.length) LS.set('nw', { day, base, ids: all.map(s => s.id) });
+  const b = base && new Set(base);
+  return nwFreshC = new Set(all.filter(s => b ? !b.has(s.id) : isNewS(s)).map(s => s.id));
+}
+const nwDay = d => {
+  const n = Math.round((new Date(nightOf() + 'T12:00') - new Date(d + 'T12:00')) / 864e5);
+  return n <= 0 ? 'Bugün' : n === 1 ? 'Dün' : new Date(d + 'T12:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
+};
+function nwData(p) {
+  const nd = newestDate();
+  if (!nd) return { list: [], faces: new Map(), of: {} };
+  const since = new Date(new Date(nd + 'T12:00Z') - (NW_DAYS - 1) * 864e5).toISOString().slice(0, 10), at = new Map(allStories().map((s, i) => [s, i]));
+  const late = (a, b) => b.date.localeCompare(a.date) || at.get(b) - at.get(a);
+  const list = allStories().filter(s => (s.date || '') >= since).sort(late), faces = new Map();
+  people().forEach(q => { // yeni yüz: bütün videoları bu aralıkta; ilk videosunda gösterilir
+    if (!q.stories.length || q.stories.some(s => (s.date || '') < since)) return;
+    const s = [...q.stories].sort(late).pop();
+    faces.set(s.id, [...(faces.get(s.id) || []), q]);
+  });
+  const of = { all: list, unseen: list.filter(s => !isRead(p, s.id)), face: list.filter(s => faces.has(s.id)), next: list.filter(s => s.follows && byId(s.follows) || s.part > 1) };
+  return { list, faces, of };
+}
+function nwWhy(s, D, p) {
+  const f = D.faces.get(s.id), prev = s.follows && byId(s.follows);
+  return f ? `👋 Yeni yüz: ${f.map(q => q.name).join(', ')}` : prev ? (isRead(p, prev.id) ? '🪝 İzlediğin videonun devamı' : `🪝 Devamı: ${prev.title.split(' · ')[0]}`)
+    : s.part > 1 ? `📚 ${s.series} · ${s.part}. bölüm` : `📅 ${nwDay(s.date)}`;
+}
+const nwChips = D => `<div class="nw-chips">${Object.entries(NW_KINDS).filter(([k]) => k === 'all' || k === nwKind || D.of[k].length).map(([k, t]) => `<button class="chip${k === nwKind ? ' on' : ''}" data-nw="${k}">${t} <small>${D.of[k].length}</small></button>`).join('')}</div>`;
+function nwHome(p) {
+  const D = nwData(p), l = D.of[nwKind], fresh = nwFresh();
+  if (!D.list.length) return '';
+  const un = D.list.filter(s => fresh.has(s.id) && !isRead(p, s.id)).length, r = ratings();
+  const top = l.find(s => fresh.has(s.id) && !isRead(p, s.id)) || l.find(s => !isRead(p, s.id)) || l[0];
+  const c = top && catOf(top.category), href = top && '#/s/' + encodeURIComponent(top.id), newF = [...D.faces.values()].flat();
+  return `<section class="nw"><h2 class="sec-title">🆕 Yeni eklenenler${un ? ` <span class="nw-n">${un} yeni</span>` : ''} <a class="btn" href="#/yeni">Tümü (${D.list.length})</a></h2>${nwChips(D)}` +
+    (top ? `<div class="nw-top" style="--cc:${catColor(top.category)}"><a class="nw-cv" href="${href}"${top.cover ? ` style="background-image:url('${esc(top.cover)}')"` : ''}>${top.cover ? '' : coverArt(top)}<span class="wdur">▶ ${mins(top)} dk</span></a>
+      <div class="nw-tx"><small class="nw-why">${esc(nwWhy(top, D, p))}</small><h3><a href="${href}">${esc(top.title)}</a></h3><div class="meta">${c.icon} ${esc(c.name)}${themesOf(top).slice(0, 2).map(t => ` · ${t.icon} ${esc(t.name)}`).join('')}</div>
+        ${top.summary ? `<p>${esc(top.summary)}</p>` : ''}<div class="nw-act"><a class="btn primary" href="${href}">▶ İzle</a>${laterBtn(top.id)}</div></div></div>
+      ${l.length > 1 ? `<div class="shelf">${l.filter(s => s !== top).slice(0, 12).map(s => card(s, p, r, undefined, nwWhy(s, D, p))).join('')}</div>` : ''}` : emptyBox('✅', 'Yeni gelenlerin hepsini izledin.')) +
+    (newF.length && (nwKind === 'all' || nwKind === 'face') ? `<div class="nw-faces"><small class="meta">👋 Yeni yüzler</small><div class="halos">${newF.slice(0, 14).map(q => halo(q, p)).join('')}</div></div>` : '') + '</section>';
+}
+function nwView() {
+  renderCats(false);
+  const p = progress(), D = nwData(p), l = D.of?.[nwKind] || [], r = ratings(), days = [...new Set(l.map(s => s.date))];
+  view.innerHTML = `<h2 class="sec-title">🆕 Yeni eklenenler <small class="meta">(son ${NW_DAYS} gün · ${l.length})</small></h2>` + (D.list.length ? nwChips(D) : '') + `<div class="actions">${playBtns('Yeni eklenenler', l.slice(0, 100).map(s => s.id))}</div>` +
+    (days.map(d => { const x = l.filter(s => s.date === d); return `<h3 class="nw-day">${nwDay(d)} <small class="meta">${x.length} video</small></h3><div class="grid">${x.map(s => card(s, p, r, undefined, nwWhy(s, D, p))).join('')}</div>`; }).join('') || emptyBox('✅', 'Burada gösterilecek yeni video yok.'));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-nw]');
+  if (!b) return;
+  nwKind = b.dataset.nw;
+  const sec = b.closest('.nw');
+  if (sec) sec.outerHTML = nwHome(progress()); else nwView();
+});
 function homeShelves(p) {
   const all = allStories(), r = ratings();
   const byNew = sortList([...all], 'new');
@@ -255,9 +317,6 @@ function homeShelves(p) {
   const L = less(), fp = (unread.length ? unread : byNew).filter(s => !L[s.category]), featPool = (fp.length ? fp : byNew).slice(0, 8);
   const wl = watching(p), wids = new Set(wl.map(x => x[0].id)), fy = forYou(p);
   const cont = all.filter(s => p[s.id] > 0 && p[s.id] < 0.98 && !wids.has(s.id));
-  const since = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
-  let week = byNew.filter(s => String(s.date || '') >= since), weekTitle = '🆕 Bu hafta';
-  if (week.length < 4) { week = byNew; weekTitle = '🆕 En yeniler'; }
   const pool = unread.length >= 6 ? unread : all;
   const disc = pool.map(s => [Math.random(), s]).sort((a, b) => a[0] - b[0]).slice(0, 10).map(x => x[1]);
   const row = (title, list, extra = '') => list.length ? `<h2 class="sec-title">${title}${extra}</h2><div class="shelf">${list.map(s => card(s, p, r)).join('')}</div>` : '';
@@ -277,9 +336,9 @@ function homeShelves(p) {
   const shortsAsk = `<a class="menu-item rec-cta" href="#/kisalar"><span>🎞️</span><b>Kısalar</b><small>Kaydır, beğendiğini izle →</small></a>`;
   return nightCards(p) + hero(featPool[Math.floor(Math.random() * featPool.length)]) + `<div class="ctas">${yolCard()}${recAsk}${shortsAsk}</div>` +
     (wl.length + cont.length ? `<h2 class="sec-title">▶ İzlemeye devam et</h2><div class="shelf">${[...wl, ...cont.map(s => [s, p[s.id]])].map(([s, q]) => card(s, p, r, q)).join('')}</div>` : '') +
+    nwHome(p) +
     row('🔔 Aboneliklerin', subFeed(p).slice(0, 12)) +
     (fy.length ? `<h2 class="sec-title">✨ Sana önerilen</h2>${grid(fy)}` : '') +
-    row(weekTitle, week.slice(0, 12)) +
     (series.length ? `<h2 class="sec-title">📚 Seriler</h2><div class="shelf">${series.map(scard).join('')}</div>` : '') +
     (lands ? `<h2 class="sec-title">🌍 Ülkeler</h2><div class="lands">${lands}</div>` : '') +
     row('🎲 Keşfet', disc, ' <button class="btn" id="shuffle">🔀 Karıştır</button>') +

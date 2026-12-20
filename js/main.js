@@ -15,7 +15,7 @@ function route() {
   qbtn.hidden = true;
   rhOff(); phClose();
   if (wtRoute(h)) return;
-  document.body.classList.toggle('wide', /^\/($|s\/|cats|y\/|t\/|c\/|m\/|l\/|people|lib|later|subs|favs|history|moments|yol)/.test(h));
+  document.body.classList.toggle('wide', /^\/($|s\/|cats|y\/|t\/|c\/|m\/|l\/|people|lib|later|subs|favs|history|moments|yol|yeni)/.test(h));
   if (h.startsWith('/s/')) videoView(decodeURIComponent(h.slice(3)));
   else if (h.startsWith('/r/')) story(decodeURIComponent(h.slice(3)));
   else if (h.startsWith('/p/')) profile(decodeURIComponent(h.slice(3)));
@@ -26,6 +26,7 @@ function route() {
   else if (h.startsWith('/health')) healthView();
   else if (h.startsWith('/hooks')) hooksView();
   else if (h.startsWith('/yol')) yolView();
+  else if (h.startsWith('/yeni')) nwView();
   else if (h.startsWith('/rec')) { recStep = 0; recView(h === '/rec/sonuc'); }
   else if (nav === 'people') peopleView();
   else if (h.startsWith('/favs')) favsView();

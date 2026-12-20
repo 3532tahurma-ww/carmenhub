@@ -53,7 +53,9 @@ function figureOf(p, c) {
   if (d.wide) { for (const q of ['ww', 'hw', 'ua', 'fa', 'nk']) L[q] *= d.wide; L.sh *= 1 + (d.wide - 1) * .5; L.face.cw *= 1.04; L.face.jw *= 1.1; }
   return { L, d };
 }
-const castOf = (s, hs) => (s.characters || []).map(n => { const h = hs.find(m => m[1].trim() === n); return DB.profiles.find(p => p.name === n && h && +p.age === +h[2]) || DB.profiles.find(p => p.name === n); }).filter(Boolean);
+// ages come from the head lines, also "A, 29, B, 30 ve C, 31" (several characters on one line)
+const agesOf = t => { const a = {}; for (const b of t.split('\u{1F469} ').slice(1)) for (const m of b.split('\n')[0].split(' \u00B7 ')[0].matchAll(/([^,]+), (\d+)(?:, | ve |$)/g)) a[m[1].trim()] ??= +m[2]; return a; };
+const castOf = (s, t) => { const a = agesOf(t); return (s.characters || []).map(n => DB.profiles.find(p => p.name === n && +p.age === a[n]) || DB.profiles.find(p => p.name === n)).filter(Boolean); };
 const put = (f, cv, q) => { const im = document.createElement('img'); im.dataset.f = f; im.setAttribute('src', cv.toDataURL('image/webp', q)); document.body.append(im); };
 const list = (LAYERS ? DB.profiles.filter(p => DB.stories.some(s => (s.characters || []).includes(p.name))) : DB.stories).filter(s => (!WANT || WANT.includes(s.id)) && !SKIP.includes(s.id)).slice(from, to);
 if (LAYERS && !from && !WANT && !SKIP.length) for (const k of Object.keys(SC_PLACES)) for (const n of [0, 1]) put('b/' + k + '-' + (n ? 'n' : 'd'), COVER.place(F, k, !!n, 1280), .82);
@@ -62,8 +64,7 @@ if (LAYERS) for (const p of list) {
 }
 else for (const s of list) {
   try {
-    const text = textOf(s), hs = heads(text);
-    const cast = castOf(s, hs).slice(0, 3);
+    const text = textOf(s), cast = castOf(s, text).slice(0, 3);
     if (!cast.length) throw new Error('no character profile');
     const c = COVER.pick(s, text, COVER_OVER[s.id]); c.scene = c.scene || figureOf(cast[0], {}).d.scene || 'home';
     const color = DB.categories.find(x => x.id === s.category)?.color || CAT_COLOR[s.category] || '#444444';
