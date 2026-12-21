@@ -29,6 +29,8 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Hamilelik:** Hamile, Süt
 
+**Melankoli:** Karşılıksız aşk, Friendzone, Ghostlanma, Yanlış sinyal, Gece mesajları, Son gece, Ayrılık, Ağlamak, Fakülte arkadaşı, Analog fotoğraf
+
 **İlişki (ek):** Fransızca hocam, İngilizce hocam, Arkadaşımın karısı, Eşim
 
 **Tema (ek):** Hamilelik isteği
