@@ -29,7 +29,7 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Hamilelik:** Hamile, Süt
 
-**Melankoli:** Karşılıksız aşk, Friendzone, Ghostlanma, Yanlış sinyal, Gece mesajları, Son gece, Ayrılık, Ağlamak, Fakülte arkadaşı, Analog fotoğraf
+**Melankoli:** Karşılıksız aşk, Friendzone, Ghostlanma, Yanlış sinyal, Gece mesajları, Son gece, Ayrılık, Ağlamak, Fakülte arkadaşı, Analog fotoğraf, Dil kursu, Mektup
 
 **İlişki (ek):** Fransızca hocam, İngilizce hocam, Arkadaşımın karısı, Eşim
 
