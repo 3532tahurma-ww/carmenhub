@@ -65,6 +65,8 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Umursamaz:** Umursamaz. Sevişirken başka bir işle uğraşır (telefon, oje, bulmaca). Oyunu baştan kadın kurar ve ister, durdurma kelimesi vardır; bedeni onu ele verir, sonunda maske düşer. Ekranda yalnızca başkalarının videoları olur, kayıt alınmaz; telefondaki kişi sahneyi duymaz.
 
+**Daha Değil:** Sıkma lastiği. Lastiği haşfenin altına kadın takar, kadın çıkarır; döl orada birikir, haşfe şişer, kadın bu şişmeden zevk alır ve "çıkar"ı oyunun parçası sayar. Güvenli kelime baştan konuşulur, "bitti" önceden anlaşılmış davettir, lastik arada gevşetilip bakılır. Lastiğin türü, çıkma biçimi ve bitiş her hikâyede değişir; dalga değil birikme yazılır. Arkadan öne geçişte kondom çıkarılır.
+
 **Sert:** Sert, İz bırakma, Boğazına kadar, Karnı şişme, Yumuşatma
 
 **Programlar:** Podcast, ChoiseOne, Doğru mu Cesaret mi (her biri kendi temasını açar)

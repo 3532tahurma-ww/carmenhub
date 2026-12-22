@@ -1,4 +1,6 @@
 {
+  "icerde-hatice-02": { "scene": "home", "night": false },
+  "romantik-ipek-01": { "scene": "home", "night": true },
   "bilimkurgu-lyra-01": { "scene": "cinema", "night": true },
   "bilimkurgu-andromeda-01": { "scene": "beach", "night": true },
   "bilimkurgu-nyx-02": { "scene": "elevator", "night": true },
