@@ -1,4 +1,7 @@
 {
+  "fantastik-feride-01": { "scene": "cinema", "night": true },
+  "mitoloji-zemheri-01": { "scene": "park", "night": true },
+  "fantastik-maren-03": { "scene": "beach", "night": true },
   "rahibe-saadet-01": { "scene": "church", "night": true },
   "dus-nilsu-01": { "scene": "beach", "night": false },
   "fantastik-nida-01": { "scene": "church", "night": true },
