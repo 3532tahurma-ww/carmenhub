@@ -1,4 +1,7 @@
 {
+  "oyun-mandy-01": { "scene": "kitchen", "night": false },
+  "oyun-lucia-01": { "scene": "car", "night": true },
+  "oyun-realdimez-01": { "scene": "club", "night": true },
   "fantastik-feride-01": { "scene": "cinema", "night": true },
   "mitoloji-zemheri-01": { "scene": "park", "night": true },
   "fantastik-maren-03": { "scene": "beach", "night": true },

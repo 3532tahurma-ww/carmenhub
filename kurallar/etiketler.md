@@ -47,7 +47,7 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Adım adım:** Adım adım
 
-**Oyun:** Genshin, Bağlama, Kumar, Resident Evil, Tomb Raider, Street Fighter, Honkai: Star Rail, Soulcalibur, Darkstalkers
+**Oyun:** Genshin, Bağlama, Kumar, Resident Evil, Tomb Raider, Street Fighter, Honkai: Star Rail, Soulcalibur, Darkstalkers, GTA VI
 
 **Animasyon:** Animasyon, One Piece, Şeytan meyvesi, Kulis, Cowboy Bebop, Lupin III, Naruto, Bleach, Spy x Family, Batman, Castlevania, Evangelion, Soygun, Sera
 
