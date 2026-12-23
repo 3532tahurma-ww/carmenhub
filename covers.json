@@ -1,4 +1,5 @@
 {
+  "fantastik-nida-01": { "scene": "church", "night": true },
   "icerde-hatice-03": { "scene": "home", "night": false },
   "hakimiyet-isil-03": { "scene": "office", "night": true },
   "romantik-ipek-02": { "scene": "kitchen", "night": false },
