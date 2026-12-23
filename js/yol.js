@@ -37,14 +37,13 @@ function yolSplit(Y) {
   Object.assign(yolDress(c, Y), { title, nameKey, bonus });
   return rest.length;
 }
-// sonradan eklenen hikâyeler 🆕 görevi olarak sıraya girer (okunmamış en çok 8; okunmamış öncülleri de birlikte gelir)
+// sonradan eklenen hikâyeler 🆕 görevi olarak sıraya girer (hepsi, en yenisi önde; okunmamış öncülleri de birlikte gelir)
 function yolIntake(Y) {
   const seen = new Set(Y.seen || allStories().filter(s => !isNewS(s)).map(s => s.id)), p = progress();
-  const st = yolState(Y), rd = yolReady(st.placed, p), room = Math.max(0, 8 - [...(Y.cur?.tasks || []), ...Y.queue].filter(t => t.type === 'yeni' && !isRead(p, t.id)).length);
+  const st = yolState(Y), rd = yolReady(st.placed, p);
   const fresh = allStories().filter(s => !seen.has(s.id) && !st.used.has(s.id)).reverse();
-  const add = [], pre = new Set();
+  const add = [], pre = new Set(); Y.queue.forEach(t => st.placed.add(t.id)); // öncülü sırada bekleyen de girebilir, düzeni yolMake korur
   fresh.forEach(s => {
-    if (add.length - pre.size >= room) return;
     if (add.includes(s)) { pre.delete(s.id); return; }
     const chain = [s];
     while (!rd(chain[0])) {
@@ -60,12 +59,12 @@ function yolIntake(Y) {
   return add.length ? `🆕 ${add.length - pre.size} yeni video sıraya girdi${pre.size ? ` (önce izlenmesi gereken ${pre.size} videoyla birlikte)` : ''}; her bölüme en çok ${YOL_NEW} tanesi gelir.` : '';
 }
 // düzen değişince bir kez: biten bölümler kalır, sıra ve açık bölüm yeniden kurulur; açık bölümde başlanmış görevler korunur
-const YOL_PLAN = 2;
+const YOL_PLAN = 3;
 function yolReplan(Y) {
-  const p = progress(), c = Y.cur, closed = c && (c.quizOk || c.tasks.every((t, i) => !byId(t.id) || yolDone(c, t, i, p)));
+  const p = progress(), c = Y.cur, old = Y.seen && new Set(Y.seen), closed = c && (c.quizOk || c.tasks.every((t, i) => !byId(t.id) || yolDone(c, t, i, p)));
   const late = new Set([...(c && !closed ? c.tasks : []), ...Y.queue].filter(t => t.type === 'yeni').map(t => t.id));
   Y.plan = YOL_PLAN; Y.queue = [];
-  Y.seen = allStories().filter(s => !isNewS(s) && !late.has(s.id)).map(s => s.id);
+  Y.seen = allStories().filter(s => !isNewS(s) && !late.has(s.id) && (!old || old.has(s.id))).map(s => s.id);
   if (closed) return '';
   const keep = c ? c.tasks.filter((t, i) => byId(t.id) && (yolDone(c, t, i, p) || p[t.id] > 0)) : [], skip = c?.tasks[c.skip]?.id;
   Y.cur = null; yolIntake(Y); Y.cur = yolMake(Y, keep);
@@ -229,7 +228,9 @@ const YOL_THEME = {
   bekliyor: ['Sen İşine Bak', 'Hadi Bitir Canım', 'Umurumda Değil'],
   yalvarma: ['Güzel İste', 'Bir Daha Söyle', 'Evet Diyene Kadar'], sut: ['Son Damla Süt', 'Doyana Kadar', 'Ilık ve Tatlı'], iz: ['Yarın Da Görünsün', 'Mor Harita', 'Diş İzi'],
   yumusamadan: ['Bir Tur Daha', 'İnmiyor', 'Sabaha Kadar'], kenarda: ['Daha Değil', 'Bir Nefes Kala', 'Kıyıda Bekle'], ayna: ['Karşıdaki İki Kişi', 'Camda Biz', 'Gözlerini Kaçırma'],
-  anac: ['Gel Kucağıma', 'Hepsini Bana Bırak', 'Saçını Okşarken'], yakalanma: ['Ses Çıkarma', 'İnce Duvar', 'Ayak Sesleri'], islak: ['Sırılsıklam', 'Havlu Nerede', 'Damlaya Damlaya'], balik: ['Kucak Dolusu', 'Avuç Taşıran', 'Yumuşak Yer']
+  anac: ['Gel Kucağıma', 'Hepsini Bana Bırak', 'Saçını Okşarken'], yakalanma: ['Ses Çıkarma', 'İnce Duvar', 'Ayak Sesleri'], islak: ['Sırılsıklam', 'Havlu Nerede', 'Damlaya Damlaya'], balik: ['Kucak Dolusu', 'Avuç Taşıran', 'Yumuşak Yer'],
+  dahadegil: ['Lastik Onda', 'Biraz Daha Şiş', 'Hemen Boşalma'], podcast: ['Yastık Payı', 'Kayıt Dışı', 'Konuk Koltuğu'],
+  choiseone: ['Hangimiz', 'Kuliste Kalanlar', 'Zar Atılıyor'], cesaret: ['Soru Isındı', 'Şişe Dönüyor', 'Doğru Diyen Yok']
 };
 const YOL_OPEN = ['Bu gece şehir senin.', 'Yeni bir bölüm, yeni kurallar.', 'Kapılar birer birer açılıyor.', 'Bu bölümde kimse acele etmiyor.',
   'Yolculuk hızlanıyor.', 'Bazı sözler tutulmak için verilir.', 'Tanıdık sesler, yeni kokular.', 'Bu sefer kuralı başkası koyuyor.', 'Hava ağır, gece uzun.'];
@@ -351,6 +352,11 @@ function yolEpCard(d, cur, p) {
   return `<button class="ep${cur ? ' on' : ''}" ${cur ? 'data-epcur' : `data-pall="${esc(JSON.stringify({ n: `Bölüm ${d.n} · ${d.title}`, ids: l.map(x => x.id) }))}"`} style="--cc:${s ? catColor(s.category) : 'var(--c)'}"><div class="cover">${s ? coverArt(s) : ''}<span class="wdur">${cur ? `${n}/${all} izlendi` : d.medal ? '🏅 bitti' : '✓ bitti'}</span></div>
     <i class="ep-bar"><u style="width:${cur ? Math.round(n / all * 100) : 100}%"></u></i><small>${yolEp(d.n)}${cur ? ' · şimdi' : ''}</small><b>${esc(d.title)}</b></button>`;
 }
+// sonraki bölümlere girecek yeni videolar
+function yolQueue(Y, p) {
+  const l = Y.queue.filter(t => t.type === 'yeni').map(t => byId(t.id)).filter(s => s && !isRead(p, s.id));
+  return l.length ? `<h2 class="sec-title">🆕 Sırada bekleyenler <small class="meta">${l.length} yeni video · bölüm başına en çok ${YOL_NEW}</small></h2><div class="shelf eps">${l.map(s => `<a class="ep" href="#/s/${encodeURIComponent(s.id)}" style="--cc:${catColor(s.category)}"><div class="cover">${coverArt(s)}<span class="wdur">▶ ${mins(s)} dk</span></div><small>${catOf(s.category).icon} ${esc(catOf(s.category).name)}</small><b>${esc(s.title)}</b></a>`).join('')}</div>` : '';
+}
 function yolSeasons(Y, p, all) {
   const c = Y.cur, eps = [...Y.done, ...(c ? [c] : [])], last = eps.length ? Math.ceil(eps[eps.length - 1].n / YOL_SZ) : 1, out = [];
   for (let k = last; k >= (all ? 1 : last); k--) {
@@ -471,7 +477,7 @@ function yolView(msg) {
       ${B ? `<div class="yol-bonus${bOk ? ' ok' : ''}">🏅 Ek hedef: ${B[0]} ${esc(B[1])} <b>${bOk ? '✓' : '…'}</b></div>` : ''}
     </div>
     <div class="yol-tasks">${tasks.map(row).join('')}</div>
-    ${allDone && !c.quizOk ? '<div id="yol-quiz"></div>' : ended}`;
+    ${allDone && !c.quizOk ? '<div id="yol-quiz"></div>' : ended}${yolQueue(Y, p)}`;
   bindHookPre(view); bindYol();
   view.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => {
     const r = view.querySelector(`.yol-task[data-i="${b.dataset.jump}"]`), g = r?.querySelector('[data-go]');

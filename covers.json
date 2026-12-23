@@ -1,4 +1,9 @@
 {
+  "icerde-hatice-03": { "scene": "home", "night": false },
+  "hakimiyet-isil-03": { "scene": "office", "night": true },
+  "romantik-ipek-02": { "scene": "kitchen", "night": false },
+  "sert-berrak-02": { "scene": "gym", "night": true },
+  "olay-nilsu-01": { "scene": "home", "night": false },
   "icerde-hatice-02": { "scene": "home", "night": false },
   "romantik-ipek-01": { "scene": "home", "night": true },
   "bilimkurgu-lyra-01": { "scene": "cinema", "night": true },

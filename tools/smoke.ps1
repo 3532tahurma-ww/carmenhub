@@ -222,7 +222,7 @@ try {
   let most = 0;
   for (const seed of [1, 77, 4242]) {
     const Y = { seed, done: [], cur: null, queue: [], acks: [] }, left = () => { const u = yolState(Y).placed; return [...news].filter(id => !u.has(id)).length; };
-    yolIntake(Y); Y.cur = yolMake(Y);
+    yolIntake(Y); const miss = [...news].filter(id => !Y.queue.some(t => t.id === id)); if (miss.length) bad.push('never queued: ' + miss.join(' ')); Y.cur = yolMake(Y);
     let k = 1;
     for (; k <= 15; k++) { check(Y.cur, Y, 'seed ' + seed + ' ch ' + k); if (!left()) break; Y.done.push(Y.cur); Y.cur = null; yolIntake(Y); Y.cur = yolMake(Y); }
     if (news.size <= 15 && left()) bad.push('seed ' + seed + ': ' + left() + ' new videos never placed');
@@ -236,6 +236,9 @@ try {
   yolReplan(O);
   if (n4.length > 1) { check(O.cur, O, 'replan'); if (O.cur.tasks[O.cur.skip]?.id !== n4[1]) bad.push('replan lost the skipped task'); }
   if (JSON.stringify(O.done) !== d0) bad.push('replan changed finished chapters');
+  // stuck journey: full queue, later additions never taken in -> all of them are queued or placed
+  const lt = DB.stories.slice(-40).map(s => s.id), W = { seed: 6, done: [], cur: null, acks: [], plan: 2, seen: all.map(s => s.id).filter(id => !lt.includes(id)), queue: DB.stories.slice(-48, -40).map(s => ({ type: 'yeni', id: s.id })) };
+  yolReplan(W); const inW = yolState(W).used, out = lt.filter(id => !inW.has(id)); if (out.length) bad.push('stuck journey still misses ' + out.join(' '));
   // theme door: every theme that is offered fills the whole chapter, in series order
   let fit = 0;
   for (const t of DB.themes) {
