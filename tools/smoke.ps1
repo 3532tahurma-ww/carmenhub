@@ -5,8 +5,9 @@
 #   4. reader : opens sample stories (-All: every story) and compares the text with stories.json
 #   5. files that failed to load
 # Usage: powershell -ExecutionPolicy Bypass -File tools\smoke.ps1 [-All | -Ids <id>] [-Shot <out.png> [-Page '#/yol'] [-Looks kor,picker]]  (-Looks: one <out>-<look>.png per look, 'picker' = the look sheet)
+#   -Only pages,fresh,looks,journey,search,sounds,watch,reader: just these parts (each run has its own browser, so parts can run side by side)
 # Exit code 0 = clean, 1 = something to look at, 2 = could not run. (ASCII only, for Windows PowerShell 5.1.)
-param([switch]$All, [string[]]$Ids, [string]$Shot, [string]$Page = '#/', [string]$Looks, [string]$JsFile)
+param([switch]$All, [string[]]$Ids, [string]$Shot, [string]$Page = '#/', [string]$Looks, [string]$JsFile, [string]$Only)
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $root = Split-Path $PSScriptRoot -Parent
@@ -37,7 +38,7 @@ $srv = [PowerShell]::Create().AddScript({
 $udd = Join-Path $env:TEMP ('chub-smoke-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
 New-Item -ItemType Directory -Path $udd | Out-Null
 $proc = Start-Process $edge -PassThru -ArgumentList @('--headless=new', '--remote-debugging-port=0', "--user-data-dir=`"$udd`"", '--window-size=492,900',
-  '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--mute-audio', 'about:blank')
+  '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--mute-audio', '--autoplay-policy=no-user-gesture-required', 'about:blank')
 $ws = $null; $script:nextId = 0; $script:rx = $null; $script:buf = New-Object byte[] 1048576
 $script:errs = New-Object System.Collections.ArrayList; $script:net = @{}; $script:at = 'boot'
 
@@ -122,6 +123,9 @@ fetch('stories.json').then(r => r.json()).then(d => { SM.T = d; return d.stories
 '@
 
 $fail = 0; $t0 = Get-Date
+$parts = 'pages', 'fresh', 'looks', 'journey', 'search', 'sounds', 'watch', 'reader'
+$run = if ($Only) { $Only -split '[,\s]+' } else { $parts }
+if ($run | Where-Object { $parts -notcontains $_ }) { "Unknown part in -Only: $Only"; $run = @(); $fail = 2 }
 function Show-Result([string]$name, $bad, [string]$okText) {
   $bad = @($bad | Where-Object { $_ })
   if ($bad.Count) { $script:fail = 1; "  [FAIL] ${name}: $($bad.Count)"; $bad | Select-Object -First 12 | ForEach-Object { "      $_" } } else { "  [ OK ] ${name}: $okText" }
@@ -151,14 +155,17 @@ try {
     $ms = Invoke-Js "Math.round(performance.getEntriesByType('resource').filter(e=>/\.(json|js|css)/.test(e.name)&&!/\/stories\.json/.test(e.name)).reduce((a,e)=>a+e.encodedBodySize,0)/1024)"
     Show-Result 'boot' ($boot + @($script:errs)) "$n stories in stories.json, $ms KB loaded at start"; $script:errs.Clear()
 
+    if ($run -contains 'pages') {
     $pages = Invoke-Js @'
-[ '#/', '#/yeni', '#/cats', '#/people', '#/yol', '#/favs', '#/history', '#/lists', '#/quotes', '#/moments', '#/lib', '#/later', '#/subs', '#/y/kitchen', '#/stats', '#/more', '#/import', '#/health', '#/hooks', '#/rec', '#/idea',
+[ '#/', '#/yeni', '#/cats', '#/people', '#/yol', '#/favs', '#/history', '#/lists', '#/quotes', '#/moments', '#/lib', '#/later', '#/subs', '#/y/kitchen', '#/stats', '#/sesler', '#/more', '#/import', '#/health', '#/hooks', '#/rec', '#/idea',
   ...SM.T.profiles.slice(0, 3).concat(SM.T.profiles.filter(p => p.photos).slice(0, 2), SM.T.profiles.slice(-2)).map(p => '#/p/' + p.id),
   ...(SM.T.countries || []).map(c => '#/c/' + c.id), ...(SM.T.themes || []).map(t => '#/t/' + t.id), ...(SM.T.places || []).map(m => '#/m/' + m.id) ]
 '@
     $bad = @(); foreach ($h in $pages) { $script:at = $h; $r = Invoke-Js "SM.page('$h')"; if ($r) { $bad += "${h}: $r" } }
     Show-Result 'pages' ($bad + @($script:errs)) "$(@($pages).Count) screens"; $script:errs.Clear()
+    }
 
+    if ($run -contains 'fresh') {
     $script:at = 'fresh'
     $r = Invoke-Js @'
 (async () => {
@@ -180,7 +187,9 @@ try {
 })()
 '@
     Show-Result 'fresh' (@($r.bad) + @($script:errs)) $r.info; $script:errs.Clear()
+    }
 
+    if ($run -contains 'looks') {
     $script:at = 'looks'
     $r = Invoke-Js @'
 (async () => {
@@ -204,7 +213,9 @@ try {
 })()
 '@
     Show-Result 'looks' (@($r.bad) + @($script:errs)) $r.info; $script:errs.Clear()
+    }
 
+    if ($run -contains 'journey') {
     $script:at = 'journey'
     $r = Invoke-Js @'
 (() => {
@@ -257,7 +268,9 @@ try {
 })()
 '@
     Show-Result 'journey' (@($r.bad) + @($script:errs)) $r.info; $script:errs.Clear()
+    }
 
+    if ($run -contains 'search') {
     $script:at = 'search'
     $r = Invoke-Js @'
 (async () => {
@@ -271,7 +284,37 @@ try {
 })()
 '@
     Show-Result 'search' (@($r) + @($script:errs)) 'full text'; $script:errs.Clear()
+    }
 
+    if ($run -contains 'sounds') {
+    $script:at = 'sounds'
+    $r = Invoke-Js @'
+(async () => {
+  const bad = [], was = LS.get('sndVoice', ''), on = () => document.querySelector('.snd.on')?.dataset.snd || '';
+  location.hash = '#/sesler'; if (!await SM.until(() => document.querySelector('.snd'))) return { bad: ['no clips on the page'], info: '' };
+  const want = sndIx.groups.flatMap(g => g.lines.flatMap(l => sndIx.voices.map(v => l.id + '-' + v.id))), ac = new AudioContext();
+  await Promise.all(want.map(async k => {
+    const c = sndIx.clips[k]; if (!c) { bad.push(k + ': not made'); return; }
+    try { const b = await ac.decodeAudioData(await (await fetch('snd/' + k + '.mp3?v=' + c.v)).arrayBuffer()), d = b.getChannelData(0);
+      if (Math.abs(b.duration - c.sec) > .3) bad.push(k + ': ' + b.duration.toFixed(1) + ' s, index says ' + c.sec);
+      if (!d.some(x => Math.abs(x) > .3)) bad.push(k + ': silent'); } catch (e) { bad.push(k + ': ' + e.message); }
+  }));
+  const tap = document.querySelector('.snd');
+  tap.click(); if (!await SM.until(() => sndEl.currentTime > .1)) bad.push('a tap does not play');
+  if (on() !== tap.dataset.snd) bad.push('playing clip is not marked');
+  if (!await SM.until(() => !on())) bad.push('mark stays after the end');
+  tap.click(); await SM.until(() => !sndEl.paused); tap.click(); if (!sndEl.paused || on()) bad.push('second tap does not stop');
+  document.querySelector('#snd-mix').click(); const first = on();
+  if (!first || !await SM.until(() => on() && on() !== first, 12000)) bad.push('mix does not go on');
+  location.hash = '#/more'; await SM.wait(200); if (sndCur || !sndEl.paused) bad.push('sound goes on after leaving');
+  LS.set('sndVoice', was);
+  return { bad, info: want.length + ' clips decode, tap, stop, mix' };
+})()
+'@
+    Show-Result 'sounds' (@($r.bad) + @($script:errs)) $r.info; $script:errs.Clear()
+    }
+
+    if ($run -contains 'watch') {
     $script:at = 'watch'
     $r = Invoke-Js @'
 (async () => {
@@ -298,7 +341,7 @@ try {
   if (!document.querySelector('#watch .st-bl')) out.push('no blink overlay (build-covers.ps1 -Layers -Missing)');
   const cb = [...document.querySelectorAll('#watch .wt-ch')]; if (cb.length < 2) out.push('no chapters'); else { const i = cb.length - 1; cb[i].click(); if (W.k !== W.cues.chaps[i].k || !document.querySelector('#vchaps .wt-ch.on') || W.ch !== i) out.push('chapter does not open'); }
   wtSeek(W.total / 3); momentSave(); if (moments().length !== 1) out.push('moment not saved'); wtSeek(0);
-  const t0 = W.t; await SM.wait(600); if (!(W.t > t0)) out.push('player does not advance');
+  const t0 = W.t; if (!await SM.until(() => W.t > t0, 4000)) out.push('player does not advance');
   wtSeek(W.total / 2); const k = W.k; location.hash = '#/'; await SM.wait(300);
   if (!document.querySelector('#view .shelf a[href="#/s/' + id + '"]')) out.push('not in the continue watching shelf');
   location.hash = '#/s/' + id; await SM.until(() => W); if (W.k !== k) out.push('did not resume: ' + W.k + ' / ' + k);
@@ -342,12 +385,15 @@ try {
 })()
 '@
     Show-Result 'watch' (@($r) + @($script:errs)) "subtitles of $n stories match, player, next story, shorts"; $script:errs.Clear()
+    }
+    if ($run -contains 'reader') {
     $ids = if ($Ids) { $Ids } elseif ($All) { Invoke-Js 'SM.T.stories.map(s => s.id)' } else { Invoke-Js @'
 [...new Set([SM.T.stories[0], SM.T.stories[SM.T.stories.length - 1], ...['other', 'series', 'hook', 'follows', 'country'].map(k => SM.T.stories.find(s => s[k])),
   SM.T.stories.find(s => /^\u{1F4F7}/mu.test(s.text)), SM.T.stories.find(s => s.category === 'adim')].filter(Boolean).map(s => s.id))]
 '@ }
     $bad = @(); foreach ($id in $ids) { if ($bad.Count -ge 8) { $bad += 'stopped after 8 failures'; break }; $script:at = $id; $r = Invoke-Js "SM.read(SM.T.stories.find(s => s.id === '$id'))"; if ($r) { $bad += "${id}: $r" } }
     Show-Result 'reader' ($bad + @($script:errs)) "$(@($ids).Count) stories match stories.json"
+    }
   }
   Show-Result 'files' @($script:net.Keys) 'nothing missing'
 } catch { "  Smoke test could not run: $($_.Exception.Message) (at $($script:at))"; $fail = 2 }

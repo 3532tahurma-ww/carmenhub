@@ -3,7 +3,7 @@
 function route() {
   const h = location.hash.slice(1) || '/';
   const nav = /^\/(favs|history|lists|l\/|quotes|moments|lib|later|subs)/.test(h) ? 'favs' : h.startsWith('/cats') || h.startsWith('/c/') || h.startsWith('/m/') || h.startsWith('/y/') || h.startsWith('/t/') ? 'cats'
-    : /^\/(more|import|stats|idea|health|hooks)/.test(h) ? 'more' : h.startsWith('/yol') ? 'yol' : h.startsWith('/people') || h.startsWith('/p/') ? 'people' : 'home';
+    : /^\/(more|import|stats|idea|health|hooks|sesler)/.test(h) ? 'more' : h.startsWith('/yol') ? 'yol' : h.startsWith('/people') || h.startsWith('/p/') ? 'people' : 'home';
   const tab = { people: 'cats', favs: 'more' }[nav] || nav; // people live under explore, library under the menu
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === tab));
   if (!/^\/[sr]\//.test(h)) { curMood = ''; document.documentElement.dataset.mood = ''; }
@@ -13,7 +13,7 @@ function route() {
   $('#rprog').querySelectorAll('b').forEach(x => x.remove()); scKey = ''; scY = []; phY = [];
   rleft.classList.remove('show');
   qbtn.hidden = true;
-  rhOff(); phClose();
+  rhOff(); phClose(); sndStop();
   if (wtRoute(h)) return;
   document.body.classList.toggle('wide', /^\/($|s\/|cats|y\/|t\/|c\/|m\/|l\/|people|lib|later|subs|favs|history|moments|yol|yeni)/.test(h));
   if (h.startsWith('/s/')) videoView(decodeURIComponent(h.slice(3)));
@@ -42,6 +42,7 @@ function route() {
   else if (h.startsWith('/later')) laterView();
   else if (h.startsWith('/subs')) subsView();
   else if (h.startsWith('/stats')) statsView();
+  else if (h.startsWith('/sesler')) soundsView();
   else if (nav === 'more') moreView();
   else home();
   document.body.classList.remove('hide-bars');

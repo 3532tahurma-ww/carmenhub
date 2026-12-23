@@ -1197,3 +1197,12 @@ html { scrollbar-color: #8887 transparent; } .shelf { scroll-padding: 0 14px; }
 .nw-act { display: flex; align-items: center; gap: 10px; margin-top: 4px; } .nw-why { display: block; color: var(--c); font-size: 12px; font-weight: 600; }
 .card .nw-why { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin-bottom: 3px; } .nw-faces { margin-top: 12px; } .nw-day { margin: 20px 0 10px; font: 600 17px/1.3 var(--serif); }
 @media (max-width: 600px) { .nw-top { grid-template-columns: 1fr; } .nw-tx { padding: 12px 14px 14px; } .nw-tx h3 { font-size: 20px; } }
+
+/* scene sounds (#/sesler) */
+.snd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .snd-bar .chip { cursor: pointer; } .snd-bar .btn { margin-left: auto; }
+.snd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+.snd { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-height: 78px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); color: inherit; text-align: left; cursor: pointer; }
+.snd b { font: italic 600 17px/1.25 var(--serif); } .snd small { color: var(--muted); } .snd:disabled { opacity: .45; cursor: default; }
+.snd.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 18%, var(--card)); animation: snd-pulse 1s ease-in-out infinite; }
+@keyframes snd-pulse { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 25%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .snd.on { animation: none; } }

@@ -1,0 +1,33 @@
+{
+  "voices": [
+    { "id": "asya", "name": "Asya Anara", "label": "Asya" },
+    { "id": "claribel", "name": "Claribel Dervla", "label": "Claribel" },
+    { "id": "gracie", "name": "Gracie Wise", "label": "Gracie" }
+  ],
+  "groups": [
+    { "id": "nefes", "icon": "😮‍💨", "name": "Nefes ve inleme", "lines": [
+      { "id": "ahh", "text": "Ahh!" },
+      { "id": "mmh", "text": "Mmmh..." },
+      { "id": "offf", "text": "Offf!" },
+      { "id": "ah-evet", "text": "Ahh, evet!" }
+    ] },
+    { "id": "tempo", "icon": "🔥", "name": "Tempo", "lines": [
+      { "id": "daha-hizli", "text": "Daha hızlı, hadi!" },
+      { "id": "yavas", "text": "Yavaş... Acelemiz yok." },
+      { "id": "durma", "text": "Sakın durma!" },
+      { "id": "iste-boyle", "text": "Evet, işte böyle!" }
+    ] },
+    { "id": "fisilti", "icon": "🤫", "name": "Kulağına", "lines": [
+      { "id": "yaklas", "text": "Yaklaş biraz..." },
+      { "id": "seni-istiyorum", "text": "Seni istiyorum. Hemen şimdi." },
+      { "id": "guzel-iste", "text": "Güzel iste bakayım." },
+      { "id": "aklimi", "text": "Aklımı başımdan alıyorsun!" }
+    ] },
+    { "id": "doruk", "icon": "💥", "name": "Doruk", "lines": [
+      { "id": "cok-derin", "text": "Ahh! Böyle çok derin!" },
+      { "id": "geliyorum", "text": "Geliyorum, bırakma beni!" },
+      { "id": "birlikte", "text": "Benimle birlikte, hadi!" },
+      { "id": "saril", "text": "Sımsıkı sarıl bana..." }
+    ] }
+  ]
+}

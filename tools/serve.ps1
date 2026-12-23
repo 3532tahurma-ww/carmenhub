@@ -10,7 +10,7 @@ try { $listener.Start() } catch {
   if ($app) { 'Already running, opening the browser.'; if (-not $NoOpen) { Start-Process "$url$Page" }; exit 0 }
   "Port 8765 could not be opened: $($_.Exception.Message)"; exit 1
 }
-$mime = @{ '.html' = 'text/html; charset=utf-8'; '.js' = 'text/javascript; charset=utf-8'; '.css' = 'text/css; charset=utf-8'; '.json' = 'application/json; charset=utf-8'; '.png' = 'image/png'; '.webp' = 'image/webp'; '.md' = 'text/plain; charset=utf-8' }
+$mime = @{ '.html' = 'text/html; charset=utf-8'; '.js' = 'text/javascript; charset=utf-8'; '.css' = 'text/css; charset=utf-8'; '.json' = 'application/json; charset=utf-8'; '.png' = 'image/png'; '.webp' = 'image/webp'; '.mp3' = 'audio/mpeg'; '.md' = 'text/plain; charset=utf-8' }
 "CarmenHub: $url$Page"
 'Close this window to stop.'
 if (-not $NoOpen) { Start-Process "$url$Page" }

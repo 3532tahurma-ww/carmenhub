@@ -204,6 +204,7 @@ function moreView() {
       ${item('#/lib', '📚', 'Kitaplık', 'Devam et, favoriler, listeler, geçmiş')}
       ${item('#/yol', '🗺️', 'Zevk Seyirleri', 'Bölüm bölüm görevler, karakter albümü')}
       ${item('#/rec', '🔮', 'Ne izlesem?', 'Birkaç soru, sana uygun öneriler')}
+      ${item('#/sesler', '🔊', 'Sahne sesleri', 'Kısa ses klipleri (deneme)')}
       ${item('#/stats', '📊', 'İstatistikler', 'İzleme özetin')}
       ${item('#/idea', '💡', 'Fikir kutusu', 'Yeni video için istem hazırla')}
       ${item('#/hooks', '🪝', 'Kancalar', 'Açık kalanlar ve devamları')}

@@ -5,10 +5,10 @@
  * data/text/<kategori>.json?v=<özet> içeriğe göre adlanır: bir kez iner, değişmedikçe önbellekten gelir.
  * Yeni sürüm yayınlarken VERSION'ı artır, eski önbellek silinir.
  */
-const VERSION = 'carmenhub-v194';
+const VERSION = 'carmenhub-v195';
 const CORE = [
-  './', './index.html', './manifest.json', './css/style.css', './data/index.json',
-  './js/core.js', './js/data.js', './js/home.js', './js/reader.js', './js/people.js', './js/scenes.js', './js/channel.js', './js/voice.js', './js/explore.js', './js/watch.js', './js/idea.js', './js/yol.js', './js/rec.js', './js/library.js', './js/main.js',
+  './', './index.html', './manifest.json', './css/style.css', './data/index.json', './snd/index.json',
+  './js/core.js', './js/data.js', './js/home.js', './js/reader.js', './js/people.js', './js/scenes.js', './js/channel.js', './js/voice.js', './js/sounds.js', './js/explore.js', './js/watch.js', './js/idea.js', './js/yol.js', './js/rec.js', './js/library.js', './js/main.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
 ];
 const IMG_CACHE = 'carmenhub-img';
@@ -51,7 +51,7 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  const keep = url.pathname.includes('/data/text/') ? TEXT_CACHE : req.destination === 'image' ? IMG_CACHE : '';
+  const keep = url.pathname.includes('/data/text/') ? TEXT_CACHE : req.destination === 'image' || url.pathname.endsWith('.mp3') ? IMG_CACHE : '';
   if (keep) {
     e.respondWith(
       caches.open(keep).then(c => caches.match(req).then(hit => hit || fetch(req).then(res => {

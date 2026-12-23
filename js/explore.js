@@ -130,6 +130,7 @@ function catsView() {
     }).join('');
     const lands = DB.countries.map(c => `<a class="cat-tile land" href="#/c/${encodeURIComponent(c.id)}" style="--cc:${esc((c.colors || [])[0] || 'var(--c)')}">${flag(c)}<b>${c.emoji || '🌍'} ${esc(c.name)}</b><small>${all.filter(s => s.country === c.id).length} video</small></a>`).join('');
     body = `<a class="menu-item rec-cta" href="#/people"><span>👩</span><b>Kişiler</b><small>${people().length} karakter, kanallar ve ilişki haritası →</small></a>
+      <a class="menu-item rec-cta" href="#/sesler"><span>🔊</span><b>Sahne sesleri</b><small>Kısa ses klipleri →</small></a>
       <h2 class="sec-title">🎬 Nerede geçsin?</h2><div class="shelf ex-places">${places.map(([k, lb, n]) => `<a class="ex-pl" href="#/y/${k}" style="${bgStyle(k)}"><b>${lb}</b>${n > 0 ? `<small>${n} video</small>` : ''}</a>`).join('')}</div>
       ${themes ? `<h2 class="sec-title">🎭 Temalar</h2><div class="ex-cats">${themes}</div>` : ''}
       <h2 class="sec-title">🗂️ Kategoriler <a class="btn" href="#/" data-pick="all">Tümü (${all.length})</a></h2><div class="ex-cats">${tiles}</div>
