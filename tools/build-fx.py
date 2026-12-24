@@ -7,6 +7,7 @@ Layer "kind": hit (default) = loose single hits; run = the hits of one passage i
 bed = unbroken passages of a few seconds. For run and bed a CLAP model (<CarmenLabs>/sfx-judge) picks the passages.
 --set: only this set, the others stay as they are (default: the last one).
 --ids: make the raw takes of these layers again; --slice: only cut again, no model.
+A set with "src" has no prompts: it is cut from the real recordings in <CarmenLabs>/<src>/<layer>/ (list: snd/KAYNAKLAR.md).
 Own recordings win over the model: put audio files in kayitlar/<layer>/.
 """
 import argparse
@@ -168,15 +169,15 @@ class Judge:
         from transformers import ClapModel, ClapProcessor
         self.torch = torch
         path = str(args.labs / "sfx-judge")
-        self.proc, self.net = ClapProcessor.from_pretrained(path), ClapModel.from_pretrained(path).eval()
+        self.proc, self.net = ClapProcessor.from_pretrained(path), ClapModel.from_pretrained(path).eval().to("cuda" if torch.cuda.is_available() else "cpu")
 
     def score(self, parts, text):
         import librosa
         a = [librosa.resample(p, orig_sr=RATE, target_sr=48000) for p in parts]
         with self.torch.inference_mode():
-            ta = self.proc(text=[text] + self.BAD, return_tensors="pt", padding=True)
+            ta = self.proc(text=[text] + self.BAD, return_tensors="pt", padding=True).to(self.net.device)
             t = self.net.get_text_features(**ta)
-            v = self.torch.cat([self.net.get_audio_features(**self.proc(audios=a[i:i + 8], sampling_rate=48000, return_tensors="pt"))
+            v = self.torch.cat([self.net.get_audio_features(**self.proc(audios=a[i:i + 8], sampling_rate=48000, return_tensors="pt").to(self.net.device))
                                 for i in range(0, len(a), 8)])
             s = self.torch.nn.functional.normalize(v, dim=-1) @ self.torch.nn.functional.normalize(t, dim=-1).T
         return (s[:, 0] - .5 * s[:, 1:].max(1).values).tolist()
@@ -193,7 +194,9 @@ def passages(files, layer, judge, sec=4.0):
     wins = []
     for f in files:
         a = smooth(read(f), layer)
-        for s in np.arange(0, len(a) / RATE - sec + .01, 1.0):
+        loud = np.flatnonzero(np.abs(a) > np.abs(a).max() * .02)  # no silence around it
+        a = a[max(loud[0] - int(RATE * .02), 0):loud[-1] + int(RATE * .05)]
+        for s in np.arange(0, max(len(a) / RATE - sec, 0) + .01, 1.0):  # a shorter recording is one window
             w = a[int(s * RATE):int((s + sec) * RATE)]
             if np.sqrt((w ** 2).mean()) > .01 * max(np.abs(a).max(), 1e-6):
                 wins.append({"f": f, "s": s, "a": w / max(np.abs(w).max(), 1e-6)})
@@ -203,10 +206,10 @@ def passages(files, layer, judge, sec=4.0):
     out = []
     for w in wins:
         same = [o for o in out if o["f"] == w["f"]]
-        if len(same) < 2 and all(abs(o["s"] - w["s"]) >= sec for o in same):
+        if len(same) < layer.get("each", 2) and all(abs(o["s"] - w["s"]) >= sec for o in same):
             if layer["kind"] == "run":
                 w["hits"] = follow(w["a"], layer)
-                if len(w["hits"]) < 5:
+                if len(w["hits"]) < layer.get("least", 5):
                     continue
             out.append(w)
         if len(out) == layer["count"]:
@@ -258,8 +261,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     sources, todo = {}, []
     for l in layers:
-        own = sorted(f for f in (ROOT / "kayitlar" / l["id"]).glob("*") if f.suffix.lower() in AUDIO)
-        if own:
+        own = sorted(f for f in ((args.labs / current["src"] if "src" in current else ROOT / "kayitlar") / l["id"]).glob("*") if f.suffix.lower() in AUDIO)
+        if own or "src" in current:
             sources[l["id"]] = own
             continue
         sources[l["id"]] = []
@@ -279,7 +282,7 @@ def main():
         model.torch.cuda.empty_cache()
         del model
     judge = Judge() if any(l.get("kind", "hit") != "hit" for l in layers) else None
-    index = []
+    index, used = [], []
     for l in layers:
         files = [f for f in sources[l["id"]] if f.exists()]
         if l.get("kind", "hit") == "hit":
@@ -288,9 +291,12 @@ def main():
             print(f"{l['id']}: {len(parts)}/{l['count']} hits")
         else:
             best = passages(files, l, judge)
-            print(f"{l['id']}: " + ", ".join(f"{w['f'].stem.split('-', 1)[1]}@{w['s']:.0f}s {w['score']:.2f}" for w in best))
-            if l["kind"] == "run":  # one gain for a passage: its loud and soft hits stay as played
-                parts = [(h * .89, {"r": n}) for n, w in enumerate(best) for h in w["hits"]]
+            used += [(l["name"], w["f"].stem) for w in best]
+            print(f"{l['id']}: " + ", ".join(f"{w['f'].stem.split('-', 1)[-1]}@{w['s']:.0f}s {w['score']:.2f}" for w in best))
+            if l["kind"] == "run":  # softer hits stay softer, but not lost; the faintest are left out
+                top = lambda h: np.abs(h).max()
+                parts = [(h * (.89 / top(h)) * (top(h) / max(map(top, w["hits"]))) ** .4, {"r": n})
+                         for n, w in enumerate(best) for h in w["hits"] if top(h) >= .15 * max(map(top, w["hits"]))]
             else:
                 parts = [(w["a"] * (.1 / max(np.sqrt((w["a"] ** 2).mean()), .1 / .89)), {}) for w in best]
         clips = []
@@ -299,6 +305,11 @@ def main():
             write(file, a)
             clips.append({"f": file.name, "v": hashlib.sha1(file.read_bytes()).hexdigest()[:8], "sec": round(len(a) / RATE, 2)} | extra)
         index.append({k: l[k] for k in ("id", "icon", "name", "beat", "vol", "on", "kind", "swell", "rest") if k in l} | {"clips": clips})
+    if "src" in current:
+        info = json.loads((args.labs / current["src"] / "info.json").read_text("utf-8"))
+        lines = [f"| {n} | {info[i]['title']} | https://freesound.org/s/{i}/ | {info[i]['from']} |" for n, i in dict.fromkeys(used) if i in info]
+        (ROOT / "snd" / "KAYNAKLAR.md").write_text(f"# {current['name']}: kaynak kayıtlar\n\nHepsi CC0 1.0 (kamu malı; atıf gerekmez).\n\n"
+            "| Katman | Kayıt | Sayfa | Veri seti |\n|---|---|---|---|\n" + "\n".join(lines) + "\n", "utf-8")
     out = ROOT / "snd" / "fx.json"
     old = {s["id"]: s for s in json.loads(out.read_text("utf-8"))["sets"]} if out.exists() else {}
     old[current["id"]] = {"id": current["id"], "name": current["name"], "room": current.get("room", 0), "layers": index}

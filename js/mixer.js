@@ -45,7 +45,7 @@ function mxBed(l, at) {
   const r = mxRun, have = mxUrls(l).filter(u => mxBuf[u]), pool = have.length > 1 ? have.filter(u => u !== r.last[l.id]) : have;
   if (!pool.length) return .3;
   const u = r.last[l.id] = pool[Math.floor(Math.random() * pool.length)], n = mxAc.createBufferSource(), g = mxAc.createGain();
-  const rate = .95 + Math.random() * .1, len = mxBuf[u].duration / rate, x = .35, t = Math.max(at, mxAc.currentTime);
+  const rate = .95 + Math.random() * .1, len = mxBuf[u].duration / rate, x = len > 1.5 ? .35 : .02, t = Math.max(at, mxAc.currentTime); // a single kiss must keep its start
   n.buffer = mxBuf[u]; n.playbackRate.value = rate;
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + x);
   g.gain.setValueAtTime(1, t + len - x); g.gain.linearRampToValueAtTime(0, t + len);
