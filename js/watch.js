@@ -146,7 +146,7 @@ function wtMiniWatch() {
 
 function wtOff() {
   if (!W) return;
-  wtHush(); wtSave(); cancelAnimationFrame(W.raf); wtAwake(false);
+  wtHush(); if (mxRun?.auto) mxStop(); wtSave(); cancelAnimationFrame(W.raf); wtAwake(false);
   W = null; wtBox.hidden = true; wtBox.innerHTML = '';
 }
 async function wtAwake(on) {
@@ -186,7 +186,7 @@ function watch(s, nx, alt, from) {
     <div class="wt-fl" aria-hidden="true"></div>
     <div class="wt-ctl"><div class="wt-seek"><input type="range" min="0" max="${total.toFixed(1)}" step="0.1" aria-label="İlerleme">${marks.map(i => `<b style="left:${(T[i] / total * 100).toFixed(2)}%"></b>`).join('')}<span class="wt-ms"></span><div class="wt-tip" hidden></div></div>
       <div class="wt-row"><button class="wt-b" data-w="prev" title="Önceki bölüm">⏮</button><button class="wt-b big" data-w="play" title="Oynat / duraklat"></button><button class="wt-b" data-w="next" title="Sonraki bölüm">⏭</button>
-        <span class="wt-time"></span>${cues.chaps.length > 1 ? '<button class="wt-b txt wt-chb" data-w="chaps" title="Bölümler (b)"></button>' : ''}${alt ? '' : '<button class="wt-b" data-w="moment" title="Bu anı kaydet">🔖</button>'}${voBtn('wt-b')}<button class="wt-b txt" data-w="rate" title="Hız"></button><button class="wt-b" data-w="full" title="Büyüt / küçült">⛶</button></div></div>
+        <span class="wt-time"></span>${cues.chaps.length > 1 ? '<button class="wt-b txt wt-chb" data-w="chaps" title="Bölümler (b)"></button>' : ''}${alt ? '' : '<button class="wt-b" data-w="moment" title="Bu anı kaydet">🔖</button>'}${voBtn('wt-b')}${fxBtn()}<button class="wt-b txt" data-w="rate" title="Hız"></button><button class="wt-b" data-w="full" title="Büyüt / küçült">⛶</button></div></div>
     <div class="wt-mini"><button class="wt-b" data-w="play" title="Oynat / duraklat"></button><button class="wt-b" data-w="dock" title="Kapat">✕</button></div>
     <div class="wt-chs" hidden><div class="vhead"><b>Bölümler</b><button class="wt-b" data-w="chaps" title="Kapat">✕</button></div>${wtChaps()}</div>
     <div class="wt-end" hidden></div>`;
@@ -235,7 +235,7 @@ function wtTick(now) {
   if (!W) return;
   W.raf = requestAnimationFrame(wtTick);
   const dt = Math.min(0.25, Math.max(0, (now - W.last) / 1000));
-  W.last = now;
+  W.last = now; fxTick();
   if (!W.play || wtBlocked()) { if (W.vo) wtHush(); return; }
   if (W.ended) {
     if (W.cd == null || document.activeElement?.id === 'note') return;
@@ -359,6 +359,7 @@ function wtAct(a) {
   else if (a === 'prev') wtScene(-1);
   else if (a === 'next') wtScene(1);
   else if (a === 'rate') { W.rate = WT_RATES[(WT_RATES.indexOf(W.rate) + 1) % WT_RATES.length]; LS.set('wtRate', W.rate); wtPlay(W.play); wtBar(); document.querySelectorAll('#watch [data-ch] small, #vchaps [data-ch] small').forEach((x, i) => { x.textContent = wtClock(W.cues.chaps[i % W.cues.chaps.length].t / W.rate); }); }
+  else if (a === 'fx') fxToggle();
   else if (a === 'full') wtExpand(!wtBig);
   else if (a === 'go') location.hash = '#/s/' + encodeURIComponent(W.next.id);
   else if (a === 'stay') { W.cd = null; wtQ('.wt-cdl').textContent = 'Sıradaki durduruldu'; wtQ('[data-w="stay"]').remove(); }
@@ -384,7 +385,7 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape' && wtBig) { wtExpand(false); return; }
   if (!W || e.ctrlKey || e.metaKey || e.altKey) return;
   if ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button, a, summary')) return;
-  const a = { ' ': () => wtAct('play'), ArrowLeft: () => wtJump(-10), ArrowRight: () => wtJump(10), f: () => wtAct('full'), k: () => wtAct('moment'), b: () => wtAct('chaps'), m: voToggle }[e.key];
+  const a = { ' ': () => wtAct('play'), ArrowLeft: () => wtJump(-10), ArrowRight: () => wtJump(10), f: () => wtAct('full'), k: () => wtAct('moment'), b: () => wtAct('chaps'), m: voToggle, e: fxToggle }[e.key];
   if (a) { e.preventDefault(); a(); }
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden && W) wtPlay(false); });
@@ -469,6 +470,7 @@ function shPick(s) {
   for (let j = i, n = 0; j < t.length && out.length < 8 && (out.length < 2 || n < 70); j++) { out.push(t[j]); n += wtWords(t[j].raw); }
   out.plan = out.length ? all.plan[out[0].sc] : null;
   out.at = out.map(c => all.indexOf(c)); // videodaki yeri: "Buradan izle"
+  const fp = fxPlan(all); out.fx = out.at.map(k => fxSoft(fp[k]));
   return out;
 }
 async function shMore() {
@@ -485,7 +487,7 @@ async function shMore() {
     const q = shPick(s);
     if (!q.length) continue;
     const el = document.createElement('section');
-    el.className = 'sh'; el.dataset.c = s.category; el._s = s; el._q = q.map((c, i) => ({ s, plan: q.plan, key: 'x', c, at: q.at[i] })); el.style.setProperty('--cc', catColor(s.category));
+    el.className = 'sh'; el.dataset.c = s.category; el._s = s; el._q = q.map((c, i) => ({ s, plan: q.plan, key: 'x', c, at: q.at[i], fx: q.fx[i] })); el.style.setProperty('--cc', catColor(s.category));
     el.innerHTML = `<div class="rl"><div class="wt-bg" aria-hidden="true">${stHtml(s, q.plan, 1)}</div><div class="wt-shade"></div></div>
       <div class="sh-side"><button class="btn" data-shfav="${esc(s.id)}" title="Favori (çift dokun)">${favs().includes(s.id) ? '🧡' : '🤍'}</button>${laterBtn(s.id)}${lessBtn(s.category, true)}</div>
       <div class="sh-foot"><div class="sh-who">${peopleOf(s).slice(0, 3).map(w => `<a href="#/p/${encodeURIComponent(w.id)}" title="Kanalına git">${avatar(w)}<b>${esc(w.name)}</b></a>`).join('')}</div>
@@ -502,7 +504,7 @@ function shorts() {
   shBox.hidden = false;
   if (!shBox.querySelector('.sh')) {
     shRest = allStories().filter(s => !s.messages); shPast = []; shTop = 0;
-    shBox.innerHTML = '<button class="wt-b sh-x" title="Kapat">✕</button>' + voBtn('wt-b sh-v') + '<div class="wt-wait">🎞️ Hazırlanıyor…</div>';
+    shBox.innerHTML = '<button class="wt-b sh-x" title="Kapat">✕</button>' + voBtn('wt-b sh-v') + fxBtn('wt-b sh-v sh-fx', 'data-fx') + '<div class="wt-wait">🎞️ Hazırlanıyor…</div>';
     shMore();
   }
   shBox.scrollTop = shTop; shBox.focus({ preventScroll: true });

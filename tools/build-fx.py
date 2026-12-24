@@ -6,6 +6,7 @@ The TangoFlux model makes long raw takes (kept in <CarmenLabs>/sfx-raw), then si
 Layer "kind": hit (default) = loose single hits; run = the hits of one passage in their own order, tails kept;
 bed = unbroken passages of a few seconds. For run and bed a CLAP model (<CarmenLabs>/sfx-judge) picks the passages.
 --set: only this set, the others stay as they are (default: the last one).
+--ids with a "src" set: cut only these layers, the others stay.
 --ids: make the raw takes of these layers again; --slice: only cut again, no model.
 A set with "src" has no prompts: it is cut from the real recordings in <CarmenLabs>/<src>/<layer>/ (list: snd/KAYNAKLAR.md).
 Own recordings win over the model: put audio files in kayitlar/<layer>/.
@@ -283,7 +284,16 @@ def main():
         del model
     judge = Judge() if any(l.get("kind", "hit") != "hit" for l in layers) else None
     index, used = [], []
+    out = ROOT / "snd" / "fx.json"
+    old = {s["id"]: s for s in json.loads(out.read_text("utf-8"))["sets"]} if out.exists() else {}
+    stay = {x["id"]: x for x in old.get(current["id"], {}).get("layers", [])} if want and "src" in current else {}
+    book = args.labs / current.get("src", "-") / "info.json"
+    title = {k: v["title"].strip(" .") for k, v in json.loads(book.read_text("utf-8")).items()} if book.exists() else {}
+    label = lambda w: {"n": title[w["f"].stem]} if w["f"].stem in title else {}  # the name in the try-out panel
     for l in layers:
+        if l["id"] in stay and l["id"] not in want:
+            index.append(stay[l["id"]])
+            continue
         files = [f for f in sources[l["id"]] if f.exists()]
         if l.get("kind", "hit") == "hit":
             hits = pick([h for f in files for h in cut(read(f), l)], l["count"], l)
@@ -295,23 +305,25 @@ def main():
             print(f"{l['id']}: " + ", ".join(f"{w['f'].stem.split('-', 1)[-1]}@{w['s']:.0f}s {w['score']:.2f}" for w in best))
             if l["kind"] == "run":  # softer hits stay softer, but not lost; the faintest are left out
                 top = lambda h: np.abs(h).max()
-                parts = [(h * (.89 / top(h)) * (top(h) / max(map(top, w["hits"]))) ** .4, {"r": n})
+                parts = [(h * (.89 / top(h)) * (top(h) / max(map(top, w["hits"]))) ** .4, {"r": n} | label(w))
                          for n, w in enumerate(best) for h in w["hits"] if top(h) >= .15 * max(map(top, w["hits"]))]
             else:
-                parts = [(w["a"] * (.1 / max(np.sqrt((w["a"] ** 2).mean()), .1 / .89)), {}) for w in best]
+                parts = [(w["a"] * (.1 / max(np.sqrt((w["a"] ** 2).mean()), .1 / .89)), label(w)) for w in best]
         clips = []
         for n, (a, extra) in enumerate(parts, 1):
             file = OUT / f"{name}{l['id']}-{n}.mp3"
             write(file, a)
             clips.append({"f": file.name, "v": hashlib.sha1(file.read_bytes()).hexdigest()[:8], "sec": round(len(a) / RATE, 2)} | extra)
-        index.append({k: l[k] for k in ("id", "icon", "name", "beat", "vol", "on", "kind", "swell", "rest") if k in l} | {"clips": clips})
+        index.append({k: l[k] for k in ("id", "icon", "name", "beat", "vol", "on", "kind", "swell", "rest", "pause") if k in l} | {"clips": clips})
     if "src" in current:
         info = json.loads((args.labs / current["src"] / "info.json").read_text("utf-8"))
         lines = [f"| {n} | {info[i]['title']} | https://freesound.org/s/{i}/ | {info[i]['from']} |" for n, i in dict.fromkeys(used) if i in info]
-        (ROOT / "snd" / "KAYNAKLAR.md").write_text(f"# {current['name']}: kaynak kayıtlar\n\nHepsi CC0 1.0 (kamu malı; atıf gerekmez).\n\n"
+        book = ROOT / "snd" / "KAYNAKLAR.md"
+        if stay and book.exists():
+            made = {f"| {l['name']} |" for l in layers if l["id"] in want}
+            lines = [x for x in book.read_text("utf-8").splitlines() if "freesound.org/s/" in x and not any(x.startswith(m) for m in made)] + lines
+        book.write_text(f"# {current['name']}: kaynak kayıtlar\n\nHepsi CC0 1.0 (kamu malı; atıf gerekmez).\n\n"
             "| Katman | Kayıt | Sayfa | Veri seti |\n|---|---|---|---|\n" + "\n".join(lines) + "\n", "utf-8")
-    out = ROOT / "snd" / "fx.json"
-    old = {s["id"]: s for s in json.loads(out.read_text("utf-8"))["sets"]} if out.exists() else {}
     old[current["id"]] = {"id": current["id"], "name": current["name"], "room": current.get("room", 0), "layers": index}
     sets = [old[s["id"]] for s in cfg if s["id"] in old]
     keep = {c["f"] for s in sets for l in s["layers"] for c in l["clips"]}

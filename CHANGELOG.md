@@ -122,3 +122,11 @@ Eski oturum notlarından taşındı (2026-12-16). Yazım kuralları için `YAZIM
 2026-12-24 (sw v197) Karıştırıcıya 2. ses takımı (kullanıcı 1. takımı yapay buldu); ikisi de sayfada, 🎧 ile çalarken geçilir. 2. takım: 48 ham kayıt, seçimi CLAP yaptı; ten vuruşları kendi sırasıyla ve kuyruğuyla, diğerleri 4 sn'lik kesintisiz bölümler, ortak oda yankısı. Hangi takımın kalacağına kullanıcı karar verecek.
 
 2026-12-24 (sw v198) 3. ses takımı "gerçek": 68 CC0 kayıttan (LAION-640k ve FSD50K veri setleri) ten 14 kayıt / 46 vuruş, ıslak 14, ağız 16, yatak 12, çarşaf 12. Kullanıcı 1. ve 2. takımı yapay buldu ama karşılaştırma için duruyorlar. Gerçek cinsel ilişki kaydı olduğu yazılan dosyalar bilerek alınmadı (rıza ve yaş doğrulanamaz).
+
+2026-12-24 (sw v200) 3. takıma gerçek kadın sesleri: 💋 İnleme (40 bölüm), 🌬️ Nefes (16), 💬 Sözler (15 kayıttan 23 bölüm, İngilizce). Kaynak: rol kayıtları, arşiv sesleri ve "Sudden Dice" gönüllü ses bağışları (CC0). İnleme ve sözler birbirini bekler (`pause`, `mxRun.speak`). Yapay inleme bu takımda "Yapay ses" adıyla kapalı başlar.
+
+2026-12-24 (sw v202) 3. takıma boşalma: 💥 Fışkırma ve 🌊 Akış katmanları (28 CC0 kayıt) ve doruk akışı (`mxClimax`, `MX_SPURT`): son hızlanma, 7 fışkırma, dinlenme; 💥 Boşal düğmesi ya da "Doruğa doğru"nun zirvesi başlatır. 🔎 Sesleri tek tek dene paneli (`mxTryHtml`): her kayıt adıyla çalar, 🚫 karışımdan çıkarır (LS `mx.off`).
+
+2026-12-24 (sw v203) Oynatıcı sahne seslerini kendisi çalar (`js/scenefx.js`): metin cümle cümle okunur; öpüşme, soyunma, nefes, ritim ve doruk kendi seslerini açar. 578 hikâyenin 575'inde ses, 559'unda ritim, 536'sında doruk var. 🎧 / `e` ile kapanır, sesli okumada kısılır. Karıştırıcıdaki düzeyler ve 🚫 burada da geçerli. Kısalar ve fragmanlar henüz sessiz.
+
+2026-12-24 (sw v204) Kısalar, kanal fragmanları ve Anlarım da sahne seslerini çalar (`fxReel`, küçük oynatıcı `reel`): kısada ve anda ses metinden çıkar, ipucu yoksa hafif nefes + çarşaf (`fxSoft`); fragmanda sabit akış, sona doğru inleme (`fxTrailer`). 🎧 düğmesi (`data-fx`) üçünde de var, ayar oynatıcıyla ortak (LS `wtFx`).

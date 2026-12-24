@@ -35,6 +35,16 @@
         "prompts": ["Someone moves under a duvet, bed sheets rustling", "Cotton clothes rustling softly"] }
     ] },
     { "id": "3", "name": "3. takım · gerçek", "room": 0.12, "src": "sfx-cc0", "layers": [
+      { "id": "fiskirma", "icon": "💥", "name": "Fışkırma", "beat": "peak", "vol": 0.8, "on": true, "kind": "run", "count": 16, "each": 1, "least": 1, "gap": 0.2, "min": 0.06, "max": 0.9, "low": 80,
+        "judge": "liquid squirting and splattering" },
+      { "id": "akis", "icon": "🌊", "name": "Akış", "beat": "peak", "vol": 0.55, "on": true, "kind": "bed", "count": 12, "each": 1, "low": 70,
+        "judge": "thick liquid splashing and pouring" },
+      { "id": "inleme", "icon": "💋", "name": "İnleme", "beat": "bed", "pause": 2.2, "vol": 0.7, "on": true, "kind": "bed", "count": 40, "each": 5, "low": 90,
+        "judge": "a woman moaning with pleasure" },
+      { "id": "nefes", "icon": "🌬️", "name": "Nefes", "beat": "bed", "rest": 0.6, "vol": 0.45, "on": true, "kind": "bed", "count": 16, "each": 2, "low": 90,
+        "judge": "a woman breathing heavily" },
+      { "id": "soz", "icon": "💬", "name": "Sözler", "beat": "bed", "pause": 9, "vol": 0.65, "on": true, "kind": "bed", "count": 30, "each": 2, "low": 90,
+        "judge": "a woman whispering" },
       { "id": "ten", "icon": "👏", "name": "Ten tene", "beat": "beat", "vol": 0.8, "on": true, "kind": "run", "count": 14, "each": 1, "least": 1, "gap": 0.16, "min": 0.05, "max": 0.6,
         "judge": "skin slapping against skin" },
       { "id": "islak", "icon": "💦", "name": "Islak", "beat": "bed", "swell": 0.4, "vol": 0.5, "on": true, "kind": "bed", "count": 14, "each": 1, "low": 60,

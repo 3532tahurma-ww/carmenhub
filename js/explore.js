@@ -51,6 +51,8 @@ document.addEventListener('click', e => {
 
 // --- 🎬 küçük oynatıcı: öğeler { s, plan, key, c (cue), label }; bir sahnede cümle cümle akar ---
 function reel(box, items, o = {}) {
+  const own = {}; // whose scene sounds these are
+  if (items.length && !items[0].fx) { const p = fxPlan(items.map(x => ({ ...x.c, sc: x.key }))); items.forEach((x, k) => { x.fx = p[k]; }); }
   let i = -1, key = null, tm = 0, left = 0, t0 = 0, play = true, vo = null;
   box.innerHTML = `<div class="wt-bg" aria-hidden="true"></div><div class="wt-shade"></div><div class="rl-seg">${items.map(() => '<i></i>').join('')}</div><div class="rl-lb"></div>
     <div class="wt-stage"><div class="wt-who" hidden></div><div class="wt-cue"></div></div><div class="wt-fl" aria-hidden="true">▶</div>`;
@@ -63,9 +65,9 @@ function reel(box, items, o = {}) {
   };
   const hush = () => { const h = vo; vo = null; h?.stop(); };
   const next = () => {
-    if (!box.isConnected) return;
-    if (document.hidden || wtBlocked()) { wait(500); return; }
-    if (i + 1 < items.length) show(i + 1); else if (o.loop) show(0); else o.end?.();
+    if (!box.isConnected) { fxReelStop(own); return; }
+    if (document.hidden || wtBlocked()) { if (mxRun?.auto) mxStop(); wait(500); return; }
+    if (i + 1 < items.length) show(i + 1); else if (o.loop) show(0); else { fxReelStop(own); o.end?.(); }
   };
   const show = k => {
     hush();
@@ -76,14 +78,14 @@ function reel(box, items, o = {}) {
     who.hidden = !c.who; who.innerHTML = c.who ? `<b>${esc(c.who.name)}</b>` : '';
     q('.rl-lb').innerHTML = it.label || '';
     seg.forEach((x, j) => { x.className = j < k ? 'ok' : ''; x.style.animation = j === k ? `rl-seg ${c.d * 1100}ms linear both` : ''; });
-    wait(c.d * 1100); say(c); o.on?.(k);
+    wait(c.d * 1100); say(c); fxReel(own, it.fx); o.on?.(k);
   };
   show(0);
   return {
-    stop() { play = false; clearTimeout(tm); hush(); },
+    stop() { play = false; clearTimeout(tm); hush(); fxReelStop(own); },
     toggle() {
       play = !play; box.classList.toggle('paused', !play); q('.wt-fl').classList.toggle('on', !play);
-      if (play) { wait(Math.max(300, left)); say(items[i].c); } else { clearTimeout(tm); left -= Date.now() - t0; hush(); }
+      if (play) { wait(Math.max(300, left)); say(items[i].c); fxReel(own, items[i].fx); } else { clearTimeout(tm); left -= Date.now() - t0; hush(); fxReelStop(own); }
     }
   };
 }
@@ -94,7 +96,7 @@ function trItems(p, s) {
   const said = [...String(p.voice || '').matchAll(/"([^"]{3,70})"/g)].map(m => `"${m[1]}"`).slice(0, 4), plan = trPlan(p, s);
   const c = [rlCue(`${p.name}${p.age ? ', ' + p.age : ''}`, null), p.rels[0] && rlCue(cap(p.rels[0]) + '.', null), p.traits?.length && rlCue(p.traits.slice(0, 3).map(cap).join('. ') + '.', null),
     ...said.map((x, i) => rlCue(x, p, ['', 'g', 'y', 's'][i % 4])), rlCue(p.stories.length > 1 ? `${p.stories.length} video.` : 'İlk videosu seni bekliyor.', null)].filter(Boolean);
-  return c.map(x => ({ s, plan, key: 't', c: x }));
+  return c.map((x, i) => ({ s, plan, key: 't', c: x, fx: fxTrailer(i, c.length) }));
 }
 
 // --- 🧭 Keşfet ---
@@ -226,9 +228,9 @@ async function momentsPlay(box) {
     const s = byId(m.id);
     if (s.lite) await loadCat(s.category).catch(() => {});
     if (s.lite) continue;
-    const cs = wtBuild(s), i = cs.findIndex(c => c.raw === m.raw);
+    const cs = wtBuild(s), i = cs.findIndex(c => c.raw === m.raw), fp = fxPlan(cs);
     if (i < 0) continue;
-    cs.slice(i, i + 6).filter(c => c.k === 'text').slice(0, 3).forEach(c => items.push({ s, plan: cs.plan[c.sc], key: s.id + c.sc, c, label: `<a href="#/s/${encodeURIComponent(s.id)}~${m.k}">🔖 ${esc(s.title)} →</a>` }));
+    cs.slice(i, i + 6).filter(c => c.k === 'text').slice(0, 3).forEach(c => items.push({ s, plan: cs.plan[c.sc], key: s.id + c.sc, c, fx: fp[cs.indexOf(c)], label: `<a href="#/s/${encodeURIComponent(s.id)}~${m.k}">🔖 ${esc(s.title)} →</a>` }));
   }
   if (!box.isConnected) return;
   if (!items.length) { box.innerHTML = '<div class="wt-wait">📡 Anlar yüklenemedi.</div>'; return; }

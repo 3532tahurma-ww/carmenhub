@@ -56,8 +56,8 @@ function soundsView() {
     return;
   }
   const v = sndVoice();
-  view.innerHTML = `${title}<p class="cat-desc">Dokun, duy. Tekrar dokununca susar. Sesler yapay, CarmenLabs'ta üretildi.</p>${mxHtml()}
-    <h2 class="sec-title">🎙️ Tek tek</h2>
+  view.innerHTML = `${title}<p class="cat-desc">Dokun, duy. Tekrar dokununca susar. </p>${mxHtml()}
+    <h2 class="sec-title">🎙️ Tek tek</h2><p class="cat-desc">Bu sesler yapay, CarmenLabs'ta üretildi.</p>
     <div class="snd-bar">${sndIx.voices.map(x => `<button class="chip${x.id === v ? ' on' : ''}" data-sv="${esc(x.id)}" aria-pressed="${x.id === v}">🎙️ ${esc(x.label)}</button>`).join('')}<button class="btn primary" id="snd-mix">🔀 Karışık çal</button></div>
     ${sndIx.groups.map(g => `<h2 class="sec-title">${g.icon} ${esc(g.name)}</h2><div class="snd-grid">${g.lines.map(l => {
       const c = sndIx.clips[`${l.id}-${v}`];

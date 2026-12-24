@@ -4,6 +4,81 @@ Hepsi CC0 1.0 (kamu malı; atıf gerekmez).
 
 | Katman | Kayıt | Sayfa | Veri seti |
 |---|---|---|---|
+| Fışkırma | Squirt. | https://freesound.org/s/558907/ | LAION-640k |
+| Fışkırma | Waterbottle, squirt into mouth. | https://freesound.org/s/153556/ | LAION-640k |
+| Fışkırma | Shampoo squirt. | https://freesound.org/s/407194/ | LAION-640k |
+| Fışkırma | Squirt Bottle x3. | https://freesound.org/s/509345/ | LAION-640k |
+| Fışkırma | Liam Ryan 004 SquirtBottle. | https://freesound.org/s/619958/ | LAION-640k |
+| Fışkırma | spray bottle. | https://freesound.org/s/108430/ | LAION-640k |
+| Fışkırma | Water Squirt Single Long. | https://freesound.org/s/537919/ | LAION-640k |
+| Fışkırma | Water Squirt Single Short. | https://freesound.org/s/537901/ | LAION-640k |
+| Fışkırma | splat10. | https://freesound.org/s/460874/ | LAION-640k |
+| Fışkırma | Wet Splat 1. | https://freesound.org/s/495118/ | LAION-640k |
+| Fışkırma | splat. | https://freesound.org/s/360942/ | LAION-640k |
+| Fışkırma | Shampoo going out. | https://freesound.org/s/190457/ | LAION-640k |
+| Fışkırma | splat02. | https://freesound.org/s/460868/ | LAION-640k |
+| Fışkırma | splat2. | https://freesound.org/s/361030/ | LAION-640k |
+| Fışkırma | squirt. | https://freesound.org/s/238864/ | LAION-640k |
+| Fışkırma | splat09. | https://freesound.org/s/460875/ | LAION-640k |
+| Akış | Water Splashes / Liquid splashes. | https://freesound.org/s/256977/ | LAION-640k |
+| Akış | Viscous Liquid detergentbottle. | https://freesound.org/s/119863/ | LAION-640k |
+| Akış | splashes splats. | https://freesound.org/s/215342/ | LAION-640k |
+| Akış | Sloshes of Liquid in Pitcher Multiple FF353. | https://freesound.org/s/199385/ | LAION-640k |
+| Akış | Water + plastic bottle, sloshing 1. | https://freesound.org/s/386434/ | LAION-640k |
+| Akış | Water Splashes on cement FF237. | https://freesound.org/s/199357/ | LAION-640k |
+| Akış | Big Liquid Gurgle Pour Splash FF208. | https://freesound.org/s/162892/ | LAION-640k |
+| Akış | Liquid Gurgle Pour Splash FF209. | https://freesound.org/s/199654/ | LAION-640k |
+| Akış | Meaty Splosh. | https://freesound.org/s/528834/ | LAION-640k |
+| Akış | Water + glass bottle, sloshing 2. | https://freesound.org/s/386426/ | LAION-640k |
+| Akış | glass cup water slosh. | https://freesound.org/s/397234/ | LAION-640k |
+| Akış | Spilling thick liquid. | https://freesound.org/s/505983/ | LAION-640k |
+| İnleme | 3different Fake Orgasm Female Klimax. | https://freesound.org/s/82401/ | LAION-640k |
+| İnleme | AS055237 calmness. | https://freesound.org/s/622572/ | LAION-640k |
+| İnleme | R21-31-Woman Moans. | https://freesound.org/s/482819/ | LAION-640k |
+| İnleme | AS092866 craving. | https://freesound.org/s/572051/ | LAION-640k |
+| İnleme | AS092866 calmness. | https://freesound.org/s/572053/ | LAION-640k |
+| İnleme | AS092866 adoration. | https://freesound.org/s/572033/ | LAION-640k |
+| İnleme | Female Moaning and Breathing. | https://freesound.org/s/82410/ | LAION-640k |
+| İnleme | AS000834 craving. | https://freesound.org/s/559656/ | LAION-640k |
+| İnleme | AS055237 craving. | https://freesound.org/s/622570/ | LAION-640k |
+| İnleme | AS015537 aesthetic appreciation . | https://freesound.org/s/559706/ | LAION-640k |
+| İnleme | AS069238 adoration. | https://freesound.org/s/622287/ | LAION-640k |
+| İnleme | AS015537 craving. | https://freesound.org/s/559732/ | LAION-640k |
+| İnleme | AS015537 satisfaction. | https://freesound.org/s/559744/ | LAION-640k |
+| İnleme | AS086508 satisfaction. | https://freesound.org/s/568739/ | LAION-640k |
+| İnleme | AS092866 satisfaction. | https://freesound.org/s/572062/ | LAION-640k |
+| İnleme | 49-Suspiro. | https://freesound.org/s/491813/ | LAION-640k |
+| İnleme | AS069238 craving. | https://freesound.org/s/622305/ | LAION-640k |
+| İnleme | AS015537 excitement. | https://freesound.org/s/559734/ | LAION-640k |
+| İnleme | AS092866 awe. | https://freesound.org/s/572035/ | LAION-640k |
+| İnleme | AS015537 relief. | https://freesound.org/s/559742/ | LAION-640k |
+| İnleme | AS086508 awe. | https://freesound.org/s/568718/ | LAION-640k |
+| İnleme | AS069238 aesthetic appreciation. | https://freesound.org/s/622286/ | LAION-640k |
+| Nefes | female deep breathing. | https://freesound.org/s/18631/ | LAION-640k |
+| Nefes | Breath Woman. | https://freesound.org/s/108160/ | LAION-640k |
+| Nefes | Breathing. | https://freesound.org/s/556523/ | LAION-640k |
+| Nefes | Woman, female, inhale, exhale, sigh, breathing. | https://freesound.org/s/218311/ | LAION-640k |
+| Nefes | R15-54-Woman Out of Breath. | https://freesound.org/s/482809/ | LAION-640k |
+| Nefes | Woman Breathing ASMR 01. | https://freesound.org/s/513407/ | LAION-640k |
+| Nefes | Female Breathing heavily. | https://freesound.org/s/151206/ | LAION-640k |
+| Nefes | Slow Breathing (Woman). | https://freesound.org/s/361923/ | LAION-640k |
+| Nefes | Female Breathing Heavily (2). | https://freesound.org/s/151215/ | LAION-640k |
+| Nefes | breath. | https://freesound.org/s/240371/ | LAION-640k |
+| Sözler | Female voice whispering Wake Up. | https://freesound.org/s/489463/ | LAION-640k |
+| Sözler | come back alive whisper. | https://freesound.org/s/503270/ | LAION-640k |
+| Sözler | Feels So Good-. | https://freesound.org/s/608313/ | LAION-640k |
+| Sözler | AS086508 yeah. | https://freesound.org/s/568743/ | LAION-640k |
+| Sözler | AS000834 yeah. | https://freesound.org/s/559659/ | LAION-640k |
+| Sözler | AS069238 yeah. | https://freesound.org/s/622318/ | LAION-640k |
+| Sözler | OH YEAH. | https://freesound.org/s/539277/ | LAION-640k |
+| Sözler | hey. | https://freesound.org/s/568608/ | LAION-640k |
+| Sözler | woman sexy shhh. | https://freesound.org/s/321588/ | LAION-640k |
+| Sözler | AS092866 yeah. | https://freesound.org/s/572065/ | LAION-640k |
+| Sözler | AS055237 yeah. | https://freesound.org/s/622584/ | LAION-640k |
+| Sözler | AS015537 yeah. | https://freesound.org/s/559735/ | LAION-640k |
+| Sözler | more . | https://freesound.org/s/588358/ | LAION-640k |
+| Sözler | COME ON. | https://freesound.org/s/536896/ | LAION-640k |
+| Sözler | I Love You 02. | https://freesound.org/s/435018/ | LAION-640k |
 | Ten tene | skin impact SFX 44100 1. | https://freesound.org/s/235335/ | LAION-640k |
 | Ten tene | various slap takes. | https://freesound.org/s/191654/ | LAION-640k |
 | Ten tene | Various Slaps. | https://freesound.org/s/326954/ | LAION-640k |

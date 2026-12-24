@@ -309,7 +309,7 @@ try {
   location.hash = '#/more'; await SM.wait(200); if (sndCur || !sndEl.paused) bad.push('sound goes on after leaving');
   LS.set('sndVoice', was);
   // scene mixer: every hit decodes, the beat runs, a layer switches off, leaving the page stops it
-  const mx = LS.get('mx', null); LS.set('mx', { tempo: 'fast', kit: '1', on: { yatak: true, carsaf: true } });
+  const mx = LS.get('mx', null); LS.set('mx', { tempo: 'fast', kit: '1', on: { yatak: true, carsaf: true, ses: true } });
   location.hash = '#/sesler'; if (!await SM.until(() => document.querySelector('#mx-play'))) bad.push('no mixer');
   else {
     const hits = mxIx.sets.flatMap(k => k.layers.flatMap(l => l.clips.map(c => ({ l, c }))));
@@ -318,13 +318,25 @@ try {
       try { const d = (await ac.decodeAudioData(await (await fetch('snd/fx/' + c.f + '?v=' + c.v)).arrayBuffer())).getChannelData(0);
         if (!d.some(x => Math.abs(x) > .3)) bad.push(c.f + ': silent'); } catch (e) { bad.push(c.f + ': ' + e.message); }
     }));
-    const btn = document.querySelector('#mx-play'); btn.click();
-    const quiet = () => mxLayers().filter(l => mxRun?.last[l.id] === undefined).map(l => l.id);
+    document.querySelector('#mx-play').click();
+    const none = l => mxRun?.last[l.id] === undefined, quiet = () => mxLayers().filter(l => l.beat !== 'peak' && none(l)).map(l => l.id), late = () => mxLayers().filter(l => l.beat === 'peak' && none(l)).map(l => l.id);
     for (const k of mxIx.sets) {
       const chip = document.querySelector('[data-mxk="' + k.id + '"]'); if (chip && k.id !== mxKit().id) chip.click();
+      if (document.querySelectorAll('.mx-row').length !== mxLayers().length) bad.push('mixer set ' + k.id + ': rows do not match its layers');
       if (mxKit().id !== k.id || !await SM.until(() => mxRun?.n > 5 && !quiet().length, 15000)) bad.push('mixer set ' + k.id + ' silent: ' + quiet());
+      if (mxHasPeak()) {
+        await SM.until(() => mxRun?.t0); document.querySelector('#mx-peak').click();
+        if (!mxRun.peak || mxBpm(mxSet(), mxRun.peak - .1 - mxRun.t0) < 150 || mxBpm(mxSet(), mxRun.peak + 9 - mxRun.t0) > 60) bad.push('climax does not run');
+        if (late().length) bad.push('climax silent: ' + late());
+      }
     }
-    document.querySelector('[data-mxl="ten"]').click(); if (mxOn(mxLayers()[0], mxSet())) bad.push('layer does not switch off');
+    document.querySelector('[data-mxl="ten"]').click(); if (mxOn(mxLayers().find(l => l.id === 'ten'), mxSet())) bad.push('layer does not switch off');
+    // try-out panel: a sound plays alone and ends, a removed sound leaves the mix and comes back
+    const p = document.querySelector('[data-mxp="ten:0"]'), x = document.querySelector('[data-mxo="ten:0"]'), n = () => mxLayers().find(l => l.id === 'ten').clips.length, all = n();
+    p.click(); if (mxRun || !p.classList.contains('on') || !await SM.until(() => mxTry?.live.length)) bad.push('panel does not play');
+    if (!await SM.until(() => !mxTry && !p.classList.contains('on'), 15000)) bad.push('panel sound does not end');
+    x.click(); if (n() >= all) bad.push('removed sound still in the mix'); x.click(); if (n() !== all) bad.push('sound does not come back');
+    document.querySelector('#mx-play').click(); await SM.until(() => mxRun?.n > 1);
     location.hash = '#/more'; await SM.wait(200); if (mxRun) bad.push('mixer goes on after leaving');
   }
   LS.set('mx', mx);
@@ -362,7 +374,17 @@ try {
   const cb = [...document.querySelectorAll('#watch .wt-ch')]; if (cb.length < 2) out.push('no chapters'); else { const i = cb.length - 1; cb[i].click(); if (W.k !== W.cues.chaps[i].k || !document.querySelector('#vchaps .wt-ch.on') || W.ch !== i) out.push('chapter does not open'); }
   wtSeek(W.total / 3); momentSave(); if (moments().length !== 1) out.push('moment not saved'); wtSeek(0);
   const t0 = W.t; if (!await SM.until(() => W.t > t0, 4000)) out.push('player does not advance');
-  wtSeek(W.total / 2); const k = W.k; location.hash = '#/'; await SM.wait(300);
+  // scene sounds: every plan is sound; at a climax the layers play, pausing and switching off silence them
+  const plans = SM.T.stories.map(x => [x.id, fxPlan(wtBuild(byId(x.id)))]);
+  plans.forEach(([i, p]) => { if (p.some(x => !(x.bpm >= 45 && x.bpm <= 150) || Object.values(x.w).some(v => !(v > 0 && v <= 1)))) out.push(i + ': bad sound plan'); });
+  const loud = plans.find(([, p]) => p.findIndex(x => x.peak === 2) > 3), pk = loud[1].findIndex(x => x.peak === 2);
+  location.hash = '#/s/' + encodeURIComponent(loud[0]); await SM.until(() => W && W.s.id === loud[0] && W.play);
+  wtSeek(W.T[pk - 1]); if (!await SM.until(() => mxRun?.auto && mxRun.t0 && W.fxK >= pk - 1, 15000)) out.push('no scene sounds in the player');
+  if (!await SM.until(() => mxRun?.peak && mxRun.last.fiskirma !== undefined, 15000)) out.push('no climax in the player');
+  wtPlay(false); if (!await SM.until(() => !mxRun, 1000)) out.push('sounds go on while paused');
+  wtPlay(true); await SM.until(() => mxRun); document.querySelector('#watch [data-w="fx"]').click(); if (!await SM.until(() => !mxRun, 1000)) out.push('scene sounds do not switch off'); fxToggle();
+  location.hash = '#/s/' + id; await SM.until(() => W && W.s.id === s.id);
+  wtSeek(W.total / 2); const k = W.k; location.hash = '#/'; await SM.wait(300); if (mxRun) out.push('scene sounds go on after leaving');
   if (!document.querySelector('#view .shelf a[href="#/s/' + id + '"]')) out.push('not in the continue watching shelf');
   location.hash = '#/s/' + id; await SM.until(() => W); if (W.k !== k) out.push('did not resume: ' + W.k + ' / ' + k);
   wtSeek(W.total - 0.1); if (!await SM.until(() => W.ended)) out.push('no end screen');
@@ -373,8 +395,8 @@ try {
   for (let i = 0; i < 3; i++) { if (!await SM.until(() => document.querySelector('.wt-end [data-a]:not(:disabled)'), 4000)) { out.push('no quiz in the player'); break; } const a = document.querySelector('.wt-end .st-p').dataset.p; [...document.querySelectorAll('.wt-end [data-a]')].find(b => b.dataset.a === people().find(q => q.id === a).name).click(); await SM.wait(1800); }
   document.querySelector('.wt-end .btn.primary')?.click(); if (!await SM.until(() => location.hash === '#/yol' && document.querySelector('.yol-doors'))) out.push('chapter does not close after the quiz');
   location.hash = '#/cats'; await SM.wait(200); document.querySelector('[data-ex="fx:rain"]').click(); if (!await SM.until(() => document.querySelectorAll('#ex-body .card').length > 3, 20000)) out.push('explore filter finds nothing');
-  location.hash = '#/p/' + SM.T.profiles[0].id; await SM.until(() => document.querySelector('#chplay')); document.querySelector('#chplay').click(); if (!await SM.until(() => document.querySelector('#chban .ww'))) out.push('no trailer');
-  location.hash = '#/moments'; await SM.until(() => document.querySelector('#mplay')); document.querySelector('#mplay').click(); if (!await SM.until(() => document.querySelector('#mreel .ww'))) out.push('moments do not play');
+  location.hash = '#/p/' + SM.T.profiles[0].id; await SM.until(() => document.querySelector('#chplay')); document.querySelector('#chplay').click(); if (!await SM.until(() => document.querySelector('#chban .ww'))) out.push('no trailer'); if (!await SM.until(() => mxRun?.auto && mxRun.live.size, 12000)) out.push('trailer is silent');
+  location.hash = '#/moments'; await SM.until(() => document.querySelector('#mplay')); document.querySelector('#mplay').click(); if (!await SM.until(() => document.querySelector('#mreel .ww'))) out.push('moments do not play'); if (fxR?.p !== undefined && !(fxR.p.bpm > 0)) out.push('moments without a sound plan');
   // read aloud with a fake voice: every sentence is spoken once, in order, and the player waits for it
   const said = [], RS0 = [speechSynthesis, SpeechSynthesisUtterance]; let tmr = 0, q = [];
   const run = () => { const u = q[0]; if (!u) return; u.onstart?.({}); tmr = setTimeout(() => { q.shift(); said.push(u.text); u.onend?.({}); run(); }, 40); };
@@ -389,6 +411,7 @@ try {
   wtPlay(true); await SM.wait(250); location.hash = '#/'; await SM.wait(150); if (q.length) out.push('voice goes on after leaving the video');
   LS.set('vo', false); Object.defineProperty(window, 'speechSynthesis', { value: RS0[0], configurable: true }); window.SpeechSynthesisUtterance = RS0[1];
   location.hash = '#/kisalar'; if (!await SM.until(() => document.querySelectorAll('#shorts .sh').length >= 3)) out.push('shorts are empty'); if (!await SM.until(() => document.querySelector('#shorts .ww'))) out.push('shorts do not play');
+  if (!await SM.until(() => mxRun?.auto && mxRun.t0 && mxRun.live.size, 12000)) out.push('shorts are silent'); document.querySelector('#shorts [data-fx]').click(); if (mxRun) out.push('shorts sounds do not switch off'); document.querySelector('#shorts [data-fx]').click(); if (!await SM.until(() => mxRun?.auto, 4000)) out.push('shorts sounds do not come back');
   if (!box.hidden) out.push('player stays open over shorts');
   const shs = [...document.querySelectorAll('#shorts .sh')], s0 = shs[0];
   if (shs.some((x, i) => i && x.dataset.c === shs[i - 1].dataset.c)) out.push('same category twice in a row in shorts');

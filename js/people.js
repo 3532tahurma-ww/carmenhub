@@ -186,7 +186,7 @@ function profile(id) {  renderCats(false);
   const S4 = [sec1('stories'), ['about', 'ℹ️', 'Hakkında', '', about.map(([, ic, lb, , h], i) => `<details class="ab"${i < 3 ? ' open' : ''}><summary>${ic} ${lb}</summary>${h}</details>`).join('')], sec1('photos'), sec1('rels')].filter(Boolean);
   if (!S4.some(x => x[0] === profTab)) profTab = 'stories';
   view.innerHTML = `<article class="reader profile">
-    <div class="ch-ban" style="--cc:hsl(${hue(p.name)} 45% 40%)"><div class="rl" id="chban"><div class="wt-bg">${stHtml(last, trPlan(p, last), 1)}</div></div><button class="btn primary" id="chplay">▶ Fragman</button>${voBtn('wt-b ch-vo')}</div>
+    <div class="ch-ban" style="--cc:hsl(${hue(p.name)} 45% 40%)"><div class="rl" id="chban"><div class="wt-bg">${stHtml(last, trPlan(p, last), 1)}</div></div><button class="btn primary" id="chplay">▶ Fragman</button>${voBtn('wt-b ch-vo')}${fxBtn('wt-b ch-vo ch-fx', 'data-fx')}</div>
     <div class="ch-id">${avatar(p, ' big')}<div><h1>${esc(p.name)}${p.age ? ', ' + p.age : ''}</h1>
         <div class="pf-rel">${esc(p.rels[0] || '')}${co ? ` · ${co.emoji || '🌍'} ${esc(co.name)}` : ''}</div><small class="meta">🎬 ${list.length} video${subs()[p.id] ? ` · 🔔 ${esc(subs()[p.id])}` : ''}</small></div>${subBtn(p.id)}</div>
     ${say ? `<q class="ch-say">${esc(say)}</q>` : ''}${traitChips(p)}
