@@ -309,18 +309,22 @@ try {
   location.hash = '#/more'; await SM.wait(200); if (sndCur || !sndEl.paused) bad.push('sound goes on after leaving');
   LS.set('sndVoice', was);
   // scene mixer: every hit decodes, the beat runs, a layer switches off, leaving the page stops it
-  const mx = LS.get('mx', null); LS.set('mx', { tempo: 'fast', on: { yatak: true, carsaf: true } });
+  const mx = LS.get('mx', null); LS.set('mx', { tempo: 'fast', kit: '1', on: { yatak: true, carsaf: true } });
   location.hash = '#/sesler'; if (!await SM.until(() => document.querySelector('#mx-play'))) bad.push('no mixer');
   else {
-    const hits = mxIx.layers.flatMap(l => l.clips.map(c => ({ l, c })));
-    mxIx.layers.forEach(l => { if (l.clips.length < 3) bad.push('mixer ' + l.id + ': only ' + l.clips.length + ' hits'); });
+    const hits = mxIx.sets.flatMap(k => k.layers.flatMap(l => l.clips.map(c => ({ l, c }))));
+    mxIx.sets.forEach(k => k.layers.forEach(l => { if (l.clips.length < 3) bad.push('mixer ' + k.id + '/' + l.id + ': only ' + l.clips.length + ' clips'); }));
     await Promise.all(hits.map(async ({ c }) => {
       try { const d = (await ac.decodeAudioData(await (await fetch('snd/fx/' + c.f + '?v=' + c.v)).arrayBuffer())).getChannelData(0);
         if (!d.some(x => Math.abs(x) > .3)) bad.push(c.f + ': silent'); } catch (e) { bad.push(c.f + ': ' + e.message); }
     }));
     const btn = document.querySelector('#mx-play'); btn.click();
-    if (!await SM.until(() => mxRun?.n > 5 && mxLayers().every(l => mxRun.last[l.id]), 15000)) bad.push('mixer layers silent: ' + mxLayers().filter(l => !mxRun?.last[l.id]).map(l => l.id));
-    document.querySelector('[data-mxl="ten"]').click(); if (mxOn(mxIx.layers[0], mxSet())) bad.push('layer does not switch off');
+    const quiet = () => mxLayers().filter(l => mxRun?.last[l.id] === undefined).map(l => l.id);
+    for (const k of mxIx.sets) {
+      const chip = document.querySelector('[data-mxk="' + k.id + '"]'); if (chip && k.id !== mxKit().id) chip.click();
+      if (mxKit().id !== k.id || !await SM.until(() => mxRun?.n > 5 && !quiet().length, 15000)) bad.push('mixer set ' + k.id + ' silent: ' + quiet());
+    }
+    document.querySelector('[data-mxl="ten"]').click(); if (mxOn(mxLayers()[0], mxSet())) bad.push('layer does not switch off');
     location.hash = '#/more'; await SM.wait(200); if (mxRun) bad.push('mixer goes on after leaving');
   }
   LS.set('mx', mx);

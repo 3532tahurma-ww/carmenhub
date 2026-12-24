@@ -4,17 +4,36 @@
     { "id": "claribel", "name": "Claribel Dervla", "label": "Claribel" },
     { "id": "gracie", "name": "Gracie Wise", "label": "Gracie" }
   ],
-  "layers": [
-    { "id": "ten", "icon": "👏", "name": "Ten tene", "beat": "beat", "vol": 0.8, "on": true, "count": 10, "sec": 10, "gap": 0.16, "min": 0.06, "max": 0.35, "tone": [300, 5000], "snap": 30,
-      "prompts": ["A hand slapping a bare thigh repeatedly, steady rhythm, close-up foley recording"] },
-    { "id": "islak", "icon": "💦", "name": "Islak", "beat": "off", "vol": 0.5, "on": true, "count": 8, "sec": 10, "gap": 0.2, "min": 0.08, "max": 0.45, "low": 120, "rise": 2,
-      "prompts": ["Squelching wet slime squeezed by hand, single gooey squishes with pauses, close-up foley", "Footsteps squelching in thick wet mud, slow, close microphone, no background noise"] },
-    { "id": "agiz", "icon": "👄", "name": "Ağız", "beat": "free", "vol": 0.6, "on": true, "count": 10, "sec": 10, "gap": 0.25, "min": 0.07, "max": 0.7, "low": 150, "rise": 2,
-      "prompts": ["Wet kissing sounds, lips smacking softly, close microphone, quiet room", "A person sucking on a lollipop, wet mouth sounds, slurping, close-up"] },
-    { "id": "yatak", "icon": "🛏️", "name": "Yatak", "beat": "late", "vol": 0.35, "on": false, "count": 8, "sec": 10, "gap": 0.3, "min": 0.12, "max": 0.7, "rise": 2,
-      "prompts": ["Old bed creaking rhythmically, mattress springs squeaking, indoor", "Wooden bed frame creaking back and forth in a steady rhythm"] },
-    { "id": "carsaf", "icon": "🌫️", "name": "Çarşaf", "beat": "slow", "vol": 0.4, "on": false, "count": 6, "sec": 10, "gap": 0.6, "min": 0.3, "max": 1.4, "low": 150, "rise": 1.6,
-      "prompts": ["Bed sheets rustling, soft cotton fabric movement, close microphone, quiet room"] }
+  "fx": [
+    { "id": "1", "name": "1. takım", "layers": [
+      { "id": "ten", "icon": "👏", "name": "Ten tene", "beat": "beat", "vol": 0.8, "on": true, "count": 10, "sec": 10, "gap": 0.16, "min": 0.06, "max": 0.35, "tone": [300, 5000], "snap": 30,
+        "prompts": ["A hand slapping a bare thigh repeatedly, steady rhythm, close-up foley recording"] },
+      { "id": "islak", "icon": "💦", "name": "Islak", "beat": "off", "vol": 0.5, "on": true, "count": 8, "sec": 10, "gap": 0.2, "min": 0.08, "max": 0.45, "low": 120, "rise": 2,
+        "prompts": ["Squelching wet slime squeezed by hand, single gooey squishes with pauses, close-up foley", "Footsteps squelching in thick wet mud, slow, close microphone, no background noise"] },
+      { "id": "agiz", "icon": "👄", "name": "Ağız", "beat": "free", "vol": 0.6, "on": true, "count": 10, "sec": 10, "gap": 0.25, "min": 0.07, "max": 0.7, "low": 150, "rise": 2,
+        "prompts": ["Wet kissing sounds, lips smacking softly, close microphone, quiet room", "A person sucking on a lollipop, wet mouth sounds, slurping, close-up"] },
+      { "id": "yatak", "icon": "🛏️", "name": "Yatak", "beat": "late", "vol": 0.35, "on": false, "count": 8, "sec": 10, "gap": 0.3, "min": 0.12, "max": 0.7, "rise": 2,
+        "prompts": ["Old bed creaking rhythmically, mattress springs squeaking, indoor", "Wooden bed frame creaking back and forth in a steady rhythm"] },
+      { "id": "carsaf", "icon": "🌫️", "name": "Çarşaf", "beat": "slow", "vol": 0.4, "on": false, "count": 6, "sec": 10, "gap": 0.6, "min": 0.3, "max": 1.4, "low": 150, "rise": 1.6,
+        "prompts": ["Bed sheets rustling, soft cotton fabric movement, close microphone, quiet room"] }
+    ] },
+    { "id": "2", "name": "2. takım", "room": 0.2, "layers": [
+      { "id": "ten", "icon": "👏", "name": "Ten tene", "beat": "beat", "vol": 0.8, "on": true, "kind": "run", "count": 4, "sec": 12, "takes": 3, "gap": 0.16, "min": 0.1, "max": 0.6,
+        "judge": "skin slapping against skin",
+        "prompts": ["Someone slaps their bare leg with an open palm over and over", "Skin slapping, wet skin claps, slow rhythm, indoor recording", "Slow clapping with cupped hands in a small bedroom", "A hand slapping a bare thigh in a slow steady rhythm"] },
+      { "id": "islak", "icon": "💦", "name": "Islak", "beat": "bed", "swell": 0.7, "vol": 0.5, "on": true, "kind": "bed", "count": 6, "sec": 12, "takes": 3, "low": 90,
+        "judge": "wet squishing and squelching",
+        "prompts": ["Someone squeezes wet slime in their hands, squelching", "Fingers stirring a bowl of thick wet pasta, squishy sounds", "Wet hands rubbing lotion together, slippery squishing"] },
+      { "id": "agiz", "icon": "👄", "name": "Ağız", "beat": "bed", "rest": 1.2, "vol": 0.6, "on": true, "kind": "bed", "count": 8, "sec": 12, "takes": 3, "low": 120,
+        "judge": "kissing, wet lip smacking and slurping",
+        "prompts": ["A couple kissing passionately, wet lip sounds", "Someone slurps and smacks their lips", "A person sucks on a popsicle with wet slurping sounds", "Close recording of wet mouth sounds and licking"] },
+      { "id": "yatak", "icon": "🛏️", "name": "Yatak", "beat": "bed", "swell": 0.8, "vol": 0.35, "on": false, "kind": "bed", "count": 5, "sec": 12, "takes": 3, "low": 60,
+        "judge": "a bed creaking and squeaking",
+        "prompts": ["A bed creaks rhythmically", "A squeaky mattress with bed springs squeaking back and forth", "Old wooden furniture creaking slowly back and forth"] },
+      { "id": "carsaf", "icon": "🌫️", "name": "Çarşaf", "beat": "bed", "rest": 0.8, "vol": 0.4, "on": false, "kind": "bed", "count": 5, "sec": 12, "takes": 3, "low": 120,
+        "judge": "bed sheets and fabric rustling",
+        "prompts": ["Someone moves under a duvet, bed sheets rustling", "Cotton clothes rustling softly"] }
+    ] }
   ],
   "groups": [
     { "id": "nefes", "icon": "😮‍💨", "name": "Nefes ve inleme", "lines": [

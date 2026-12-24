@@ -1,8 +1,11 @@
-"""sounds.json "layers" -> snd/fx/<layer>-<n>.mp3 + snd/fx.json: single hits for the scene mixer.
+"""sounds.json "fx" sets -> snd/fx/[<set>-]<layer>-<n>.mp3 + snd/fx.json for the scene mixer.
 
 Run with CarmenLabs' own Python (see build-fx.ps1):
-  build-fx.py <CarmenLabs folder> [--ids a,b] [--slice]
+  build-fx.py <CarmenLabs folder> [--set 2] [--ids a,b] [--slice]
 The TangoFlux model makes long raw takes (kept in <CarmenLabs>/sfx-raw), then single hits are cut out of them.
+Layer "kind": hit (default) = loose single hits; run = the hits of one passage in their own order, tails kept;
+bed = unbroken passages of a few seconds. For run and bed a CLAP model (<CarmenLabs>/sfx-judge) picks the passages.
+--set: only this set, the others stay as they are (default: the last one).
 --ids: make the raw takes of these layers again; --slice: only cut again, no model.
 Own recordings win over the model: put audio files in kayitlar/<layer>/.
 """
@@ -24,6 +27,7 @@ AUDIO = {".wav", ".mp3", ".m4a", ".ogg", ".aac", ".flac", ".opus"}
 ap = argparse.ArgumentParser()
 ap.add_argument("labs", type=Path)
 ap.add_argument("--ids", default="")
+ap.add_argument("--set", default="")
 ap.add_argument("--slice", action="store_true")
 args = ap.parse_args()
 RAW = args.labs / "sfx-raw"
@@ -155,6 +159,84 @@ def cut(audio, layer):
     return hits
 
 
+class Judge:
+    """How much a passage sounds like the layer, minus how much it sounds like noise or a machine."""
+    BAD = ["white noise and static hiss", "synthetic digital glitch sound", "music", "a person talking", "water running"]
+
+    def __init__(self):
+        import torch
+        from transformers import ClapModel, ClapProcessor
+        self.torch = torch
+        path = str(args.labs / "sfx-judge")
+        self.proc, self.net = ClapProcessor.from_pretrained(path), ClapModel.from_pretrained(path).eval()
+
+    def score(self, parts, text):
+        import librosa
+        a = [librosa.resample(p, orig_sr=RATE, target_sr=48000) for p in parts]
+        with self.torch.inference_mode():
+            ta = self.proc(text=[text] + self.BAD, return_tensors="pt", padding=True)
+            t = self.net.get_text_features(**ta)
+            v = self.torch.cat([self.net.get_audio_features(**self.proc(audios=a[i:i + 8], sampling_rate=48000, return_tensors="pt"))
+                                for i in range(0, len(a), 8)])
+            s = self.torch.nn.functional.normalize(v, dim=-1) @ self.torch.nn.functional.normalize(t, dim=-1).T
+        return (s[:, 0] - .5 * s[:, 1:].max(1).values).tolist()
+
+
+def smooth(audio, layer):
+    from scipy.signal import butter, sosfiltfilt
+    audio = sosfiltfilt(butter(2, layer.get("low", 60), "hp", fs=RATE, output="sos"), audio)
+    return sosfiltfilt(butter(1, 11000, "lp", fs=RATE, output="sos"), audio).astype(np.float32)
+
+
+def passages(files, layer, judge, sec=4.0):
+    """The best windows over all raw takes, at most two from one take."""
+    wins = []
+    for f in files:
+        a = smooth(read(f), layer)
+        for s in np.arange(0, len(a) / RATE - sec + .01, 1.0):
+            w = a[int(s * RATE):int((s + sec) * RATE)]
+            if np.sqrt((w ** 2).mean()) > .01 * max(np.abs(a).max(), 1e-6):
+                wins.append({"f": f, "s": s, "a": w / max(np.abs(w).max(), 1e-6)})
+    for w, s in zip(wins, judge.score([w["a"] for w in wins], layer["judge"])):
+        w["score"] = s
+    wins.sort(key=lambda w: -w["score"])
+    out = []
+    for w in wins:
+        same = [o for o in out if o["f"] == w["f"]]
+        if len(same) < 2 and all(abs(o["s"] - w["s"]) >= sec for o in same):
+            if layer["kind"] == "run":
+                w["hits"] = follow(w["a"], layer)
+                if len(w["hits"]) < 5:
+                    continue
+            out.append(w)
+        if len(out) == layer["count"]:
+            break
+    return out
+
+
+def follow(audio, layer):
+    """Every hit of a passage in order, each with its tail up to just past the next hit."""
+    hop = RATE // 200
+    env = np.sqrt(np.convolve(audio ** 2, np.ones(hop * 2) / (hop * 2), "same")[::hop] + 1e-12)
+    top, starts, last = np.percentile(env, 99), [], -999
+    for i in range(3, len(env) - 4):
+        before, peak = env[max(i - 12, 0):i].min(), env[i:i + 6].max()
+        if i - last >= layer["gap"] * 200 and peak > top * .25 and peak > before * 3 and env[i] > before * 1.5:
+            starts.append(i)
+            last = i
+    out = []
+    for n, i in enumerate(starts):
+        end = min(starts[n + 1] * hop if n + 1 < len(starts) else len(audio), i * hop + int(layer["max"] * RATE))
+        a = audio[max(i * hop - int(RATE * .008), 0):end - int(RATE * .01)].copy()
+        if len(a) < layer["min"] * RATE:
+            continue
+        head, fade = int(RATE * .003), int(min(len(a) * .4, RATE * .12))
+        a[:head] *= np.linspace(0, 1, head)
+        a[-fade:] *= np.cos(np.linspace(0, np.pi / 2, fade)) ** 2
+        out.append(a)
+    return out
+
+
 def pick(hits, n, layer):
     """Keep what fits the layer ("tone": Hz range, "snap": longest attack in ms), then prefer the clean ones."""
     lo, hi = layer.get("tone", (0, RATE))
@@ -168,7 +250,9 @@ def pick(hits, n, layer):
 
 
 def main():
-    layers = json.loads((ROOT / "sounds.json").read_text("utf-8"))["layers"]
+    cfg = json.loads((ROOT / "sounds.json").read_text("utf-8"))["fx"]
+    current = next(s for s in cfg if s["id"] == args.set) if args.set else cfg[-1]
+    layers, name = current["layers"], "" if current["id"] == "1" else current["id"] + "-"
     want = set(filter(None, args.ids.split(",")))
     RAW.mkdir(exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -179,7 +263,7 @@ def main():
             sources[l["id"]] = own
             continue
         sources[l["id"]] = []
-        for p, prompt in enumerate(l["prompts"]):
+        for prompt in l["prompts"]:
             for s in range(l.get("takes", 2)):
                 key = hashlib.sha1(f"{prompt}|{l['sec']}".encode()).hexdigest()[:8]
                 f = RAW / f"{l['id']}-{key}-{s}.wav"
@@ -192,21 +276,38 @@ def main():
             a = model.make(prompt, sec, seed)
             write(f, a * (.89 / max(np.abs(a).max(), 1e-6)))
             print(f"raw {n}/{len(todo)} {f.name}", flush=True)
+        model.torch.cuda.empty_cache()
+        del model
+    judge = Judge() if any(l.get("kind", "hit") != "hit" for l in layers) else None
     index = []
     for l in layers:
-        hits = pick([h for f in sources[l["id"]] if f.exists() for h in cut(read(f), l)], l["count"], l)
+        files = [f for f in sources[l["id"]] if f.exists()]
+        if l.get("kind", "hit") == "hit":
+            hits = pick([h for f in files for h in cut(read(f), l)], l["count"], l)
+            parts = [(h["a"] * (.89 / np.abs(h["a"]).max()), {}) for h in hits]
+            print(f"{l['id']}: {len(parts)}/{l['count']} hits")
+        else:
+            best = passages(files, l, judge)
+            print(f"{l['id']}: " + ", ".join(f"{w['f'].stem.split('-', 1)[1]}@{w['s']:.0f}s {w['score']:.2f}" for w in best))
+            if l["kind"] == "run":  # one gain for a passage: its loud and soft hits stay as played
+                parts = [(h * .89, {"r": n}) for n, w in enumerate(best) for h in w["hits"]]
+            else:
+                parts = [(w["a"] * (.1 / max(np.sqrt((w["a"] ** 2).mean()), .1 / .89)), {}) for w in best]
         clips = []
-        for n, h in enumerate(hits, 1):
-            file = OUT / f"{l['id']}-{n}.mp3"
-            write(file, h["a"] * (.89 / np.abs(h["a"]).max()))
-            clips.append({"f": file.name, "v": hashlib.sha1(file.read_bytes()).hexdigest()[:8], "sec": round(len(h["a"]) / RATE, 2)})
-        print(f"{l['id']}: {len(clips)}/{l['count']} hits, " + ", ".join(f"{h['tone']:.0f}Hz/{len(h['a']) / RATE:.2f}s" for h in hits))
-        index.append({k: l[k] for k in ("id", "icon", "name", "beat", "vol", "on")} | {"clips": clips})
-    keep = {c["f"] for l in index for c in l["clips"]}
+        for n, (a, extra) in enumerate(parts, 1):
+            file = OUT / f"{name}{l['id']}-{n}.mp3"
+            write(file, a)
+            clips.append({"f": file.name, "v": hashlib.sha1(file.read_bytes()).hexdigest()[:8], "sec": round(len(a) / RATE, 2)} | extra)
+        index.append({k: l[k] for k in ("id", "icon", "name", "beat", "vol", "on", "kind", "swell", "rest") if k in l} | {"clips": clips})
+    out = ROOT / "snd" / "fx.json"
+    old = {s["id"]: s for s in json.loads(out.read_text("utf-8"))["sets"]} if out.exists() else {}
+    old[current["id"]] = {"id": current["id"], "name": current["name"], "room": current.get("room", 0), "layers": index}
+    sets = [old[s["id"]] for s in cfg if s["id"] in old]
+    keep = {c["f"] for s in sets for l in s["layers"] for c in l["clips"]}
     for f in OUT.glob("*.mp3"):  # generated files only
         if f.name not in keep:
             f.unlink()
-    (ROOT / "snd" / "fx.json").write_text(json.dumps({"layers": index}, ensure_ascii=False), "utf-8")
+    out.write_text(json.dumps({"sets": sets}, ensure_ascii=False), "utf-8")
 
 
 main()
