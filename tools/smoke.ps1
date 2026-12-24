@@ -308,6 +308,22 @@ try {
   if (!first || !await SM.until(() => on() && on() !== first, 12000)) bad.push('mix does not go on');
   location.hash = '#/more'; await SM.wait(200); if (sndCur || !sndEl.paused) bad.push('sound goes on after leaving');
   LS.set('sndVoice', was);
+  // scene mixer: every hit decodes, the beat runs, a layer switches off, leaving the page stops it
+  const mx = LS.get('mx', null); LS.set('mx', { tempo: 'fast', on: { yatak: true, carsaf: true } });
+  location.hash = '#/sesler'; if (!await SM.until(() => document.querySelector('#mx-play'))) bad.push('no mixer');
+  else {
+    const hits = mxIx.layers.flatMap(l => l.clips.map(c => ({ l, c })));
+    mxIx.layers.forEach(l => { if (l.clips.length < 3) bad.push('mixer ' + l.id + ': only ' + l.clips.length + ' hits'); });
+    await Promise.all(hits.map(async ({ c }) => {
+      try { const d = (await ac.decodeAudioData(await (await fetch('snd/fx/' + c.f + '?v=' + c.v)).arrayBuffer())).getChannelData(0);
+        if (!d.some(x => Math.abs(x) > .3)) bad.push(c.f + ': silent'); } catch (e) { bad.push(c.f + ': ' + e.message); }
+    }));
+    const btn = document.querySelector('#mx-play'); btn.click();
+    if (!await SM.until(() => mxRun?.n > 5 && mxLayers().every(l => mxRun.last[l.id]), 15000)) bad.push('mixer layers silent: ' + mxLayers().filter(l => !mxRun?.last[l.id]).map(l => l.id));
+    document.querySelector('[data-mxl="ten"]').click(); if (mxOn(mxIx.layers[0], mxSet())) bad.push('layer does not switch off');
+    location.hash = '#/more'; await SM.wait(200); if (mxRun) bad.push('mixer goes on after leaving');
+  }
+  LS.set('mx', mx);
   return { bad, info: want.length + ' clips decode, tap, stop, mix' };
 })()
 '@

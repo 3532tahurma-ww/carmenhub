@@ -51,19 +51,21 @@ function soundsView() {
   const title = '<h2 class="sec-title">🔊 Sahne sesleri <small class="meta">deneme</small></h2>';
   if (!sndIx) {
     view.innerHTML = title + '<p class="meta">Yükleniyor…</p>';
-    getJson('snd/index.json').then(d => { sndIx = d; if (location.hash === '#/sesler') soundsView(); })
+    Promise.all([getJson('snd/index.json'), getJson('snd/fx.json').catch(() => null)]).then(([d, fx]) => { sndIx = d; mxIx = fx; if (location.hash === '#/sesler') soundsView(); })
       .catch(() => { if (location.hash === '#/sesler') view.innerHTML = title + emptyBox('📡', 'Sesler yüklenemedi. Bağlantını kontrol et.'); });
     return;
   }
   const v = sndVoice();
-  view.innerHTML = `${title}<p class="cat-desc">Dokun, duy. Tekrar dokununca susar. Sesler yapay, CarmenLabs'ta üretildi.</p>
+  view.innerHTML = `${title}<p class="cat-desc">Dokun, duy. Tekrar dokununca susar. Sesler yapay, CarmenLabs'ta üretildi.</p>${mxHtml()}
+    <h2 class="sec-title">🎙️ Tek tek</h2>
     <div class="snd-bar">${sndIx.voices.map(x => `<button class="chip${x.id === v ? ' on' : ''}" data-sv="${esc(x.id)}" aria-pressed="${x.id === v}">🎙️ ${esc(x.label)}</button>`).join('')}<button class="btn primary" id="snd-mix">🔀 Karışık çal</button></div>
     ${sndIx.groups.map(g => `<h2 class="sec-title">${g.icon} ${esc(g.name)}</h2><div class="snd-grid">${g.lines.map(l => {
       const c = sndIx.clips[`${l.id}-${v}`];
       return `<button class="snd" data-snd="${esc(l.id)}" aria-pressed="false"${c ? '' : ' disabled'}><b>${esc(l.text)}</b><small>${c ? String(c.sec).replace('.', ',') + ' sn' : 'yok'}</small></button>`;
     }).join('')}</div>`).join('')}`;
-  view.querySelectorAll('[data-sv]').forEach(b => b.onclick = () => { sndStop(); LS.set('sndVoice', b.dataset.sv); soundsView(); });
+  view.querySelectorAll('[data-sv]').forEach(b => b.onclick = () => { sndStop(); mxStop(); LS.set('sndVoice', b.dataset.sv); soundsView(); });
   view.querySelectorAll('[data-snd]').forEach(b => b.onclick = () => b.classList.contains('on') ? sndStop() : sndPlay(b.dataset.snd));
   $('#snd-mix').onclick = () => $('#snd-mix').textContent.includes('Durdur') ? sndStop() : sndPlay(sndNext(''), true);
+  mxWire();
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) sndStop(); });

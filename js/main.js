@@ -13,7 +13,7 @@ function route() {
   $('#rprog').querySelectorAll('b').forEach(x => x.remove()); scKey = ''; scY = []; phY = [];
   rleft.classList.remove('show');
   qbtn.hidden = true;
-  rhOff(); phClose(); sndStop();
+  rhOff(); phClose(); sndStop(); mxStop();
   if (wtRoute(h)) return;
   document.body.classList.toggle('wide', /^\/($|s\/|cats|y\/|t\/|c\/|m\/|l\/|people|lib|later|subs|favs|history|moments|yol|yeni)/.test(h));
   if (h.startsWith('/s/')) videoView(decodeURIComponent(h.slice(3)));
