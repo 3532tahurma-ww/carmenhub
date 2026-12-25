@@ -71,7 +71,7 @@ Carmen olay kategorilerinden türetildi. Mekanlar (asansör, plaj, ofis…) kate
 | `program` | 🎬 Programlar | Yayın formatları, her biri dizi + tema: 🎙️ Podcast "Yastık Payı", 🏆 ChoiseOne, 🔥 Doğru mu, Cesaret mi; `notlar/program.md` geçerli |
 | `bilimkurgu` | 🦾 Bilimkurgu | Anlatıcı kadın; partneri kendi yönettiği makine (mekanik kollar, büyüyüp küçülen penis, sentetik döl). `notlar/bilimkurgu.md` geçerli |
 | `melankoli` | 🥀 Melankoli | Karşılıksız aşk, friendzone, ghostlanma, yanlış sinyal, gece mesajları, son gece. Sevişme yok; `notlar/melankoli.md` genel kuralların cinsel bölümlerinin yerine geçer |
-| `cogul` | 🪞 Çoğul | Anlatıcı çoğalır: tek kadın, birden çok "ben". Kopyalar başka erkek değil, tek bilinç ve ortak his; iş bitince yeniden tek kişi. `notlar/cogul.md` geçerli |
+| `cogul` | 🪞 Çoğul | Anlatıcı çoğalır: tek kadın, birden çok "ben". Kopyalar başka erkek değil, tek bilinç ve ortak his; iş bitince yeniden tek kişi. Tersi de olur: çoğalan kadın (`Tersine çoğul`). `notlar/cogul.md` geçerli |
 
 **Bölme (2026-12-16):** Kalabalık kategoriler bölündü; hiçbirinde 12'den çok hikâye yok. Yeni hikâyede önce dar kategoriye bak (`tayt`, `bacak`, `olcu`…). Bir kategori 15'i geçerse yeniden böl. Taşınan hikâyelerin id'si değişmez (`hamilelik-nur-01` artık `sut` içinde).
 

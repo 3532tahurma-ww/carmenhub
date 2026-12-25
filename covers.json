@@ -1,4 +1,5 @@
 {
+  "cogul-zehra-02": { "scene": "home", "night": false },
   "oyun-mandy-01": { "scene": "kitchen", "night": false },
   "oyun-lucia-01": { "scene": "car", "night": true },
   "oyun-realdimez-01": { "scene": "club", "night": true },

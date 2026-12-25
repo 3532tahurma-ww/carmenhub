@@ -12,3 +12,12 @@ Kullanıcı isteği: tek kadın, birden çok erkek bedeni; ama başka erkek yok.
 - **Yer değişmez:** Arkadaki beden öne geçmez. Kayganlaştırıcı ve hazırlık yazılır.
 - **Tekile dönüş:** Boşalan kopya geri döner ve hazzını getirir; son kapanış tek beden, tek kucaktır.
 - **Kıskançlık** oyunun şakasıdır: anlatıcı ancak kendini kıskanabilir.
+
+## Tersine çoğul (etiket: `Tersine çoğul`)
+Çoğalan kadındır, anlatıcı tek kalır. Yukarıdaki "bitiş üç yerde" kuralı burada geçmez.
+- **Hepsi o:** tek kadın, ortak his. Birine dokununca hepsi duyar, biri gelince hepsi gelir.
+- **Her beden başka bir yanı ya da başka bir işi:** çekingeni, cesuru; çalışanı, yatanı. Okur kimin konuştuğunu adsız da ayırt eder (giysi, yer, huy).
+- **Merkez anlatıcıdır:** kopyalar birbirleriyle değil onunla ilgilenir; aralarında laf atma ve kıskançlık vardır.
+- **Kıskançlık kadına geçer:** "Ona daha uzun baktın." "O da sensin."
+- **Tekile dönüş:** öbür bedenlerin hazzı kalan bedende birikip patlar; kapanış yine tek kadın, tek kucak.
+- Dışarıdan insanlar (dinleyici, kalabalık) sahneyi duymaz, görmez.
