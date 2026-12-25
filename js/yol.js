@@ -222,7 +222,8 @@ const YOL_NAMES = {
   olcu: ['Bir Beden Daha', 'Mezura Yetmedi', 'Son Prova'],
   dikis: ['İlk Düğme', 'Dikiş Dikiş', '{ad} Sığmıyor'],
   anlasma: ['Önce Masaya Otur', 'Karşı Teklif', '{ad} Şartlarını Söylüyor'],
-  melankoli: ['Karşılıksız', 'Görüldü', '{ad} Giderken']
+  melankoli: ['Karşılıksız', 'Görüldü', '{ad} Giderken'],
+  cogul: ['Üç Kanatlı Ayna', 'Hepsi Benim', '{ad} Bir Tane Daha İstiyor']
 };
 const YOL_THEME = {
   bekliyor: ['Sen İşine Bak', 'Hadi Bitir Canım', 'Umurumda Değil'],

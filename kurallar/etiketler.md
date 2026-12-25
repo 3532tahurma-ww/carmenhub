@@ -73,6 +73,8 @@ Sağdaki → kullanılmaz, soldaki kullanılır.
 
 **Bilimkurgu:** Makine, Mekanik kollar, Kadın anlatıcı, Yerçekimsiz, Çoklu penis, Üstüne yağmur, Tam dolu
 
+**Çoğul:** Çoğul, Üçü birden
+
 **İzleme:** Takip, Yürüyüş, Sıyırma, Ter
 
 **Boğa:** Kocası izliyor
